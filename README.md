@@ -1,6 +1,9 @@
-# Project template
+# OrbitAll
 
-- `code/`: the `template` Rust/Python package ([details](code/README.md))
+A place to try out various computational chemistry projects.
+
+- `orbitall/`: the `orbitall` Rust/Python package
+  ([details](orbitall/README.md))
 - `research/`: experiments, and how to find and read papers
   ([details](research/README.md))
 - `docs/`: final output documentation ([details](docs/README.md))
@@ -17,11 +20,11 @@ Create and activate an environment. Rust also needs a C linker; on macOS, run
 `xcode-select --install` if you don't have one.
 
 ```sh
-micromamba create -n <name> -f environment.yml
-micromamba activate <name>
+micromamba create -n orbitall -f environment.yml
+micromamba activate orbitall
 ```
 
-To build the package and run its tests, see the [code README](code/README.md).
+To build the package and run its tests, see the [package README](orbitall/README.md).
 
 ## Worktrees
 

@@ -1,4 +1,4 @@
-# Log
+# OrbitAll log
 
 The project's central log, a Quarto website. Edit the `.qmd` files, not the
 generated `_site/`. To build or preview it, see [Log](../README.md#log) in the

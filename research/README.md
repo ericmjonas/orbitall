@@ -5,7 +5,7 @@ incomplete.
 
 - Give each experiment its own folder, named with a short slug:
   `research/<slug>/` (for example, `research/sparse-solver-speed/`).
-- Put reusable code in `code/`, and finished documents in `docs/`.
+- Put reusable code in `orbitall/`, and finished documents in `docs/`.
 
 ## Worktree policy
 
@@ -14,7 +14,7 @@ every experiment, and also code, docs, log entries and small fixes. Don't edit
 files in the main checkout.
 
 This keeps different pieces of work separate. With a shared env, Python loads
-`template` from whichever worktree built it last, so an experiment could run
+`orbitall` from whichever worktree built it last, so an experiment could run
 another one's code and give wrong results without an error. Separate worktrees
 and envs also let several people or agents work at the same time.
 
@@ -22,12 +22,12 @@ For each experiment:
 
 1. From the main checkout, in the project's env, run
    `fab worktree_create:<slug>`. This makes the worktree, its env in `.conda/`,
-   its build of `template`, and a branch named `<slug>`.
+   its build of `orbitall`, and a branch named `<slug>`.
 2. In the new worktree, put the experiment's files in `research/<slug>/`. Use the
    same slug for the branch, worktree and folder.
 3. From the worktree's root, run everything in its own env:
    `micromamba run -p ./.conda <command>`. After changing Rust code,
-   [rebuild it](../code/README.md#build-and-test).
+   [rebuild it](../orbitall/README.md#build-and-test).
 4. Commit on the experiment's branch. Merge it into `main` when the project owner
    asks.
 5. Before removing the worktree, save any data or results that Git ignores, since

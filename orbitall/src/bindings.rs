@@ -22,7 +22,7 @@ fn ensure_aligned(array: &Bound<'_, PyArray1<f64>>) -> PyResult<()> {
     }
 }
 
-/// Compiled extension module, imported as `template.native`.
+/// Compiled extension module, imported as `orbitall.native`.
 #[pymodule]
 mod native {
     use numpy::{IntoPyArray, PyArray1, PyReadonlyArray1, PyReadwriteArray1};

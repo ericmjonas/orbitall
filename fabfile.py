@@ -1,7 +1,7 @@
-"""Project tasks. Run `fab --list` to see them.
+"""OrbitAll project tasks. Run `fab --list` to see them.
 
 All work happens in its own worktree, on a branch with the same name. Each gets its own conda env in .conda/, so worktrees never share
-installed packages or a build of `template`.
+installed packages or a build of `orbitall`.
 """
 
 import os
@@ -32,7 +32,7 @@ MICROMAMBA = quote(os.environ.get("MAMBA_EXE") or "micromamba")
 
 # Git-ignored files that worktree_remove may delete, because they can be rebuilt.
 REBUILDABLE = re.compile(
-    r"\.conda/|code/target/|code/pysrc/template/native\.[^/]+\.(so|pyd)"
+    r"\.conda/|orbitall/target/|orbitall/pysrc/orbitall/native\.[^/]+\.(so|pyd)"
     r"|log/(_site|\.quarto)/|docs/texproject/build/"
     r"|(.+/)?(__pycache__|\.pytest_cache)/|(.+/)?\.DS_Store"
 )
@@ -100,13 +100,13 @@ def worktree_create(slug):
             # This also replaces an env whose setup was interrupted.
             local(f"{MICROMAMBA} create -y -p ./.conda -f environment.yml")
             finished.touch()
-        with lcd("code"):
+        with lcd("orbitall"):
             local(f"{MICROMAMBA} run -p ../.conda maturin develop --locked")
-        show = "import template, template.native as n; print(template.__file__, n.__file__, sep=chr(10))"
+        show = "import orbitall, orbitall.native as n; print(orbitall.__file__, n.__file__, sep=chr(10))"
         loaded = local(f"{MICROMAMBA} run -p ./.conda python -c {quote(show)}", capture=True)
     for name in loaded.splitlines():
         if not Path(name).resolve().is_relative_to(path):
-            abort(f"`template` was loaded from outside this worktree: {name}")
+            abort(f"`orbitall` was loaded from outside this worktree: {name}")
 
     print(f"\nReady: {path} (branch {branch})")
     print("From that folder, run commands with: micromamba run -p ./.conda <command>")

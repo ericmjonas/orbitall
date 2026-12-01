@@ -3,8 +3,8 @@ requires = ["maturin>=1.16,<2"]
 build-backend = "maturin"
 
 [project]
-name = "template"
-description = "Rust/Python project template"
+name = "orbitall"
+description = "Rust/Python code for OrbitAll, a collection of computational chemistry projects"
 requires-python = ">=3.14"
 dynamic = ["version"]  # from Cargo.toml
 dependencies = ["numpy>=2"]
@@ -15,7 +15,7 @@ test = ["pytest", "pytest-xdist"]
 
 [tool.maturin]
 python-source = "pysrc"
-module-name = "template.native"
+module-name = "orbitall.native"
 features = ["python"]
 
 [tool.pytest.ini_options]

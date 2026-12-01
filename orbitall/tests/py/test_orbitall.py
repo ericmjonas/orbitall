@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-import template
+import orbitall
 
 
 def misaligned_array():
@@ -14,7 +14,7 @@ def misaligned_array():
 
 
 def test_hello_greets_by_name():
-    assert template.hello("NumPy") == "Hello, NumPy!"
+    assert orbitall.hello("NumPy") == "Hello, NumPy!"
 
 
 @pytest.mark.parametrize(
@@ -27,13 +27,13 @@ def test_hello_greets_by_name():
     ],
 )
 def test_sum_squares(values, expected):
-    assert template.sum_squares(values) == expected
+    assert orbitall.sum_squares(values) == expected
 
 
 def test_sum_squares_accepts_read_only_array():
     values = np.array([1.0, 2.0, 3.0])
     values.flags.writeable = False
-    assert template.sum_squares(values) == 14.0
+    assert orbitall.sum_squares(values) == 14.0
 
 
 @pytest.mark.parametrize(
@@ -47,19 +47,19 @@ def test_sum_squares_accepts_read_only_array():
 )
 def test_sum_squares_rejects_input_that_would_need_converting(values):
     with pytest.raises(TypeError):
-        template.sum_squares(values)
+        orbitall.sum_squares(values)
 
 
 def test_sum_squares_rejects_misaligned_array():
     values = misaligned_array()
     with pytest.raises(ValueError, match="aligned"):
-        template.sum_squares(values)
+        orbitall.sum_squares(values)
 
 
 def test_scale_inplace_writes_to_the_callers_memory():
     values = np.array([1.0, 2.0, 3.0])
     address = values.ctypes.data
-    assert template.scale_inplace(values, 10.0) is None
+    assert orbitall.scale_inplace(values, 10.0) is None
     assert values.tolist() == [10.0, 20.0, 30.0]
     assert values.ctypes.data == address
 
@@ -73,7 +73,7 @@ def test_scale_inplace_writes_to_the_callers_memory():
 )
 def test_scale_inplace_changes_only_the_view(view, expected):
     base = np.array([1.0, 2.0, 3.0, 4.0])
-    template.scale_inplace(base[view], 10.0)
+    orbitall.scale_inplace(base[view], 10.0)
     assert base.tolist() == expected
 
 
@@ -81,21 +81,21 @@ def test_scale_inplace_rejects_read_only_array():
     values = np.array([1.0, 2.0, 3.0])
     values.flags.writeable = False
     with pytest.raises(TypeError):
-        template.scale_inplace(values, 10.0)
+        orbitall.scale_inplace(values, 10.0)
     assert values.tolist() == [1.0, 2.0, 3.0]
 
 
 def test_scale_inplace_rejects_wrong_dtype():
     values = np.ones(3, dtype=np.float32)
     with pytest.raises(TypeError):
-        template.scale_inplace(values, 10.0)
+        orbitall.scale_inplace(values, 10.0)
     assert values.tolist() == [1.0, 1.0, 1.0]
 
 
 def test_scale_inplace_rejects_misaligned_array():
     values = misaligned_array()
     with pytest.raises(ValueError, match="aligned"):
-        template.scale_inplace(values, 10.0)
+        orbitall.scale_inplace(values, 10.0)
     assert values.tolist() == [1.0, 2.0, 3.0]
 
 
@@ -103,13 +103,13 @@ def test_scale_inplace_rejects_misaligned_array():
     ("n", "expected"), [(0, []), (4, [0.0, 1.0, 4.0, 9.0])]
 )
 def test_arange_squares(n, expected):
-    result = template.arange_squares(n)
+    result = orbitall.arange_squares(n)
     assert result.dtype == np.float64
     assert result.tolist() == expected
 
 
 def test_arange_squares_uses_rust_memory():
-    result = template.arange_squares(4)
+    result = orbitall.arange_squares(4)
     # NumPy would own the data if it had been copied out of Rust.
     assert not result.flags.owndata
     assert result.base is not None

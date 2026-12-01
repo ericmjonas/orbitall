@@ -41,8 +41,8 @@ Before creating, using or removing a worktree, read
 
 # Project layout
 
-- `code/`: the main place for this project's code. It holds the `template`
-  Rust/Python package. To build and test it, see `code/README.md`.
+- `orbitall/`: the main place for this project's code. It holds the `orbitall`
+  Rust/Python package. To build and test it, see `orbitall/README.md`.
 - `research/`: experiments where we figure things out. Each one has a slug name,
   and its own folder (`research/<slug>/`). Before finding, requesting or reading
   papers, read the Papers section of `research/README.md`.

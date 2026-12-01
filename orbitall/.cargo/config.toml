@@ -1,5 +1,5 @@
 # 14-day package cooldown; see ../SECURITY.md.
-# Cargo only reads this file when run from code/ or a folder inside it.
+# Cargo only reads this file when run from orbitall/ or a folder inside it.
 [registry]
 global-min-publish-age = "14 days"
 

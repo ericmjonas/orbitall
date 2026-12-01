@@ -1,5 +1,5 @@
 [package]
-name = "template"
+name = "orbitall"
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.100"
@@ -7,7 +7,7 @@ publish = false
 autotests = false  # tests live in tests/rust/; list each one below
 
 [lib]
-name = "template"
+name = "orbitall"
 crate-type = ["cdylib", "rlib"]  # cdylib for Python, rlib for tests/rust
 
 [features]

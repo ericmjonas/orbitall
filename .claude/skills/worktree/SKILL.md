@@ -1,13 +1,13 @@
 ---
 name: worktree
-description: Use when starting or resuming any work that changes files in this project, including experiments, code, docs, log entries and small fixes. Also use when listing, merging or cleaning up Git worktrees or their conda environments, when several agents work at the same time, or when Python imports `template` from the wrong checkout.
+description: Use when starting or resuming any work that changes files in this project, including experiments, code, docs, log entries and small fixes. Also use when listing, merging or cleaning up Git worktrees or their conda environments, when several agents work at the same time, or when Python imports `orbitall` from the wrong checkout.
 ---
 
 # Worktrees
 
 All work that changes files gets its own worktree, however small: experiments,
 code, docs, log entries and fixes. Each worktree has its own build and its own
-conda env, at `.conda/` inside it. A shared env would import `template` from
+conda env, at `.conda/` inside it. A shared env would import `orbitall` from
 whichever worktree built it last.
 
 Don't edit files in the main checkout. Only run the `fab worktree_*` tasks and do
@@ -44,11 +44,11 @@ From a worktree, use `micromamba run -p ./.conda fab ...`.
    micromamba run -p ./.conda fab log_build
    ```
 
-   From `code/`, the env is `../.conda`. After each Rust change, rebuild before
+   From `orbitall/`, the env is `../.conda`. After each Rust change, rebuild before
    running Python:
 
    ```sh
-   cd code
+   cd orbitall
    micromamba run -p ../.conda maturin develop --locked
    micromamba run -p ../.conda pytest
    micromamba run -p ../.conda cargo test --locked
@@ -57,7 +57,7 @@ From a worktree, use `micromamba run -p ./.conda fab ...`.
    When measuring speed, build with `maturin develop --release --locked`.
 
    `--locked` stops if `Cargo.lock` needs updating. If you meant to change
-   dependencies in `Cargo.toml`, run this from `code/` so Cargo uses the
+   dependencies in `Cargo.toml`, run this from `orbitall/` so Cargo uses the
    cooldown:
 
    ```sh

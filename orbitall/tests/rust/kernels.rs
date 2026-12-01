@@ -1,5 +1,5 @@
 use ndarray::{Array1, array, s};
-use template::kernels;
+use orbitall::kernels;
 
 #[test]
 fn hello_greets_by_name() {
