@@ -16,14 +16,22 @@ from fabric.api import abort, hide, lcd, local, task
 # Use the package cooldowns, and drop settings that would share builds or code
 # between worktrees. Every command below gets these changes.
 os.environ.update(MAMBA_EXCLUDE_NEWER="14d", PIP_UPLOADED_PRIOR_TO="P14D")
-for name in ("CARGO_TARGET_DIR", "CARGO_BUILD_TARGET_DIR", "PYTHONPATH", "PYTHONHOME", "VIRTUAL_ENV"):
+for name in (
+    "CARGO_TARGET_DIR",
+    "CARGO_BUILD_TARGET_DIR",
+    "PYTHONPATH",
+    "PYTHONHOME",
+    "VIRTUAL_ENV",
+):
     os.environ.pop(name, None)
 
 HERE = Path(__file__).resolve().parent
 
 # The main checkout, even when fab runs from another worktree.
 with hide("running"), lcd(str(HERE)):
-    MAIN = Path(local("git rev-parse --path-format=absolute --git-common-dir", capture=True)).parent
+    MAIN = Path(
+        local("git rev-parse --path-format=absolute --git-common-dir", capture=True)
+    ).parent
 
 # Where this project's worktrees go: next to the main checkout, in
 # orbitall-worktrees/ if its folder is called orbitall.
@@ -36,7 +44,7 @@ MICROMAMBA = quote(os.environ.get("MAMBA_EXE") or "micromamba")
 REBUILDABLE = re.compile(
     r"orbitall/target/|orbitall/pysrc/orbitall/native\.[^/]+\.(so|pyd)"
     r"|log/(_site|\.quarto)/|docs/dftiaw2/build/"
-    r"|(.+/)?(__pycache__|\.pytest_cache)/|(.+/)?\.DS_Store"
+    r"|(.+/)?(__pycache__|\.pytest_cache|\.ruff_cache)/.*|(.+/)?\.DS_Store"
 )
 
 
@@ -57,7 +65,9 @@ def find_worktrees():
         fields = dict(line.partition(" ")[::2] for line in record.split("\0") if line)
         if "worktree" in fields:
             branch = fields.get("branch")
-            found[Path(fields["worktree"]).resolve()] = branch and branch.removeprefix("refs/heads/")
+            found[Path(fields["worktree"]).resolve()] = branch and branch.removeprefix(
+                "refs/heads/"
+            )
     return found
 
 
@@ -75,7 +85,9 @@ def env_record(path):
     It's in the worktree's private Git folder, so Git deletes it with the worktree.
     """
     with hide("running"), lcd(str(path)):
-        return Path(local("git rev-parse --absolute-git-dir", capture=True)) / "conda-env"
+        return (
+            Path(local("git rev-parse --absolute-git-dir", capture=True)) / "conda-env"
+        )
 
 
 def recorded_env(path):
@@ -106,7 +118,9 @@ def worktree_create(slug):
     worktrees = find_worktrees()
     if path in worktrees:
         if not path.is_dir():
-            abort(f"{path} is missing, but Git still lists it; check `git worktree list`")
+            abort(
+                f"{path} is missing, but Git still lists it; check `git worktree list`"
+            )
         if worktrees[path] != branch:
             abort(f"{path} is on {worktrees[path] or 'a detached HEAD'}, not {branch}")
     elif path.exists():
@@ -114,7 +128,9 @@ def worktree_create(slug):
 
     # Never overwrite an env that wasn't made for this worktree.
     if env_path.exists() and not (path in worktrees and recorded_env(path) == env_path):
-        abort(f"the env {env_name} already exists and wasn't made for this worktree: {env_path}")
+        abort(
+            f"the env {env_name} already exists and wasn't made for this worktree: {env_path}"
+        )
 
     if path not in worktrees:
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -122,7 +138,9 @@ def worktree_create(slug):
             if local(f"git branch --list {branch}", capture=True):
                 local(f"git worktree add {quote(str(path))} {branch}")
             else:
-                local(f"git worktree add --no-track -b {branch} {quote(str(path))} refs/heads/{BASE_BRANCH}")
+                local(
+                    f"git worktree add --no-track -b {branch} {quote(str(path))} refs/heads/{BASE_BRANCH}"
+                )
 
     env = quote(str(env_path))
     finished = env_path / ".setup-complete"
@@ -136,13 +154,17 @@ def worktree_create(slug):
         with lcd("orbitall"):
             local(f"{MICROMAMBA} run -p {env} maturin develop --locked")
         show = "import orbitall, orbitall.native as n; print(orbitall.__file__, n.__file__, sep=chr(10))"
-        loaded = local(f"{MICROMAMBA} run -p {env} python -c {quote(show)}", capture=True)
+        loaded = local(
+            f"{MICROMAMBA} run -p {env} python -c {quote(show)}", capture=True
+        )
     for name in loaded.splitlines():
         if not Path(name).resolve().is_relative_to(path):
             abort(f"`orbitall` was loaded from outside this worktree: {name}")
 
     print(f"\nReady: {path} (branch {branch})")
-    print(f"From that folder, run commands with: micromamba run -n {env_name} <command>")
+    print(
+        f"From that folder, run commands with: micromamba run -n {env_name} <command>"
+    )
 
 
 @task
@@ -158,7 +180,9 @@ def worktree_list():
             env_path = recorded_env(path)
             ready = env_path and (env_path / ".setup-complete").exists()
             env = f"env {env_path.name} ready" if ready else "env not ready"
-        print(f"{path}\n    {branch or 'detached HEAD'}, {len(uncommitted(path))} uncommitted, {env}")
+        print(
+            f"{path}\n    {branch or 'detached HEAD'}, {len(uncommitted(path))} uncommitted, {env}"
+        )
 
 
 @task
@@ -177,18 +201,27 @@ def worktree_remove(slug):
     if changes:
         abort("commit or move this work first:\n  " + "\n  ".join(changes))
     with hide("running"), lcd(str(path)):
-        ignored = local("git ls-files --others --ignored --exclude-standard --directory -z", capture=True)
-    keep = [name for name in ignored.split("\0") if name and not REBUILDABLE.fullmatch(name)]
+        ignored = local(
+            "git ls-files --others --ignored --exclude-standard --directory -z",
+            capture=True,
+        )
+    keep = [
+        name for name in ignored.split("\0") if name and not REBUILDABLE.fullmatch(name)
+    ]
     if keep:
-        abort("Git ignores these files, so removing the worktree would delete them. "
-              "Move what you need and delete the rest:\n  " + "\n  ".join(keep))
+        abort(
+            "Git ignores these files, so removing the worktree would delete them. "
+            "Move what you need and delete the rest:\n  " + "\n  ".join(keep)
+        )
 
     # Only delete the env that worktree_create made for this worktree. Do it
     # first: the record goes with the worktree, so this way a retry still works.
     env_path = recorded_env(path)
     if env_path and env_path.exists():
         if env_path != worktree_env(slug)[1]:
-            abort(f"this worktree's env isn't where it should be, so check it first: {env_path}")
+            abort(
+                f"this worktree's env isn't where it should be, so check it first: {env_path}"
+            )
         local(f"{MICROMAMBA} env remove -y -p {quote(str(env_path))}")
         if env_path.exists():
             abort(f"couldn't fully remove the env: {env_path}")
@@ -196,8 +229,13 @@ def worktree_remove(slug):
     with lcd(str(MAIN)):
         # Without --force, Git also refuses if there are uncommitted changes.
         local(f"git worktree remove {quote(str(path))}")
-        ahead = local(f"git rev-list --count refs/heads/{BASE_BRANCH}..refs/heads/{branch}", capture=True)
-    print(f"\nRemoved {path}. Kept branch {branch}, which has {ahead} commit(s) not in {BASE_BRANCH}.")
+        ahead = local(
+            f"git rev-list --count refs/heads/{BASE_BRANCH}..refs/heads/{branch}",
+            capture=True,
+        )
+    print(
+        f"\nRemoved {path}. Kept branch {branch}, which has {ahead} commit(s) not in {BASE_BRANCH}."
+    )
 
 
 @task
