@@ -1,0 +1,6 @@
+/target/
+/dist/
+/pysrc/**/*.so
+/pysrc/**/*.pyd
+__pycache__/
+.pytest_cache/

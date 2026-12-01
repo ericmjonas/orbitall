@@ -1,0 +1,145 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{projectstyle}[2026/12/01 Editorial look: serif text, sans headings]
+
+% --- Fonts ---------------------------------------------------------------
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage{amsmath}   % before the math fonts
+\RequirePackage{libertinus}
+\RequirePackage{libertinust1math}
+\RequirePackage[varqu,scaled=0.92]{zi4}
+\RequirePackage[tracking=smallcaps]{microtype}
+\RequirePackage{mathtools}
+\RequirePackage{bm}
+\linespread{1.06}
+
+% --- Page ----------------------------------------------------------------
+\RequirePackage[letterpaper,textwidth=6.5in,top=1in,bottom=1.1in,
+                headheight=14pt,headsep=0.4in]{geometry}
+
+% --- Colors --------------------------------------------------------------
+\RequirePackage{xcolor}
+\definecolor{ink}{HTML}{1F2328}
+\definecolor{accent}{HTML}{0F5C6E}
+\definecolor{muted}{HTML}{6E7781}
+\definecolor{fixme}{HTML}{C62828}
+\color{ink}
+
+% \fixme{...}: something still to fix, in bold red.
+\DeclareRobustCommand{\fixme}[1]{\textcolor{fixme}{\bfseries #1}}
+
+% --- Title block ---------------------------------------------------------
+\let\@subtitle\@empty
+\newcommand{\subtitle}[1]{\gdef\@subtitle{#1}}
+\renewcommand{\maketitle}{%
+  \thispagestyle{plain}%
+  \begingroup
+    \raggedright
+    {\sffamily\bfseries\fontsize{28}{32}\selectfont\@title\par}%
+    \ifx\@subtitle\@empty\else
+      \vspace{0.5em}%
+      {\sffamily\Large\color{muted}\@subtitle\par}%
+    \fi
+    \vspace{1.1em}%
+    {\color{accent}\rule{3.5em}{2.5pt}\par}%
+    \vspace{0.9em}%
+    {\sffamily\small\color{muted}%
+      \ifx\@author\@empty\else\@author\quad\textperiodcentered\quad\fi
+      \@date\par}%
+  \endgroup
+  \vspace{2.5em}%
+}
+
+% --- Headings ------------------------------------------------------------
+\RequirePackage{titlesec}
+\titleformat{\section}
+  {\sffamily\bfseries\Large}{\color{accent}\thesection}{0.7em}{}
+\titleformat{\subsection}
+  {\sffamily\bfseries\large}{\color{accent}\thesubsection}{0.7em}{}
+\titleformat{\subsubsection}
+  {\sffamily\bfseries\normalsize}{\color{accent}\thesubsubsection}{0.7em}{}
+\titlespacing*{\section}{0pt}{2.4em plus 0.4em minus 0.2em}{0.8em}
+\titlespacing*{\subsection}{0pt}{1.6em plus 0.3em minus 0.1em}{0.5em}
+
+% \startappendices: each section after this starts a page and is headed
+% "Appendix A" over its title.
+\newcommand{\startappendices}{%
+  \clearpage\appendix
+  \def\sectionbreak{\clearpage}%
+  \titleformat{\section}[display]
+    {\sffamily\bfseries\Large}{\normalsize\color{accent}Appendix \thesection}{0.25em}{}}
+
+% --- Running header ------------------------------------------------------
+% The title page has no header. Nothing is printed in the footer.
+\RequirePackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}\textsc{\MakeLowercase{\@title}}}
+\fancyhead[R]{\sffamily\footnotesize\color{muted}\thepage}
+\fancypagestyle{plain}{\fancyhf{}}
+
+% --- Callouts and quotes -------------------------------------------------
+% \begin{callout}{LABEL}: a note or warning. The label may be empty. The bar
+% is in the accent color, or red for WARNING, CAUTION and RISK.
+\RequirePackage[most]{tcolorbox}
+\newtcolorbox{callout@box}[1]{enhanced,breakable,frame hidden,boxrule=0pt,arc=0pt,
+  borderline west={2.5pt}{0pt}{calloutcolor},colback=calloutcolor!6,
+  left=11pt,right=10pt,top=7pt,bottom=7pt,before skip=1em,after skip=1em,
+  parbox=false,before upper={#1}}
+\newenvironment{callout}[1]{%
+  \colorlet{calloutcolor}{accent}%
+  \@ifundefined{callout@color@#1}{}{\colorlet{calloutcolor}{\@nameuse{callout@color@#1}}}%
+  \begin{callout@box}{\if\relax\detokenize{#1}\relax\else
+    {\noindent\sffamily\bfseries\small\color{calloutcolor}#1\enspace}\fi}%
+}{\end{callout@box}}
+\@namedef{callout@color@WARNING}{fixme}
+\@namedef{callout@color@CAUTION}{fixme}
+\@namedef{callout@color@RISK}{fixme}
+
+% pullquote: an indented italic quotation with a large, pale opening mark.
+% End it with \quotesource{...} to show its source, right-aligned.
+\newtcolorbox{pullquote}{enhanced,breakable,frame hidden,boxrule=0pt,arc=0pt,
+  colback=white,opacityback=0,left=2.6em,right=2.6em,top=1pt,bottom=1pt,
+  before skip=0.9em,after skip=0.9em,parbox=false,
+  fontupper=\itshape\color{black!82},
+  overlay unbroken and first={\node[anchor=north east,inner sep=0pt,
+    text=accent!40,font=\fontsize{40}{40}\selectfont\upshape]
+    at ([xshift=2.3em,yshift=4pt]frame.north west) {\textquotedblleft};}}
+\newcommand{\quotesource}[1]{\par\smallskip{\raggedleft\normalfont\sffamily\small
+  \color{black!60}\textemdash\,#1\par}}
+
+% --- Figures, tables, lists ----------------------------------------------
+\RequirePackage{graphicx}
+\graphicspath{{figures/}}
+\RequirePackage{booktabs}
+\RequirePackage{array}
+\RequirePackage{longtable}
+\RequirePackage{enumitem}
+\RequirePackage[font={small,sf},labelfont={bf,color=accent},labelsep=quad,
+                skip=0.9em]{caption}
+\RequirePackage{subcaption}
+\setlist{itemsep=0.2em,topsep=0.5em}
+\setlist[itemize,1]{label={\color{accent}\textbullet}}
+
+% --- Bibliography --------------------------------------------------------
+% Numbered citations in the order they're cited, and a compact list.
+\RequirePackage{csquotes}
+\RequirePackage[backend=biber,style=numeric-comp,sorting=none,giveninits=true,
+  maxbibnames=3,minbibnames=1,date=year,doi=true,url=false,isbn=false,
+  eprint=false,safeinputenc]{biblatex}
+\renewcommand*{\bibfont}{\footnotesize}
+\setlength{\bibitemsep}{0.25em}
+\setlength{\biblabelsep}{0.6em}
+\AtEveryBibitem{\clearname{editor}\clearlist{publisher}\clearlist{location}%
+  \clearfield{eventtitle}\clearfield{venue}\clearfield{series}\clearfield{month}}
+
+% --- Links (load hyperref, then cleveref, last) --------------------------
+\RequirePackage[colorlinks,allcolors=accent]{hyperref}
+\RequirePackage[capitalize,noabbrev]{cleveref}
+\AtBeginDocument{\hypersetup{pdftitle={\@title},pdfauthor={\@author}}}
+% Keep heading markup out of PDF bookmarks.
+\pdfstringdefDisableCommands{\let\textsuperscript\@firstofone
+  \let\textsubscript\@firstofone \let\fixme\@firstofone}
+
+\endinput

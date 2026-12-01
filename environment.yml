@@ -1,0 +1,18 @@
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.14
+  - python-gil  # standard (GIL) build, not free-threaded
+  - numpy
+  - pandas
+  - matplotlib-base  # figures for docs/texproject
+  - click
+  - rust>=1.100  # needed for cargo package cooldowns
+  - maturin>=1.16,<2
+  - pytest
+  - pytest-xdist
+  - quarto  # builds the project log in log/
+  - pip>=26.1  # needed for rolling cooldowns (uploaded-prior-to = P14D)
+  - pip:
+      - fab-classic

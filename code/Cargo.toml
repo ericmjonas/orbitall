@@ -1,0 +1,25 @@
+[package]
+name = "template"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+publish = false
+autotests = false  # tests live in tests/rust/; list each one below
+
+[lib]
+name = "template"
+crate-type = ["cdylib", "rlib"]  # cdylib for Python, rlib for tests/rust
+
+[features]
+# Python bindings. maturin turns this on (see pyproject.toml). It's off by
+# default so `cargo test` doesn't need Python.
+python = ["dep:pyo3", "dep:numpy"]
+
+[dependencies]
+ndarray = "0.17.2"
+numpy = { version = "0.30.0", optional = true }
+pyo3 = { version = "0.30.1", optional = true }
+
+[[test]]
+name = "kernels"
+path = "tests/rust/kernels.rs"

@@ -1,0 +1,27 @@
+project:
+  type: website
+
+website:
+  title: "log"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - about.qmd
+
+format:
+  html:
+    # A quiet research dossier: Cosmo plus theme.scss. Fonts load from the
+    # page head (fonts.html) so the page doesn't reflow when they arrive.
+    theme: [cosmo, theme.scss]
+    toc: true
+    toc-depth: 2
+    toc-title: "On this page"
+    toc-location: right
+    page-layout: article
+    smooth-scroll: false
+    link-external-newwindow: true
+    # plotly.html loads plotly.js, the default for figures.
+    include-in-header: [fonts.html, plotly.html]
+    grid: {sidebar-width: 0px, body-width: 1250px, margin-width: 260px, gutter-width: 2rem}
+    html-math-method: katex

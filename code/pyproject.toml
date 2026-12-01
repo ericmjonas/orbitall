@@ -1,0 +1,23 @@
+[build-system]
+requires = ["maturin>=1.16,<2"]
+build-backend = "maturin"
+
+[project]
+name = "template"
+description = "Rust/Python project template"
+requires-python = ">=3.14"
+dynamic = ["version"]  # from Cargo.toml
+dependencies = ["numpy>=2"]
+classifiers = ["Private :: Do Not Upload"]
+
+[project.optional-dependencies]
+test = ["pytest", "pytest-xdist"]
+
+[tool.maturin]
+python-source = "pysrc"
+module-name = "template.native"
+features = ["python"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests/py"]
+addopts = ["-n", "auto", "--import-mode=importlib"]

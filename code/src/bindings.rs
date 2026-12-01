@@ -1,0 +1,60 @@
+//! Python bindings: thin wrappers around `kernels`.
+//!
+//! No array data is copied, but each call has a small fixed cost for type,
+//! borrow and alignment checks. The functions stay attached to the Python
+//! interpreter because other threads could change the arrays if they detached
+//! (released the GIL).
+
+use numpy::{PyArray1, PyUntypedArrayMethods};
+use pyo3::exceptions::PyValueError;
+use pyo3::prelude::*;
+
+/// Reject misaligned arrays, such as fields of packed records.
+///
+/// rust-numpy doesn't check this when it makes a view, and reading misaligned
+/// values through one is undefined behavior. Call this before `as_array` or
+/// `as_array_mut`.
+fn ensure_aligned(array: &Bound<'_, PyArray1<f64>>) -> PyResult<()> {
+    if array.is_aligned() {
+        Ok(())
+    } else {
+        Err(PyValueError::new_err("array must be aligned"))
+    }
+}
+
+/// Compiled extension module, imported as `template.native`.
+#[pymodule]
+mod native {
+    use numpy::{IntoPyArray, PyArray1, PyReadonlyArray1, PyReadwriteArray1};
+    use pyo3::prelude::*;
+
+    use super::ensure_aligned;
+    use crate::kernels;
+
+    /// Return a greeting.
+    #[pyfunction]
+    fn hello(name: &str) -> String {
+        kernels::hello(name)
+    }
+
+    /// Return the sum of squares of a 1-D float64 array, without copying it.
+    #[pyfunction]
+    fn sum_squares(values: PyReadonlyArray1<'_, f64>) -> PyResult<f64> {
+        ensure_aligned(&values)?;
+        Ok(kernels::sum_squares(values.as_array()))
+    }
+
+    /// Multiply a writable 1-D float64 array by `factor`, in place.
+    #[pyfunction]
+    fn scale_inplace(mut values: PyReadwriteArray1<'_, f64>, factor: f64) -> PyResult<()> {
+        ensure_aligned(&values)?;
+        kernels::scale_inplace(values.as_array_mut(), factor);
+        Ok(())
+    }
+
+    /// Return the squares of 0 to n - 1. NumPy uses the memory Rust allocated.
+    #[pyfunction]
+    fn arange_squares(py: Python<'_>, n: usize) -> Bound<'_, PyArray1<f64>> {
+        kernels::arange_squares(n).into_pyarray(py)
+    }
+}

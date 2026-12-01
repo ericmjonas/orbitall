@@ -1,0 +1,4 @@
+# Each worktree's own conda env (see fabfile.py)
+/.conda/
+__pycache__/
+.DS_Store
