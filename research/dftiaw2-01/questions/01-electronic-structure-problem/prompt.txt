@@ -1,0 +1,5 @@
+What is the fundamental problem in electronic structure theory? Show the electronic Schrödinger equation, and discuss the Born–Oppenheimer approximation, the need for antisymmetry, and the other essentials of this kind.
+
+Audience: a reader with a PhD in applied mathematics but only undergraduate chemistry.
+
+Format: Markdown with LaTeX math as pandoc reads it, with $...$ for inline math and $$...$$ for display math. Use ## for section headings, and don't add a title.

@@ -1,0 +1,13 @@
+Can you develop a taxonomy of the various methods that are used to solve the electronic Schrödinger equation (the electronic structure problem of quantum chemistry), with brief (!) explanations of what each one does, no more than a paragraph each? Cover at least:
+
+- HF
+- DFT
+- MP2
+- CCSD(T)
+- DLPNO-CCSD(T) and similar local methods
+- multi-reference methods
+- anything else that belongs in the picture (TDDFT? other, weirder things?)
+
+Audience: a reader with a PhD in applied mathematics but only undergraduate chemistry.
+
+Format: Markdown with LaTeX math as pandoc reads it, with $...$ for inline math and $$...$$ for display math. Use ## for section headings, and don't add a title.

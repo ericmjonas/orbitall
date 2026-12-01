@@ -1,5 +1,12 @@
 project:
   type: website
+  # Research areas are symlinks in research/ (see README.md). Quarto only
+  # follows them when they are listed here, and skips README.md unless it is
+  # listed by name.
+  render:
+    - "*.qmd"
+    - research/dftiaw2-01/
+    - research/dftiaw2-01/README.md
 
 website:
   title: "OrbitAll log"
@@ -8,11 +15,16 @@ website:
       - href: index.qmd
         text: Home
       - about.qmd
+      - text: Research
+        menu:
+          - href: research/dftiaw2-01/README.md
+            text: dftiaw2-01
 
 format:
   html:
     # A quiet research dossier: Cosmo plus theme.scss. Fonts load from the
-    # page head (fonts.html) so the page doesn't reflow when they arrive.
+    # page head (include-in-header, below) so the page doesn't reflow when
+    # they arrive.
     theme: [cosmo, theme.scss]
     toc: true
     toc-depth: 2
@@ -21,7 +33,18 @@ format:
     page-layout: article
     smooth-scroll: false
     link-external-newwindow: true
-    # plotly.html loads plotly.js, the default for figures.
-    include-in-header: [fonts.html, plotly.html]
+    # These are written here, not in separate files, because Quarto looks for
+    # an included file next to each page's real location, which fails for the
+    # symlinked research pages.
+    include-in-header:
+      - text: |
+          <link rel="preconnect" href="https://fonts.googleapis.com">
+          <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+          <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=optional">
+      # plotly.js, the default for figures (see README.md). To update it, choose
+      # a version at least 14 days old, check the file against the npm package,
+      # and change the version and integrity hash together.
+      - text: |
+          <script defer src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@4.3.0/plotly.min.js" integrity="sha384-AtW63zbFwwiEVUeSPFC1ydmqJUwWWoXmyZHP8OC449teZ+00wVajF4cFhd/hy7jG" crossorigin="anonymous"></script>
     grid: {sidebar-width: 0px, body-width: 1250px, margin-width: 260px, gutter-width: 2rem}
     html-math-method: katex

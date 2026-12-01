@@ -1,0 +1,5 @@
+What is second quantization, as it is used in electronic structure theory and quantum chemistry? Explain what it is, how it relates to wavefunctions and Slater determinants, why the field uses it, and how the electronic Hamiltonian and the common methods look when written in it.
+
+Audience: a reader with a PhD in applied mathematics but only undergraduate chemistry.
+
+Format: Markdown with LaTeX math as pandoc reads it, with $...$ for inline math and $$...$$ for display math. Use ## for section headings, and do not add a title.

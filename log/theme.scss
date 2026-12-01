@@ -9,7 +9,7 @@ $rule: #DDE2E9;
 $panel: #F4F6F8;
 $accent: #075A55;
 
-$web-font-path: false; // fonts come from fonts.html, not Cosmo's own import
+$web-font-path: false; // fonts come from _quarto.yml, not Cosmo's own import
 $body-color: $ink;
 $body-bg: #fff;
 $primary: $accent;

@@ -1,0 +1,5 @@
+What are the relativistic corrections to the electronic Schrödinger equation of quantum chemistry? Explain where they come from and how large they are, give specific, well-known examples of when they matter, and say how they are included in calculations in practice.
+
+Audience: a reader with a PhD in applied mathematics but only undergraduate chemistry.
+
+Format: Markdown with LaTeX math as pandoc reads it, with $...$ for inline math and $$...$$ for display math. Use ## for section headings, and do not add a title.

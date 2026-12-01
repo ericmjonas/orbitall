@@ -6,6 +6,8 @@ incomplete.
 - Give each experiment its own folder, named with a short slug:
   `research/<slug>/` (for example, `research/sparse-solver-speed/`).
 - Put reusable code in `orbitall/`, and finished documents in `docs/`.
+- To publish an experiment's markdown in the project log, see
+  [Research pages](../log/README.md#research-pages) in the log README.
 
 ## Run an experiment
 

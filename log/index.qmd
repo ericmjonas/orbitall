@@ -4,3 +4,8 @@ title: "OrbitAll log"
 
 The central log for OrbitAll, a place to try out various computational chemistry
 projects.
+
+## Research
+
+- [dftiaw2-01](research/dftiaw2-01/README.md): questions and answers for the
+  `dftiaw2` book

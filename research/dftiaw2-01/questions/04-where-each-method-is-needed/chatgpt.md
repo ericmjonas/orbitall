@@ -1,0 +1,62 @@
+# ChatGPT: Where each level of theory is needed
+
+*ChatGPT's answer to [this question](index.md). Model `gpt-6.2-sol`, asked on 2026-12-01 with `prompt.txt` as it is (216 input and 4164 output tokens). Everything below the line is the model's own text, unedited. We haven't checked it unless the question's notes say so.*
+
+---
+
+## The methods are not a single ladder
+
+A useful question is not just “Which method is more accurate?” but “What physics is missing from the simpler calculation?” Hartree–Fock (HF) misses dispersion; MP2 adds dispersion but can overestimate it; CCSD(T) can fix that overestimate but is not generally reliable when a bond is nearly broken. A multireference calculation can get the broken bond right and still give a poor binding energy if it omits the remaining correlation.
+
+Also, “DFT” is not a single level of theory. Below, *semilocal DFT* means a practical approximation such as LDA or PBE. A failure of PBE is not necessarily a failure of a hybrid, a dispersion-corrected functional, or exact density functional theory. Likewise, a method can get an equilibrium geometry right while getting the dissociation curve or excitation spectrum wrong.
+
+## HF and ground-state DFT
+
+| Method | Example and target | What the simpler model misses |
+|---|---|---|
+| **HF** | **The equilibrium bond length of $\mathrm{H}_2$.** Restricted HF gives about $0.73$ Å, close to the experimental $0.74$ Å. | A qualitative molecular-orbital diagram explains why the molecule bonds, but does not by itself predict a bond length. HF computes a total energy as a function of nuclear separation and gives a useful minimum. This success does **not** extend to the full dissociation curve. |
+| **HF, even versus semilocal DFT** | **Stretched $\mathrm{H}_2^+$.** HF is exact for this one-electron problem in the complete-basis limit, at fixed nuclear positions. | For the symmetry-preserving state at large separation, a semilocal functional typically gives an energy that is too low: it spuriously favors spreading the electron over two distant centers. In HF, exchange cancels the electron's Coulomb interaction with itself exactly. This is a clean example where adding an approximate DFT functional makes things worse. |
+| **Semilocal DFT** | **Metallic sodium.** LDA gives a reasonable broad picture of its nearly free-electron band structure. | In the uniform-electron-gas model relevant to sodium, unscreened HF exchange gives a singular band slope and a vanishing density of states at the Fermi energy. LDA does not have that pathology. This is a case where HF is a poor starting point, not a rung that must be climbed first. |
+| **Dispersion-inclusive DFT** | **The argon dimer and the parallel-displaced benzene dimer.** A suitable dispersion correction to a semilocal or hybrid functional can describe their binding. | HF has no London dispersion, and a bare semilocal functional does not recover the correct long-range attraction, $-C_6/R^6$. A hybrid is not a cure by itself: adding HF exchange does not add dispersion. A dispersion correction or nonlocal correlation functional supplies the missing term. |
+
+## MP2, coupled cluster, and local approximations
+
+For molecules well described by one determinant, the main missing effect is often *dynamic correlation*: electrons adjust their motion to avoid one another in ways that an average-field model cannot describe. This is the territory where the familiar wave-function hierarchy is most useful.
+
+| Method | Example and target | Why it helps, and where it stops |
+|---|---|---|
+| **MP2** | **$\mathrm{Ar}_2$:** recover a weak van der Waals well and its long-range attraction. | HF misses the attractive dispersion tail. MP2 obtains it at second order through simultaneous virtual excitations on the two atoms. With a sufficiently diffuse basis, it gives a useful description of the well, though not a benchmark one. This is a classic reason to use MP2 *rather than HF or bare PBE*, not a reason to prefer it to all DFT methods. |
+| **CCSD** | **The helium atom:** recover the full nonrelativistic correlation energy for a fixed orbital basis. | HF leaves out correlation; MP2 only approximates it to second order. For two electrons there are no excitations beyond doubles, so CCSD can reproduce full configuration interaction (FCI) in that basis, provided the desired solution is obtained. This is an unusually clean example of what iterating the coupled-cluster equations buys you. |
+| **CCSD(T)** | **The parallel-displaced benzene dimer:** get the interaction energy quantitatively. **Equilibrium $\mathrm{N}_2$:** get a high-accuracy atomization energy. | MP2 tends to overbind the stacked benzene dimer; larger bases do not cure the underlying correlation approximation. For $\mathrm{N}_2$ near equilibrium, the perturbative triples contribution, $(T)$, changes the atomization energy by several kcal/mol relative to CCSD. These are different gains: the dimer illustrates the need to go beyond second order, and $\mathrm{N}_2$ shows why stopping at singles and doubles can be insufficient. |
+| **CCSDT, CCSDT(Q), and related methods** | **The $\mathrm{C}_2$ molecule:** benchmark atomization energies near equilibrium. | At sub-kcal/mol accuracy, treating triples only perturbatively and neglecting connected quadruples can leave significant errors. Higher-order coupled cluster is useful here as a benchmark tool. Its success near equilibrium does not make a truncated single-reference method reliable along the entire dissociation curve. |
+| **DLPNO-CCSD(T) and other local variants** | **Relative conformer energies of a long alkane such as $n$-icosane.** Folded and extended conformers differ in their cumulative intramolecular dispersion. | This is a **cost** upgrade, not a theory upgrade over canonical CCSD(T). Local pair approximations make a coupled-cluster calculation practical in a basis where the canonical calculation may be prohibitive. For small conformer energy differences, check that tightening the local thresholds does not change the conclusion: errors need not cancel equally for folded and extended structures. |
+
+## Active spaces and strong correlation
+
+When several determinants have comparable weights, it is no longer sensible to treat all but one as small corrections. This is called *static* or *strong* correlation. An active-space method treats selected electrons and orbitals together, allowing all occupations within that space. In the notation $\mathrm{CAS}(n,m)$, $n$ electrons are distributed among $m$ active orbitals.
+
+- **Dissociation of $\mathrm{H}_2$: the textbook $\mathrm{CAS}(2,2)$.** At large separation, the bonding and antibonding orbitals become degenerate. A restricted determinant with both electrons in the bonding orbital retains spurious configurations with both electrons on the same atom. A spin-pure singlet with one electron on each atom needs both the doubly occupied bonding and doubly occupied antibonding configurations. Restricted MP2 becomes unreliable as the corresponding energy denominator goes to zero. Unrestricted HF can recover the correct dissociation limit by breaking spin symmetry, but its determinant is not a pure singlet. A $\mathrm{CAS}(2,2)$ gives a spin-pure description throughout. This illustrates the failure of *perturbation about one determinant*, not a theorem that all single-reference methods must fail: two-electron CCSD is a special exception.
+- **Ethylene twisted by $90^\circ$: a minimal diradical example.** The two carbon $p$ orbitals lose their $\pi$ overlap. The low-lying open-shell singlet then has roughly one electron on each carbon. A closed-shell determinant gives the wrong picture, while a broken-symmetry determinant is not a pure singlet. An active space containing the two $\pi$ electrons and two $\pi$ orbitals captures the change in electronic character. It is a starting point, not a quantitative prediction of the entire torsional potential.
+- **$\mathrm{Cr}_2$: an active space is necessary but not sufficient.** Several chromium valence orbitals and spin couplings matter at comparable energies. A single-reference calculation is not uniformly reliable along the bond curve. But even a valence CASSCF calculation, which optimizes the active orbitals as well as the configuration coefficients, misses too much correlation outside that space for a quantitative potential. This is a classic application for large active-space solvers such as DMRG, combined with a treatment of additional correlation. For smaller active spaces, CASPT2 and NEVPT2 are standard ways to add that correlation.
+
+## Excited states
+
+The relevant question changes from “How correlated is the ground state?” to “What kind of excitation am I trying to represent?”
+
+| Target | Example | What changes in the method |
+|---|---|---|
+| **A mostly single excitation, with Rydberg character** | **The low-lying $3s$ Rydberg excitation of water.** | Ordinary semilocal TDDFT often puts Rydberg excitations too low because its potential decays too rapidly far from the molecule. EOM-CCSD with a diffuse basis is a standard wave-function alternative. The diffuse basis is essential: the method cannot represent a spatially extended state if the orbital basis has nowhere to put it. |
+| **Long-range charge transfer** | **Ethylene as donor and tetrafluoroethylene as acceptor, at large separation $R$.** | The excitation energy should approach $I_{\mathrm{donor}}-A_{\mathrm{acceptor}}-1/R$ in atomic units. Conventional semilocal TDDFT can severely underestimate the energy and miss the correct distance dependence. A suitable range-separated hybrid in TDDFT can restore the long-range electron–hole attraction; its accuracy still depends on the donor and acceptor energetics. |
+| **An excitation with substantial double-excitation character** | **The dark $2\,{}^1A_g$ state of all-trans-octatetraene.** | The state contains important configurations with two electrons promoted relative to the leading ground-state determinant. Standard *adiabatic* linear-response TDDFT cannot properly describe a genuine double excitation, and ordinary EOM-CCSD is not a reliable general fix for states dominated by doubles. A state-averaged active-space calculation spanning the conjugated $\pi$ system, followed by a dynamic-correlation correction, is a natural choice. |
+
+## Solids: decide which gap or spectrum you want
+
+For a solid, the energy to add or remove an electron, the energy to create a neutral optical excitation, and the gap between two Kohn–Sham eigenvalues are distinct quantities.
+
+| Method | Example and target | What the simpler calculation misses |
+|---|---|---|
+| **Hybrid DFT or $GW$** | **The fundamental gap of crystalline silicon.** Semilocal DFT typically gives about $0.6$ eV, versus about $1.17$ eV experimentally at low temperature. | The semilocal Kohn–Sham gap is not a reliable electron addition/removal gap. Screened hybrids often give much better values for silicon. $GW$ more directly targets quasiparticle energies through a self-energy built using a *screened* Coulomb interaction; bare HF exchange is not an adequate substitute for screening. |
+| **$GW$ plus the Bethe–Salpeter equation (BSE)** | **The optical absorption edge of LiF.** | Even a good quasiparticle band structure does not give the bound exciton. An independent-particle spectrum leaves out the attraction between the excited electron and the hole. The BSE includes that attraction and can put an absorption peak below the quasiparticle gap. |
+| **DFT+$U$ for a static correction; DFT+DMFT for dynamical local correlations** | **Antiferromagnetic NiO** for an insulating gap; **paramagnetic $\mathrm{V}_2\mathrm{O}_3$** near its metal–insulator transition for the more demanding case. | Semilocal DFT often gives NiO too small a gap. A suitable $U$ can improve its gap and moments, though it is not a full account of the spectrum. In $\mathrm{V}_2\mathrm{O}_3$, the challenge is to describe the correlated metal and paramagnetic insulator without using artificial long-range magnetic order to open a gap. DMFT can describe the redistribution of spectral weight between coherent quasiparticles and incoherent Hubbard bands. |
+
+A practical rule: **choose the observable first, then identify the missing physics.** For $\mathrm{N}_2$, that can mean CCSD(T) for the equilibrium atomization energy and an active-space starting point for stretching the triple bond. The molecule is the same; the reason the simpler calculation fails is not.
