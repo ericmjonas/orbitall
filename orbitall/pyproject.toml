@@ -10,7 +10,11 @@ dynamic = ["version"]  # from Cargo.toml
 dependencies = ["numpy>=2"]
 classifiers = ["Private :: Do Not Upload"]
 
+[project.scripts]
+ask = "orbitall.tools.agents.cli:main"  # needs the agents extra
+
 [project.optional-dependencies]
+agents = ["click", "google-genai>=3", "openai>=3"]  # for orbitall.tools.agents
 test = ["pytest", "pytest-xdist"]
 
 [tool.maturin]

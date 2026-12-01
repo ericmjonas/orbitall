@@ -8,6 +8,8 @@ dependencies:
   - pandas
   - matplotlib-base  # figures for docs/dftiaw2
   - click
+  - openai>=3  # for orbitall.tools.agents
+  - google-genai>=3  # for orbitall.tools.agents
   - rust>=1.100  # needed for cargo package cooldowns
   - maturin>=1.16,<2
   - pytest
