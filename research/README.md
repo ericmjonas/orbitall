@@ -7,37 +7,23 @@ incomplete.
   `research/<slug>/` (for example, `research/sparse-solver-speed/`).
 - Put reusable code in `orbitall/`, and finished documents in `docs/`.
 
-## Worktree policy
+## Run an experiment
 
-**All work in this project gets its own git worktree, conda env and build**:
-every experiment, and also code, docs, log entries and small fixes. Don't edit
-files in the main checkout.
+Work in the main checkout, in the main `orbitall` env (see
+[Setup](../README.md#setup)). Before using the `orbitall` package, and after
+changing its Rust code, [build it](../orbitall/README.md#build-and-test).
 
-This keeps different pieces of work separate. With a shared env, Python loads
-`orbitall` from whichever worktree built it last, so an experiment could run
-another one's code and give wrong results without an error. Separate worktrees
-and envs also let several people or agents work at the same time.
+Worktrees are optional; agents only use one when asked. If you use one for an
+experiment:
 
-For each experiment:
+- Use the same slug for the branch, worktree and `research/<slug>/` folder.
+- Use the worktree's own env and build. If worktrees share an env, Python loads
+  `orbitall` from whichever one built it last, so an experiment could run
+  another one's code and give wrong results without an error.
+- Before removing the worktree, save any data or results that Git ignores, since
+  they exist only there. Agents must ask first.
 
-1. From the main checkout, in the project's env, run
-   `fab worktree_create:<slug>`. This makes the worktree, its env in `.conda/`,
-   its build of `orbitall`, and a branch named `<slug>`.
-2. In the new worktree, put the experiment's files in `research/<slug>/`. Use the
-   same slug for the branch, worktree and folder.
-3. From the worktree's root, run everything in its own env:
-   `micromamba run -p ./.conda <command>`. After changing Rust code,
-   [rebuild it](../orbitall/README.md#build-and-test).
-4. Commit on the experiment's branch. Squash-merge it into `main` when the
-   project owner asks.
-5. Before removing the worktree, save any data or results that Git ignores, since
-   they exist only there. Agents must ask first. Then, from the main checkout,
-   run `fab worktree_remove:<slug>`. This keeps the branch.
-
-Start each new experiment in a new worktree, even if it builds on an earlier one.
-New worktrees start from local `main`, so merge any earlier work you need first.
-For more, including where worktrees go, see
-[Worktrees](../README.md#worktrees) in the root README.
+See [Worktrees](../README.md#worktrees) in the root README.
 
 ## Papers
 

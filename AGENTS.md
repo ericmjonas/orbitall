@@ -9,6 +9,25 @@ each tool's limits.
 
 We do not like functions or variables that start with an `_underscore`; do not use leading underscores in their names.
 
+Format code with `fab format_code` before committing: it uses `ruff format` for
+Python and `cargo fmt` for Rust. A pre-commit hook checks this. If it's not on
+(`git config core.hooksPath` should print `.githooks`), run `fab hooks_install`.
+Don't skip it with `--no-verify` unless the user says to.
+
+# Portability
+
+We develop on macOS and will also run a lot of this on Linux, so everything must
+work on both.
+
+- In shell commands and scripts, use options that work with both the macOS (BSD)
+  and Linux (GNU) tools. For example, `sed -i` and `grep -P` differ. If it gets
+  complicated, use Python.
+- Don't hardcode home folders, Homebrew paths, library extensions (`.dylib`,
+  `.so`) or CPU types. File names are case-sensitive on Linux.
+- Before adding a dependency, check that it's available for Linux too. If
+  something has to be platform-specific, say so and give the other platform's
+  version.
+
 # Figures
 
 - **LaTeX documents:** make technical and scientific figures by writing
@@ -29,17 +48,19 @@ underlying commands yourself.
 
 # Worktrees
 
-**All work that changes files gets its own worktree, env and build.** That
-includes experiments, code, docs, the log and small fixes. Don't edit files in the
-main checkout. If you're not in a worktree for this work, create one first.
-Commit your work on its branch, and merge it into `main` only when the user asks.
-**Always squash-merge** (`git merge --squash`), so each piece of work is one commit
-on `main`.
+**Work in the main checkout by default. Only use a worktree when the user
+specifically asks for one**, even if a general skill or tool recommends it. In the
+main checkout, use the main env, `orbitall` (see Setup in `README.md`).
 
-Before creating, using or removing a worktree, read
-`.claude/skills/worktree/SKILL.md`. Use the `fab worktree_*` tasks, not
-`git worktree` or built-in worktree tools. Run commands in the worktree's own env
-(`.conda/`), and always ask before removing a worktree.
+If the user asks for a worktree:
+
+- Read `.claude/skills/worktree/SKILL.md` before creating, using or removing it.
+  Use the `fab worktree_*` tasks, not `git worktree` or built-in worktree tools.
+- Run commands in the worktree's own env (`orbitall-<slug>`), never the main one.
+- Commit your work on its branch, and merge it into `main` only when the user
+  asks. **Always squash-merge** (`git merge --squash`), so each piece of work is
+  one commit on `main`.
+- Always ask before removing a worktree.
 
 # Project layout
 

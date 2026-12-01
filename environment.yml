@@ -12,6 +12,7 @@ dependencies:
   - maturin>=1.16,<2
   - pytest
   - pytest-xdist
+  - ruff  # formats Python code
   - quarto  # builds the project log in log/
   - pip>=26.1  # needed for rolling cooldowns (uploaded-prior-to = P14D)
   - pip:

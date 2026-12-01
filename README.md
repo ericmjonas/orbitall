@@ -13,52 +13,63 @@ Set up [package cooldowns](SECURITY.md) before installing anything.
 
 ## Setup
 
-These steps create the env you use to run `fab` in the main checkout. **Don't do
-other work in this env.** Use each worktree's own env in `.conda/` (see [Worktrees](#worktrees)).
+These steps create `orbitall`, the main env. Use it for all work in the main
+checkout. [Worktrees](#worktrees) are optional, and each has its own env.
 
-Create and activate an environment. Rust also needs a C linker; on macOS, run
-`xcode-select --install` if you don't have one.
+Create and activate the env. Rust also needs a C linker. If you don't have
+one, run `xcode-select --install` on macOS. On Linux, install GCC with your package
+manager (for example, `sudo apt install build-essential` on Debian or Ubuntu).
 
 ```sh
 micromamba create -n orbitall -f environment.yml
 micromamba activate orbitall
+fab hooks_install    # check formatting before each commit
 ```
+
+Run `fab hooks_install` once in each clone; it covers all its worktrees. The hook
+checks staged Python and Rust code, and blocks the commit if it isn't formatted.
+To format everything, run `fab format_code`.
 
 To build the package and run its tests, see the [package README](orbitall/README.md).
 
 ## Worktrees
 
-**All work gets its own git worktree, conda env and build**: experiments, code,
-docs, the log and even small fixes. This keeps different pieces of work
-separate. Use the main checkout only to run the worktree commands below and to
-squash-merge finished work. In the project's env, run:
+Work in the main checkout by default. Worktrees are optional. They help when you
+want to keep work separate, such as when several people or agents work at once.
+Each one gets its own branch, build and conda env, called `orbitall-<slug>`.
+Agents only use one when asked.
+
+From the main checkout, in the main env, run:
 
 ```sh
 fab worktree_create:<slug>    # worktree, branch <slug>, env and build
 fab worktree_list
-fab worktree_remove:<slug>    # keeps the branch; refuses if work would be lost
+fab worktree_remove:<slug>    # deletes the env but keeps the branch; refuses if work would be lost
 ```
 
-Worktrees go in `~/worktrees/<project>/`, where `<project>` is the main
-checkout's folder name. To change this for a project, set `WORKTREE_DIR` in
-`fabfile.py`. If worktrees already exist, remove them first.
+Worktrees go in `orbitall-worktrees/`, next to the main checkout. For example, if
+it's in `~/projects/orbitall/`, they go in `~/projects/orbitall-worktrees/`. The
+name follows the main checkout's folder name. To change where they go, set
+`WORKTREE_DIR` in `fabfile.py`. If worktrees already exist, remove them first.
 
 Use a short slug that describes the work, such as `fix-log-title`. Commit your
-work on the worktree's branch. From the worktree's root, run commands in its env
-with `micromamba run -p ./.conda <command>`. For experiments, put the files in
-`research/<slug>/` inside the worktree. See the
+work on the worktree's branch, and squash-merge it into `main` when it's done.
+From the worktree's root, run commands in its env with
+`micromamba run -n orbitall-<slug> <command>`. **Never build a worktree's code in the
+main env**, or Python there will load that worktree's `orbitall`. See the
 [worktree instructions](.claude/skills/worktree/SKILL.md) for more.
 
 ## Log
 
-In your worktree's own env, run:
+In the project's env, run:
 
 ```sh
 fab log_build      # build the site; home page: log/_site/index.html
 fab log_preview    # live preview that updates as you edit; Ctrl-C to stop
 ```
 
-These use that worktree's copy of the log.
+These use the log in the checkout or worktree you run them from. In a worktree,
+use its own env.
 
 Git ignores the built site in `log/_site/`.
 

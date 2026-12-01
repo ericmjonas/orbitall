@@ -1,0 +1,19 @@
+#!/bin/sh
+# Block commits with unformatted Python or Rust code. Turn this on with
+# `fab hooks_install`. It runs in the project's env, whichever env is active.
+
+# worktree_create records each worktree's env here (see fabfile.py).
+record="$(git rev-parse --absolute-git-dir)/conda-env"
+if [ -f "$record" ]; then
+    set -- -p "$(cat "$record")"
+else
+    set -- -n orbitall
+fi
+
+micromamba="${MAMBA_EXE:-micromamba}"
+if ! command -v "$micromamba" >/dev/null 2>&1; then
+    echo "pre-commit: can't find micromamba, so the formatting check can't run." >&2
+    echo "Add it to PATH or set MAMBA_EXE." >&2
+    exit 1
+fi
+exec "$micromamba" run "$@" python .githooks/check_format.py

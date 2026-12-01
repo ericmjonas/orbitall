@@ -1,9 +1,11 @@
 """OrbitAll project tasks. Run `fab --list` to see them.
 
-All work happens in its own worktree, on a branch with the same name. Each gets its own conda env in .conda/, so worktrees never share
-installed packages or a build of `orbitall`.
+Worktrees are optional. Each is on a branch with the same name and gets its own
+conda env, orbitall-<slug>, so worktrees never share installed packages or a
+build of `orbitall`.
 """
 
+import json
 import os
 import re
 from pathlib import Path
@@ -23,16 +25,16 @@ HERE = Path(__file__).resolve().parent
 with hide("running"), lcd(str(HERE)):
     MAIN = Path(local("git rev-parse --path-format=absolute --git-common-dir", capture=True)).parent
 
-# Where this project's worktrees go. Change this for each project if you like.
-# By default, it uses the main checkout's folder name.
-WORKTREE_DIR = f"~/worktrees/{MAIN.name}"
+# Where this project's worktrees go: next to the main checkout, in
+# orbitall-worktrees/ if its folder is called orbitall.
+WORKTREE_DIR = MAIN.parent / f"{MAIN.name}-worktrees"
 
 BASE_BRANCH = "main"
 MICROMAMBA = quote(os.environ.get("MAMBA_EXE") or "micromamba")
 
 # Git-ignored files that worktree_remove may delete, because they can be rebuilt.
 REBUILDABLE = re.compile(
-    r"\.conda/|orbitall/target/|orbitall/pysrc/orbitall/native\.[^/]+\.(so|pyd)"
+    r"orbitall/target/|orbitall/pysrc/orbitall/native\.[^/]+\.(so|pyd)"
     r"|log/(_site|\.quarto)/|docs/texproject/build/"
     r"|(.+/)?(__pycache__|\.pytest_cache)/|(.+/)?\.DS_Store"
 )
@@ -59,6 +61,28 @@ def find_worktrees():
     return found
 
 
+def worktree_env(slug):
+    """Return the name and path of a worktree's conda env."""
+    name = f"{MAIN.name}-{slug}"
+    with hide("running"):
+        info = json.loads(local(f"{MICROMAMBA} info --json", capture=True))
+    return name, Path(info["envs directories"][0]) / name
+
+
+def env_record(path):
+    """Return the file that records which env worktree_create made for a worktree.
+
+    It's in the worktree's private Git folder, so Git deletes it with the worktree.
+    """
+    with hide("running"), lcd(str(path)):
+        return Path(local("git rev-parse --absolute-git-dir", capture=True)) / "conda-env"
+
+
+def recorded_env(path):
+    record = env_record(path)
+    return Path(record.read_text().strip()) if record.exists() else None
+
+
 def uncommitted(path):
     with hide("running"), lcd(str(path)):
         status = local("git status --porcelain -z --untracked-files=all", capture=True)
@@ -78,6 +102,7 @@ def worktree_create(slug):
     """Create a worktree with its own conda env, or finish setting one up."""
     check_micromamba()
     path, branch = worktree_path(slug), slug
+    env_name, env_path = worktree_env(slug)
     worktrees = find_worktrees()
     if path in worktrees:
         if not path.is_dir():
@@ -86,7 +111,12 @@ def worktree_create(slug):
             abort(f"{path} is on {worktrees[path] or 'a detached HEAD'}, not {branch}")
     elif path.exists():
         abort(f"{path} already exists and isn't one of this repo's worktrees")
-    else:
+
+    # Never overwrite an env that wasn't made for this worktree.
+    if env_path.exists() and not (path in worktrees and recorded_env(path) == env_path):
+        abort(f"the env {env_name} already exists and wasn't made for this worktree: {env_path}")
+
+    if path not in worktrees:
         path.parent.mkdir(parents=True, exist_ok=True)
         with lcd(str(MAIN)):
             if local(f"git branch --list {branch}", capture=True):
@@ -94,22 +124,25 @@ def worktree_create(slug):
             else:
                 local(f"git worktree add --no-track -b {branch} {quote(str(path))} refs/heads/{BASE_BRANCH}")
 
-    finished = path / ".conda/.setup-complete"
+    env = quote(str(env_path))
+    finished = env_path / ".setup-complete"
     with lcd(str(path)):
         if not finished.exists():
-            # This also replaces an env whose setup was interrupted.
-            local(f"{MICROMAMBA} create -y -p ./.conda -f environment.yml")
+            # Record the env first, so that if setup is interrupted, the next
+            # run knows it can replace it.
+            env_record(path).write_text(f"{env_path}\n")
+            local(f"{MICROMAMBA} create -y -p {env} -f environment.yml")
             finished.touch()
         with lcd("orbitall"):
-            local(f"{MICROMAMBA} run -p ../.conda maturin develop --locked")
+            local(f"{MICROMAMBA} run -p {env} maturin develop --locked")
         show = "import orbitall, orbitall.native as n; print(orbitall.__file__, n.__file__, sep=chr(10))"
-        loaded = local(f"{MICROMAMBA} run -p ./.conda python -c {quote(show)}", capture=True)
+        loaded = local(f"{MICROMAMBA} run -p {env} python -c {quote(show)}", capture=True)
     for name in loaded.splitlines():
         if not Path(name).resolve().is_relative_to(path):
             abort(f"`orbitall` was loaded from outside this worktree: {name}")
 
     print(f"\nReady: {path} (branch {branch})")
-    print("From that folder, run commands with: micromamba run -p ./.conda <command>")
+    print(f"From that folder, run commands with: micromamba run -n {env_name} <command>")
 
 
 @task
@@ -119,9 +152,12 @@ def worktree_list():
         if not path.is_dir():
             print(f"{path}\n    missing")
             continue
-        env = "env ready" if (path / ".conda/.setup-complete").exists() else "no local env"
         if path == MAIN:
             env = "main checkout"
+        else:
+            env_path = recorded_env(path)
+            ready = env_path and (env_path / ".setup-complete").exists()
+            env = f"env {env_path.name} ready" if ready else "env not ready"
         print(f"{path}\n    {branch or 'detached HEAD'}, {len(uncommitted(path))} uncommitted, {env}")
 
 
@@ -147,11 +183,38 @@ def worktree_remove(slug):
         abort("Git ignores these files, so removing the worktree would delete them. "
               "Move what you need and delete the rest:\n  " + "\n  ".join(keep))
 
+    # Only delete the env that worktree_create made for this worktree. Do it
+    # first: the record goes with the worktree, so this way a retry still works.
+    env_path = recorded_env(path)
+    if env_path and env_path.exists():
+        if env_path != worktree_env(slug)[1]:
+            abort(f"this worktree's env isn't where it should be, so check it first: {env_path}")
+        local(f"{MICROMAMBA} env remove -y -p {quote(str(env_path))}")
+        if env_path.exists():
+            abort(f"couldn't fully remove the env: {env_path}")
+
     with lcd(str(MAIN)):
         # Without --force, Git also refuses if there are uncommitted changes.
         local(f"git worktree remove {quote(str(path))}")
         ahead = local(f"git rev-list --count refs/heads/{BASE_BRANCH}..refs/heads/{branch}", capture=True)
     print(f"\nRemoved {path}. Kept branch {branch}, which has {ahead} commit(s) not in {BASE_BRANCH}.")
+
+
+@task
+def format_code():
+    """Format all Python and Rust code."""
+    with lcd(str(HERE)):
+        local("ruff format .")
+        with lcd("orbitall"):
+            local("cargo fmt")
+
+
+@task
+def hooks_install():
+    """Turn on the formatting check for every commit, in all worktrees."""
+    # Git looks for this relative path in whichever worktree you commit from.
+    with lcd(str(HERE)):
+        local("git config core.hooksPath .githooks")
 
 
 @task

@@ -4,9 +4,9 @@ A LaTeX document built with latexmk, pdfLaTeX and biber.
 
 ## Setup
 
-Install a full TeX distribution, such as TeX Live or MacTeX. `environment.yml`
-doesn't install one. This project was tested with TeX Live 2022. Check that
-the tools are available:
+Install a full TeX distribution, such as TeX Live (Linux or macOS) or MacTeX.
+`environment.yml` doesn't install one. This project was tested with TeX Live
+2022. Check that the tools are available:
 
 ```sh
 latexmk --version
@@ -24,7 +24,8 @@ Run these from this folder (`docs/texproject/`), so latexmk uses its
 
 ```sh
 latexmk                          # build build/main.pdf
-open -a Preview build/main.pdf   # open it (macOS)
+open build/main.pdf              # open it (macOS)
+xdg-open build/main.pdf          # open it (Linux)
 latexmk -pvc                     # rebuild when files change; Ctrl-C to stop
 latexmk -g                       # rebuild even if nothing changed
 latexmk -c                       # remove most build files but keep the PDF

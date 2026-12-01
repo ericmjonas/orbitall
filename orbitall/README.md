@@ -9,8 +9,10 @@ The `orbitall` package: Rust and Python code, built with maturin and PyO3.
 
 ## Build and test
 
-Work in a [worktree](../README.md#worktrees) and use its own env: put
-`micromamba run -p ../.conda` before each command.
+Use the main `orbitall` env (see [Setup](../README.md#setup)): activate it, or put
+`micromamba run -n orbitall` before each command. In a
+[worktree](../README.md#worktrees), use its own env instead, with
+`micromamba run -n orbitall-<slug>`.
 
 Run these from this folder (`orbitall/`):
 
