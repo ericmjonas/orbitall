@@ -1,0 +1,27 @@
+\documentclass[11pt]{report}
+
+\usepackage{projectstyle}
+\addbibresource{references.bib}
+
+\title{OrbitAll}
+\subtitle{An optional subtitle}
+\author{Author Name}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+
+% One file per chapter. To build just one, see README.md.
+\input{chapters/introduction}
+\input{chapters/example}
+
+\printbibliography[heading=bibintoc,title=References]
+
+\startappendices
+
+\input{chapters/details}
+
+\end{document}

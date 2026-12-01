@@ -1,0 +1,27 @@
+\chapter{Example}
+\label{ch:example}
+
+\section{Math and tables}
+
+\Cref{eq:sum-squares} defines the sum of squares, and \cref{tab:squares} lists
+some values.
+
+\begin{equation}
+  \label{eq:sum-squares}
+  S = \sum_{i=1}^{n} x_i^2
+\end{equation}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Example values.}
+  \label{tab:squares}
+  \begin{tabular}{rr}
+    \toprule
+    $x$ & $x^2$ \\
+    \midrule
+    1 & 1 \\
+    2 & 4 \\
+    3 & 9 \\
+    \bottomrule
+  \end{tabular}
+\end{table}

@@ -35,7 +35,7 @@ MICROMAMBA = quote(os.environ.get("MAMBA_EXE") or "micromamba")
 # Git-ignored files that worktree_remove may delete, because they can be rebuilt.
 REBUILDABLE = re.compile(
     r"orbitall/target/|orbitall/pysrc/orbitall/native\.[^/]+\.(so|pyd)"
-    r"|log/(_site|\.quarto)/|docs/texproject/build/"
+    r"|log/(_site|\.quarto)/|docs/dftiaw2/build/"
     r"|(.+/)?(__pycache__|\.pytest_cache)/|(.+/)?\.DS_Store"
 )
 
@@ -215,6 +215,26 @@ def hooks_install():
     # Git looks for this relative path in whichever worktree you commit from.
     with lcd(str(HERE)):
         local("git config core.hooksPath .githooks")
+
+
+@task
+def book_build():
+    """Build the whole LaTeX book: docs/dftiaw2/build/main.pdf."""
+    with lcd(str(HERE / "docs/dftiaw2")):
+        local("latexmk")
+
+
+@task
+def book_chapter(name):
+    """Build one chapter of the book: docs/dftiaw2/build/chapter-<name>.pdf."""
+    book = HERE / "docs/dftiaw2"
+    if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", name):
+        abort(f"bad name {name!r}: use lowercase letters, numbers and single hyphens")
+    if not (book / f"chapters/{name}.tex").is_file():
+        abort(f"there's no chapter at {book / f'chapters/{name}.tex'}")
+    pretex = quote(rf"\def\onlychapter{{{name}}}")
+    with lcd(str(book)):
+        local(f"latexmk -jobname=chapter-{name} -usepretex={pretex} chapter.tex")
 
 
 @task

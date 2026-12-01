@@ -6,7 +6,7 @@ dependencies:
   - python-gil  # standard (GIL) build, not free-threaded
   - numpy
   - pandas
-  - matplotlib-base  # figures for docs/texproject
+  - matplotlib-base  # figures for docs/dftiaw2
   - click
   - rust>=1.100  # needed for cargo package cooldowns
   - maturin>=1.16,<2

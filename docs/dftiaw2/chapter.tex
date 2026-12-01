@@ -1,0 +1,20 @@
+% Wrapper that builds one chapter by itself. Don't put any content here.
+% Run `fab book_chapter:<name>`, which sets \onlychapter to the chapter's name.
+\ifdefined\onlychapter\else
+  \errmessage{Build a chapter with: fab book_chapter:<name>}
+\fi
+\documentclass[11pt]{report}
+
+\usepackage{projectstyle}
+\addbibresource{references.bib}
+
+\title{\onlychapter}
+\author{}
+
+\begin{document}
+
+\input{chapters/\onlychapter}
+
+\printbibliography[title=References]
+
+\end{document}

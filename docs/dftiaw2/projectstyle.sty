@@ -52,6 +52,11 @@
 
 % --- Headings ------------------------------------------------------------
 \RequirePackage{titlesec}
+\titleformat{\chapter}[display]
+  {\sffamily\bfseries\fontsize{24}{28}\selectfont}
+  {\normalsize\color{accent}\chaptertitlename\ \thechapter}{0.25em}{}
+\titlespacing*{\chapter}{0pt}{0pt}{1.6em}
+\assignpagestyle{\chapter}{fancy}  % keep the page number on a chapter's first page
 \titleformat{\section}
   {\sffamily\bfseries\Large}{\color{accent}\thesection}{0.7em}{}
 \titleformat{\subsection}
@@ -61,13 +66,8 @@
 \titlespacing*{\section}{0pt}{2.4em plus 0.4em minus 0.2em}{0.8em}
 \titlespacing*{\subsection}{0pt}{1.6em plus 0.3em minus 0.1em}{0.5em}
 
-% \startappendices: each section after this starts a page and is headed
-% "Appendix A" over its title.
-\newcommand{\startappendices}{%
-  \clearpage\appendix
-  \def\sectionbreak{\clearpage}%
-  \titleformat{\section}[display]
-    {\sffamily\bfseries\Large}{\normalsize\color{accent}Appendix \thesection}{0.25em}{}}
+% \startappendices: each chapter after this is an appendix, headed "Appendix A".
+\newcommand{\startappendices}{\appendix}
 
 % --- Running header ------------------------------------------------------
 % The title page has no header. Nothing is printed in the footer.

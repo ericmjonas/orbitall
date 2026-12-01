@@ -31,9 +31,9 @@ work on both.
 # Figures
 
 - **LaTeX documents:** make technical and scientific figures by writing
-  matplotlib code. Save each script in `docs/texproject/figures/src/` and commit
+  matplotlib code. Save each script in `docs/dftiaw2/figures/src/` and commit
   it with the PDF it makes. Don't draw figures by hand or use an image
-  generator. See the Figures section of `docs/texproject/README.md`.
+  generator. See the Figures section of `docs/dftiaw2/README.md`.
 - **Quarto log:** use plotly.js for figures by default. Every page already loads
   it. See the Figures section of `log/README.md`.
 - Never make up data. Label example or simulated data clearly. Look at every
@@ -72,5 +72,7 @@ If the user asks for a worktree:
 - `log/`: the project's central log, a Quarto website. Edit the `.qmd` files, not
   the generated `log/_site/`. Build it with `fab log_build`.
 - `docs/`: final output documentation, such as written projects. Experiments and
-  working notes don't go here. `docs/texproject/` is the LaTeX project; run
-  `latexmk` in that folder to build it.
+  working notes don't go here. `docs/dftiaw2/` is the LaTeX book, with
+  one file per chapter in `chapters/`. Build it with `fab book_build`, or one
+  chapter with `fab book_chapter:<name>`. Make sure each chapter you change
+  builds both ways.

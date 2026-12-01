@@ -1,6 +1,6 @@
-# LaTeX project
+# dftiaw2
 
-A LaTeX document built with latexmk, pdfLaTeX and biber.
+A LaTeX book built with latexmk, pdfLaTeX and biber.
 
 ## Setup
 
@@ -19,7 +19,7 @@ fonts listed in `projectstyle.sty`.
 
 ## Build
 
-Run these from this folder (`docs/texproject/`), so latexmk uses its
+Run these from this folder (`docs/dftiaw2/`), so latexmk uses its
 `.latexmkrc`:
 
 ```sh
@@ -36,17 +36,58 @@ latexmk runs pdfLaTeX and biber as many times as needed. `latexmk -pvc` may open
 its own PDF viewer. All output goes in `build/`, which Git ignores. To share a
 PDF, copy it out of `build/`.
 
+From anywhere in the repo, in the project's env, you can also run:
+
+```sh
+fab book_build             # the whole book: build/main.pdf
+fab book_chapter:<name>    # one chapter: build/chapter-<name>.pdf
+```
+
+## Chapters
+
+**Split the book into lots of chapters, each in its own file,
+`chapters/<name>.tex`. Every chapter must also build by itself.** Use lowercase
+letters, numbers and hyphens in names, such as `basis-sets`.
+
+`chapter.tex` is the wrapper that builds a single chapter, with the same style and
+references as the book. All chapters share it, so don't copy or edit it for each
+one. For example, this builds `chapters/example.tex`:
+
+```sh
+fab book_chapter:example
+```
+
+To add a chapter:
+
+1. Create `chapters/<name>.tex`. Start it with `\chapter{...}` and
+   `\label{ch:<name>}`. Don't add `\documentclass`, a preamble or
+   `\begin{document}`.
+2. Add `\input{chapters/<name>}` to `main.tex`, where it belongs in the book. Put
+   appendices after `\startappendices`.
+3. Build the chapter by itself, then the whole book, and check both PDFs.
+
+Put packages and commands that chapters need in `projectstyle.sty`, not in
+`main.tex` or a chapter, so they work both ways. Paths start from this folder, not
+from `chapters/`.
+
+A chapter built by itself is always numbered 1, even if it's an appendix.
+References to other chapters show as `??`, but they work in the whole book.
+References within the chapter should always work.
+
 ## Files
 
-- `main.tex`: the document, with an example of each main element
+- `main.tex`: the book's title, and its chapters in order
+- `chapters/`: one file per chapter. For now, these are examples that show each
+  main element.
+- `chapter.tex`: the wrapper that builds one chapter by itself
 - `projectstyle.sty`: fonts, colors, headings, callouts, quotes, appendices and
-  reference style. Change the look here, not in `main.tex`.
+  reference style. Change the look here, not in `main.tex` or the chapters.
 - `references.bib`: references
 - `figures/`: images. Create this folder when you need it.
 - `figures/src/`: the matplotlib scripts that make the figures
 - `.latexmkrc`: build settings
 
-To add another document, create a `.tex` file here that uses `projectstyle`,
+To add a separate document that isn't part of the book, create a `.tex` file here that uses `projectstyle`,
 then run `latexmk <name>.tex`. Plain `latexmk` only builds `main.tex`. To build
 both, change `@default_files` in `.latexmkrc`.
 
@@ -61,15 +102,15 @@ optional. The style adds these commands:
 | `\begin{callout}{NOTE} ... \end{callout}` | a note box; it's red for `WARNING`, `CAUTION` and `RISK` |
 | `\begin{pullquote} ... \end{pullquote}` | an indented quotation |
 | `\quotesource{...}` | the quotation's source; put it at the end of a `pullquote` |
-| `\startappendices` | starts the appendices; each `\section` after it is one appendix |
+| `\startappendices` | starts the appendices; each `\chapter` after it is one appendix |
 
 Use `\label` and `\cref` for cross-references (`\Cref` at the start of a
-sentence). For appendices, use `\label[appendix]{app:<name>}`.
+sentence). For appendices, use `\label[appendix]{app:<name>}` instead of `ch:<name>`.
 
 Before sharing a document, check for remaining `\fixme` text:
 
 ```sh
-grep -n 'fixme{' *.tex
+grep -n 'fixme{' *.tex chapters/*.tex
 ```
 
 ### References
