@@ -33,6 +33,8 @@ underlying commands yourself.
 includes experiments, code, docs, the log and small fixes. Don't edit files in the
 main checkout. If you're not in a worktree for this work, create one first.
 Commit your work on its branch, and merge it into `main` only when the user asks.
+**Always squash-merge** (`git merge --squash`), so each piece of work is one commit
+on `main`.
 
 Before creating, using or removing a worktree, read
 `.claude/skills/worktree/SKILL.md`. Use the `fab worktree_*` tasks, not

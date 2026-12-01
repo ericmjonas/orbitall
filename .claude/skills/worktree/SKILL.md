@@ -77,25 +77,39 @@ If setup fails, fix the cause and run `fab worktree_create:<slug>` again. If
 ## Merge
 
 When the work is done, tell the user its branch, commits and test results. Merge
-it into `main` only if they ask. Before merging, check that the main checkout is
-on `main` and has no uncommitted changes. Then, from there, run:
+it into `main` only if they ask, and always squash-merge, so each piece of work is
+one commit on `main`. Before merging, check that the main checkout is on `main`,
+and that it and the worktree have no uncommitted changes. Then, from the main
+checkout, run:
 
 ```sh
-git merge <slug>
+git merge --squash <slug>    # stages the changes but doesn't commit them
+git commit                   # describe the whole change, not each step
 ```
+
+Do any follow-up work in a new worktree. Git doesn't record a squash merge, so
+merging the same branch again can cause conflicts.
 
 Don't push unless the user asks. Keep the worktree until they confirm that you can
 remove it.
 
 ## Remove
 
-1. Run `fab worktree_list`, then check for unmerged commits:
+1. Run `fab worktree_list`, then check for unmerged work:
 
    ```sh
    git log --oneline main..<slug>
+   git merge-tree --write-tree main <slug>    # the files a merge would give
+   git rev-parse 'main^{tree}'                # the files on main now
    ```
 
-2. Tell the user its path, branch, uncommitted changes and unmerged commits. Ask
+   After a squash merge, `git log` still lists the branch's commits, and so does
+   the count from `fab worktree_remove`. If the last two commands print the same
+   ID, all the work is on `main`. If they differ or there are conflicts, there
+   may be unmerged work, or `main` may have changed since the merge. Compare the
+   branch with its squash commit to find out.
+
+2. Tell the user its path, branch, uncommitted changes and unmerged work. Ask
    if anyone is using it, since you can't reliably check that yourself, and ask
    them to confirm that you can remove it. Being told that the work is
    finished isn't confirmation.

@@ -28,8 +28,8 @@ For each experiment:
 3. From the worktree's root, run everything in its own env:
    `micromamba run -p ./.conda <command>`. After changing Rust code,
    [rebuild it](../orbitall/README.md#build-and-test).
-4. Commit on the experiment's branch. Merge it into `main` when the project owner
-   asks.
+4. Commit on the experiment's branch. Squash-merge it into `main` when the
+   project owner asks.
 5. Before removing the worktree, save any data or results that Git ignores, since
    they exist only there. Agents must ask first. Then, from the main checkout,
    run `fab worktree_remove:<slug>`. This keeps the branch.

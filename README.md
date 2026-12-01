@@ -31,7 +31,7 @@ To build the package and run its tests, see the [package README](orbitall/README
 **All work gets its own git worktree, conda env and build**: experiments, code,
 docs, the log and even small fixes. This keeps different pieces of work
 separate. Use the main checkout only to run the worktree commands below and to
-merge finished work. In the project's env, run:
+squash-merge finished work. In the project's env, run:
 
 ```sh
 fab worktree_create:<slug>    # worktree, branch <slug>, env and build
