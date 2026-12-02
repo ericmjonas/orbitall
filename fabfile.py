@@ -362,10 +362,20 @@ def check_saved(clone, slug):
     if quiet("git stash list", clone):
         abort(f"the clone has stashed changes; check `git stash list` in {clone}")
 
-    refs = quiet(
-        "git for-each-ref --format='%(objectname) %(refname:short)' refs/heads", clone
-    )
-    tips = [line.split(" ", 1) for line in refs.splitlines()]
+    # Every ref made in the clone, such as branches, tags and notes, with the
+    # commit it points to. Its remote branches are copies of the main repo's, and
+    # stashes are checked above.
+    commit = "%(if)%(*objectname)%(then)%(*objectname)%(else)%(objectname)%(end)"
+    refs = quiet(f"git for-each-ref --format={quote(f'{commit} %(refname)')}", clone)
+    tips = [
+        line.split(" ", 1)
+        for line in refs.splitlines()
+        if not line.split(" ", 1)[1].startswith(("refs/remotes/", "refs/stash"))
+    ]
+    tips = [
+        [commit, ref.removeprefix("refs/heads/").removeprefix("refs/")]
+        for commit, ref in tips
+    ]
     tips.append([quiet("git rev-parse HEAD", clone), "HEAD"])
     # A commit is saved if some branch, tag or remote branch in the main repo has it.
     unsaved = [
@@ -414,10 +424,12 @@ def start_container(slug):
         local(f"docker start {container_name(slug)}")
 
 
-def exec_command(slug, command):
+def exec_command(slug, command, pass_env=True):
     """Return the docker command that runs a command in a workcontainer's clone,
-    in a terminal."""
-    passed = "".join(f" -e {name}" for name in PASSED_ENV if name in os.environ)
+    in a terminal. With pass_env, it passes in the keys in PASSED_ENV that are set
+    here, by name, so their values come from the environment it runs in."""
+    names = PASSED_ENV if pass_env else ()
+    passed = "".join(f" -e {name}" for name in names if name in os.environ)
     workdir = quote(str(CONTAINER_CLONE))
     return f"docker exec -it -w {workdir}{passed} {container_name(slug)} {command}"
 
@@ -435,11 +447,13 @@ def open_tmux_window(slug):
     if slug in (quiet("tmux list-windows -F '#W'") or "").splitlines():
         print(f"There's already a tmux window called {slug}.")
         return
-    # -d opens it without switching to it.
+    # -d opens it without switching to it. tmux runs the command in its own
+    # environment, not this one, so keys aren't passed in; the shell gets Claude
+    # Code's token from ~/.claude-token.
     clone = workcontainer_paths(slug)[1]
     local(
         f"tmux new-window -d -n {slug} -c {quote(str(clone))} "
-        f"{quote(exec_command(slug, 'bash'))}"
+        f"{quote(exec_command(slug, 'bash', pass_env=False))}"
     )
 
 

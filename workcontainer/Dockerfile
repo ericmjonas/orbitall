@@ -57,8 +57,11 @@ RUN micromamba create -y -n orbitall -f /tmp/environment.yml \
     && micromamba clean -a -y \
     && rm /tmp/environment.yml
 
-# Claude Code. The installer checks the download's checksum.
-RUN curl -fsSL https://claude.ai/install.sh | bash -s "$CLAUDE_CODE_VERSION"
+# Claude Code. The installer checks the download's checksum. pipefail makes a
+# failed download fail the build, instead of running an empty script.
+SHELL ["/bin/bash", "-o", "pipefail", "-c"]
+RUN curl -fsSL https://claude.ai/install.sh | bash -s "$CLAUDE_CODE_VERSION" \
+    && "$HOME_DIR/.local/bin/claude" --version
 
 # Interactive shells activate the env, which also sets variables that Rust and
 # Quarto need. For other commands, such as `docker exec <name> <command>`, use
