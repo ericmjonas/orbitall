@@ -5,13 +5,16 @@ conda env, orbitall-<slug>, so worktrees never share installed packages or a
 build of `orbitall`.
 """
 
+import getpass
+import hashlib
 import json
 import os
 import re
+import shutil
 from pathlib import Path
 from shlex import quote
 
-from fabric.api import abort, hide, lcd, local, task
+from fabric.api import abort, hide, lcd, local, settings, task
 
 # Use the package cooldowns, and drop settings that would share builds or code
 # between worktrees. Every command below gets these changes.
@@ -48,11 +51,18 @@ REBUILDABLE = re.compile(
 )
 
 
-def worktree_path(slug):
-    if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", slug):
+SLUG = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
+
+
+def check_slug(slug):
+    if not SLUG.fullmatch(slug):
         abort(f"bad slug {slug!r}: use lowercase letters, numbers and single hyphens")
     if slug == BASE_BRANCH:
         abort(f"{BASE_BRANCH} can't be used as a slug")
+
+
+def worktree_path(slug):
+    check_slug(slug)
     return Path(WORKTREE_DIR).expanduser().resolve() / slug
 
 
@@ -99,6 +109,27 @@ def uncommitted(path):
     with hide("running"), lcd(str(path)):
         status = local("git status --porcelain -z --untracked-files=all", capture=True)
     return [entry for entry in status.split("\0") if entry]
+
+
+def check_nothing_lost(path, kind):
+    """Abort if deleting the checkout at path would lose uncommitted work or
+    files that Git ignores and that can't be rebuilt."""
+    changes = uncommitted(path)
+    if changes:
+        abort("commit or move this work first:\n  " + "\n  ".join(changes))
+    with hide("running"), lcd(str(path)):
+        ignored = local(
+            "git ls-files --others --ignored --exclude-standard --directory -z",
+            capture=True,
+        )
+    keep = [
+        name for name in ignored.split("\0") if name and not REBUILDABLE.fullmatch(name)
+    ]
+    if keep:
+        abort(
+            f"Git ignores these files, so removing the {kind} would delete them. "
+            "Move what you need and delete the rest:\n  " + "\n  ".join(keep)
+        )
 
 
 def check_micromamba():
@@ -197,22 +228,7 @@ def worktree_remove(slug):
     if HERE == path or Path.cwd().resolve().is_relative_to(path):
         abort("run this from the main checkout or another worktree")
 
-    changes = uncommitted(path)
-    if changes:
-        abort("commit or move this work first:\n  " + "\n  ".join(changes))
-    with hide("running"), lcd(str(path)):
-        ignored = local(
-            "git ls-files --others --ignored --exclude-standard --directory -z",
-            capture=True,
-        )
-    keep = [
-        name for name in ignored.split("\0") if name and not REBUILDABLE.fullmatch(name)
-    ]
-    if keep:
-        abort(
-            "Git ignores these files, so removing the worktree would delete them. "
-            "Move what you need and delete the rest:\n  " + "\n  ".join(keep)
-        )
+    check_nothing_lost(path, "worktree")
 
     # Only delete the env that worktree_create made for this worktree. Do it
     # first: the record goes with the worktree, so this way a retry still works.
@@ -236,6 +252,429 @@ def worktree_remove(slug):
     print(
         f"\nRemoved {path}. Kept branch {branch}, which has {ahead} commit(s) not in {BASE_BRANCH}."
     )
+
+
+# Workcontainers are like worktrees, but each is a full clone of the repo, with
+# its own Git data, used inside its own Docker container. Agents in one can't
+# damage the main repo or other workcontainers.
+#
+# Each folder in WORKCONTAINER_DIR holds one: the clone, orbitall/, and the
+# clone's own worktrees, in orbitall-worktrees/. The container's user is you,
+# with the same home folder path, and it mounts those two folders in that home
+# folder: ~/orbitall and ~/orbitall-worktrees. Git uses relative paths for the
+# clone's worktrees, so they work both inside and out. The container also
+# mounts the main checkout read-only at MAIN_MOUNT, and its Git config sends the
+# clone's origin there, so `git fetch origin` works inside.
+WORKCONTAINER_DIR = Path("~/orbitall-workcontainers")
+WORKCONTAINER_IMAGE = "orbitall-workcontainer"
+DOCKERFILE = "workcontainer/Dockerfile"
+MAIN_MOUNT = "/mnt/orbitall-main"
+
+# The clone's folder name. Inside the container, fab names the clone's own
+# worktrees and envs after it, as orbitall-<slug>.
+CLONE_NAME = "orbitall"
+CONTAINER_HOME = Path.home()
+CONTAINER_CLONE = CONTAINER_HOME / CLONE_NAME
+
+# Keys that workcontainer_shell and workcontainer_claude pass into the container,
+# if they're set in your terminal. They're only set for that session.
+PASSED_ENV = (
+    "CLAUDE_CODE_OAUTH_TOKEN",
+    "ANTHROPIC_API_KEY",
+    "OPENAI_API_KEY",
+    "GEMINI_API_KEY",
+    "ZOTERO_API_KEY",
+    "ZOTERO_LIBRARY",
+)
+
+# A Claude Code token from `claude setup-token`, which logs Claude Code in inside
+# workcontainers. fab workcontainer_claude_token saves it here, and copies it
+# into each container's home folder, outside the clone. The image's .bashrc
+# reads it from there.
+CLAUDE_TOKEN_FILE = Path("~/.config/orbitall/claude-token").expanduser()
+CONTAINER_TOKEN_FILE = CONTAINER_HOME / ".claude-token"
+
+# Your Claude Code settings, which workcontainer_create copies into the container.
+CLAUDE_SETTINGS = Path("~/.claude/settings.json").expanduser()
+
+
+def workcontainer_paths(slug):
+    """Return a workcontainer's folder, which its container mounts, and the clone
+    inside it."""
+    check_slug(slug)
+    folder = Path(WORKCONTAINER_DIR).expanduser().resolve() / slug
+    return folder, folder / CLONE_NAME
+
+
+def container_name(slug):
+    return f"orbitall-wc-{slug}"
+
+
+def quiet(command, path=None):
+    """Run a command and return its output, or None if it fails."""
+    with hide("everything"), settings(warn_only=True), lcd(str(path or HERE)):
+        result = local(command, capture=True)
+    return None if result.failed else result
+
+
+def container_status(slug):
+    """Return the container's status, such as running or exited, or None."""
+    return quiet(
+        "docker container inspect -f '{{.State.Status}}' " + container_name(slug)
+    )
+
+
+def image_recipe():
+    """Return a hash of what the image is built from, to tell when it's outdated."""
+    digest = hashlib.sha256()
+    for name in (DOCKERFILE, "environment.yml"):
+        digest.update((HERE / name).read_bytes())
+    return digest.hexdigest()[:16]
+
+
+def built_recipe(kind, name):
+    """Return the recipe an image or container was built from, or None."""
+    labels = "'{{index .Config.Labels \"orbitall.recipe\"}}'"
+    return quiet(f"docker {kind} inspect -f {labels} {quote(name)}")
+
+
+def check_docker():
+    if quiet("docker version") is None:
+        abort("can't run docker; check that it's installed and running")
+    if os.getuid() == 0:
+        abort("run this as yourself, not as root")
+    # Older Git can't read a repo whose worktrees use relative paths.
+    version = quiet("git --version") or ""
+    if tuple(int(part) for part in re.findall(r"\d+", version)[:2]) < (2, 48):
+        abort(f"workcontainers need Git 2.48 or newer; this is {version}")
+
+
+def check_saved(clone, slug):
+    """Abort if removing the clone would lose work, including branches whose
+    commits aren't in the main repo."""
+    check_nothing_lost(clone, "workcontainer")
+    worktrees = quiet("git worktree list --porcelain", clone).count("\nworktree ")
+    if worktrees:
+        abort(
+            f"the clone has {worktrees} worktree(s) of its own; remove them first, "
+            "inside the container"
+        )
+    if quiet("git stash list", clone):
+        abort(f"the clone has stashed changes; check `git stash list` in {clone}")
+
+    refs = quiet(
+        "git for-each-ref --format='%(objectname) %(refname:short)' refs/heads", clone
+    )
+    tips = [line.split(" ", 1) for line in refs.splitlines()]
+    tips.append([quiet("git rev-parse HEAD", clone), "HEAD"])
+    # A commit is saved if some branch, tag or remote branch in the main repo has it.
+    unsaved = [
+        ref
+        for commit, ref in tips
+        if not quiet(f"git for-each-ref --count=1 --contains {commit}", MAIN)
+    ]
+    if unsaved:
+        abort(
+            "these have commits that aren't in the main repo: "
+            + ", ".join(unsaved)
+            + f"\nTo keep branch {slug}, run `fab workcontainer_fetch:{slug}`. "
+            "Copy other work out of the clone first."
+        )
+
+
+def workcontainer_slugs():
+    """Return the slugs of all workcontainers, from their folders and containers."""
+    root = Path(WORKCONTAINER_DIR).expanduser().resolve()
+    folders = root.iterdir() if root.is_dir() else []
+    slugs = {path.name for path in folders if SLUG.fullmatch(path.name)}
+    labels = "'{{.Label \"orbitall.workcontainer\"}}'"
+    found = quiet(
+        f"docker ps -a --filter label=orbitall.workcontainer --format {labels}"
+    )
+    slugs.update((found or "").split())
+    return sorted(slugs)
+
+
+def copy_claude_token(slug):
+    """Copy the Claude Code token into a workcontainer, if there is one."""
+    if not CLAUDE_TOKEN_FILE.is_file():
+        return
+    if CLAUDE_TOKEN_FILE.stat().st_mode & 0o077:
+        abort(f"others can read {CLAUDE_TOKEN_FILE}; run `chmod 600` on it")
+    # -a keeps it yours, and private; the container's user has your user ID.
+    target = quote(f"{container_name(slug)}:{CONTAINER_TOKEN_FILE}")
+    local(f"docker cp -a {quote(str(CLAUDE_TOKEN_FILE))} {target}")
+
+
+def start_container(slug):
+    status = container_status(slug)
+    if status is None:
+        abort(f"there's no container for {slug}; run `fab workcontainer_create:{slug}`")
+    if status != "running":
+        local(f"docker start {container_name(slug)}")
+
+
+def exec_command(slug, command):
+    """Return the docker command that runs a command in a workcontainer's clone,
+    in a terminal."""
+    passed = "".join(f" -e {name}" for name in PASSED_ENV if name in os.environ)
+    workdir = quote(str(CONTAINER_CLONE))
+    return f"docker exec -it -w {workdir}{passed} {container_name(slug)} {command}"
+
+
+def run_in_container(slug, command):
+    start_container(slug)
+    local(exec_command(slug, command))
+
+
+def open_tmux_window(slug):
+    """Open a tmux window called <slug> with a shell in the workcontainer, if fab
+    is running in tmux and there isn't one already."""
+    if not os.environ.get("TMUX"):
+        return
+    if slug in (quiet("tmux list-windows -F '#W'") or "").splitlines():
+        print(f"There's already a tmux window called {slug}.")
+        return
+    # -d opens it without switching to it.
+    clone = workcontainer_paths(slug)[1]
+    local(
+        f"tmux new-window -d -n {slug} -c {quote(str(clone))} "
+        f"{quote(exec_command(slug, 'bash'))}"
+    )
+
+
+@task
+def workcontainer_image():
+    """Build the image for new workcontainers. Existing ones keep theirs."""
+    check_docker()
+    build_args = (
+        f"--build-arg USER_NAME={quote(getpass.getuser())} "
+        f"--build-arg HOME_DIR={quote(str(CONTAINER_HOME))} "
+        f"--build-arg USER_ID={os.getuid()} --build-arg GROUP_ID={os.getgid()} "
+        f"--label orbitall.recipe={image_recipe()}"
+    )
+    with lcd(str(HERE)):
+        local(f"docker build -t {WORKCONTAINER_IMAGE} -f {DOCKERFILE} {build_args} .")
+
+
+@task
+def workcontainer_create(slug):
+    """Create a workcontainer on branch <slug>, or finish setting one up."""
+    check_docker()
+    folder, clone = workcontainer_paths(slug)
+    name = container_name(slug)
+
+    if not clone.exists():
+        if folder.exists() and any(folder.iterdir()):
+            abort(f"{folder} already exists and doesn't have a clone in it")
+        folder.mkdir(parents=True, exist_ok=True)
+        # Without --no-hardlinks, the clone would share files with the main repo.
+        local(
+            f"git clone --no-hardlinks --branch {BASE_BRANCH} "
+            f"{quote(str(MAIN))} {quote(str(clone))}"
+        )
+    elif not (clone / ".git").is_dir():
+        abort(f"{clone} isn't a clone of the repo")
+
+    branch = quiet("git branch --show-current", clone)
+    if branch != slug:
+        # Only a new clone, still on main, is switched to the branch.
+        if branch != BASE_BRANCH or quiet(f"git branch --list {slug}", clone):
+            abort(f"{clone} is on {branch or 'a detached HEAD'}, not {slug}")
+        if uncommitted(clone):
+            abort(f"{clone} has uncommitted changes on {BASE_BRANCH}; check it first")
+        with lcd(str(clone)):
+            if quiet(f"git branch --remotes --list origin/{slug}", clone):
+                local(f"git switch {slug}")  # the main repo's branch
+            else:
+                local(f"git switch --no-track -c {slug}")
+
+    with lcd(str(clone)):
+        local("git config core.hooksPath .githooks")
+        local("git config worktree.useRelativePaths true")
+
+    status = container_status(slug)
+    # Build the image if it's missing or older than environment.yml or the
+    # Dockerfile, so that new containers get the current env.
+    if status is None and built_recipe("image", WORKCONTAINER_IMAGE) != image_recipe():
+        workcontainer_image()
+    if status is None:
+        worktrees = folder / f"{CLONE_NAME}-worktrees"
+        worktrees.mkdir(exist_ok=True)
+        mounts = (
+            f"-v {quote(f'{clone}:{CONTAINER_CLONE}')} "
+            f"-v {quote(f'{worktrees}:{CONTAINER_HOME / worktrees.name}')} "
+            f"-v {quote(f'{MAIN}:{MAIN_MOUNT}:ro')} -w {quote(str(CONTAINER_CLONE))}"
+        )
+        labels = (
+            f"--label orbitall.workcontainer={slug} "
+            f"--label {quote(f'orbitall.main={MAIN}')}"
+        )
+        local(
+            f"docker run -d --init --name {name} --hostname {slug} {labels} "
+            f"-e WORKCONTAINER={slug} {mounts} {WORKCONTAINER_IMAGE}"
+        )
+    elif status != "running":
+        local(f"docker start {name}")
+
+    # The container can't see your Git config, so copy what commits need into its
+    # own global config. It then covers the clone, its worktrees and other repos.
+    # Also send the clone's origin, the main checkout, to where it's mounted.
+    origin = quote(f"url.{MAIN_MOUNT}.insteadOf")
+    local(f"docker exec {name} git config --global {origin} {quote(str(MAIN))}")
+    for key in ("user.name", "user.email"):
+        value = quiet(f"git config {key}", MAIN)
+        if value:
+            local(f"docker exec {name} git config --global {key} {quote(value)}")
+        else:
+            print(
+                f"\nWarning: Git's {key} isn't set, so commits in the container will "
+                f"fail. Set it with `git config --global {key} ...`, then run this "
+                "again.\n"
+            )
+
+    if CLAUDE_SETTINGS.is_file():
+        # -a keeps the file yours; the container's user has your user ID.
+        claude_dir = CONTAINER_HOME / ".claude"
+        settings_path = quote(f"{name}:{claude_dir / 'settings.json'}")
+        local(f"docker exec {name} mkdir -p {quote(str(claude_dir))}")
+        local(f"docker cp -a {quote(str(CLAUDE_SETTINGS))} {settings_path}")
+    copy_claude_token(slug)
+
+    package = quote(str(CONTAINER_CLONE / "orbitall"))
+    show = "import orbitall, orbitall.native as n; print(orbitall.__file__, n.__file__, sep=chr(10))"
+    run = f"docker exec -w {package} {name} micromamba run -n orbitall"
+    local(f"{run} maturin develop --locked")
+    loaded = local(f"{run} python -c {quote(show)}", capture=True)
+    for path in loaded.splitlines():
+        if not Path(path).is_relative_to(CONTAINER_CLONE):
+            abort(f"`orbitall` was loaded from outside the clone: {path}")
+
+    open_tmux_window(slug)
+    print(f"\nReady: {clone} (branch {slug}), in container {name} at ~/{CLONE_NAME}")
+    print(f"Shell: fab workcontainer_shell:{slug}")
+    print(f"Claude Code: fab workcontainer_claude:{slug}")
+    print(f"Bring its branch into the main repo: fab workcontainer_fetch:{slug}")
+
+
+@task
+def workcontainer_shell(slug):
+    """Open a shell in a workcontainer."""
+    run_in_container(slug, "bash")
+
+
+@task
+def workcontainer_claude(slug):
+    """Start Claude Code in a workcontainer, without permission prompts."""
+    run_in_container(slug, "bash -ic 'exec claude --dangerously-skip-permissions'")
+
+
+@task
+def workcontainer_claude_token(new="yes"):
+    """Save a Claude Code token for workcontainers, and copy it into each one.
+
+    It runs `claude setup-token` to make the token. To save one you already
+    have, use `fab workcontainer_claude_token:new=no`.
+    """
+    if new == "yes":
+        local("claude setup-token")
+    elif new != "no":
+        abort("use new=yes or new=no")
+    token = getpass.getpass("Paste the token (it won't be shown): ").strip()
+    if not token:
+        abort("no token given")
+    CLAUDE_TOKEN_FILE.parent.mkdir(parents=True, exist_ok=True)
+    # Create it private, before writing the token, and keep it private if it
+    # already existed.
+    handle = os.open(CLAUDE_TOKEN_FILE, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    os.fchmod(handle, 0o600)
+    with os.fdopen(handle, "w") as file:
+        file.write(token + "\n")
+    print(f"Saved it in {CLAUDE_TOKEN_FILE}")
+    for slug in workcontainer_slugs():
+        if container_status(slug) is not None:
+            copy_claude_token(slug)
+
+
+@task
+def workcontainer_fetch(slug):
+    """Copy a workcontainer's branch <slug> into the main repo, ready to merge."""
+    clone = workcontainer_paths(slug)[1]
+    if not (clone / ".git").is_dir():
+        abort(f"there's no workcontainer clone at {clone}")
+    with lcd(str(MAIN)):
+        # Without a +, this only updates the branch if no commits would be lost.
+        local(
+            f"git fetch --no-tags {quote(str(clone))} refs/heads/{slug}:refs/heads/{slug}"
+        )
+        ahead = local(
+            f"git rev-list --count refs/heads/{BASE_BRANCH}..refs/heads/{slug}",
+            capture=True,
+        )
+    print(f"\nBranch {slug} has {ahead} commit(s) not in {BASE_BRANCH}.")
+
+
+@task
+def workcontainer_list():
+    """Show each workcontainer's branch, uncommitted changes and container."""
+    recipe = image_recipe()
+    for slug in workcontainer_slugs():
+        clone = workcontainer_paths(slug)[1]
+        if (clone / ".git").is_dir():
+            branch = quiet("git branch --show-current", clone) or "detached HEAD"
+            state = f"{branch}, {len(uncommitted(clone))} uncommitted"
+        else:
+            state = "no clone"
+        status = container_status(slug)
+        if status is None:
+            container = "no container"
+        else:
+            container = f"container {status}"
+            if built_recipe("container", container_name(slug)) != recipe:
+                container += ", older image"
+        print(f"{clone}\n    {state}, {container}")
+
+
+@task
+def workcontainer_remove(slug):
+    """Remove a workcontainer's container and clone. Refuses to lose work."""
+    check_docker()
+    folder, clone = workcontainer_paths(slug)
+    if HERE.is_relative_to(folder) or Path.cwd().resolve().is_relative_to(folder):
+        abort("run this from outside the workcontainer")
+    if folder.exists():
+        worktrees = folder / f"{CLONE_NAME}-worktrees"
+        if worktrees.is_dir() and any(worktrees.iterdir()):
+            abort(
+                f"the clone has worktrees in {worktrees}; remove them first, inside "
+                f"the container, with `fab worktree_remove:<name>`"
+            )
+        others = [
+            path.name for path in folder.iterdir() if path not in (clone, worktrees)
+        ]
+        if others:
+            abort(f"{folder} has more than the clone in it: {', '.join(others)}")
+    if clone.exists():
+        if not (clone / ".git").is_dir():
+            abort(f"{clone} isn't a clone of the repo; check it by hand")
+        check_saved(clone, slug)
+
+    if container_status(slug) is not None:
+        # This also deletes any packages installed in the container.
+        local(f"docker rm -f {container_name(slug)}")
+    if folder.exists():
+        # Delete as root in a container, since some files may not be yours, such
+        # as ones made with sudo.
+        if built_recipe("image", WORKCONTAINER_IMAGE) is not None:
+            local(
+                f"docker run --rm -u 0 -v {quote(f'{folder}:/remove')} "
+                f"{WORKCONTAINER_IMAGE} find /remove -mindepth 1 -delete"
+            )
+        else:
+            shutil.rmtree(folder)
+        if folder.exists():
+            folder.rmdir()
+    print(f"\nRemoved the workcontainer {slug}.")
 
 
 @task

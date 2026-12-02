@@ -59,6 +59,85 @@ From the worktree's root, run commands in its env with
 main env**, or Python there will load that worktree's `orbitall`. See the
 [worktree instructions](.claude/skills/worktree/SKILL.md) for more.
 
+## Workcontainers
+
+A workcontainer is like a worktree, but isolated better. Worktrees share one
+`.git` folder, so one agent can damage Git for all the others. A workcontainer is
+a full clone of the repo, on its own branch, used inside its own Docker
+container. An agent in it can't change the main repo, other workcontainers or
+your home folder. It can still make its own worktrees, and install packages in
+its env.
+
+You need Docker: Docker Desktop, OrbStack or colima on macOS, or Docker Engine on
+Linux. The folder next to the main checkout must be shared with Docker, which it
+is by default under your home folder. From the main checkout, in the main env,
+run:
+
+```sh
+fab workcontainer_create:<slug>    # clone on branch <slug>, container, build, tmux window
+fab workcontainer_claude:<slug>    # Claude Code inside it, without permission prompts
+fab workcontainer_shell:<slug>     # a shell inside it
+fab workcontainer_list
+fab workcontainer_fetch:<slug>     # copy branch <slug> into the main repo
+fab workcontainer_remove:<slug>    # deletes the container and clone; refuses if work would be lost
+```
+
+If you run `workcontainer_create` in tmux, it also opens a tmux window called
+`<slug>`, with a shell inside the container, without switching to it. The window
+closes when you exit that shell or remove the workcontainer.
+
+Each one is a folder in `~/orbitall-workcontainers/` (`WORKCONTAINER_DIR` in
+`fabfile.py`), with two folders in it:
+
+| On the host | Inside the container |
+|---|---|
+| `~/orbitall-workcontainers/<slug>/orbitall/`, the clone | `~/orbitall` |
+| `~/orbitall-workcontainers/<slug>/orbitall-worktrees/`, the clone's worktrees | `~/orbitall-worktrees` |
+| the main checkout | `/mnt/orbitall-main`, read-only |
+
+The container's user is you, with the same name, user ID and home folder path,
+so files made inside are yours. The clone's worktrees use relative paths, so Git
+finds them both inside and out; this needs Git 2.48 or newer on the host. The
+clone's `origin` is the main checkout, so `git fetch origin` inside gets the main
+repo's latest commits. The rest of your home folder isn't mounted, so the
+container has no SSH keys and can't push.
+
+Inside, the env is called `orbitall`, like the main env, and is active in every
+shell. Install packages there as usual, following [SECURITY.md](SECURITY.md); the
+cooldowns are already set. `sudo apt install` also works. Installed packages last
+until the workcontainer is removed, so add the ones you want to keep to
+`environment.yml`. The image doesn't include TeX, so the book doesn't build there.
+
+The image is made from `workcontainer/Dockerfile` and `environment.yml`, with
+the env already installed, so new containers start with it ready.
+`workcontainer_create` builds the image first if it's missing or older than
+either file, which takes several minutes. To build it ahead of time, run
+`fab workcontainer_image`. Existing workcontainers keep their old image;
+`fab workcontainer_list` shows which ones.
+
+To log Claude Code in inside every workcontainer, make a long-lived token once:
+
+```sh
+fab workcontainer_claude_token    # runs `claude setup-token`, then asks you to paste it
+```
+
+It saves the token in `~/.config/orbitall/claude-token`, readable only by you,
+and copies it into every workcontainer; `workcontainer_create` copies it into new
+ones. Run it again to replace the token everywhere. To save a token you already
+have, use `fab workcontainer_claude_token:new=no`. Your own login isn't affected.
+Without a token, run `/login` inside each workcontainer instead.
+
+Inside a container, the token is in `~/.claude-token`, in the container's home
+folder rather than the clone, and every shell there reads it. Keep it secret:
+don't put it in chat, code or commits. If `CLAUDE_CODE_OAUTH_TOKEN` is set in
+your terminal, `workcontainer_claude` and `workcontainer_shell` pass it in
+instead. They also pass the other API keys in `PASSED_ENV` in `fabfile.py`, if
+they're set. `workcontainer_create` also copies your `~/.claude/settings.json`
+into the container. Your Claude Code memory and history stay on the host.
+
+When the work is done, run `fab workcontainer_fetch:<slug>`, then squash-merge
+branch `<slug>` from the main checkout as for a worktree.
+
 ## Log
 
 In the project's env, run:

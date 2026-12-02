@@ -1,0 +1,3 @@
+# The image is built from the repo's root folder, but only needs this file.
+*
+!environment.yml

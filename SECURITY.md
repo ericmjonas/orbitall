@@ -154,6 +154,15 @@ files and environment variables above.
 - Versions without a publish time are never held back. Check that any other
   registry you use provides publish times.
 
+### Workcontainer image
+
+`workcontainer/Dockerfile` sets all three cooldowns with environment variables,
+so they apply to every install inside a workcontainer. It also pins the Ubuntu
+base image, the micromamba image and Claude Code to versions that were at least
+14 days old when pinned. Check the release date before updating any of them.
+Claude Code's updater is off, so it stays at that version. `apt` packages have
+no cooldown; they come from Ubuntu's own repositories.
+
 ## Urgent security fixes
 
 The cooldown also delays security fixes. If you can't wait 14 days for one:

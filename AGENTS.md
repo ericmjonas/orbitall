@@ -62,6 +62,25 @@ If the user asks for a worktree:
   one commit on `main`.
 - Always ask before removing a worktree.
 
+# Workcontainers
+
+A workcontainer is a full clone of the repo in its own Docker container (see
+Workcontainers in `README.md`). Only create one when the user asks. Read
+`.claude/skills/workcontainer/SKILL.md` before creating, merging or removing one,
+and use the `fab workcontainer_*` tasks.
+
+If the `WORKCONTAINER` environment variable is set, you're inside one:
+
+- The clone, `~/orbitall`, is your main checkout, and its env is `orbitall`.
+  Everything above applies, including worktrees if you're asked for one; they
+  go in `~/orbitall-worktrees`.
+- Commit your work on branch `$WORKCONTAINER`. Don't merge it into `main`: the
+  user brings it into the main repo from outside.
+- You can install packages, following `SECURITY.md`. Tell the user what you
+  installed, so they can add it to `environment.yml`.
+- You can't push. The main checkout is mounted read-only, so you can fetch
+  from it (`git fetch origin`) but not change it.
+
 # Project layout
 
 - `orbitall/`: the main place for this project's code. It holds the `orbitall`
