@@ -83,6 +83,8 @@ If the `WORKCONTAINER` environment variable is set, you're inside one:
   user brings it into the main repo from outside.
 - You can install packages, following `SECURITY.md`. Tell the user what you
   installed, so they can add it to `environment.yml`.
+- If the user had API keys put in, they're in `~/credentials.sh`, which your
+  shells load. Never print, copy or commit them.
 - You can't push. The main checkout is mounted read-only, so you can fetch
   from it (`git fetch origin`) but not change it.
 

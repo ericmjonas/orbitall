@@ -12,6 +12,7 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import tomllib
 from pathlib import Path
 from shlex import quote
@@ -442,6 +443,75 @@ def copy_claude_token(slug):
     local(f"docker cp -a {quote(str(CLAUDE_TOKEN_FILE))} {target}")
 
 
+# Credentials from project.toml, which workcontainer_credentials writes into a
+# container: CONTAINER_CREDENTIALS sets the environment variables, and files that
+# are copied whole go in CONTAINER_CREDENTIAL_FILES. Both are readable only by you.
+CREDENTIALS = NAMES.get("credentials", {})
+CONTAINER_CREDENTIALS = CONTAINER_HOME / "credentials.sh"
+CONTAINER_CREDENTIAL_FILES = CONTAINER_HOME / ".credentials"
+LOAD_CREDENTIALS = "[ -r ~/credentials.sh ] && . ~/credentials.sh"
+ENV_VAR = re.compile(r"[A-Z_][A-Z0-9_]*")
+# A shell line that sets a variable, such as `export NAME="value"`.
+SHELL_ASSIGNMENT = re.compile(
+    r"(?:export\s+)?[A-Za-z_][A-Za-z0-9_]*=(?P<quote>[\"']?)(?P<value>[^\s\"']*)(?P=quote)"
+)
+
+
+def credentials_script():
+    """Return the text of ~/credentials.sh, the names it sets, and the files to
+    copy in, as {path in the container: path here}."""
+    header = (
+        "# Written by `fab workcontainer_credentials`. Secrets: don't print or share."
+    )
+    lines = [header]
+    names, copies = [], {}
+    for name, spec in CREDENTIALS.items():
+        exports = spec.get("export", [])
+        bad = [var for var in [name, *exports] if not ENV_VAR.fullmatch(var)]
+        if bad or not exports or not isinstance(spec.get("file"), str):
+            abort(f"project.toml: credentials.{name} needs a file and export names")
+        path = Path(os.path.expandvars(os.path.expanduser(spec["file"])))
+        if "$" in str(path):
+            abort(f"project.toml: credentials.{name}: can't expand {spec['file']!r}")
+        if not path.is_file():
+            print(f"Warning: skipping {name}, since there's no {path}")
+            continue
+        if path.stat().st_mode & 0o077:
+            abort(f"others can read {path}; run `chmod 600` on it")
+        if spec.get("copy"):
+            target = CONTAINER_CREDENTIAL_FILES / path.name
+            copies[target] = path
+            value = str(target)
+        else:
+            value = path.read_text(encoding="utf-8").strip()
+            # The file can hold just the key, or a shell line that sets it, such
+            # as `export NAME="key"`: then use the key from it.
+            line = SHELL_ASSIGNMENT.fullmatch(value)
+            if line:
+                value = line["value"]
+            # Keys never have spaces or quotes.
+            if not value or re.search(r"[\s'\"]", value):
+                abort(
+                    f"{path} should hold just the key, or one line such as "
+                    '`export NAME="key"`. For a file such as JSON, set copy = true.'
+                )
+        lines += [f"export {var}={quote(value)}" for var in exports]
+        names.append(name)
+    return "\n".join(lines) + "\n", names, copies
+
+
+def write_in_container(slug, path, data):
+    """Write data to a file in the container that only you can read. It goes
+    straight in, not through a file or a command line here."""
+    target = quote(str(path))
+    script = (
+        f"umask 077 && mkdir -p {quote(str(path.parent))} && "
+        f"cat > {target}.new && mv {target}.new {target}"
+    )
+    command = ["docker", "exec", "-i", container_name(slug), "sh", "-c", script]
+    subprocess.run(command, input=data, check=True)
+
+
 def start_container(slug):
     status = container_status(slug)
     if status is None:
@@ -634,6 +704,43 @@ def workcontainer_claude_token(new="yes"):
     for slug in workcontainer_slugs():
         if container_status(slug) is not None:
             copy_claude_token(slug)
+
+
+@task
+def workcontainer_credentials(slug=None):
+    """Write project.toml's credentials into a workcontainer, or every running one.
+
+    They go in ~/credentials.sh, which shells there load. Only run this when the
+    user asks for it.
+    """
+    check_docker()
+    if slug:
+        workcontainer_paths(slug)  # checks the slug
+        start_container(slug)
+        slugs = [slug]
+    else:
+        slugs = [
+            one for one in workcontainer_slugs() if container_status(one) == "running"
+        ]
+        if not slugs:
+            abort("there are no running workcontainers")
+    script, names, copies = credentials_script()
+    if not names:
+        abort("none of the credentials in project.toml were found")
+    load = quote(LOAD_CREDENTIALS)
+    for one in slugs:
+        for target, source in copies.items():
+            write_in_container(one, target, source.read_bytes())
+        write_in_container(one, CONTAINER_CREDENTIALS, script.encode())
+        local(
+            f"docker exec {container_name(one)} sh -c "
+            + quote(f"grep -qxF {load} ~/.bashrc || printf '%s\\n' {load} >> ~/.bashrc")
+        )
+        print(f"{one}: wrote {CONTAINER_CREDENTIALS} with {', '.join(names)}")
+    print(
+        "New shells in the container load them. Restart Claude Code there to give "
+        "it them."
+    )
 
 
 @task

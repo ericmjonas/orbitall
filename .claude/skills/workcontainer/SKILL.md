@@ -20,6 +20,7 @@ Use the `fab` tasks, from the main checkout, in the main env
 | Remove the container and clone | `fab workcontainer_remove:<slug>` |
 | Build the image ahead of time (create does it when needed) | `fab workcontainer_image` |
 | Save a Claude Code token and copy it into every workcontainer (the user runs this; it's interactive) | `fab workcontainer_claude_token` |
+| Write the API keys in `project.toml` into a workcontainer, **only when the user asks** | `fab workcontainer_credentials:<slug>` |
 
 `workcontainer_shell` and `workcontainer_claude` open an interactive terminal,
 so they're for the user. To run one command inside, in the `orbitall` env:

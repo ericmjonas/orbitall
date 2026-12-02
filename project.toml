@@ -9,3 +9,36 @@ name = "orbitall"
 # The Rust/Python package: its folder in the repo, and the module Python
 # imports. It must be a valid Python name.
 package = "orbitall"
+
+# Credentials that `fab workcontainer_credentials` writes into a workcontainer's
+# ~/credentials.sh, which its shells load. Each is read from a file on the host;
+# ~ and $USER in its path are expanded. `export` lists the environment variables
+# to set from it. With `copy = true`, the file itself is copied into the
+# container, and the variables are set to its path there.
+#
+# ANTHROPIC_KEY isn't exported as ANTHROPIC_API_KEY: Claude Code would use that
+# instead of your subscription. ZOTERO_API_KEY is the read-only key.
+[credentials.GOOGLE_SERVICE_KEY]
+file = "~/.ssh/ericjonascom-personal-google-docs-drive-account.json"
+copy = true
+export = ["GOOGLE_SERVICE_KEY", "GOOGLE_APPLICATION_CREDENTIALS"]
+
+[credentials.ZOTERO_READ_KEY]
+file = "~/.ssh/zotero-read-key"
+export = ["ZOTERO_READ_KEY", "ZOTERO_API_KEY"]
+
+[credentials.ZOTERO_WRITE_KEY]
+file = "~/.ssh/zotero-write-key"
+export = ["ZOTERO_WRITE_KEY"]
+
+[credentials.OPENAI_KEY]
+file = "~/.ssh/openai-api-key"
+export = ["OPENAI_KEY", "OPENAI_API_KEY"]
+
+[credentials.ANTHROPIC_KEY]
+file = "~/.ssh/anthropic-api-key"
+export = ["ANTHROPIC_KEY"]
+
+[credentials.GEMINI_KEY]
+file = "~/.ssh/gemini-api-key"
+export = ["GEMINI_KEY", "GEMINI_API_KEY"]

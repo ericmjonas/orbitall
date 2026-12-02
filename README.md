@@ -145,6 +145,32 @@ instead. They also pass the other API keys in `PASSED_ENV` in `fabfile.py`, if
 they're set. `workcontainer_create` also copies your `~/.claude/settings.json`
 into the container. Your Claude Code memory and history stay on the host.
 
+### Credentials
+
+Workcontainers get no API keys unless you ask. To give one the keys listed in
+`project.toml`, run:
+
+```sh
+fab workcontainer_credentials:<slug>    # or with no slug, every running workcontainer
+```
+
+It reads each key from its file on the host, and writes them into the
+container's `~/credentials.sh`, readable only by you, which every new shell
+there loads. The keys go straight into the container, not through a file or a
+command line on the host. Run it again after changing a key. Restart Claude Code
+in the container to give it the new keys.
+
+In `project.toml`, each entry under `[credentials]` gives the file holding the
+key, where `~` and `$USER` are expanded, and the environment variables to set
+from it. A key file can hold just the key, or one shell line that sets it, such
+as `export OPENAI_API_KEY="..."`. Other files, such as a Google service
+account's JSON key, are copied in whole with `copy = true`, and the variables
+are set to their path. Key files must be readable only by you (`chmod 600`).
+`ANTHROPIC_KEY` isn't set as `ANTHROPIC_API_KEY`, because Claude Code would then
+use it instead of your subscription.
+
+The keys stay in the container until it's removed.
+
 When the work is done, run `fab workcontainer_fetch:<slug>`, then squash-merge
 branch `<slug>` from the main checkout as for a worktree.
 
