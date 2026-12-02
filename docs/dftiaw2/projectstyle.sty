@@ -28,6 +28,22 @@
 % \fixme{...}: something still to fix, in bold red.
 \DeclareRobustCommand{\fixme}[1]{\textcolor{fixme}{\bfseries #1}}
 
+% --- For chapters converted from the Google Doc (orbitall.tools.gdoctex) --
+% \marked{...} keeps a highlight carried over from the doc.
+\definecolor{marked}{HTML}{FFF1A8}
+\RequirePackage{soulutf8}
+\RequirePackage[normalem]{ulem}  % \sout, \uline
+\sethlcolor{marked}
+\newcommand{\marked}[1]{\hl{#1}}
+% A character the converter had no LaTeX equivalent for.
+\DeclareRobustCommand{\nochar}[1]{\textcolor{fixme}{[U+#1]}}
+% Maths is written MathJax-style in the doc; these match what MathJax offers.
+\RequirePackage{cancel}
+\RequirePackage{braket}  % \bra{x}, \ket{x}, \braket{x|y}
+\RequirePackage[version=4]{mhchem}  % \ce{H2O}
+\providecommand{\lt}{<}
+\providecommand{\gt}{>}
+
 % --- Title block ---------------------------------------------------------
 \let\@subtitle\@empty
 \newcommand{\subtitle}[1]{\gdef\@subtitle{#1}}
@@ -112,6 +128,19 @@
 % --- Figures, tables, lists ----------------------------------------------
 \RequirePackage{graphicx}
 \graphicspath{{figures/}}
+\RequirePackage[export]{adjustbox}  % max width
+% \docfigure[fraction of line width]{name}: figures/name.pdf, placed in the doc
+% with [[figure: name]]. Without a width it is set at its own size, shrunk to
+% fit if need be.
+\newcommand{\docfigure}[2][]{%
+  \IfFileExists{figures/#2.pdf}{%
+    \if\relax\detokenize{#1}\relax
+      \includegraphics[max width=\linewidth]{#2.pdf}%
+    \else
+      \includegraphics[width=#1\linewidth]{#2.pdf}%
+    \fi
+  }{\fixme{[missing figure: \detokenize{#2}]}}%
+}
 \RequirePackage{booktabs}
 \RequirePackage{array}
 \RequirePackage{longtable}
@@ -140,6 +169,6 @@
 \AtBeginDocument{\hypersetup{pdftitle={\@title},pdfauthor={\@author}}}
 % Keep heading markup out of PDF bookmarks.
 \pdfstringdefDisableCommands{\let\textsuperscript\@firstofone
-  \let\textsubscript\@firstofone \let\fixme\@firstofone}
+  \let\textsubscript\@firstofone \let\fixme\@firstofone \let\marked\@firstofone}
 
 \endinput

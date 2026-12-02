@@ -3,8 +3,9 @@
 \usepackage{projectstyle}
 \addbibresource{references.bib}
 
-\title{OrbitAll}
-\subtitle{An optional subtitle}
+% The title and the chapters come from the Google Doc: `make sync` writes
+% gdoc-book.tex and chapters/*.tex (see README.md).
+\input{gdoc-book}
 \author{Author Name}
 \date{\today}
 
@@ -15,13 +16,11 @@
 \tableofcontents
 
 % One file per chapter. To build just one, see README.md.
-\input{chapters/introduction}
-\input{chapters/example}
+\gdocchapters
+% Hand-written chapters go here: \input{chapters/<name>}
 
 \printbibliography[heading=bibintoc,title=References]
 
-\startappendices
-
-\input{chapters/details}
+% Appendices: \startappendices, then \input{chapters/<name>} for each.
 
 \end{document}

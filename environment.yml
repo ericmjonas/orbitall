@@ -10,6 +10,9 @@ dependencies:
   - click
   - openai>=3  # for orbitall.tools.agents
   - google-genai>=3  # for orbitall.tools.agents
+  - google-auth  # for orbitall.tools.gdoctex
+  - requests  # for orbitall.tools.gdoctex
+  - pillow  # for orbitall.tools.gdoctex: converts images to PNG
   - rust>=1.100  # needed for cargo package cooldowns
   - maturin>=1.16,<2
   - pytest

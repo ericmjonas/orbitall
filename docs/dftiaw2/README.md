@@ -1,6 +1,24 @@
 # dftiaw2
 
-A LaTeX book built with latexmk, pdfLaTeX and biber.
+A LaTeX book built with latexmk, pdfLaTeX and biber. Its text is written in a
+Google Doc: `make sync` turns each chapter's tab into `chapters/<name>.tex`.
+
+```
+Google Doc ──make sync──▶ chapters/*.tex ──make──▶ build/main.pdf
+  one subtab per chapter   gdoc-book.tex   └─make chapter-<name>──▶ build/chapter-<name>.pdf
+```
+
+## Quick start
+
+Run these from this folder (`docs/dftiaw2/`), in the project's env
+(`micromamba run -n orbitall make ...`, or the worktree's env):
+
+```sh
+make sync               # pull the Google Doc into chapters/*.tex
+make                    # build the whole book: build/main.pdf
+make chapter-preface    # build one chapter by itself, which is much faster
+make help               # list every target
+```
 
 ## Setup
 
@@ -16,6 +34,102 @@ biber --version
 
 A small installation, such as BasicTeX, may not include all the packages and
 fonts listed in `projectstyle.sty`.
+
+## Google Doc
+
+The book is one tab of the doc, and each subtab of that tab is a chapter:
+
+```
+book                  the book's tab: its Title (or first Heading 1) is the book's title
+├── preface           a subtab is a chapter: chapters/preface.tex
+└── introduction      chapters/introduction.tex
+questions we have     other tabs are left out
+```
+
+- A chapter's file and label are named after its subtab: the subtab "Basis sets"
+  becomes `chapters/basis-sets.tex`, labeled `ch:basis-sets`. Renaming a subtab
+  renames its file.
+- A chapter's title is its Title-styled paragraph, or else the subtab's name.
+  Nothing else in the tab is taken as the title.
+  Preface, Foreword and Acknowledgments are set without a number.
+- Chapters are in the doc's order. The rest of the book's own tab isn't set, so
+  use it for an outline or notes. Subtabs of a chapter are left out.
+
+`make sync` reads the doc with a Google service account's key. To set it up:
+
+1. In a Google Cloud project, enable the Google Docs API, create a service
+   account (it needs no roles) and download a JSON key for it. Keep the key out
+   of the repo.
+2. Share the doc with the service account's email, as Viewer.
+3. Create `local.mk` in this folder. Git ignores it:
+
+   ```make
+   GDOC  := https://docs.google.com/document/d/<id>/edit?tab=<the book's tab, such as t.0>
+   CREDS := <path to the key>.json
+   ```
+
+   Without `CREDS`, `make sync` uses `$GOOGLE_APPLICATION_CREDENTIALS`.
+
+`make sync` writes `chapters/<name>.tex` for every chapter, and `gdoc-book.tex`,
+which holds the title and the list of chapters. Commit them, so the book builds
+without the doc. **Don't edit these files: change the doc and sync again.** Each
+starts with a line that says it's generated. `make sync` never overwrites or
+deletes a file without that line, and it deletes a generated chapter once the doc
+no longer has it. The doc's images go in `figures/gdoc/<chapter>/`.
+
+`make resync` converts the doc as last fetched (`build/gdoc.json`) again,
+without the network. The converter is `orbitall.tools.gdoctex`, in
+`orbitall/pysrc/`.
+
+### Writing conventions
+
+`make guide` puts these rules in the doc itself, as suggestions for you to
+accept there. Run it twice: the first run adds a top-level tab named
+"formatting rules" (or `make guide TITLE="another name"`) and suggests the
+rules as its text. Accept that, and the second run suggests the formatting:
+headings, and code in a monospace font. After the rules change, the same two
+runs bring the tab up to date: the paragraphs that differ, then their
+formatting. Adding the tab needs Editor access for
+the service account. With Commenter access, add an empty tab with that name
+yourself, then run it. A tab with other text, or with suggestions still open, is left alone. The rules' text is in
+`orbitall/pysrc/orbitall/tools/gdoctex/guide.py`; keep it and this table in step
+with the converter.
+
+| Write this in the doc | Get this in the PDF |
+|---|---|
+| Title style | The chapter's title |
+| Heading 1–4 | Numbered sections. Don't type section numbers: an outline number such as `2.1` or `3.` at the start of a heading is dropped. |
+| A short line that is all bold | A heading, one level below the last one |
+| `[FIXME what is missing]`, `[TODO ...]` | The whole bracket in bold red |
+| `FIXME: what is missing.`, `TODO(eric): ...` | Red to the end of the sentence |
+| `FIXME`, `TODO`, `XXX`, `TBD`, `???` alone | That word in red |
+| Yellow highlight | Stays highlighted |
+| Colored text, such as red | Nothing: it's a note to ourselves, kept in the doc and left out of the PDF. Black and gray text and links are not notes. |
+| `[footnote: text]`, `(footnote: text)` or Insert → Footnote | A footnote |
+| A one-cell table | A callout box |
+| ...starting `NOTE: ` or another label in capitals | A labelled callout; red for `WARNING`, `CAUTION` and `RISK` |
+| A paragraph starting `quote:`, ending `-- Name` | A pull quote and its source |
+| An indented paragraph | A block quote |
+| A table | A table; its first row is the header |
+| An image, then a line `Figure: caption` | A numbered, captioned figure. The colon is needed. |
+| `[[figure: NAME]]` on its own line | `figures/NAME.pdf` (see Figures) |
+| `[[figure: NAME 60%]]` | The same at 60% of the text width |
+| Two or more `[[figure: ...]]` lines in a row, then `Figure: caption` | One figure, the panels side by side as (a), (b), ... |
+| `[[ref: NAME]]` | "Figure 3", linked to that figure |
+| `[[ref: section Heading text]]` | "Section 2.1": a section of this chapter, by its heading or the start of it |
+| `[[ref: section CHAPTER: Heading text]]` | A section of another chapter. CHAPTER is that chapter's name: its subtab's name. |
+| `[[ref: chapter NAME]]`, `[[ref: appendix NAME]]` | "Chapter 2", "Appendix A", by the chapter's name |
+| `[cite: KEY]`, `[cite: KEY1, KEY2]` | A numbered citation of those entries of `references.bib` |
+| Monospace text; a monospace paragraph | Code; a code block |
+| `$x^2$`, `$$...$$`, `\begin{align}...` | Maths, written as LaTeX |
+| `\ce{H2O}`, `\eqref{eq:one}` | Chemistry; an equation reference |
+| `10^-8`, `->` | A superscript; an arrow |
+
+Not carried over: Docs comments, colored text (see above), unaccepted
+suggestions, equations made with Insert → Equation (type maths as text
+instead) and merged table cells. `make sync` prints every FIXME it found, and
+warns about maths that won't compile and characters the fonts lack. Both are
+shown in red in the PDF.
 
 ## Build
 
@@ -43,6 +157,10 @@ fab book_build             # the whole book: build/main.pdf
 fab book_chapter:<name>    # one chapter: build/chapter-<name>.pdf
 ```
 
+`make` and `make chapter-<name>` (or `make chapter NAME=<name>`) do the same
+from this folder. `make chapters` builds every chapter by itself, and
+`make watch NAME=<name>` rebuilds one chapter as its file changes.
+
 ## Chapters
 
 **Split the book into lots of chapters, each in its own file,
@@ -57,7 +175,8 @@ one. For example, this builds `chapters/example.tex`:
 fab book_chapter:example
 ```
 
-To add a chapter:
+To add a chapter, add a subtab to the doc and run `make sync` (see Google Doc).
+A chapter can also be written by hand in LaTeX:
 
 1. Create `chapters/<name>.tex`. Start it with `\chapter{...}` and
    `\label{ch:<name>}`. Don't add `\documentclass`, a preamble or
@@ -76,9 +195,14 @@ References within the chapter should always work.
 
 ## Files
 
-- `main.tex`: the book's title, and its chapters in order
-- `chapters/`: one file per chapter. For now, these are examples that show each
-  main element.
+- `Makefile`: `make sync`, and the builds
+- `local.mk`: this machine's doc link and key for `make sync`. Not in Git.
+- `main.tex`: the book's author and date, and what goes around the chapters
+- `gdoc-book.tex`: the book's title and its chapters in order, written by
+  `make sync`
+- `chapters/`: one file per chapter, written by `make sync`. `example.tex` and
+  `details.tex` are hand-written examples that show each main element; they
+  aren't part of the book.
 - `chapter.tex`: the wrapper that builds one chapter by itself
 - `projectstyle.sty`: fonts, colors, headings, callouts, quotes, appendices and
   reference style. Change the look here, not in `main.tex` or the chapters.
@@ -93,8 +217,8 @@ both, change `@default_files` in `.latexmkrc`.
 
 ## Write
 
-Set the title, author and date at the top of `main.tex`. `\subtitle` is
-optional. The style adds these commands:
+The title comes from the doc. Set the author and date at the top of `main.tex`.
+`\subtitle` is optional. The style adds these commands:
 
 | Command | Result |
 |---|---|
@@ -152,13 +276,15 @@ matplotlib.use("Agg")  # no window needed
 import matplotlib.pyplot as plt
 import numpy as np
 
-plt.rcParams.update({
-    "font.family": "serif",
-    "font.size": 9,
-    "pdf.fonttype": 42,  # embed TrueType fonts
-    "axes.spines.top": False,
-    "axes.spines.right": False,
-})
+plt.rcParams.update(
+    {
+        "font.family": "serif",
+        "font.size": 9,
+        "pdf.fonttype": 42,  # embed TrueType fonts
+        "axes.spines.top": False,
+        "axes.spines.right": False,
+    }
+)
 
 # Example data: a calculated curve, not measurements.
 time = np.linspace(0, 5, 200)
