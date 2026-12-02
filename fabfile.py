@@ -344,7 +344,7 @@ def container_status(slug):
 
 def image_recipe():
     """Return a hash of what the image is built from, to tell when it's outdated."""
-    digest = hashlib.sha256()
+    digest = hashlib.sha256(PROJECT.encode())  # the env's name
     for name in (DOCKERFILE, "environment.yml"):
         digest.update((HERE / name).read_bytes())
     return digest.hexdigest()[:16]
@@ -478,6 +478,7 @@ def workcontainer_image():
     """Build the image for new workcontainers. Existing ones keep theirs."""
     check_docker()
     build_args = (
+        f"--build-arg ENV_NAME={PROJECT} "
         f"--build-arg USER_NAME={quote(getpass.getuser())} "
         f"--build-arg HOME_DIR={quote(str(CONTAINER_HOME))} "
         f"--build-arg USER_ID={os.getuid()} --build-arg GROUP_ID={os.getgid()} "

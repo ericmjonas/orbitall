@@ -16,6 +16,8 @@ ARG HOME_DIR
 ARG USER_ID
 ARG GROUP_ID
 ARG CLAUDE_CODE_VERSION=2.1.327
+# The project's env, named like the main env on the host (PROJECT in fabfile.py).
+ARG ENV_NAME
 
 # A C compiler and linker (Rust needs one), Git, and sudo for installing more
 # with apt.
@@ -53,7 +55,8 @@ WORKDIR $HOME_DIR
 # The project's env. It has the same name as the main env on the host, so the
 # project's instructions work unchanged inside the container.
 COPY --chown=$USER_ID:$GROUP_ID environment.yml /tmp/environment.yml
-RUN micromamba create -y -n orbitall -f /tmp/environment.yml \
+RUN test -n "$ENV_NAME" \
+    && micromamba create -y -n "$ENV_NAME" -f /tmp/environment.yml \
     && micromamba clean -a -y \
     && rm /tmp/environment.yml
 
@@ -65,15 +68,15 @@ RUN curl -fsSL https://claude.ai/install.sh | bash -s "$CLAUDE_CODE_VERSION" \
 
 # Interactive shells activate the env, which also sets variables that Rust and
 # Quarto need. For other commands, such as `docker exec <name> <command>`, use
-# `micromamba run -n orbitall <command>`. The PATH and CONDA_PREFIX below are a
+# `micromamba run -n <env> <command>`. The PATH and CONDA_PREFIX below are a
 # fallback, so the env's programs are found even without it.
 #
 # fab copies a Claude Code token into ~/.claude-token; shells read it from there,
 # unless one was passed in.
 RUN micromamba shell init -s bash -r /opt/conda \
-    && echo 'micromamba activate orbitall' >> ~/.bashrc \
+    && echo "micromamba activate $ENV_NAME" >> ~/.bashrc \
     && sed -i '1i [ -z "$CLAUDE_CODE_OAUTH_TOKEN" ] && [ -r ~/.claude-token ] && export CLAUDE_CODE_OAUTH_TOKEN="$(cat ~/.claude-token)"' ~/.bashrc
-ENV PATH=/opt/conda/envs/orbitall/bin:$HOME_DIR/.local/bin:$PATH \
-    CONDA_PREFIX=/opt/conda/envs/orbitall
+ENV PATH=/opt/conda/envs/$ENV_NAME/bin:$HOME_DIR/.local/bin:$PATH \
+    CONDA_PREFIX=/opt/conda/envs/$ENV_NAME
 
 CMD ["sleep", "infinity"]
