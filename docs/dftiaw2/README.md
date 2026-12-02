@@ -169,10 +169,10 @@ letters, numbers and hyphens in names, such as `basis-sets`.
 
 `chapter.tex` is the wrapper that builds a single chapter, with the same style and
 references as the book. All chapters share it, so don't copy or edit it for each
-one. For example, this builds `chapters/example.tex`:
+one. For example, this builds `chapters/introduction.tex`:
 
 ```sh
-fab book_chapter:example
+fab book_chapter:introduction
 ```
 
 To add a chapter, add a subtab to the doc and run `make sync` (see Google Doc).
@@ -200,9 +200,7 @@ References within the chapter should always work.
 - `main.tex`: the book's author and date, and what goes around the chapters
 - `gdoc-book.tex`: the book's title and its chapters in order, written by
   `make sync`
-- `chapters/`: one file per chapter, written by `make sync`. `example.tex` and
-  `details.tex` are hand-written examples that show each main element; they
-  aren't part of the book.
+- `chapters/`: one file per chapter, written by `make sync`
 - `chapter.tex`: the wrapper that builds one chapter by itself
 - `projectstyle.sty`: fonts, colors, headings, callouts, quotes, appendices and
   reference style. Change the look here, not in `main.tex` or the chapters.
