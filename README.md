@@ -104,6 +104,7 @@ Each one is a folder in `~/orbitall-workcontainers/` (`WORKCONTAINER_DIR` in
 | `~/orbitall-workcontainers/<slug>/orbitall/`, the clone | `~/orbitall` |
 | `~/orbitall-workcontainers/<slug>/orbitall-worktrees/`, the clone's worktrees | `~/orbitall-worktrees` |
 | the main checkout | `/mnt/orbitall-main`, read-only |
+| each folder in `project.toml`'s `[workcontainers.read_only]`, such as `~/software` | its path there, such as `/opt/software`, read-only |
 
 The container's user is you, with the same name, user ID and home folder path,
 so files made inside are yours. The clone's worktrees use relative paths, so Git

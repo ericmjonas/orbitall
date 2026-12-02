@@ -447,6 +447,9 @@ def copy_claude_token(slug):
 # container: CONTAINER_CREDENTIALS sets the environment variables, and files that
 # are copied whole go in CONTAINER_CREDENTIAL_FILES. Both are readable only by you.
 CREDENTIALS = NAMES.get("credentials", {})
+
+# Folders on the host that new workcontainers mount read-only, from project.toml.
+READ_ONLY_MOUNTS = NAMES.get("workcontainers", {}).get("read_only", {})
 CONTAINER_CREDENTIALS = CONTAINER_HOME / "credentials.sh"
 CONTAINER_CREDENTIAL_FILES = CONTAINER_HOME / ".credentials"
 LOAD_CREDENTIALS = "[ -r ~/credentials.sh ] && . ~/credentials.sh"
@@ -455,6 +458,31 @@ ENV_VAR = re.compile(r"[A-Z_][A-Z0-9_]*")
 SHELL_ASSIGNMENT = re.compile(
     r"(?:export\s+)?[A-Za-z_][A-Za-z0-9_]*=(?P<quote>[\"']?)(?P<value>[^\s\"']*)(?P=quote)"
 )
+
+
+def expand_path(raw, where):
+    """Return a path from project.toml, with ~ and $USER expanded."""
+    path = Path(os.path.expandvars(os.path.expanduser(raw)))
+    if "$" in str(path):
+        abort(f"project.toml: {where}: can't expand {raw!r}")
+    return path
+
+
+def read_only_mounts():
+    """Return the -v options for the folders in project.toml that new
+    workcontainers mount read-only. Folders that don't exist here are skipped."""
+    options = []
+    for raw, inside in READ_ONLY_MOUNTS.items():
+        host = expand_path(raw, "workcontainers.read_only")
+        if not inside.startswith("/") or ":" in inside or ":" in str(host):
+            abort(
+                f"project.toml: workcontainers.read_only: bad mount {raw!r} = {inside!r}"
+            )
+        if not host.is_dir():
+            print(f"Warning: not mounting {host}, since it isn't a folder here")
+            continue
+        options.append(f"-v {quote(f'{host.resolve()}:{inside}:ro')}")
+    return " ".join(options)
 
 
 def credentials_script(only=None):
@@ -476,9 +504,7 @@ def credentials_script(only=None):
         bad = [var for var in [name, *exports] if not ENV_VAR.fullmatch(var)]
         if bad or not exports or not isinstance(spec.get("file"), str):
             abort(f"project.toml: credentials.{name} needs a file and export names")
-        path = Path(os.path.expandvars(os.path.expanduser(spec["file"])))
-        if "$" in str(path):
-            abort(f"project.toml: credentials.{name}: can't expand {spec['file']!r}")
+        path = expand_path(spec["file"], f"credentials.{name}")
         if not path.is_file():
             print(f"Warning: skipping {name}, since there's no {path}")
             continue
@@ -621,7 +647,8 @@ def workcontainer_create(slug):
         mounts = (
             f"-v {quote(f'{clone}:{CONTAINER_CLONE}')} "
             f"-v {quote(f'{worktrees}:{CONTAINER_HOME / worktrees.name}')} "
-            f"-v {quote(f'{MAIN}:{MAIN_MOUNT}:ro')} -w {quote(str(CONTAINER_CLONE))}"
+            f"-v {quote(f'{MAIN}:{MAIN_MOUNT}:ro')} {read_only_mounts()} "
+            f"-w {quote(str(CONTAINER_CLONE))}"
         )
         labels = (
             f"--label {SLUG_LABEL}={slug} --label {quote(f'{PROJECT}.main={MAIN}')}"

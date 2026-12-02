@@ -42,3 +42,9 @@ export = ["ANTHROPIC_KEY"]
 [credentials.GEMINI_KEY]
 file = "~/.ssh/gemini-api-key"
 export = ["GEMINI_KEY", "GEMINI_API_KEY"]
+
+# Folders on the host that new workcontainers mount read-only, as
+# "folder on the host" = "path inside the container". ~ and $USER are expanded.
+# A folder that doesn't exist on this machine is skipped.
+[workcontainers.read_only]
+"~/software" = "/opt/software"
