@@ -30,6 +30,13 @@ for name in (
 
 HERE = Path(__file__).resolve().parent
 
+# The project's name: the main env's, and the start of the names of
+# workcontainers' folders, images, containers and labels.
+PROJECT = "orbitall"
+
+# The Rust/Python package: its folder in the repo, and the module Python imports.
+PACKAGE = "orbitall"
+
 # The main checkout, even when fab runs from another worktree.
 with hide("running"), lcd(str(HERE)):
     MAIN = Path(
@@ -45,11 +52,17 @@ MICROMAMBA = quote(os.environ.get("MAMBA_EXE") or "micromamba")
 
 # Git-ignored files that worktree_remove may delete, because they can be rebuilt.
 REBUILDABLE = re.compile(
-    r"orbitall/target/|orbitall/pysrc/orbitall/native\.[^/]+\.(so|pyd)"
+    rf"{PACKAGE}/target/|{PACKAGE}/pysrc/{PACKAGE}/native\.[^/]+\.(so|pyd)"
     r"|log/(_site|\.quarto)/|docs/dftiaw2/build/"
     r"|(.+/)?(__pycache__|\.pytest_cache|\.ruff_cache)/.*|(.+/)?\.DS_Store"
 )
 
+
+# Python code that prints where the package and its Rust module were loaded from.
+SHOW_PACKAGE = (
+    f"import {PACKAGE}, {PACKAGE}.native as n; "
+    f"print({PACKAGE}.__file__, n.__file__, sep=chr(10))"
+)
 
 SLUG = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
 
@@ -182,15 +195,15 @@ def worktree_create(slug):
             env_record(path).write_text(f"{env_path}\n")
             local(f"{MICROMAMBA} create -y -p {env} -f environment.yml")
             finished.touch()
-        with lcd("orbitall"):
+        with lcd(PACKAGE):
             local(f"{MICROMAMBA} run -p {env} maturin develop --locked")
-        show = "import orbitall, orbitall.native as n; print(orbitall.__file__, n.__file__, sep=chr(10))"
+        show = SHOW_PACKAGE
         loaded = local(
             f"{MICROMAMBA} run -p {env} python -c {quote(show)}", capture=True
         )
     for name in loaded.splitlines():
         if not Path(name).resolve().is_relative_to(path):
-            abort(f"`orbitall` was loaded from outside this worktree: {name}")
+            abort(f"`{PACKAGE}` was loaded from outside this worktree: {name}")
 
     print(f"\nReady: {path} (branch {branch})")
     print(
@@ -265,14 +278,19 @@ def worktree_remove(slug):
 # clone's worktrees, so they work both inside and out. The container also
 # mounts the main checkout read-only at MAIN_MOUNT, and its Git config sends the
 # clone's origin there, so `git fetch origin` works inside.
-WORKCONTAINER_DIR = Path("~/orbitall-workcontainers")
-WORKCONTAINER_IMAGE = "orbitall-workcontainer"
+WORKCONTAINER_DIR = Path(f"~/{PROJECT}-workcontainers")
+WORKCONTAINER_IMAGE = f"{PROJECT}-workcontainer"
 DOCKERFILE = "workcontainer/Dockerfile"
-MAIN_MOUNT = "/mnt/orbitall-main"
+MAIN_MOUNT = f"/mnt/{PROJECT}-main"
+
+# Docker labels: the recipe an image was built from (see image_recipe), and the
+# slug of a workcontainer's container.
+RECIPE_LABEL = f"{PROJECT}.recipe"
+SLUG_LABEL = f"{PROJECT}.workcontainer"
 
 # The clone's folder name. Inside the container, fab names the clone's own
 # worktrees and envs after it, as orbitall-<slug>.
-CLONE_NAME = "orbitall"
+CLONE_NAME = PROJECT
 CONTAINER_HOME = Path.home()
 CONTAINER_CLONE = CONTAINER_HOME / CLONE_NAME
 
@@ -291,7 +309,7 @@ PASSED_ENV = (
 # workcontainers. fab workcontainer_claude_token saves it here, and copies it
 # into each container's home folder, outside the clone. The image's .bashrc
 # reads it from there.
-CLAUDE_TOKEN_FILE = Path("~/.config/orbitall/claude-token").expanduser()
+CLAUDE_TOKEN_FILE = Path(f"~/.config/{PROJECT}/claude-token").expanduser()
 CONTAINER_TOKEN_FILE = CONTAINER_HOME / ".claude-token"
 
 # Your Claude Code settings, which workcontainer_create copies into the container.
@@ -307,7 +325,7 @@ def workcontainer_paths(slug):
 
 
 def container_name(slug):
-    return f"orbitall-wc-{slug}"
+    return f"{PROJECT}-wc-{slug}"
 
 
 def quiet(command, path=None):
@@ -334,7 +352,7 @@ def image_recipe():
 
 def built_recipe(kind, name):
     """Return the recipe an image or container was built from, or None."""
-    labels = "'{{index .Config.Labels \"orbitall.recipe\"}}'"
+    labels = "'{{index .Config.Labels \"" + RECIPE_LABEL + "\"}}'"
     return quiet(f"docker {kind} inspect -f {labels} {quote(name)}")
 
 
@@ -397,10 +415,8 @@ def workcontainer_slugs():
     root = Path(WORKCONTAINER_DIR).expanduser().resolve()
     folders = root.iterdir() if root.is_dir() else []
     slugs = {path.name for path in folders if SLUG.fullmatch(path.name)}
-    labels = "'{{.Label \"orbitall.workcontainer\"}}'"
-    found = quiet(
-        f"docker ps -a --filter label=orbitall.workcontainer --format {labels}"
-    )
+    labels = "'{{.Label \"" + SLUG_LABEL + "\"}}'"
+    found = quiet(f"docker ps -a --filter label={SLUG_LABEL} --format {labels}")
     slugs.update((found or "").split())
     return sorted(slugs)
 
@@ -465,7 +481,7 @@ def workcontainer_image():
         f"--build-arg USER_NAME={quote(getpass.getuser())} "
         f"--build-arg HOME_DIR={quote(str(CONTAINER_HOME))} "
         f"--build-arg USER_ID={os.getuid()} --build-arg GROUP_ID={os.getgid()} "
-        f"--label orbitall.recipe={image_recipe()}"
+        f"--label {RECIPE_LABEL}={image_recipe()}"
     )
     with lcd(str(HERE)):
         local(f"docker build -t {WORKCONTAINER_IMAGE} -f {DOCKERFILE} {build_args} .")
@@ -521,8 +537,7 @@ def workcontainer_create(slug):
             f"-v {quote(f'{MAIN}:{MAIN_MOUNT}:ro')} -w {quote(str(CONTAINER_CLONE))}"
         )
         labels = (
-            f"--label orbitall.workcontainer={slug} "
-            f"--label {quote(f'orbitall.main={MAIN}')}"
+            f"--label {SLUG_LABEL}={slug} --label {quote(f'{PROJECT}.main={MAIN}')}"
         )
         local(
             f"docker run -d --init --name {name} --hostname {slug} {labels} "
@@ -555,14 +570,14 @@ def workcontainer_create(slug):
         local(f"docker cp -a {quote(str(CLAUDE_SETTINGS))} {settings_path}")
     copy_claude_token(slug)
 
-    package = quote(str(CONTAINER_CLONE / "orbitall"))
-    show = "import orbitall, orbitall.native as n; print(orbitall.__file__, n.__file__, sep=chr(10))"
-    run = f"docker exec -w {package} {name} micromamba run -n orbitall"
+    package = quote(str(CONTAINER_CLONE / PACKAGE))
+    show = SHOW_PACKAGE
+    run = f"docker exec -w {package} {name} micromamba run -n {PROJECT}"
     local(f"{run} maturin develop --locked")
     loaded = local(f"{run} python -c {quote(show)}", capture=True)
     for path in loaded.splitlines():
         if not Path(path).is_relative_to(CONTAINER_CLONE):
-            abort(f"`orbitall` was loaded from outside the clone: {path}")
+            abort(f"`{PACKAGE}` was loaded from outside the clone: {path}")
 
     open_tmux_window(slug)
     print(f"\nReady: {clone} (branch {slug}), in container {name} at ~/{CLONE_NAME}")
@@ -696,7 +711,7 @@ def format_code():
     """Format all Python and Rust code."""
     with lcd(str(HERE)):
         local("ruff format .")
-        with lcd("orbitall"):
+        with lcd(PACKAGE):
             local("cargo fmt")
 
 
