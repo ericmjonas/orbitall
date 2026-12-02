@@ -46,6 +46,9 @@ session, read `fabfile.py` or run `fab --list` in the project's env to see them.
 If there's a `fab` command for what you're doing, use it instead of running the
 underlying commands yourself.
 
+The project's name and its package's name are in `project.toml`. In code, read
+them from there (as `fabfile.py` does) instead of writing them in.
+
 # Worktrees
 
 **Work in the main checkout by default. Only use a worktree when the user
@@ -56,7 +59,9 @@ If the user asks for a worktree:
 
 - Read `.claude/skills/worktree/SKILL.md` before creating, using or removing it.
   Use the `fab worktree_*` tasks, not `git worktree` or built-in worktree tools.
-- Run commands in the worktree's own env (`orbitall-<slug>`), never the main one.
+- Run commands in the worktree's own env, never the main one. It's called
+  `<main>-<slug>`, where `<main>` is the main checkout's folder name;
+  `fab worktree_create` prints it.
 - Commit your work on its branch, and merge it into `main` only when the user
   asks. **Always squash-merge** (`git merge --squash`), so each piece of work is
   one commit on `main`.

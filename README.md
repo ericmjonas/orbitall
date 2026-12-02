@@ -11,6 +11,13 @@ A place to try out various computational chemistry projects.
 
 Set up [package cooldowns](SECURITY.md) before installing anything.
 
+## Project names
+
+The project's names are in `project.toml`: `name`, which names the main env and
+workcontainers, and `package`, the Rust/Python package's folder and import name.
+`fabfile.py` and the Git hooks read them from there. After changing one, run
+`fab hooks_install` again, and update the docs, which use the names as they are.
+
 ## Setup
 
 These steps create `orbitall`, the main env. Use it for all work in the main
@@ -36,8 +43,10 @@ To build the package and run its tests, see the [package README](orbitall/README
 
 Work in the main checkout by default. Worktrees are optional. They help when you
 want to keep work separate, such as when several people or agents work at once.
-Each one gets its own branch, build and conda env, called `orbitall-<slug>`.
-Agents only use one when asked.
+Each one gets its own branch, build and conda env. The env is called
+`<main>-<slug>`, where `<main>` is the main checkout's folder name: for a checkout
+in `~/projects/orbitall/`, it's `orbitall-<slug>`. Naming it after the folder
+keeps the envs of two checkouts apart. Agents only use worktrees when asked.
 
 From the main checkout, in the main env, run:
 
@@ -47,16 +56,17 @@ fab worktree_list
 fab worktree_remove:<slug>    # deletes the env but keeps the branch; refuses if work would be lost
 ```
 
-Worktrees go in `orbitall-worktrees/`, next to the main checkout. For example, if
-it's in `~/projects/orbitall/`, they go in `~/projects/orbitall-worktrees/`. The
-name follows the main checkout's folder name. To change where they go, set
-`WORKTREE_DIR` in `fabfile.py`. If worktrees already exist, remove them first.
+Worktrees go in `<main>-worktrees/`, next to the main checkout. For example, if
+it's in `~/projects/orbitall/`, they go in `~/projects/orbitall-worktrees/`. To
+change where they go, set `WORKTREE_DIR` in `fabfile.py`. If worktrees already
+exist, remove them first.
 
 Use a short slug that describes the work, such as `fix-log-title`. Commit your
 work on the worktree's branch, and squash-merge it into `main` when it's done.
 From the worktree's root, run commands in its env with
-`micromamba run -n orbitall-<slug> <command>`. **Never build a worktree's code in the
-main env**, or Python there will load that worktree's `orbitall`. See the
+`micromamba run -n <main>-<slug> <command>`; `fab worktree_create` prints the
+name. **Never build a worktree's code in the main env**, or Python there will
+load that worktree's `orbitall`. See the
 [worktree instructions](.claude/skills/worktree/SKILL.md) for more.
 
 ## Workcontainers

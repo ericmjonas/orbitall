@@ -1,0 +1,11 @@
+# The project's names. Change them here only; fabfile.py and the Git hooks read
+# them from this file. The docs use the names as they are, so update those too.
+
+# The main conda env, and the start of the names of workcontainers' folders,
+# image, containers and Docker labels. Lowercase letters, numbers and single
+# hyphens.
+name = "orbitall"
+
+# The Rust/Python package: its folder in the repo, and the module Python
+# imports. It must be a valid Python name.
+package = "orbitall"

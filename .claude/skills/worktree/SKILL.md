@@ -8,7 +8,9 @@ description: Use only when the user specifically asks for a worktree, when worki
 Worktrees are optional. Only create one when the user specifically asks.
 Otherwise, work in the main checkout, in the main `orbitall` env.
 
-Each worktree has its own build and its own conda env, called `orbitall-<slug>`.
+Each worktree has its own build and its own conda env, called `<main>-<slug>`.
+`<main>` is the main checkout's folder name, so for a checkout in `orbitall-dev/`
+the env is `orbitall-dev-<slug>`. `fab worktree_create` prints the name.
 The `fab` tasks create and delete that env. If worktrees shared an env, Python
 would import `orbitall` from whichever one built it last. For the same reason,
 never build a worktree's code in the main env.
@@ -18,7 +20,7 @@ For work that's in a worktree, don't edit files in the main checkout. Only run t
 
 Use the `fab` tasks for every worktree, not `git worktree add`,
 `git worktree remove` or built-in worktree tools. Don't create or delete their
-envs yourself. Worktrees go in `orbitall-worktrees/`, next to the main checkout
+envs yourself. Worktrees go in `<main>-worktrees/`, next to the main checkout
 (`WORKTREE_DIR` in `fabfile.py`).
 
 | Task | Command |
@@ -29,7 +31,7 @@ envs yourself. Worktrees go in `orbitall-worktrees/`, next to the main checkout
 
 `fab` comes with the project's env. From the main checkout, use
 `micromamba run -n orbitall fab ...`. If that env doesn't exist, ask.
-From a worktree, use `micromamba run -n orbitall-<slug> fab ...`.
+From a worktree, use `micromamba run -n <main>-<slug> fab ...`.
 
 ## Create and work
 
@@ -46,16 +48,16 @@ From a worktree, use `micromamba run -n orbitall-<slug> fab ...`.
 4. Run everything in the worktree's env. From the worktree's root:
 
    ```sh
-   micromamba run -n orbitall-<slug> fab log_build
+   micromamba run -n <main>-<slug> fab log_build
    ```
 
    After each Rust change, rebuild before running Python:
 
    ```sh
    cd orbitall
-   micromamba run -n orbitall-<slug> maturin develop --locked
-   micromamba run -n orbitall-<slug> pytest
-   micromamba run -n orbitall-<slug> cargo test --locked
+   micromamba run -n <main>-<slug> maturin develop --locked
+   micromamba run -n <main>-<slug> pytest
+   micromamba run -n <main>-<slug> cargo test --locked
    ```
 
    When measuring speed, build with `maturin develop --release --locked`.
@@ -65,7 +67,7 @@ From a worktree, use `micromamba run -n orbitall-<slug> fab ...`.
    cooldown:
 
    ```sh
-   micromamba run -n orbitall-<slug> cargo check --features python
+   micromamba run -n <main>-<slug> cargo check --features python
    git diff Cargo.lock
    ```
 
@@ -79,7 +81,7 @@ says the env already exists and wasn't made for this worktree, don't delete that
 env. Ask the user, or choose another slug.
 
 If `environment.yml` changes later, install the new packages with
-`micromamba install -n orbitall-<slug> <package>`, following `SECURITY.md`.
+`micromamba install -n <main>-<slug> <package>`, following `SECURITY.md`.
 
 ## Merge
 

@@ -1,8 +1,9 @@
 """OrbitAll project tasks. Run `fab --list` to see them.
 
 Worktrees are optional. Each is on a branch with the same name and gets its own
-conda env, orbitall-<slug>, so worktrees never share installed packages or a
-build of `orbitall`.
+conda env, <main>-<slug>, so worktrees never share installed packages or a
+build of the package. <main> is the main checkout's folder name, so two
+checkouts of the project never share envs either.
 """
 
 import getpass
@@ -11,6 +12,7 @@ import json
 import os
 import re
 import shutil
+import tomllib
 from pathlib import Path
 from shlex import quote
 
@@ -30,12 +32,22 @@ for name in (
 
 HERE = Path(__file__).resolve().parent
 
-# The project's name: the main env's, and the start of the names of
-# workcontainers' folders, images, containers and labels.
-PROJECT = "orbitall"
+# Slugs name worktrees, workcontainers and their branches.
+SLUG = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
 
-# The Rust/Python package: its folder in the repo, and the module Python imports.
-PACKAGE = "orbitall"
+# The project's names, from project.toml. PROJECT names the main env, and starts
+# the names of workcontainers' folders, image, containers and labels. PACKAGE is
+# the Rust/Python package's folder and import name. They go into shell commands
+# and Python code, so check them first.
+NAMES = tomllib.loads((HERE / "project.toml").read_text(encoding="utf-8"))
+PROJECT, PACKAGE = NAMES["name"], NAMES["package"]
+if not SLUG.fullmatch(PROJECT):
+    abort(
+        f"project.toml: bad name {PROJECT!r}; use lowercase letters, numbers and "
+        "single hyphens"
+    )
+if not (PACKAGE.isidentifier() and PACKAGE.isascii()):
+    abort(f"project.toml: bad package {PACKAGE!r}; it must be a valid Python name")
 
 # The main checkout, even when fab runs from another worktree.
 with hide("running"), lcd(str(HERE)):
@@ -63,8 +75,6 @@ SHOW_PACKAGE = (
     f"import {PACKAGE}, {PACKAGE}.native as n; "
     f"print({PACKAGE}.__file__, n.__file__, sep=chr(10))"
 )
-
-SLUG = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
 
 
 def check_slug(slug):
@@ -520,8 +530,8 @@ def workcontainer_create(slug):
             else:
                 local(f"git switch --no-track -c {slug}")
 
+    install_hooks(clone)
     with lcd(str(clone)):
-        local("git config core.hooksPath .githooks")
         local("git config worktree.useRelativePaths true")
 
     status = container_status(slug)
@@ -716,12 +726,20 @@ def format_code():
             local("cargo fmt")
 
 
+def install_hooks(path):
+    """Turn on the Git hooks for the repo at path, in all its worktrees."""
+    with lcd(str(path)):
+        # Git looks for this relative path in whichever worktree you commit from.
+        local("git config core.hooksPath .githooks")
+        # The pre-commit hook is a shell script, so it reads the main env's name
+        # from here rather than from project.toml.
+        local(f"git config project.env {PROJECT}")
+
+
 @task
 def hooks_install():
     """Turn on the formatting check for every commit, in all worktrees."""
-    # Git looks for this relative path in whichever worktree you commit from.
-    with lcd(str(HERE)):
-        local("git config core.hooksPath .githooks")
+    install_hooks(HERE)
 
 
 @task

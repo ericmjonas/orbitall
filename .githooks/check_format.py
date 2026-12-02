@@ -23,7 +23,9 @@ def formatter(name, edition):
 
 
 def main():
-    manifest = tomllib.loads(Path("orbitall/Cargo.toml").read_text(encoding="utf-8"))
+    # Git runs hooks from the top of the worktree, where project.toml is.
+    package = tomllib.loads(Path("project.toml").read_text(encoding="utf-8"))["package"]
+    manifest = tomllib.loads(Path(package, "Cargo.toml").read_text(encoding="utf-8"))
     edition = manifest["package"]["edition"]
     staged = git("diff", "--cached", "--name-only", "--diff-filter=ACMR", "-z")
 

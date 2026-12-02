@@ -7,7 +7,14 @@ record="$(git rev-parse --absolute-git-dir)/conda-env"
 if [ -f "$record" ]; then
     set -- -p "$(cat "$record")"
 else
-    set -- -n orbitall
+    # Otherwise the main env. fab hooks_install records its name, from
+    # project.toml.
+    env="$(git config --get project.env)"
+    if [ -z "$env" ]; then
+        echo "pre-commit: the project's env isn't recorded; run \`fab hooks_install\`." >&2
+        exit 1
+    fi
+    set -- -n "$env"
 fi
 
 micromamba="${MAMBA_EXE:-micromamba}"
