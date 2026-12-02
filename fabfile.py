@@ -457,15 +457,21 @@ SHELL_ASSIGNMENT = re.compile(
 )
 
 
-def credentials_script():
+def credentials_script(only=None):
     """Return the text of ~/credentials.sh, the names it sets, and the files to
-    copy in, as {path in the container: path here}."""
+    copy in, as {path in the container: path here}. With only, a list of names,
+    use just those credentials."""
     header = (
         "# Written by `fab workcontainer_credentials`. Secrets: don't print or share."
     )
     lines = [header]
     names, copies = [], {}
+    unknown = sorted(set(only or []) - set(CREDENTIALS))
+    if unknown:
+        abort(f"project.toml has no credentials called {', '.join(unknown)}")
     for name, spec in CREDENTIALS.items():
+        if only is not None and name not in only:
+            continue
         exports = spec.get("export", [])
         bad = [var for var in [name, *exports] if not ENV_VAR.fullmatch(var)]
         if bad or not exports or not isinstance(spec.get("file"), str):
@@ -707,11 +713,13 @@ def workcontainer_claude_token(new="yes"):
 
 
 @task
-def workcontainer_credentials(slug=None):
+def workcontainer_credentials(slug=None, only=None):
     """Write project.toml's credentials into a workcontainer, or every running one.
 
-    They go in ~/credentials.sh, which shells there load. Only run this when the
-    user asks for it.
+    They go in ~/credentials.sh, which shells there load, replacing what was
+    there. To write only some, name them, separated by +:
+    `fab workcontainer_credentials:<slug>,only=GOOGLE_SERVICE_KEY+OPENAI_KEY`.
+    Only run this when the user asks for it.
     """
     check_docker()
     if slug:
@@ -724,7 +732,7 @@ def workcontainer_credentials(slug=None):
         ]
         if not slugs:
             abort("there are no running workcontainers")
-    script, names, copies = credentials_script()
+    script, names, copies = credentials_script(only and only.split("+"))
     if not names:
         abort("none of the credentials in project.toml were found")
     load = quote(LOAD_CREDENTIALS)

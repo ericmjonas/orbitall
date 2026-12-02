@@ -152,12 +152,14 @@ Workcontainers get no API keys unless you ask. To give one the keys listed in
 
 ```sh
 fab workcontainer_credentials:<slug>    # or with no slug, every running workcontainer
+fab workcontainer_credentials:<slug>,only=GOOGLE_SERVICE_KEY+OPENAI_KEY    # just these
 ```
 
 It reads each key from its file on the host, and writes them into the
 container's `~/credentials.sh`, readable only by you, which every new shell
 there loads. The keys go straight into the container, not through a file or a
-command line on the host. Run it again after changing a key. Restart Claude Code
+command line on the host. Each run replaces what was there, so with `only=`,
+the container gets just those keys. Run it again after changing a key. Restart Claude Code
 in the container to give it the new keys.
 
 In `project.toml`, each entry under `[credentials]` gives the file holding the
