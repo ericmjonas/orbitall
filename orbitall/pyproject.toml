@@ -16,7 +16,8 @@ ask = "orbitall.tools.agents.cli:main"  # needs the agents extra
 [project.optional-dependencies]
 agents = ["click", "google-genai>=3", "openai>=3"]  # for orbitall.tools.agents
 gdoctex = ["click", "google-auth", "pillow", "requests"]  # for orbitall.tools.gdoctex
-test = ["pytest", "pytest-xdist", "pyscf", "qcelemental"]  # the last two: Delphi's tests
+test = ["pytest", "pytest-xdist", "pyscf", "qcelemental", "textual"]  # the last three: Delphi's tests
+tui = ["textual"]  # for orbitall.delphi.log.reports.tui, the terminal app
 
 [tool.maturin]
 python-source = "pysrc"

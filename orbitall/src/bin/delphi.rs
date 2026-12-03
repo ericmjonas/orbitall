@@ -3,9 +3,10 @@
 //!     delphi input.yaml
 //!
 //! The result goes to the file named by `output` in the YAML, or to the input
-//! file's name with `.json` in place of its extension. Progress goes to
-//! standard error, as one JSON object per line. Nothing goes to standard
-//! output.
+//! file's name with `.json` in place of its extension. The event stream goes,
+//! as JSON lines, to the file named by `log`, or next to the result with
+//! `.jsonl` in place of its extension. Standard error shows readable progress.
+//! Nothing goes to standard output.
 //!
 //! Exit status: 0 if the calculation converged, 1 for an error, 2 if it ran
 //! but didn't converge.
@@ -14,28 +15,14 @@ use std::env;
 use std::path::PathBuf;
 use std::process::ExitCode;
 
-use orbitall::delphi::driver::{run, write_result};
-use orbitall::delphi::{Config, Result};
+use orbitall::delphi::driver::run_yaml_file;
+use orbitall::delphi::stream::{self, StderrMode};
 
 const USAGE: &str = "usage: delphi <input.yaml>";
 
-fn run_file(input: &PathBuf) -> Result<bool> {
-    let config = Config::from_yaml_file(input)?;
-    let output = config
-        .output
-        .clone()
-        .unwrap_or_else(|| input.with_extension("json"));
-    let result = run(&config)?;
-    write_result(&result, &output)?;
-    tracing::info!(output = %output.display(), "wrote result");
-    Ok(result.converged)
-}
-
 fn main() -> ExitCode {
-    tracing_subscriber::fmt()
-        .json()
-        .with_writer(std::io::stderr)
-        .init();
+    stream::install();
+    stream::set_stderr(StderrMode::Text);
 
     let arguments: Vec<String> = env::args().skip(1).collect();
     let input = match arguments.as_slice() {
@@ -45,12 +32,9 @@ fn main() -> ExitCode {
             return ExitCode::from(1);
         }
     };
-    match run_file(&input) {
-        Ok(true) => ExitCode::SUCCESS,
-        Ok(false) => ExitCode::from(2),
-        Err(error) => {
-            tracing::error!(error = %error, "calculation failed");
-            ExitCode::from(1)
-        }
+    match run_yaml_file(&input) {
+        Ok(result) if result.converged => ExitCode::SUCCESS,
+        Ok(_) => ExitCode::from(2),
+        Err(_) => ExitCode::from(1),
     }
 }

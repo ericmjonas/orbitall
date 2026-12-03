@@ -7,6 +7,7 @@ import numpy as np
 import pytest
 
 from orbitall import delphi
+from orbitall.delphi import log
 
 
 def test_energy_matches_pyscf(standard, closed_shell_name):
@@ -163,26 +164,48 @@ def test_program_runs_a_yaml_file_and_matches_the_dict(
     assert from_program["converged"]
 
 
-def test_program_logs_json_lines_to_standard_error(standard, delphi_binary, tmp_path):
+def test_program_writes_the_stream_next_to_the_result(
+    standard, delphi_binary, tmp_path
+):
     yaml_path = write_yaml(
         tmp_path,
         f"molecule:\n  file: {standard.molecule_path('h2')}\nmethod: hf\nbasis: def2-svp\n",
     )
     finished = run_binary(delphi_binary, yaml_path, tmp_path)
-    events = [json.loads(line) for line in finished.stderr.splitlines()]
-    messages = [event["fields"]["message"] for event in events]
-    assert messages[0] == "starting calculation"
-    assert "scf converged" in messages
-    steps = [
-        event["fields"] for event in events if event["fields"]["message"] == "scf step"
-    ]
+    assert finished.returncode == 0, finished.stderr
+    assert finished.stdout == ""
+    events = log.read(tmp_path / "input.jsonl")
     result = json.loads((tmp_path / "input.json").read_text())
-    assert [step["iteration"] for step in steps] == list(
-        range(1, result["scf_iterations"] + 1)
+    assert set(events.source) == {"rust"}
+    assert list(events.event[events.run_id.notna()])[:2] == [
+        "span opened",
+        "run started",
+    ]
+    steps = events[events.event == "scf step"]
+    assert list(steps.iteration) == list(range(1, result["scf_iterations"] + 1))
+    final = events[events.event == "scf converged"].iloc[-1]
+    assert final.energy == result["scf_total_energy"]
+    assert final.orbital_energies == result["orbital_energies"]
+    assert events.event.iloc[-1] == "result written"
+    # Standard error shows readable progress, not the JSON lines.
+    assert "scf converged" in finished.stderr
+    assert not finished.stderr.lstrip().startswith("{")
+
+
+def test_program_logs_a_failure_to_its_stream(standard, delphi_binary, tmp_path):
+    yaml_path = write_yaml(
+        tmp_path,
+        f"molecule:\n  file: {standard.molecule_path('h2')}\nmethod: b3lyp\nbasis: def2-svp\n",
     )
-    np.testing.assert_allclose(
-        steps[-1]["energy"], result["scf_total_energy"], rtol=0, atol=1e-12
-    )
+    finished = run_binary(delphi_binary, yaml_path, tmp_path)
+    assert finished.returncode == 1
+    [failure] = [
+        json.loads(line)
+        for line in (tmp_path / "input.jsonl").read_text().splitlines()
+        if "calculation failed" in line
+    ]
+    assert failure["level"] == "error"
+    assert "not implemented" in failure["error"]
 
 
 def test_program_takes_paths_from_the_yaml_files_folder(
@@ -193,9 +216,11 @@ def test_program_takes_paths_from_the_yaml_files_folder(
     (inputs / "water.xyz").write_text((standard.examples_dir / "water.xyz").read_text())
     yaml_path = write_yaml(
         inputs,
-        "molecule:\n  file: water.xyz\nmethod: hf\nbasis: def2-svp\noutput: out/water.json\n",
+        "molecule:\n  file: water.xyz\nmethod: hf\nbasis: def2-svp\n"
+        "output: out/water.json\nlog: logs/water.jsonl\n",
     )
     (inputs / "out").mkdir()
+    (inputs / "logs").mkdir()
     elsewhere = tmp_path / "elsewhere"
     elsewhere.mkdir()
     finished = run_binary(delphi_binary, yaml_path, elsewhere)
@@ -203,6 +228,7 @@ def test_program_takes_paths_from_the_yaml_files_folder(
     result = json.loads((inputs / "out" / "water.json").read_text())
     expected = standard.reference("h2o")["properties"]["scf_total_energy"]
     np.testing.assert_allclose(result["scf_total_energy"], expected, rtol=0, atol=1e-6)
+    assert "scf converged" in set(log.read(inputs / "logs" / "water.jsonl").event)
     assert list(elsewhere.iterdir()) == []
 
 

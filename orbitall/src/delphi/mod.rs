@@ -6,8 +6,8 @@
 //! [`config`]. [`grid`] and [`xc`] are the interfaces for density functionals,
 //! which aren't implemented yet.
 //!
-//! Nothing here writes to standard output. Progress is reported through
-//! `tracing` events.
+//! Nothing here writes to standard output. Every step reports what it did as
+//! `tracing` events and spans, which [`stream`] writes as JSON lines.
 
 pub mod basis;
 pub mod config;
@@ -19,6 +19,7 @@ pub mod linalg;
 pub mod method;
 pub mod molecule;
 pub mod scf;
+pub mod stream;
 pub mod xc;
 
 #[cfg(feature = "python")]

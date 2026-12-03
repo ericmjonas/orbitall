@@ -13,13 +13,12 @@ use numpy::{
 use pyo3::exceptions::{PyArithmeticError, PyNotImplementedError, PyOSError, PyValueError};
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
-use tracing::field::{Field, Visit};
-use tracing_subscriber::layer::{Context, SubscriberExt};
 
 use super::basis::Basis;
 use super::config::Config;
 use super::error::Error;
 use super::molecule::Molecule;
+use super::stream::{self, Severity, SinkGuard, StderrMode};
 use super::{driver, integrals, scf};
 
 impl From<Error> for PyErr {
@@ -389,12 +388,16 @@ impl PyDiis {
 
 /// Run a whole calculation in Rust from a config dict, which has the same
 /// fields as the `delphi` program's YAML file. Returns the result as a dict,
-/// and also writes it to the config's `output` file if there is one.
+/// and also writes it to the config's `output` file if there is one. The
+/// calculation's events go to the config's `log` file, or next to `output`,
+/// if either is given.
 #[pyfunction]
 pub fn run<'py>(py: Python<'py>, config: &Bound<'py, PyAny>) -> PyResult<Bound<'py, PyAny>> {
     let config: Config = pythonize::depythonize(config)
         .map_err(|error| PyValueError::new_err(format!("config: {error}")))?;
-    let result = driver::run(&config)?;
+    let log = config.log_path();
+    // Nothing in the calculation calls Python, so let other threads run.
+    let result = py.detach(|| driver::run_logged(&config, log.as_deref()))?;
     if let Some(output) = &config.output {
         driver::write_result(&result, output)?;
     }
@@ -402,103 +405,134 @@ pub fn run<'py>(py: Python<'py>, config: &Bound<'py, PyAny>) -> PyResult<Bound<'
         .map_err(|error| PyValueError::new_err(format!("result: {error}")))
 }
 
-// Logging: hand Rust's `tracing` events to Python's `structlog`.
-
-enum Value {
-    Float(f64),
-    Integer(i64),
-    Unsigned(u64),
-    Boolean(bool),
-    Text(String),
+/// Where a YAML input file's result and event stream go, as two paths.
+#[pyfunction]
+pub fn yaml_paths(input: PathBuf) -> PyResult<(PathBuf, PathBuf)> {
+    Ok(driver::yaml_paths(&input)?)
 }
 
-#[derive(Default)]
-struct EventFields {
-    message: String,
-    fields: Vec<(&'static str, Value)>,
+/// Run a YAML input file as the `delphi` program does: write its result and
+/// its event stream to their files, and return the result as a dict.
+#[pyfunction]
+pub fn run_yaml<'py>(py: Python<'py>, input: PathBuf) -> PyResult<Bound<'py, PyAny>> {
+    let result = py.detach(|| driver::run_yaml_file(&input))?;
+    pythonize::pythonize(py, &result)
+        .map_err(|error| PyValueError::new_err(format!("result: {error}")))
 }
 
-impl EventFields {
-    fn add(&mut self, field: &Field, value: Value) {
-        match (field.name(), value) {
-            ("message", Value::Text(text)) => self.message = text,
-            (name, value) => self.fields.push((name, value)),
-        }
-    }
-}
+// The event stream: see `stream.rs` and `orbitall/delphi/log/`.
 
-impl Visit for EventFields {
-    fn record_f64(&mut self, field: &Field, value: f64) {
-        self.add(field, Value::Float(value));
-    }
-
-    fn record_i64(&mut self, field: &Field, value: i64) {
-        self.add(field, Value::Integer(value));
-    }
-
-    fn record_u64(&mut self, field: &Field, value: u64) {
-        self.add(field, Value::Unsigned(value));
-    }
-
-    fn record_bool(&mut self, field: &Field, value: bool) {
-        self.add(field, Value::Boolean(value));
-    }
-
-    fn record_str(&mut self, field: &Field, value: &str) {
-        self.add(field, Value::Text(value.to_string()));
-    }
-
-    fn record_debug(&mut self, field: &Field, value: &dyn std::fmt::Debug) {
-        self.add(field, Value::Text(format!("{value:?}")));
-    }
-}
-
-fn send_to_structlog(py: Python<'_>, level: tracing::Level, event: EventFields) -> PyResult<()> {
-    let method = match level {
-        tracing::Level::ERROR => "error",
-        tracing::Level::WARN => "warning",
-        tracing::Level::INFO => "info",
-        tracing::Level::DEBUG | tracing::Level::TRACE => "debug",
-    };
-    let fields = PyDict::new(py);
-    for (name, value) in event.fields {
-        match value {
-            Value::Float(value) => fields.set_item(name, value)?,
-            Value::Integer(value) => fields.set_item(name, value)?,
-            Value::Unsigned(value) => fields.set_item(name, value)?,
-            Value::Boolean(value) => fields.set_item(name, value)?,
-            Value::Text(value) => fields.set_item(name, value)?,
-        }
-    }
-    py.import("structlog")?
-        .call_method1("get_logger", ("orbitall.delphi",))?
-        .call_method(method, (event.message,), Some(&fields))?;
+/// Write an event from Python to the stream. `fields` is a JSON object.
+/// structlog's last processor in `orbitall.delphi.log` calls this.
+#[pyfunction]
+pub fn emit(level: &str, event: &str, fields: &str) -> PyResult<()> {
+    stream::emit_python(Severity::parse(level)?, event, fields);
     Ok(())
 }
 
-/// A `tracing` layer that logs each event through `structlog`.
-struct StructlogLayer;
+/// A span of the event stream, used as a context manager. When it closes, the
+/// stream gets a `span closed` event with its name, its fields and how long
+/// it took. Events and spans inside it, from Python or Rust, list it in their
+/// `spans`.
+#[pyclass(name = "Span", module = "orbitall.delphi.log", unsendable)]
+pub struct PySpan {
+    pending: Option<tracing::Span>,
+    entered: Option<tracing::span::EnteredSpan>,
+    log_sink: Option<SinkGuard>,
+    run_id: Option<String>,
+}
 
-impl<S: tracing::Subscriber> tracing_subscriber::Layer<S> for StructlogLayer {
-    fn on_event(&self, event: &tracing::Event<'_>, context: Context<'_, S>) {
-        drop(context);
-        let mut fields = EventFields::default();
-        event.record(&mut fields);
-        let level = *event.metadata().level();
-        Python::attach(|py| {
-            // Logging must never break a calculation, so a failure here is
-            // shown as an unraisable error and otherwise ignored.
-            if let Err(error) = send_to_structlog(py, level, fields) {
-                error.write_unraisable(py, None);
-            }
-        });
+#[pymethods]
+impl PySpan {
+    /// A span named `name`. `fields` is a JSON object.
+    #[new]
+    #[pyo3(signature = (name, fields="{}", level="info"))]
+    fn new(name: &str, fields: &str, level: &str) -> PyResult<PySpan> {
+        Ok(PySpan {
+            pending: Some(stream::python_span(Severity::parse(level)?, name, fields)),
+            entered: None,
+            log_sink: None,
+            run_id: None,
+        })
+    }
+
+    /// A calculation: a `run` span with a new `run_id`. If `log` is a path,
+    /// the calculation's events are written there too, as JSON lines.
+    #[staticmethod]
+    #[pyo3(signature = (log=None))]
+    fn run(log: Option<PathBuf>) -> PyResult<PySpan> {
+        let run_id = stream::new_run_id();
+        let log_sink = match log {
+            Some(path) => Some(stream::attach_file(&path, Some(run_id.clone()))?),
+            None => None,
+        };
+        Ok(PySpan {
+            pending: Some(stream::run_span(&run_id)),
+            entered: None,
+            log_sink,
+            run_id: Some(run_id),
+        })
+    }
+
+    /// The calculation's id, for a span made by `Span.run`.
+    #[getter]
+    fn run_id(&self) -> Option<String> {
+        self.run_id.clone()
+    }
+
+    fn __enter__(mut slf: PyRefMut<'_, Self>) -> PyRefMut<'_, Self> {
+        if let Some(span) = slf.pending.take() {
+            slf.entered = Some(span.entered());
+        }
+        slf
+    }
+
+    fn __exit__(
+        &mut self,
+        exception_type: &Bound<'_, PyAny>,
+        exception: &Bound<'_, PyAny>,
+        traceback: &Bound<'_, PyAny>,
+    ) -> bool {
+        let _ = (exception_type, exception, traceback);
+        if let Some(entered) = self.entered.take() {
+            // Dropping the last handle closes the span, which writes its
+            // `span closed` event while the log file is still attached.
+            drop(entered.exit());
+        }
+        self.log_sink.take();
+        false
     }
 }
 
-/// Send all of this module's `tracing` events to `structlog`. Call it once,
-/// when Python imports the module.
-pub fn install_logging() {
-    let subscriber = tracing_subscriber::registry().with(StructlogLayer);
-    // This fails if a subscriber is already set, which is fine: keep that one.
-    drop(tracing::subscriber::set_global_default(subscriber));
+/// Write the stream to a file, replacing what's in it. Returns an id for
+/// `detach`.
+#[pyfunction]
+pub fn attach_file(path: PathBuf) -> PyResult<u64> {
+    Ok(stream::attach_file(&path, None)?.keep())
+}
+
+/// Stop writing to a file or capture.
+#[pyfunction]
+pub fn detach(id: u64) {
+    stream::detach(id);
+}
+
+/// Start keeping the stream's lines in memory. Returns an id for
+/// `finish_capture`.
+#[pyfunction]
+pub fn start_capture() -> u64 {
+    stream::start_capture().keep()
+}
+
+/// Stop a capture and return its lines, each a JSON object.
+#[pyfunction]
+pub fn finish_capture(id: u64) -> Vec<String> {
+    stream::take_capture(id)
+}
+
+/// Choose what standard error shows: "auto", "text", "json" or "off".
+/// Returns what it showed before.
+#[pyfunction]
+pub fn set_stderr(mode: &str) -> PyResult<&'static str> {
+    Ok(stream::set_stderr(StderrMode::parse(mode)?).name())
 }

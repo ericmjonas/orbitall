@@ -1,6 +1,8 @@
 """The data files are valid QCElemental files and say what we expect."""
 
 import numpy as np
+
+from orbitall import delphi, native
 from qcelemental.models.v2 import AtomicResult, Molecule
 
 
@@ -52,3 +54,14 @@ def test_the_sets_have_the_planned_sizes(standard):
     }
     assert ions == {"h2o-cation": 1, "oh-anion": -1, "cn-anion": -1}
     assert molecules["o2"].multiplicity == molecules["ch2-triplet"].multiplicity == 3
+
+
+def test_the_long_example_is_benzonitrile(standard):
+    # Too slow to run in the tests (about half a minute), so check its input.
+    path = standard.examples_dir / "benzonitrile.yaml"
+    output, stream = native.yaml_paths(path)
+    assert (output.name, stream.name) == ("benzonitrile.json", "benzonitrile.jsonl")
+    molecule = delphi.Molecule.from_xyz(standard.examples_dir / "benzonitrile.xyz")
+    assert sorted(molecule.symbols) == ["C"] * 7 + ["H"] * 5 + ["N"]
+    assert molecule.n_electrons == 54
+    assert delphi.Basis(molecule, "def2-svp").n_functions == 137

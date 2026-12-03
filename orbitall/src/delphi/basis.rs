@@ -236,7 +236,7 @@ impl Basis {
             basis = name,
             shells = shells.len(),
             functions = n_functions,
-            "built basis"
+            "basis built"
         );
         Ok(Basis {
             name: name.to_ascii_lowercase(),

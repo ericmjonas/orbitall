@@ -1,0 +1,83 @@
+
+ =============================================================================
+                             D E L P H I   0.1.0
+ =============================================================================
+
+ RUN
+   Run                     5787e9cc8ec9-3
+   Started                 2026-12-03 18:06:04 UTC
+   Host                    delphi-02
+   Delphi                  0.1.0
+   Process                 34579
+
+ INPUT
+   Molecule                H2O  (O H H)
+   Atoms                   3
+   Charge                  0
+   Multiplicity            1
+   Electrons               10
+   Method                  hf
+   Basis                   def2-svp  (24 functions)
+   SCF steps, at most      4
+   Energy tolerance        1.0e-10 Eh
+   Error tolerance         1.0e-08
+   DIIS vectors            8
+
+ INTEGRALS
+   Overlap integrals ... done (0.08 ms)
+   Kinetic integrals ... done (0.11 ms)
+   Nuclear attraction integrals ... done (0.16 ms)
+   Electron repulsion integrals ... done (8.5 ms)
+   All integrals           12.6 ms
+
+ SCF ITERATIONS
+   Starting guess ... done (0.18 ms)
+   Iter      Energy (Eh)   Delta E (Eh)       Error
+      1   -68.9514865634     -6.895e+01   1.485e+00
+      2   -69.7957965749     -8.443e-01   1.223e+00
+      3   -75.8586968949     -6.063e+00   2.826e-01
+      4   -75.9059307205     -4.723e-02   2.227e-01
+
+ RESULT
+   SCF                     NOT CONVERGED after 4 steps
+   Total energy                -75.9059307205 Eh
+   Nuclear repulsion             9.0882937466 Eh
+   One-electron energy        -124.4603001391 Eh
+   Two-electron energy          39.4660756720 Eh
+
+ ORBITAL ENERGIES
+   Orbital   Electrons      Energy (Eh)   Energy (eV)
+         1           2   -20.1850397969     -549.2629
+         2           2    -1.1964101125      -32.5560
+         3           2    -0.6071509840      -16.5214
+         4           2    -0.4483768819      -12.2010
+         5           2    -0.3684873415      -10.0271
+         6           0     0.1869477952        5.0871
+         7           0     0.2653948433        7.2218
+         8           0     0.8243049732       22.4305
+         9           0     0.8962167603       24.3873
+        10           0     1.2819530835       34.8837
+        11           0     1.3121259187       35.7048
+        12           0     1.3499361016       36.7336
+        13           0     1.4082723539       38.3210
+        14           0     1.6258333334       44.2412
+        15           0     1.7008893264       46.2836
+        16           0     1.8348609484       49.9291
+        17           0     2.0639358602       56.1626
+        18           0     2.6067744863       70.9339
+        19           0     2.6545152245       72.2330
+        20           0     3.4433812590       93.6992
+        21           0     3.4966822043       95.1496
+        22           0     3.6767527463      100.0495
+        23           0     4.0034964606      108.9407
+        24           0     4.3495713630      118.3579
+
+ TIMINGS
+   run                           19.1 ms
+     integrals                   12.6 ms
+       overlap                   0.08 ms
+       kinetic                   0.11 ms
+       nuclear_attraction        0.16 ms
+       electron_repulsion         8.5 ms
+     guess                       0.18 ms
+     scf                          6.1 ms

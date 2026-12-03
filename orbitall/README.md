@@ -51,7 +51,7 @@ from orbitall import delphi
 molecule = delphi.Molecule.from_xyz("water.xyz", charge=0, multiplicity=1)
 basis = delphi.Basis(molecule, "def2-svp")
 result = delphi.hartree_fock(molecule, basis)
-result.energy      # total energy, in Hartree
+result.energy  # total energy, in Hartree
 ```
 
 XYZ files are in Ångström; everything else is in atomic units (bohr and
@@ -61,7 +61,9 @@ molecule file, which holds the charge and multiplicity too.
 `delphi.run` does the same calculation entirely in Rust, from a dict:
 
 ```python
-result = delphi.run({"molecule": {"file": "water.xyz"}, "method": "hf", "basis": "def2-svp"})
+result = delphi.run(
+    {"molecule": {"file": "water.xyz"}, "method": "hf", "basis": "def2-svp"}
+)
 result["scf_total_energy"]
 ```
 
@@ -70,20 +72,40 @@ example in [`delphi/examples/`](../delphi/examples/):
 
 ```sh
 cargo build --locked --bin delphi
-target/debug/delphi ../delphi/examples/water.yaml    # writes water.json next to it
+target/debug/delphi ../delphi/examples/water.yaml    # writes water.json and water.jsonl next to it
 ```
 
 Paths in the YAML file are relative to that file. The result goes to the file
-named by `output`, or to the input's name with `.json`. The exit status is 0 if
+named by `output`, or to the input's name with `.json`. The event stream goes to
+the file named by `log`, or next to the result with `.jsonl`. The exit status is 0 if
 the calculation converged, 2 if it ran but didn't, and 1 for an error.
 
 Any method other than `hf`, and any molecule that isn't a singlet, gives a "not
 implemented" error.
 
-**Delphi never writes to standard output.** In Python it logs through
-structlog, including the events from its Rust code. Importing `orbitall.delphi`
-points structlog at standard error unless you have already configured it. The
-`delphi` program logs JSON lines to standard error.
+**Every step emits structured events into one stream of JSON lines**, from
+Rust (`tracing`) and Python (structlog) alike. The `delphi` program writes the
+stream next to the result (`water.jsonl`, or the file named by `log`) and shows
+readable progress on standard error. From Python, the stream goes to standard
+error unless a file is named: `delphi.log.to_file(...)`, `hartree_fock(...,
+log=...)`, or `log` or `output` in the config given to `delphi.run`.
+`delphi.log.read` loads a stream file into pandas. See
+`pysrc/orbitall/delphi/log.py` and
+[`research/delphi-02`](../research/delphi-02/README.md). Delphi never writes to
+standard output.
+
+To run a calculation and watch it, use `python -m orbitall.delphi water.yaml`.
+It writes the same files as the `delphi` program, and prints the calculation
+as console text on standard output while it runs. `--view tui` opens a
+terminal app instead, `--view web` serves a live web page, and `--report`
+writes a static HTML report afterwards. The same four renderers show any
+stream file: `python -m orbitall.delphi.log.reports --help`. The terminal app
+needs the `textual` package.
+
+Event fields can be lists, through `tracing`'s `valuable` support. That needs
+`--cfg tracing_unstable`, which `.cargo/config.toml` sets. Cargo ignores that
+setting when `RUSTFLAGS` is set; the build then stops with an error that says
+so.
 
 `maturin develop` may warn that it can't set an rpath without `patchelf`. That's
 harmless here: `build.rs` already sets one.

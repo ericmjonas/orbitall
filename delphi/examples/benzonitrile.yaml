@@ -1,0 +1,10 @@
+# A calculation long enough to watch: about half a minute and 3 GB of memory.
+# Run it with a view:
+#
+#     python -m orbitall.delphi benzonitrile.yaml --view tui
+molecule:
+  file: benzonitrile.xyz
+  charge: 0
+  multiplicity: 1
+method: hf
+basis: def2-svp

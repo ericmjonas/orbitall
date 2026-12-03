@@ -25,6 +25,10 @@ pub struct Config {
     /// Where to write the result, as JSON.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output: Option<PathBuf>,
+    /// Where to write the event stream, as JSON lines. If it isn't given, it
+    /// goes next to `output`, with `.jsonl` in place of its extension.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub log: Option<PathBuf>,
 }
 
 /// A molecule, given either as a file or as symbols and a geometry.
@@ -91,7 +95,20 @@ impl Config {
         if let Some(output) = &config.output {
             config.output = Some(folder.join(output));
         }
+        if let Some(log) = &config.log {
+            config.log = Some(folder.join(log));
+        }
         Ok(config)
+    }
+
+    /// Where the event stream goes: `log`, or else next to `output`. None if
+    /// neither is given.
+    pub fn log_path(&self) -> Option<PathBuf> {
+        self.log.clone().or_else(|| {
+            self.output
+                .as_ref()
+                .map(|output| output.with_extension("jsonl"))
+        })
     }
 }
 

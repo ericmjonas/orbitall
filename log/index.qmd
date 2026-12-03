@@ -13,6 +13,20 @@ projects.
   dataset, checked by rerunning its structures
 - [delphi-01](research/delphi-01/README.md): the plan for Delphi and the
   results of its first phase, Hartree–Fock that matches PySCF
+- [delphi-02](research/delphi-02/README.md): one structured event stream from
+  Delphi's Rust and Python code, and four ways to watch it. Built on
+  2026-12-03, on Linux:
+  - Every step of a calculation emits events into one stream of JSON lines.
+    Results, timings and failures are all events, and the Python loop and the
+    Rust driver emit the same ones.
+  - The `delphi` program writes the stream next to its result. Python writes
+    it to a file when asked.
+  - Four renderers read a stream file, finished or still growing: console
+    text (the default), a terminal app, a live web page and a static HTML
+    report. `python -m orbitall.delphi water.yaml` runs a calculation and
+    shows it.
+  - Not yet checked: the web page and the HTML report in a browser, the
+    terminal app by a person, and anything on macOS.
 
 ## Delphi
 

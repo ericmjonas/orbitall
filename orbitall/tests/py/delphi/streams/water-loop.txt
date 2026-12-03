@@ -1,0 +1,93 @@
+
+ =============================================================================
+                             D E L P H I   0.1.0
+ =============================================================================
+
+ RUN
+   Run                     5787e5e7b8c1-2
+   Started                 2026-12-03 18:06:04 UTC
+   Host                    delphi-02
+   Delphi                  0.1.0
+   Process                 34579
+
+ INPUT
+   Molecule                H2O  (O H H)
+   Atoms                   3
+   Charge                  0
+   Multiplicity            1
+   Electrons               10
+   Method                  hf
+   Basis                   def2-svp  (24 functions)
+   SCF steps, at most      100
+   Energy tolerance        1.0e-10 Eh
+   Error tolerance         1.0e-08
+   DIIS vectors            8
+
+ INTEGRALS
+   Overlap integrals ... done (0.07 ms)
+   Kinetic integrals ... done (0.09 ms)
+   Nuclear attraction integrals ... done (0.14 ms)
+   Electron repulsion integrals ... done (17.0 ms)
+   All integrals           17.5 ms
+
+ SCF ITERATIONS
+   Starting guess ... done (10.4 ms)
+   Iter      Energy (Eh)   Delta E (Eh)       Error
+      1   -68.9514865634     -6.895e+01   1.485e+00
+      2   -69.7957965749     -8.443e-01   1.223e+00
+      3   -75.8586968949     -6.063e+00   2.826e-01
+      4   -75.9059307205     -4.723e-02   2.227e-01
+      5   -75.9390403086     -3.311e-02   1.411e-01
+      6   -75.9599093229     -2.087e-02   1.281e-02
+      7   -75.9601509088     -2.416e-04   3.487e-03
+      8   -75.9601648242     -1.392e-05   8.310e-04
+      9   -75.9601657527     -9.284e-07   1.848e-04
+     10   -75.9601657774     -2.478e-08   1.142e-05
+     11   -75.9601657776     -1.694e-10   1.412e-06
+     12   -75.9601657776     -2.672e-12   1.116e-07
+     13   -75.9601657776     -9.948e-14   2.552e-08
+     14   -75.9601657776      1.421e-13   3.221e-09
+
+ RESULT
+   SCF                     converged after 14 steps
+   Total energy                -75.9601657776 Eh
+   Nuclear repulsion             9.0882937466 Eh
+   One-electron energy        -122.8517014279 Eh
+   Two-electron energy          37.8032419037 Eh
+
+ ORBITAL ENERGIES
+   Orbital   Electrons      Energy (Eh)   Energy (eV)
+         1           2   -20.5478378028     -559.1352
+         2           2    -1.3135595009      -35.7438
+         3           2    -0.6966402754      -18.9565
+         4           2    -0.5671326674      -15.4325
+         5           2    -0.4974385638      -13.5360
+         6           0     0.1743752781        4.7450
+         7           0     0.2536526551        6.9022
+         8           0     0.7847558061       21.3543
+         9           0     0.8597395938       23.3947
+        10           0     1.1853406340       32.2548
+        11           0     1.2018123848       32.7030
+        12           0     1.2705476549       34.5734
+        13           0     1.3414771551       36.5035
+        14           0     1.5965397103       43.4441
+        15           0     1.6595052662       45.1574
+        16           0     1.8037328465       49.0821
+        17           0     2.0508746819       55.8071
+        18           0     2.5344141543       68.9649
+        19           0     2.5787746980       70.1720
+        20           0     3.3194607649       90.3271
+        21           0     3.3715540559       91.7447
+        22           0     3.5575609401       96.8062
+        23           0     3.8850005030      105.7162
+        24           0     4.2242735114      114.9483
+
+ TIMINGS
+   run                           64.6 ms
+     integrals                   17.5 ms
+       overlap                   0.07 ms
+       kinetic                   0.09 ms
+       nuclear_attraction        0.14 ms
+       electron_repulsion        17.0 ms
+     guess                       10.4 ms
+     scf                         36.1 ms

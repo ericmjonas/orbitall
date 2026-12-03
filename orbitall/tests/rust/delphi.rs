@@ -5,7 +5,7 @@ use ndarray::{Array2, array};
 use orbitall::delphi::config::ScfConfig;
 use orbitall::delphi::linalg::{solve_linear, symmetric_generalized_eigen};
 use orbitall::delphi::molecule::ANGSTROM_PER_BOHR;
-use orbitall::delphi::{Basis, Config, Error, Method, Molecule, run};
+use orbitall::delphi::{Basis, Config, Error, Method, Molecule, run, stream};
 
 const WATER_XYZ: &str = "3
 water
@@ -196,4 +196,68 @@ fn driver_runs_inline_hydrogen_and_refuses_what_is_not_implemented() {
             "{method}, multiplicity {multiplicity}"
         );
     }
+}
+
+/// Run `emit` with the stream's layer as this thread's subscriber, and return
+/// the lines it wrote.
+fn stream_lines(emit: impl FnOnce()) -> Vec<serde_json::Value> {
+    use tracing_subscriber::layer::SubscriberExt;
+    let subscriber = tracing_subscriber::registry().with(stream::StreamLayer);
+    stream::set_stderr(stream::StderrMode::Off);
+    let capture = stream::start_capture();
+    tracing::subscriber::with_default(subscriber, emit);
+    stream::finish_capture(capture)
+        .iter()
+        .map(|line| serde_json::from_str(line).unwrap())
+        .collect()
+}
+
+#[test]
+fn stream_writes_lists_spans_and_python_events_as_json() {
+    let lines = stream_lines(|| {
+        let values = vec![1.5, -2.0];
+        tracing::info_span!("run", run_id = "test-run").in_scope(|| {
+            tracing::info!(values = tracing::field::valuable(&values), "listed");
+            stream::emit_python(
+                stream::Severity::Warning,
+                "from python",
+                r#"{"b": 1, "a": [true, null], "level": "mine"}"#,
+            );
+        });
+        tracing::trace!("never written");
+    });
+    assert_eq!(lines.len(), 4, "{lines:?}");
+
+    let opened = &lines[0];
+    assert_eq!(opened["event"], "span opened");
+    assert_eq!(opened["span"], "run");
+    assert_eq!(opened["run_id"], "test-run");
+    assert_eq!(opened["spans"], serde_json::json!([]));
+
+    let listed = &lines[1];
+    assert_eq!(listed["event"], "listed");
+    assert_eq!(listed["values"], serde_json::json!([1.5, -2.0]));
+    assert_eq!(listed["run_id"], "test-run");
+    assert_eq!(listed["spans"], serde_json::json!(["run"]));
+    assert_eq!(listed["source"], "rust");
+    assert_eq!(listed["span_id"], opened["span_id"]);
+
+    let from_python = &lines[2];
+    assert_eq!(from_python["source"], "python");
+    assert_eq!(from_python["level"], "warning");
+    assert_eq!(from_python["a"], serde_json::json!([true, null]));
+    // A field can't replace one of the keys every line starts with.
+    assert_eq!(from_python["level_field"], "mine");
+
+    let closed = &lines[3];
+    assert_eq!(closed["event"], "span closed");
+    assert_eq!(closed["span"], "run");
+    assert_eq!(closed["run_id"], "test-run");
+    assert_eq!(closed["span_id"], opened["span_id"]);
+    assert!(closed["elapsed_ms"].as_f64().unwrap() >= 0.0);
+}
+
+#[test]
+fn run_ids_differ() {
+    assert_ne!(stream::new_run_id(), stream::new_run_id());
 }

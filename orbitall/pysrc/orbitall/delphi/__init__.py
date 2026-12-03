@@ -13,9 +13,9 @@ write the calculation out yourself:
 `orbitall/delphi/scf.py`. `run` does the same calculation entirely in Rust, from
 a config dict.
 
-Nothing here writes to standard output. Progress is logged through structlog,
-which this package sends to standard error unless you have configured it
-yourself; see `orbitall.delphi.log`.
+Every step emits structured events into one stream of JSON lines, from Rust
+and Python alike; see `orbitall.delphi.log` for where it goes and how to read
+it. Nothing here writes to standard output.
 """
 
 from orbitall.delphi import log
@@ -34,7 +34,6 @@ from orbitall.native import (
     solve_roothaan,
 )
 
-log.configure_default()
 
 __all__ = [
     "Basis",

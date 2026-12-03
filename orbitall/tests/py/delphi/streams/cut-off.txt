@@ -1,0 +1,55 @@
+
+ =============================================================================
+                             D E L P H I   0.1.0
+ =============================================================================
+
+ RUN
+   Run                     5787e5e7b8c1-2
+   Started                 2026-12-03 18:06:04 UTC
+   Host                    delphi-02
+   Delphi                  0.1.0
+   Process                 34579
+
+ INPUT
+   Molecule                H2O  (O H H)
+   Atoms                   3
+   Charge                  0
+   Multiplicity            1
+   Electrons               10
+   Method                  hf
+   Basis                   def2-svp  (24 functions)
+   SCF steps, at most      100
+   Energy tolerance        1.0e-10 Eh
+   Error tolerance         1.0e-08
+   DIIS vectors            8
+
+ INTEGRALS
+   Overlap integrals ... done (0.07 ms)
+   Kinetic integrals ... done (0.09 ms)
+   Nuclear attraction integrals ... done (0.14 ms)
+   Electron repulsion integrals ... done (17.0 ms)
+   All integrals           17.5 ms
+
+ SCF ITERATIONS
+   Starting guess ... done (10.4 ms)
+   Iter      Energy (Eh)   Delta E (Eh)       Error
+      1   -68.9514865634     -6.895e+01   1.485e+00
+      2   -69.7957965749     -8.443e-01   1.223e+00
+      3   -75.8586968949     -6.063e+00   2.826e-01
+      4   -75.9059307205     -4.723e-02   2.227e-01
+      5   -75.9390403086     -3.311e-02   1.411e-01
+      6   -75.9599093229     -2.087e-02   1.281e-02
+      7   -75.9601509088     -2.416e-04   3.487e-03
+
+ RESULT
+   Run                     NOT FINISHED: the stream ends before the run does
+
+ TIMINGS
+   run                      not finished
+     integrals                   17.5 ms
+       overlap                   0.07 ms
+       kinetic                   0.09 ms
+       nuclear_attraction        0.14 ms
+       electron_repulsion        17.0 ms
+     guess                       10.4 ms
+     scf                    not finished

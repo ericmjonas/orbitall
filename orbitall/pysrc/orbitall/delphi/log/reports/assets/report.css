@@ -1,0 +1,91 @@
+/* Delphi report: one reading column; tables and charts in their own boxes.
+   Chart colours are the first two slots of a palette checked for colour-blind
+   separation, with their own steps for the dark theme. */
+:root {
+  color-scheme: light dark;
+  --page: #f9f9f7;
+  --surface: #fcfcfb;
+  --ink: #0b0b0b;
+  --ink-2: #52514e;
+  --muted: #898781;
+  --line: #e1e0d9;
+  --axis: #c3c2b7;
+  --series-1: #2a78d6;
+  --series-2: #eb6834;
+  --good: #0ca30c;
+  --warning: #fab219;
+  --critical: #d03b3b;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0d0d0d;
+    --surface: #1a1a19;
+    --ink: #f0efec;
+    --ink-2: #c3c2b7;
+    --line: #2c2c2a;
+    --axis: #383835;
+    --series-1: #3987e5;
+    --series-2: #d95926;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 15px/1.5 var(--sans);
+}
+main { max-width: 60rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+header.page { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 1rem; margin-bottom: 1rem; }
+header.page h1 { font-size: 1.5rem; margin: 0; }
+header.page .source { color: var(--ink-2); font-family: var(--mono); font-size: 0.85rem; }
+#live-status { margin-left: auto; font-size: 0.85rem; color: var(--ink-2); }
+#report { display: flex; flex-direction: column; gap: 1rem; }
+.group-head {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 1rem;
+  margin-top: 1.5rem; padding-bottom: 0.4rem; border-bottom: 2px solid var(--axis);
+}
+.group-head h2 { font-size: 1.25rem; margin: 0; }
+.group-head .run-id { font-family: var(--mono); font-size: 0.8rem; color: var(--ink-2); }
+.status { font-size: 0.8rem; font-weight: 600; padding: 0.1rem 0.6rem; border-radius: 999px; border: 1px solid var(--axis); }
+.status::before { content: ""; display: inline-block; width: 0.55rem; height: 0.55rem; border-radius: 50%; margin-right: 0.4rem; background: var(--muted); }
+.status.converged::before, .status.finished::before { background: var(--good); }
+.status.running::before { background: var(--series-1); }
+.status.not-converged::before, .status.incomplete::before { background: var(--warning); }
+.status.failed::before { background: var(--critical); }
+section.part { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 0.9rem 1rem 1rem; }
+section.part h3 { font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 0.6rem; }
+section.part .waiting { color: var(--muted); font-style: italic; margin: 0; }
+.blocks { display: flex; flex-direction: column; gap: 1rem; }
+dl.fields { display: grid; grid-template-columns: max-content 1fr; gap: 0.2rem 1.5rem; margin: 0; }
+dl.fields dt { color: var(--ink-2); }
+dl.fields dd { margin: 0; font-family: var(--mono); font-size: 0.9rem; overflow-wrap: anywhere; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; font-family: var(--mono); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+th, td { padding: 0.15rem 0.9rem 0.15rem 0; text-align: left; white-space: nowrap; }
+th { font-family: var(--sans); font-weight: 600; color: var(--ink-2); border-bottom: 1px solid var(--axis); }
+th.num, td.num { text-align: right; }
+.tree { font-family: var(--mono); font-size: 0.85rem; }
+.tree details, .tree .leaf { margin-left: 1.1rem; }
+.tree > details, .tree > .leaf { margin-left: 0; }
+.tree summary, .tree .leaf { display: flex; gap: 1rem; padding: 0.1rem 0; }
+.tree summary { cursor: pointer; }
+.tree summary::before { content: "▸"; width: 0.7rem; color: var(--muted); }
+.tree details[open] > summary::before { content: "▾"; }
+.tree .leaf::before { content: ""; width: 0.7rem; }
+.tree summary:focus-visible { outline: 2px solid var(--series-1); outline-offset: 2px; }
+.tree .label { flex: 0 1 22rem; }
+.tree .value { color: var(--ink-2); }
+.tree .running .value { color: var(--series-1); font-weight: 600; }
+.tree .minor .label { color: var(--ink-2); }
+table.messages td.level { font-weight: 600; }
+table.messages tr.warning td.level::before { content: "▲ "; color: var(--warning); }
+table.messages tr.error td.level::before { content: "■ "; color: var(--critical); }
+table.messages td.text { white-space: normal; overflow-wrap: anywhere; }
+figure.chart { margin: 0; }
+figure.chart figcaption { font-weight: 600; margin-bottom: 0.2rem; }
+figure.chart .plot { height: 20rem; }
+figure.chart .plot:empty::after { content: "This chart needs plotly.js, which loads from the internet. Its numbers are in the table."; color: var(--muted); font-style: italic; }
+footer { margin-top: 2rem; color: var(--muted); font-size: 0.8rem; }

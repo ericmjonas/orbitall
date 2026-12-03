@@ -1,2 +1,6 @@
 __pycache__/
 .DS_Store
+# What running the examples in place writes: results, streams and reports.
+delphi/examples/*.json
+delphi/examples/*.jsonl
+delphi/examples/*.html

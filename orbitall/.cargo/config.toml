@@ -5,3 +5,10 @@ global-min-publish-age = "14 days"
 
 [resolver]
 incompatible-publish-age = "deny"
+
+# tracing's support for lists and maps in event fields (see src/delphi/stream.rs)
+# is behind this flag. Cargo ignores this setting when the RUSTFLAGS environment
+# variable is set; Delphi then fails to compile, so add the flag there too.
+[build]
+rustflags = ["--cfg", "tracing_unstable"]
+rustdocflags = ["--cfg", "tracing_unstable"]  # for the doc tests `cargo test` runs

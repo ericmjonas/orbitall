@@ -1,0 +1,79 @@
+
+ =============================================================================
+                             D E L P H I   0.1.0
+ =============================================================================
+
+ RUN
+   Run                     5787e58a95a9-1
+   Started                 2026-12-03 18:06:04 UTC
+   Host                    delphi-02
+   Delphi                  0.1.0
+   Process                 34579
+
+ INPUT
+   Molecule                H2  (H H)
+   Atoms                   2
+   Charge                  0
+   Multiplicity            1
+   Electrons               2
+   Method                  hf
+   Basis                   def2-svp  (10 functions)
+   SCF steps, at most      100
+   Energy tolerance        1.0e-10 Eh
+   Error tolerance         1.0e-08
+   DIIS vectors            8
+
+ INTEGRALS
+   Overlap integrals ... done (0.04 ms)
+   Kinetic integrals ... done (0.03 ms)
+   Nuclear attraction integrals ... done (0.03 ms)
+   Electron repulsion integrals ... done (0.37 ms)
+   All integrals           0.52 ms
+
+ SCF ITERATIONS
+   Starting guess ... done (0.52 ms)
+   Iter     Energy (Eh)   Delta E (Eh)       Error
+      1   -1.0744885791     -1.074e+00   1.884e-01
+      2   -1.1269531871     -5.246e-02   3.357e-02
+      3   -1.1288542999     -1.901e-03   1.367e-03
+      4   -1.1288587503     -4.450e-06   1.312e-04
+      5   -1.1288587789     -2.862e-08   3.355e-07
+      6   -1.1288587789      3.080e-13   5.476e-07
+      7   -1.1288587789     -5.351e-14   5.180e-07
+      8   -1.1288587789     -4.363e-13   3.157e-08
+      9   -1.1288587789      3.109e-15   4.999e-08
+     10   -1.1288587789     -5.551e-15   1.247e-11
+
+ RESULT
+   SCF                     converged after 10 steps
+   Total energy                 -1.1288587789 Eh
+   Nuclear repulsion             0.7178535284 Eh
+   One-electron energy          -2.5068233683 Eh
+   Two-electron energy           0.6601110611 Eh
+
+ ORBITAL ENERGIES
+   Orbital   Electrons     Energy (Eh)   Energy (eV)
+         1           2   -0.5933006231      -16.1445
+         2           0    0.1979910890        5.3876
+         3           0    0.4783873790       13.0176
+         4           0    0.9644330250       26.2436
+         5           0    1.4212789636       38.6750
+         6           0    1.4212789636       38.6750
+         7           0    2.1014365250       57.1830
+         8           0    2.2248619872       60.5416
+         9           0    2.2248619872       60.5416
+        10           0    3.8117062072      103.7218
+
+ TIMINGS
+   run                            5.5 ms
+     integrals                   0.52 ms
+       overlap                   0.04 ms
+       kinetic                   0.03 ms
+       nuclear_attraction        0.03 ms
+       electron_repulsion        0.37 ms
+     guess                       0.52 ms
+     scf                          4.3 ms
+
+ MESSAGES
+   18:06:04  info     grid built points=12345
+   18:06:04  warning  something new nested={a=[1, 2]}

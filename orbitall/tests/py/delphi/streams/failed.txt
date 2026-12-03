@@ -1,0 +1,46 @@
+
+ =============================================================================
+                             D E L P H I   0.1.0
+ =============================================================================
+
+ RUN
+   Run                     5787eaf8d7ab-4
+   Started                 2026-12-03 18:06:04 UTC
+   Host                    delphi-02
+   Delphi                  0.1.0
+   Process                 34579
+
+ INPUT
+   Molecule                H2  (H H)
+   Atoms                   2
+   Charge                  0
+   Multiplicity            1
+   Electrons               2
+   Method                  hf
+   Basis                   def2-svp  (10 functions)
+   SCF steps, at most      100
+   Energy tolerance        1.0e-10 Eh
+   Error tolerance         1.0e-08
+   DIIS vectors            8
+
+ INTEGRALS
+   Overlap integrals ... done (0.03 ms)
+   All integrals           0.06 ms
+
+ SCF ITERATIONS
+   Iter     Energy (Eh)   Delta E (Eh)       Error
+      1   -0.5000000000     -5.000e-01   3.000e-01
+
+ RESULT
+   Run                     FAILED
+   Error                   the Fock matrix has a value that isn't a number
+
+ TIMINGS
+   run                0.31 ms
+     integrals        0.06 ms
+       overlap        0.03 ms
+     scf              0.07 ms
+
+ MESSAGES
+   18:06:04  warning  energy went up iteration=2
+   18:06:04  error    run failed error=the Fock matrix has a value that isn't a number

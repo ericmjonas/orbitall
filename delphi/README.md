@@ -32,17 +32,23 @@ read in `orbitall/pysrc/orbitall/delphi/scf.py`:
 ```python
 from orbitall import delphi
 
-molecule = delphi.Molecule.from_xyz("delphi/examples/water.xyz", charge=0, multiplicity=1)
+molecule = delphi.Molecule.from_xyz(
+    "delphi/examples/water.xyz", charge=0, multiplicity=1
+)
 basis = delphi.Basis(molecule, "def2-svp")
 result = delphi.hartree_fock(molecule, basis)
-result.energy      # -75.96016..., in Hartree
+result.energy  # -75.96016..., in Hartree
 ```
 
 **From Python, all in Rust.** `run` takes the settings as a dict:
 
 ```python
 result = delphi.run(
-    {"molecule": {"file": "delphi/examples/water.xyz"}, "method": "hf", "basis": "def2-svp"}
+    {
+        "molecule": {"file": "delphi/examples/water.xyz"},
+        "method": "hf",
+        "basis": "def2-svp",
+    }
 )
 result["scf_total_energy"]
 ```
@@ -62,7 +68,7 @@ basis: def2-svp
 ```sh
 cd orbitall
 cargo build --locked --bin delphi
-target/debug/delphi ../delphi/examples/water.yaml    # writes water.json next to it
+target/debug/delphi ../delphi/examples/water.yaml    # writes water.json and water.jsonl next to it
 ```
 
 XYZ files are in Ångström; everything else is in atomic units (bohr and
@@ -70,13 +76,34 @@ Hartree). Multiplicity is 2S + 1: 1 for a singlet, 2 for a doublet. A molecule
 can also be a QCElemental molecule file (`.json`), which holds its own charge
 and multiplicity.
 
-Delphi never writes to standard output. In Python it logs through structlog;
-the program logs JSON lines to standard error.
+Every step of a calculation emits structured events (`run started`, `scf
+step`, `scf converged`, and `span closed` with timings) into one stream of JSON
+lines. The program writes it next to the result, as `water.jsonl`, and shows
+readable progress on standard error. From Python it goes to standard error
+unless you name a file, for example `delphi.hartree_fock(molecule, basis,
+log="water.jsonl")`. Read a stream with `delphi.log.read("water.jsonl")`, which
+gives a pandas table with one row per event. Delphi never writes to standard
+output. The design is in [delphi-02](/research/delphi-02/README.md).
+
+To watch a calculation as it runs, start it with Python instead:
+
+```sh
+python -m orbitall.delphi delphi/examples/water.yaml              # console text
+python -m orbitall.delphi delphi/examples/water.yaml --view tui   # a terminal app
+python -m orbitall.delphi delphi/examples/water.yaml --view web   # a live web page
+python -m orbitall.delphi delphi/examples/water.yaml --report     # and an HTML report
+```
+
+Water is over before you can watch it. For a calculation that takes about half
+a minute (26 SCF steps, and 3 GB of memory), use
+`delphi/examples/benzonitrile.yaml`. Its geometry is ASE's `C7NH5`.
 
 ## What's here
 
-- `examples/`: an example input for the `delphi` program, `water.yaml`, and
-  its molecule, `water.xyz`.
+- `examples/`: example inputs with their molecules. `water.yaml` takes a
+  fraction of a second. `benzonitrile.yaml` takes about half a minute and 3 GB
+  of memory, which is long enough to watch. Running them in place writes their
+  results next to them; Git ignores those files.
 - `data/basis/`: basis sets from the Basis Set Exchange, in its JSON format.
   Delphi's Rust code reads these when it's built.
 - `data/molecules/`: the 30 standard test molecules, as QCElemental molecule

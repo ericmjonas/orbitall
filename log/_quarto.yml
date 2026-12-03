@@ -11,6 +11,8 @@ project:
     - research/orca-01/README.md
     - research/delphi-01/
     - research/delphi-01/README.md
+    - research/delphi-02/
+    - research/delphi-02/README.md
     - delphi/
     - delphi/README.md
 
@@ -29,6 +31,8 @@ website:
             text: orca-01
           - href: research/delphi-01/README.md
             text: delphi-01
+          - href: research/delphi-02/README.md
+            text: delphi-02
       - href: delphi/README.md
         text: Delphi
 

@@ -34,14 +34,15 @@ mod native {
     // Delphi. The `orbitall.delphi` package gives these their public names.
     #[pymodule_export]
     use crate::delphi::python::{
-        PyBasis, PyDiis, PyMolecule, core_guess, coulomb_exchange, density_matrix, fock_matrix,
-        hf_energy, run, scf_error, solve_roothaan,
+        PyBasis, PyDiis, PyMolecule, PySpan, attach_file, core_guess, coulomb_exchange,
+        density_matrix, detach, emit, finish_capture, fock_matrix, hf_energy, run, run_yaml,
+        scf_error, set_stderr, solve_roothaan, start_capture, yaml_paths,
     };
 
     #[pymodule_init]
     fn init(module: &Bound<'_, PyModule>) -> PyResult<()> {
         let _ = module;
-        crate::delphi::python::install_logging();
+        crate::delphi::stream::install();
         Ok(())
     }
 

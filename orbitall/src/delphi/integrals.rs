@@ -110,23 +110,27 @@ fn one_electron(basis: &Basis, function: IntegralFunction) -> Array2<f64> {
 
 /// The overlap matrix S: the integral of each pair of basis functions.
 pub fn overlap(basis: &Basis) -> Array2<f64> {
-    one_electron(basis, int1e_ovlp_sph)
+    tracing::info_span!("overlap").in_scope(|| one_electron(basis, int1e_ovlp_sph))
 }
 
 /// The kinetic energy matrix T.
 pub fn kinetic(basis: &Basis) -> Array2<f64> {
-    one_electron(basis, int1e_kin_sph)
+    tracing::info_span!("kinetic").in_scope(|| one_electron(basis, int1e_kin_sph))
 }
 
 /// The matrix V of the electrons' attraction to all the nuclei. Its values are
 /// negative on the diagonal: attraction lowers the energy.
 pub fn nuclear_attraction(basis: &Basis) -> Array2<f64> {
-    one_electron(basis, int1e_nuc_sph)
+    tracing::info_span!("nuclear_attraction").in_scope(|| one_electron(basis, int1e_nuc_sph))
 }
 
 /// All the electron-repulsion integrals (ij|kl), as an array with four
 /// indices. It has n^4 values, so this is only for small molecules.
 pub fn electron_repulsion(basis: &Basis) -> Array4<f64> {
+    tracing::info_span!("electron_repulsion").in_scope(|| all_electron_repulsion(basis))
+}
+
+fn all_electron_repulsion(basis: &Basis) -> Array4<f64> {
     let n = basis.n_functions;
     let mut integrals = Array4::zeros((n, n, n, n));
     let mut buffer = vec![0.0; largest_shell(basis).pow(4)];
