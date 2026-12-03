@@ -1,0 +1,447 @@
+*************************************************
+******************* ORCA 6.1.1 ******************
+*************************************************
+$Calculation_Status
+   &GeometryIndex 1
+   &version [&Type "String"] "6.1.1"
+   &progName [&Type "String"] "LeanSCF"
+   &Status [&Type "String"] "NORMAL TERMINATION"
+$End
+$Geometry
+   &GeometryIndex 1
+   &NAtoms [&Type "Integer"] 12
+   &NCorelessECP [&Type "Integer"] 0
+   &NGhostAtoms [&Type "Integer"] 0
+   &CartesianCoordinates [&Type "Coordinates", &Dim(12,4), &Units "Bohr"] 
+              C     -1.073118779670   -0.771682894870   -0.421248301143
+              N     -2.674444359663   -1.467939260830   -2.037903339534
+              N     -1.469275297207    0.883159729236    1.567822625365
+              O      3.751166847070    1.999821578484   -2.270101548514
+              O      3.985050691761    0.764619098581    2.515595870571
+              O      6.192347192214   -1.872231049373   -0.668825101400
+              O      1.394816308078   -2.062687097781   -0.413239641787
+              P      3.864680806208    0.092906495648   -0.232058369246
+              H     -4.526457229129   -0.538562499537   -1.907430978070
+              H      6.816682471243   -2.947222547642    0.627829382651
+              H     -2.330370584103    2.353710591583    1.010729471358
+              H      0.186954385881    1.300895029496    2.195451697045
+$End
+$SCF_Mulliken_Population_Analysis
+   &GeometryIndex 1
+   &NAtoms [&Type "Integer"] 12
+   &ATNO [&Type "ArrayOfIntegers", &Dim (12,1)] 
+                                                         0
+
+0                                                        6
+1                                                        7
+2                                                        7
+3                                                        8
+4                                                        8
+5                                                        8
+6                                                        8
+7                                                       15
+8                                                        1
+9                                                        1
+10                                                       1
+11                                                       1
+   &AtomicCharges [&Type "ArrayOfDoubles", &Dim (12,1)] 
+                                                         0
+
+0                                      1.3882746481700630e-02
+1                                     -1.8075964916195062e-03
+2                                     -7.8765686543266983e-04
+3                                      1.2023770673124819e-03
+4                                     -1.4970425611266017e-04
+5                                      4.7008874975441753e-04
+6                                      9.8030771140920336e-01
+7                                      7.0001876277265363e-03
+8                                     -8.0698127705858562e-05
+9                                      5.9231665390073778e-05
+10                                     2.4160931443457407e-05
+11                                    -1.2084819166696291e-04
+   &Method [&Type "String"] "SCF"
+   &Level [&Type "String"] "Relaxed density"
+   &Mult [&Type "Integer"] 1
+   &State [&Type "Integer"] -1
+   &Irrep [&Type "Integer"] 0
+$End
+$SCF_Loewdin_Population_Analysis
+   &GeometryIndex 1
+   &NAtoms [&Type "Integer"] 12
+   &ATNO [&Type "ArrayOfIntegers", &Dim (12,1)] 
+                                                         0
+
+0                                                        6
+1                                                        7
+2                                                        7
+3                                                        8
+4                                                        8
+5                                                        8
+6                                                        8
+7                                                       15
+8                                                        1
+9                                                        1
+10                                                       1
+11                                                       1
+   &AtomicCharges [&Type "ArrayOfDoubles", &Dim (12,1)] 
+                                                         0
+
+0                                      2.8501624622737331e-04
+1                                      5.7670319892556395e-05
+2                                      2.5015432354104440e-05
+3                                      2.6090746413628940e-01
+4                                      7.2813167324007899e-01
+5                                      8.4529275869293097e-03
+6                                      3.4800767378495318e-04
+7                                      1.7335051257006042e-03
+8                                      3.5741703004677323e-06
+9                                      3.7129692412128247e-05
+10                                     6.6627972182075644e-06
+11                                     1.1353578816909681e-05
+   &Method [&Type "String"] "SCF"
+   &Level [&Type "String"] "Relaxed density"
+   &Mult [&Type "Integer"] 1
+   &State [&Type "Integer"] -1
+   &Irrep [&Type "Integer"] 0
+$End
+$SCF_Mayer_Population_Analysis
+   &GeometryIndex 1
+   &NAtoms [&Type "Integer"] 12 "Total number of atoms"
+   &NBondOrdersPrint [&Type "Integer"] 13 "The number of bond orders larger than threshold"
+   &bondThresh [&Type "Double"]       1.0000000000000001e-01  "The threshold for printing"
+   &components [&Type "ArrayOfIntegers", &Dim (13,4)] "The indices and atomic numbers of the bonding atoms"
+                                                         0                           1                           2                           3
+
+0                                                        0                           6                           1                           7
+1                                                        0                           6                           2                           7
+2                                                        0                           6                           6                           8
+3                                                        0                           6                           8                           1
+4                                                        1                           7                           8                           1
+5                                                        2                           7                          10                           1
+6                                                        2                           7                          11                           1
+7                                                        3                           8                           7                          15
+8                                                        4                           8                           7                          15
+9                                                        4                           8                          11                           1
+10                                                       5                           8                           7                          15
+11                                                       5                           8                           9                           1
+12                                                       6                           8                           7                          15
+   &BondOrders [&Type "ArrayOfDoubles", &Dim (13,1)] "The bond orders"
+                                                         0
+
+0                                      1.2330208304335331e+00
+1                                      9.4932199654759986e-01
+2                                      9.6253341083378086e-01
+3                                      1.0592141280116882e-01
+4                                      8.1662007090350652e-01
+5                                      9.4787950772408425e-01
+6                                      6.9538902703739103e-01
+7                                      1.6751923688386086e+00
+8                                      1.5263410132667050e+00
+9                                      1.3286951230922037e-01
+10                                     9.9590091870926689e-01
+11                                     8.8422346822293019e-01
+12                                     8.1352505378565731e-01
+   &ATNO [&Type "ArrayOfIntegers", &Dim (12,1)] "Atomic number of the elements"
+                                                         0
+
+0                                                        6
+1                                                        7
+2                                                        7
+3                                                        8
+4                                                        8
+5                                                        8
+6                                                        8
+7                                                       15
+8                                                        1
+9                                                        1
+10                                                       1
+11                                                       1
+   &NA [&Type "ArrayOfDoubles", &Dim (12,1)] "Mulliken gross atomic population"
+                                                         0
+
+0                                      5.4064362861717834e+00
+1                                      7.6971299380258236e+00
+2                                      7.4804460296595146e+00
+3                                      8.6890703841491774e+00
+4                                      8.7899902840676951e+00
+5                                      8.5387261104428340e+00
+6                                      8.3529621887099594e+00
+7                                      1.4083787824039460e+01
+8                                      8.0539707601786903e-01
+9                                      7.0676875903197822e-01
+10                                     7.6696645612852143e-01
+11                                     6.8231866355527648e-01
+   &ZA [&Type "ArrayOfDoubles", &Dim (12,1)] "Total nuclear charge"
+                                                         0
+
+0                                      6.0000000000000000e+00
+1                                      7.0000000000000000e+00
+2                                      7.0000000000000000e+00
+3                                      8.0000000000000000e+00
+4                                      8.0000000000000000e+00
+5                                      8.0000000000000000e+00
+6                                      8.0000000000000000e+00
+7                                      1.5000000000000000e+01
+8                                      1.0000000000000000e+00
+9                                      1.0000000000000000e+00
+10                                     1.0000000000000000e+00
+11                                     1.0000000000000000e+00
+   &QA [&Type "ArrayOfDoubles", &Dim (12,1)] "Mulliken gross atomic charge"
+                                                         0
+
+0                                      5.9356371382821660e-01
+1                                     -6.9712993802582357e-01
+2                                     -4.8044602965951455e-01
+3                                     -6.8907038414917743e-01
+4                                     -7.8999028406769511e-01
+5                                     -5.3872611044283403e-01
+6                                     -3.5296218870995943e-01
+7                                      9.1621217596054016e-01
+8                                      1.9460292398213097e-01
+9                                      2.9323124096802178e-01
+10                                     2.3303354387147857e-01
+11                                     3.1768133644472352e-01
+   &VA [&Type "ArrayOfDoubles", &Dim (12,1)] "Mayer's total valence"
+                                                         0
+
+0                                      3.4118690518037358e+00
+1                                      2.2242414599508891e+00
+2                                      2.6853527648136364e+00
+3                                      1.7736736545237850e+00
+4                                      1.6199863058148019e+00
+5                                      1.8646062897242182e+00
+6                                      1.8515080928994152e+00
+7                                      5.1872618162839501e+00
+8                                      9.5641297842747175e-01
+9                                      9.4443532732879221e-01
+10                                     9.7316041960772770e-01
+11                                     8.9126362154181149e-01
+   &BVA [&Type "ArrayOfDoubles", &Dim (12,1)] "Mayer's bonded valence"
+                                                         0
+
+0                                      3.4118690518037491e+00
+1                                      2.2242414599509006e+00
+2                                      2.6853527648134179e+00
+3                                      1.7736736545238401e+00
+4                                      1.6199863058148303e+00
+5                                      1.8646062897243176e+00
+6                                      1.8515080928993832e+00
+7                                      5.1872618162840194e+00
+8                                      9.5641297842746198e-01
+9                                      9.4443532732879865e-01
+10                                     9.7316041960770261e-01
+11                                     8.9126362154178440e-01
+   &FA [&Type "ArrayOfDoubles", &Dim (12,1)] "Mayer's free valence"
+                                                         0
+
+0                                      0.0000000000000000e+00
+1                                      0.0000000000000000e+00
+2                                      0.0000000000000000e+00
+3                                      0.0000000000000000e+00
+4                                      0.0000000000000000e+00
+5                                      0.0000000000000000e+00
+6                                      0.0000000000000000e+00
+7                                      0.0000000000000000e+00
+8                                      0.0000000000000000e+00
+9                                      0.0000000000000000e+00
+10                                     0.0000000000000000e+00
+11                                     0.0000000000000000e+00
+   &Method [&Type "String"] "SCF"
+   &Level [&Type "String"] "Relaxed density"
+   &Mult [&Type "Integer"] 1
+   &State [&Type "Integer"] -1
+   &Irrep [&Type "Integer"] 0
+$End
+$SCF_Energy
+   &GeometryIndex 1
+   &Method [&Type "String"] "SCF"
+   &totalEnergy [&Type "ArrayOfDoubles", &Dim (1,1)] "Total energy of each state"
+                                                         0
+
+0                                     -7.9252859475008620e+02
+   &Mult [&Type "ArrayOfIntegers", &Dim (1,1)] "Multiplicity of each state"
+                                                         0
+
+0                                                        1
+$End
+$DFT_Energy
+   &GeometryIndex 1
+   &nAlphaEl [&Type "Integer"] 36
+   &nBetaEl [&Type "Integer"] 36
+   &nTotalEl [&Type "Integer"] 72
+   &finalEn [&Type "Double"]      -7.9252859475008620e+02  "No Van der Waals correction"
+   &eExchange [&Type "Double"]       0.0000000000000000e+00
+   &eCorr [&Type "Double"]       0.0000000000000000e+00
+   &eXC [&Type "Double"]      -5.7596401911920481e+01
+   &eCNL [&Type "Double"]       2.8333855308609657e-01
+$End
+$SCF_Timings
+   &GeometryIndex 1
+   &TOTAL [&Type "Double"]       5.3174929800000007e+02
+   &PREP [&Type "Double"]       1.9624000000000000e-01
+   &FOCK [&Type "Double"]       5.0243962800000003e+02
+   &DENS [&Type "Double"]       1.5150000000005548e-01
+   &ETOT [&Type "Double"]       4.2126000000109798e-02
+   &POP [&Type "Double"]       8.8506999999992786e-01
+   &TRAFO [&Type "Double"]       2.2251800000002220e-01
+   &DIIS [&Type "Double"]       1.4111249999999487e+00
+   &XC [&Type "Double"]       2.5090430200000000e+02
+   &FOCKSTART [&Type "Double"]       1.3474000000024439e-02
+   &INT_PREP [&Type "Double"]       2.5781639999968533e+00
+   &INT_PRESCREEN [&Type "Double"]       1.3885290000002396e+01
+   &INT_BF [&Type "Double"]       1.0215878299999704e+02
+   &INT_DENS [&Type "Double"]       4.7361037000002241e+01
+   &INT_DENSIO [&Type "Double"]       4.4862775157530122e+06
+   &INT_FUNC [&Type "Double"]       1.7261859999972131e+00
+   &INT_POT [&Type "Double"]       5.8972024999999874e+01
+   &INT_POTIO [&Type "Double"]       2.2108200000327116e-01
+   &INT_SUM [&Type "Double"]       8.3000000003607965e-05
+   &SPLITRIJ [&Type "Double"]       5.4374630000000943e+00
+   &COSX [&Type "Double"]       2.7303563000000008e+02
+$End
+$Single_Point_Data
+   &GeometryIndex 1
+   &FinalEnergy [&Type "Double"]      -7.9252859475008620e+02  "Final single point energy"
+   &Converged [&Type "Boolean"] true
+$End
+$SCF_Nuc_Gradient
+   &GeometryIndex 1
+   &NAtoms [&Type "Integer"] 12
+   &gradNorm [&Type "Double"]       1.6394678934928042e-01
+   &grad [&Type "ArrayOfDoubles", &Dim (36,1)] 
+                                                         0
+
+0                                     -2.6941713253512550e-02
+1                                      3.5602710882665506e-02
+2                                      1.1614846413730341e-03
+3                                      4.1428122380088486e-02
+4                                     -1.2908348450892561e-02
+5                                      1.4905763114843415e-02
+6                                     -3.3470762751477805e-03
+7                                      6.1070339253297967e-02
+8                                      6.3980170854265935e-03
+9                                      2.8291846815254387e-03
+10                                     1.0258927331135514e-02
+11                                    -5.2173585850345035e-04
+12                                     7.9700007991394140e-03
+13                                    -9.6619121949738269e-03
+14                                     3.4282591985095685e-03
+15                                     1.6225194824079916e-03
+16                                    -5.3426783541966408e-03
+17                                     3.4421108328835014e-02
+18                                     3.8361980663886824e-02
+19                                    -5.2601598900623013e-02
+20                                     6.5396905525410051e-03
+21                                    -5.6046893288055023e-03
+22                                     2.6280729679326698e-02
+23                                    -3.0022341311856028e-02
+24                                    -5.1622696109100925e-02
+25                                     2.0480161012926584e-02
+26                                    -6.1855947393670849e-03
+27                                     9.3121509947423475e-03
+28                                    -3.2738607691790919e-03
+29                                    -1.3774840141459618e-02
+30                                     3.4810283231112932e-02
+31                                    -5.2159041393715688e-02
+32                                     1.8472799737273303e-02
+33                                    -4.8818067289184149e-02
+34                                    -1.7745428103120069e-02
+35                                    -3.4822610598845914e-02
+   &Method [&Type "String"] "SCF"
+   &Level [&Type "String"] "Relaxed density"
+   &Mult [&Type "Integer"] 1
+   &State [&Type "Integer"] 0
+   &Irrep [&Type "Integer"] 0
+$End
+$Calculation_Info
+   &GeometryIndex 1
+   &Mult [&Type "Integer"] 1
+   &Charge [&Type "Integer"] -1
+   &NumOfAtoms [&Type "Integer"] 12
+   &NumOfElectrons [&Type "Integer"] 72
+   &NumOfBasisFuncts [&Type "Integer"] 350
+   &NumOfAuxCBasisFuncts [&Type "Integer"] 0
+   &NumOfAuxJBasisFuncts [&Type "Integer"] 438
+   &NumOfAuxJKBasisFuncts [&Type "Integer"] 0
+   &NumOfCABSBasisFuncts [&Type "Integer"] 0
+$End
+$SCF_Dipole_Moment
+   &GeometryIndex 1
+   &dipoleMagnitude [&Type "Double", &Units "a.u."]       1.0024836704657878e+00
+   &dipoleElecContrib [&Type "ArrayOfDoubles", &Dim (3,1)] "Electronic contribution"
+                                                         0
+
+0                                      4.1793143360177698e+00
+1                                     -5.6530656550647929e-01
+2                                     -7.4757441595915453e-01
+   &dipoleNucContrib [&Type "ArrayOfDoubles", &Dim (3,1)] "Nuclear contribution"
+                                                         0
+
+0                                     -4.9255795155401714e+00
+1                                      3.9851557214242206e-01
+2                                      1.3958355947409684e+00
+   &dipoleTotal [&Type "ArrayOfDoubles", &Dim (3,1)] "Total"
+                                                         0
+
+0                                     -7.4626517952240157e-01
+1                                     -1.6679099336405723e-01
+2                                      6.4826117878181388e-01
+   &doAtomicDipole [&Type "Boolean"] false
+   &Method [&Type "String"] "SCF"
+   &Level [&Type "String"] "Relaxed density"
+   &Mult [&Type "Integer"] 1
+   &State [&Type "Integer"] -1
+   &Irrep [&Type "Integer"] 0
+$End
+$SCF_Quadrupole_Moment
+   &GeometryIndex 1
+   &isotropicQuadMoment [&Type "Double", &Units "a.u."]      -4.7590957068540959e+01
+   &quadElecContrib [&Type "ArrayOfDoubles", &Dim (6,1)] "Electronic contribution.  Order: XX, YY, ZZ, XY, XZ, YZ"
+                                                         0
+
+0                                     -6.7923841118760140e+02
+1                                     -1.8036998596961985e+02
+2                                     -2.0423168553773073e+02
+3                                     -1.7531144187840354e+01
+4                                     -2.5585874731027143e+01
+5                                     -3.0964030256073467e+01
+   &quadNucContrib [&Type "ArrayOfDoubles", &Dim (6,1)] "Nuclear contribution.  Order: XX, YY, ZZ, XY, XZ, YZ"
+                                                         0
+
+0                                      6.3364265552224686e+02
+1                                      1.3536157923515552e+02
+2                                      1.5206297673192671e+02
+3                                      8.2643092278634747e+00
+4                                      2.5264099346645246e+01
+5                                      2.9312366792486717e+01
+   &quadTotal [&Type "ArrayOfDoubles", &Dim (6,1)] "Total.  Order: XX, YY, ZZ, XY, XZ, YZ"
+                                                         0
+
+0                                     -4.5595755665354545e+01
+1                                     -4.5008406734464330e+01
+2                                     -5.2168708805804016e+01
+3                                     -9.2668349599768796e+00
+4                                     -3.2177538438189757e-01
+5                                     -1.6516634635867504e+00
+   &quadDiagonalized [&Type "ArrayOfDoubles", &Units "a.u.", &Dim (3,1)] "The diagonalized tensor"
+                                                         0
+
+0                                     -5.5210153414511858e+01
+1                                     -5.1589671771536757e+01
+2                                     -3.5973046019574262e+01
+   &doAtomicQuad [&Type "Boolean"] false
+   &Method [&Type "String"] "SCF"
+   &Level [&Type "String"] "Relaxed density"
+   &Mult [&Type "Integer"] 1
+   &State [&Type "Integer"] -1
+   &Irrep [&Type "Integer"] 0
+$End
+$Calculation_Timings
+   &GeometryIndex 1
+   &GTOINT [&Type "Double"]       6.8572240000000004e+00
+   &SCF [&Type "Double"]       5.3399875400000008e+02
+   &SCFGRAD [&Type "Double"]       1.9785096399999998e+02
+   &PROPINT [&Type "Double"]       4.6629800000005162e-01
+   &PROP [&Type "Double"]       2.9384899999990921e-01
+   &SUM [&Type "Double"]       7.3946708899999999e+02
+$End

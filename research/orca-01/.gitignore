@@ -1,0 +1,9 @@
+__pycache__/
+# Keep each run's input and results. Its log (orca.out.gz) is too big for Git
+# and is stored elsewhere; runs/logs.sha256 lists them. The rest is ORCA's
+# scratch.
+runs/*/*/*
+!runs/*/*/orca.inp
+!runs/*/*/orca.engrad
+!runs/*/*/orca.property.txt
+!runs/*/*/orca_stderr

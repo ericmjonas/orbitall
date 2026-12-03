@@ -1,0 +1,74 @@
+{
+ "data0005_19205": {
+  "formula": "CH2BrNO2",
+  "charge": 0,
+  "spin": 1,
+  "unrestricted": true,
+  "source": "ani1xbb/aniBB_007_49872_0_1/orca.tar.zst",
+  "d_energy_mev": 570.0133200007258,
+  "max_d_force_mev_per_a": 1698.0351735845281,
+  "d_nl_mev": -6.170638823466135,
+  "d_electrons": -5.514669499007141e-05,
+  "s_squared": [
+   0.0,
+   0.810479
+  ],
+  "n_scf_steps": [
+   19,
+   54
+  ],
+  "n_basis": [
+   229,
+   229
+  ],
+  "orca_version": "6.1.1"
+ },
+ "data0016_25277": {
+  "formula": "CH4N2O4P",
+  "charge": -1,
+  "spin": 1,
+  "unrestricted": true,
+  "source": "ani1xbb/aniBB_012_56170_-1_1/orca.tar.zst",
+  "d_energy_mev": -0.06508148726425134,
+  "max_d_force_mev_per_a": 0.1581359175084618,
+  "d_nl_mev": -0.0018330405975319763,
+  "d_electrons": -4.23995061282767e-10,
+  "s_squared": [
+   0.0,
+   0.0
+  ],
+  "n_scf_steps": [
+   13,
+   18
+  ],
+  "n_basis": [
+   350,
+   350
+  ],
+  "orca_version": "6.1.1"
+ },
+ "data0019_17441": {
+  "formula": "CH3FO",
+  "charge": 0,
+  "spin": 1,
+  "unrestricted": true,
+  "source": "ani1xbb/aniBB_006_115620_0_1/orca.tar.zst",
+  "d_energy_mev": 0.07477280269085895,
+  "max_d_force_mev_per_a": 0.10623619083649505,
+  "d_nl_mev": 0.0006191678774136733,
+  "d_electrons": -1.6660024471093493e-09,
+  "s_squared": [
+   0.0,
+   0.0
+  ],
+  "n_scf_steps": [
+   11,
+   19
+  ],
+  "n_basis": [
+   144,
+   144
+  ],
+  "orca_version": "6.1.1"
+ }
+}

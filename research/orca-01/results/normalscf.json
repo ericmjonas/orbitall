@@ -1,0 +1,170 @@
+{
+ "data0006_1302": {
+  "formula": "H2INO2P",
+  "charge": -1,
+  "spin": 1,
+  "unrestricted": true,
+  "source": "ani1xbb/aniBB_007_14336_-1_1/orca.tar.zst",
+  "d_energy_mev": 0.12904384129797108,
+  "max_d_force_mev_per_a": 0.17495278464130237,
+  "d_nl_mev": 0.002912162531565343,
+  "d_electrons": 1.7876004676509183e-08,
+  "s_squared": [
+   0.0,
+   0.0
+  ],
+  "n_scf_steps": [
+   16,
+   16
+  ],
+  "n_basis": [
+   237,
+   237
+  ],
+  "orca_version": "6.1.1"
+ },
+ "data0007_3038": {
+  "formula": "C2H3AgO2",
+  "charge": 1,
+  "spin": 2,
+  "unrestricted": true,
+  "source": "electrolytes_reactivity/37925_1_1_2/orca.tar.zst",
+  "d_energy_mev": -0.06988917994021904,
+  "max_d_force_mev_per_a": 0.1260634600430688,
+  "d_nl_mev": -0.0019608252666003523,
+  "d_electrons": 1.5994316981959855e-11,
+  "s_squared": [
+   0.752665,
+   0.752665
+  ],
+  "n_scf_steps": [
+   15,
+   15
+  ],
+  "n_basis": [
+   221,
+   221
+  ],
+  "orca_version": "6.1.1"
+ },
+ "data0017_25594": {
+  "formula": "F5OS2",
+  "charge": -1,
+  "spin": 1,
+  "unrestricted": false,
+  "source": "orbnet_denali/orbnet_small_can_02307_55835e4b60be29e46a6bc7146ace1dace5fd56d6b3ad043ffb6809e8da16bf3e_540177_-1_1/orca.tar.zst",
+  "d_energy_mev": 0.006131289410404861,
+  "max_d_force_mev_per_a": 0.1013637442917048,
+  "d_nl_mev": 0.0005364724771084184,
+  "d_electrons": 7.648000632798357e-08,
+  "s_squared": [
+   0.0,
+   0.0
+  ],
+  "n_scf_steps": [
+   15,
+   15
+  ],
+  "n_basis": [
+   332,
+   332
+  ],
+  "orca_version": "6.1.1"
+ },
+ "data0019_17441": {
+  "formula": "CH3FO",
+  "charge": 0,
+  "spin": 1,
+  "unrestricted": true,
+  "source": "ani1xbb/aniBB_006_115620_0_1/orca.tar.zst",
+  "d_energy_mev": 0.033145613087981474,
+  "max_d_force_mev_per_a": 0.07811937588275697,
+  "d_nl_mev": 0.0006042560380947748,
+  "d_electrons": 1.2429985929429677e-09,
+  "s_squared": [
+   0.0,
+   0.0
+  ],
+  "n_scf_steps": [
+   19,
+   19
+  ],
+  "n_basis": [
+   144,
+   144
+  ],
+  "orca_version": "6.1.1"
+ },
+ "data0020_27857": {
+  "formula": "CH3AlNS",
+  "charge": -1,
+  "spin": 1,
+  "unrestricted": false,
+  "source": "omol/electrolytes/outputs_unsolvated_120424/tetrahydroaluminate_mol203_-1_1/step0/orca.tar.zst",
+  "d_energy_mev": -0.0075718962762039155,
+  "max_d_force_mev_per_a": 0.1561121506359342,
+  "d_nl_mev": -0.0005080365763632244,
+  "d_electrons": -1.3800161013932666e-10,
+  "s_squared": [
+   0.0,
+   0.0
+  ],
+  "n_scf_steps": [
+   16,
+   16
+  ],
+  "n_basis": [
+   190,
+   190
+  ],
+  "orca_version": "6.1.1"
+ },
+ "data0042_27753": {
+  "formula": "H4O2SSi",
+  "charge": 0,
+  "spin": 1,
+  "unrestricted": false,
+  "source": "orbnet_denali/orbnet_small_sil_00783_2e12f534cd6034a0f83115d8743de3cc0c718fed39f86a2a0b69610213a7af58_29484_0_1/orca.tar.zst",
+  "d_energy_mev": 0.03897136411978863,
+  "max_d_force_mev_per_a": 0.05605072161557478,
+  "d_nl_mev": 0.00043641620983692064,
+  "d_electrons": 3.707000928443449e-09,
+  "s_squared": [
+   0.0,
+   0.0
+  ],
+  "n_scf_steps": [
+   12,
+   12
+  ],
+  "n_basis": [
+   205,
+   205
+  ],
+  "orca_version": "6.1.1"
+ },
+ "data0077_5897": {
+  "formula": "FeI2",
+  "charge": 0,
+  "spin": 5,
+  "unrestricted": true,
+  "source": "ml_elytes/elytes_md_eqv2_electro_1253_Fe+2_3_group_2_shell_0_0_5_1042/orca.tar.zst",
+  "d_energy_mev": 0.04762466414831579,
+  "max_d_force_mev_per_a": 0.02208618919197214,
+  "d_nl_mev": 0.0013709368396064292,
+  "d_electrons": 7.005951374594588e-12,
+  "s_squared": [
+   6.01176,
+   6.01176
+  ],
+  "n_scf_steps": [
+   18,
+   18
+  ],
+  "n_basis": [
+   166,
+   166
+  ],
+  "orca_version": "6.1.1"
+ }
+}

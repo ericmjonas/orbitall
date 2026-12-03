@@ -1,0 +1,18 @@
+! wB97M-V def2-TZVPD EnGrad RIJCOSX def2/J NoUseSym DIIS NOSOSCF NormalConv DEFGRID3 ALLPOP NONBO NONPA
+%pal nprocs 4 end
+%maxcore 1000
+%scf Convergence Tight maxiter 300 end
+%elprop Dipole true Quadrupole true end
+%output Print[P_ReducedOrbPopMO_L] 1 Print[P_ReducedOrbPopMO_M] 1 Print[P_BondOrder_L] 1 Print[P_BondOrder_M] 1 end
+%output Print[P_Fockian] 1 Print[P_OrbEn] 2 end
+%basis GTOName "def2-tzvpd.bas" end
+%scf THRESH 1e-12 TCUT 1e-13 end
+*xyz -1 1
+Al 0.955132 0.084884 -0.003598
+N -0.455366 -1.182909 -0.343806
+C -1.700238 -0.665327 0.038395
+S -3.002151 0.481 0.038343
+H 2.226614 -0.408482 -0.856755
+H 0.589359 1.590288 -0.397138
+H 1.38665 0.100546 1.524559
+*

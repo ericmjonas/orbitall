@@ -7,6 +7,8 @@ project:
     - "*.qmd"
     - research/dftiaw2-01/
     - research/dftiaw2-01/README.md
+    - research/orca-01/
+    - research/orca-01/README.md
 
 website:
   title: "OrbitAll log"
@@ -19,6 +21,8 @@ website:
         menu:
           - href: research/dftiaw2-01/README.md
             text: dftiaw2-01
+          - href: research/orca-01/README.md
+            text: orca-01
 
 format:
   html:

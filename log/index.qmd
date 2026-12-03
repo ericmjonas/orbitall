@@ -9,3 +9,5 @@ projects.
 
 - [dftiaw2-01](research/dftiaw2-01/README.md): questions and answers for the
   `dftiaw2` book
+- [orca-01](research/orca-01/README.md): the ORCA settings behind the OMol25
+  dataset, checked by rerunning its structures
