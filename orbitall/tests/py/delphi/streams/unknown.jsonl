@@ -1,7 +1,7 @@
 {"time":"2026-12-03T18:06:04.315538Z","level":"info","source":"rust","run_id":"5787e58a95a9-1","spans":[],"span_id":1,"event":"span opened","span":"run","delphi_version":"0.1.0","stream_version":1,"host":"delphi-02","pid":34579}
 {"time":"2026-12-03T18:06:04.315564Z","level":"info","source":"rust","run_id":"5787e58a95a9-1","spans":["run"],"span_id":1,"event":"run started","method":"hf","basis":"def2-svp","symbols":["H","H"],"charge":0,"multiplicity":1,"atoms":2,"electrons":2,"basis_functions":10,"max_iterations":100,"energy_tolerance":1e-10,"error_tolerance":1e-08,"diis_vectors":8}
 {"time":"2026-12-03T18:06:04.315581Z","level":"info","source":"rust","run_id":"5787e58a95a9-1","spans":["run"],"span_id":2,"event":"span opened","span":"integrals","parent_id":1}
-{"time": "2026-12-03T18:06:04.315564Z", "source": "rust", "run_id": "5787e58a95a9-1", "spans": ["run"], "span_id": 1, "level": "info", "event": "grid built", "points": 12345}
+{"time": "2026-12-03T18:06:04.315564Z", "source": "rust", "run_id": "5787e58a95a9-1", "spans": ["run"], "span_id": 1, "level": "info", "event": "density fitted", "points": 12345}
 this line is not JSON
 {"time": "2026-12-03T18:06:04.315564Z", "source": "rust", "run_id": "5787e58a95a9-1", "spans": ["run"], "span_id": 1, "level": "warning", "event": "something new", "nested": {"a": [1, 2]}}
 {"time":"2026-12-03T18:06:04.315588Z","level":"info","source":"rust","run_id":"5787e58a95a9-1","spans":["run","integrals"],"span_id":3,"event":"span opened","span":"overlap","parent_id":2}

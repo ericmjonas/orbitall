@@ -1,0 +1,260 @@
+{
+ "schema_name": "qcschema_atomic_result",
+ "schema_version": 2,
+ "id": null,
+ "input_data": {
+  "id": null,
+  "schema_name": "qcschema_atomic_input",
+  "schema_version": 2,
+  "molecule": {
+   "schema_name": "qcschema_molecule",
+   "schema_version": 3,
+   "validated": true,
+   "symbols": [
+    "C",
+    "H",
+    "H",
+    "H",
+    "H"
+   ],
+   "geometry": [
+    0.0,
+    0.0,
+    0.0,
+    1.18886072,
+    1.18886072,
+    1.18886072,
+    -1.18886072,
+    -1.18886072,
+    1.18886072,
+    1.18886072,
+    -1.18886072,
+    -1.18886072,
+    -1.18886072,
+    1.18886072,
+    -1.18886072
+   ],
+   "name": "ch4",
+   "comment": "G2 test set geometry (MP2(full)/6-31G(d)), ASE name CH4.",
+   "molecular_charge": 0.0,
+   "molecular_multiplicity": 1.0,
+   "fix_com": true,
+   "fix_orientation": true,
+   "provenance": {
+    "creator": "QCElemental",
+    "version": "0.51.4",
+    "routine": "qcelemental.molparse.from_schema"
+   },
+   "extras": {
+    "g2_name": "CH4",
+    "geometry_from": "ASE 3.29.0",
+    "made_by": "delphi/scripts/make_molecules.py",
+    "angstrom_per_bohr": 0.52917721067
+   }
+  },
+  "specification": {
+   "schema_name": "qcschema_atomic_specification",
+   "keywords": {
+    "conv_tol": 1e-12,
+    "conv_tol_grad": 1e-8,
+    "max_cycle": 200,
+    "xc": "b3lyp",
+    "grid_level": 3,
+    "small_rho_cutoff": 0,
+    "grid_response": true
+   },
+   "program": "pyscf",
+   "driver": "gradient",
+   "model": {
+    "method": "b3lyp",
+    "basis": "def2-svp"
+   },
+   "protocols": {
+    "schema_name": "qcschema_atomic_protocols",
+    "wavefunction": "none",
+    "stdout": true,
+    "error_correction": {
+     "default_policy": true,
+     "policies": null
+    },
+    "native_files": "none"
+   },
+   "extras": {}
+  },
+  "provenance": {
+   "creator": "QCElemental",
+   "version": "0.51.4",
+   "routine": "qcelemental.models.v2.atomic"
+  }
+ },
+ "molecule": {
+  "schema_name": "qcschema_molecule",
+  "schema_version": 3,
+  "validated": true,
+  "symbols": [
+   "C",
+   "H",
+   "H",
+   "H",
+   "H"
+  ],
+  "geometry": [
+   0.0,
+   0.0,
+   0.0,
+   1.18886072,
+   1.18886072,
+   1.18886072,
+   -1.18886072,
+   -1.18886072,
+   1.18886072,
+   1.18886072,
+   -1.18886072,
+   -1.18886072,
+   -1.18886072,
+   1.18886072,
+   -1.18886072
+  ],
+  "name": "ch4",
+  "comment": "G2 test set geometry (MP2(full)/6-31G(d)), ASE name CH4.",
+  "molecular_charge": 0.0,
+  "molecular_multiplicity": 1.0,
+  "fix_com": true,
+  "fix_orientation": true,
+  "provenance": {
+   "creator": "QCElemental",
+   "version": "0.51.4",
+   "routine": "qcelemental.molparse.from_schema"
+  },
+  "extras": {
+   "g2_name": "CH4",
+   "geometry_from": "ASE 3.29.0",
+   "made_by": "delphi/scripts/make_molecules.py",
+   "angstrom_per_bohr": 0.52917721067
+  }
+ },
+ "properties": {
+  "schema_name": "qcschema_atomic_properties",
+  "calcinfo_nbasis": 34,
+  "calcinfo_nmo": 34,
+  "calcinfo_nalpha": 5,
+  "calcinfo_nbeta": 5,
+  "calcinfo_natom": 5,
+  "nuclear_repulsion_energy": 13.439527890290336,
+  "return_energy": -40.487557002094334,
+  "return_gradient": [
+   4.095940537656794e-15,
+   -8.141953487061945e-17,
+   -2.65261206441805e-15,
+   -0.003765485102685262,
+   -0.0037654851026837077,
+   -0.0037654851026779346,
+   0.003765485102685151,
+   0.0037654851026863723,
+   -0.0037654851026833747,
+   -0.003765485102685595,
+   0.0037654851026830416,
+   0.00376548510268071,
+   0.0037654851026824865,
+   -0.003765485102685262,
+   0.0037654851026863723
+  ],
+  "scf_one_electron_energy": -79.77155532741492,
+  "scf_two_electron_energy": 31.425884568732094,
+  "scf_xc_energy": -5.58141413370185,
+  "scf_dipole_moment": [
+   -7.216449660063518e-15,
+   -2.4673971497695887e-14,
+   -2.5112290719109254e-15
+  ],
+  "scf_total_energy": -40.487557002094334,
+  "scf_total_gradient": [
+   4.095940537656794e-15,
+   -8.141953487061945e-17,
+   -2.65261206441805e-15,
+   -0.003765485102685262,
+   -0.0037654851026837077,
+   -0.0037654851026779346,
+   0.003765485102685151,
+   0.0037654851026863723,
+   -0.0037654851026833747,
+   -0.003765485102685595,
+   0.0037654851026830416,
+   0.00376548510268071,
+   0.0037654851026824865,
+   -0.003765485102685262,
+   0.0037654851026863723
+  ],
+  "scf_iterations": 7
+ },
+ "wavefunction": null,
+ "return_result": [
+  4.095940537656794e-15,
+  -8.141953487061945e-17,
+  -2.65261206441805e-15,
+  -0.003765485102685262,
+  -0.0037654851026837077,
+  -0.0037654851026779346,
+  0.003765485102685151,
+  0.0037654851026863723,
+  -0.0037654851026833747,
+  -0.003765485102685595,
+  0.0037654851026830416,
+  0.00376548510268071,
+  0.0037654851026824865,
+  -0.003765485102685262,
+  0.0037654851026863723
+ ],
+ "stdout": null,
+ "stderr": null,
+ "native_files": {},
+ "success": true,
+ "provenance": {
+  "creator": "PySCF",
+  "version": "2.15.1",
+  "routine": "delphi/scripts/make_reference.py"
+ },
+ "extras": {
+  "reference": "RKS",
+  "grid_level": 3,
+  "grid_points": 53350,
+  "exact_exchange": 0.2,
+  "orbital_energies": [
+   -10.172335427963354,
+   -0.6866301152464573,
+   -0.3917304586316549,
+   -0.3917304586316499,
+   -0.39173045863164496,
+   0.07241839943705752,
+   0.1446203187781725,
+   0.14462031877819276,
+   0.1446203187781998,
+   0.41663408503538324,
+   0.41663408503538785,
+   0.416634085035395,
+   0.6559520472566844,
+   0.6815993917852861,
+   0.6815993917853,
+   0.6815993917853084,
+   0.7790040028358907,
+   1.0939399190369274,
+   1.0939399190369286,
+   1.5361649465966,
+   1.5361649465966014,
+   1.5361649465966036,
+   1.763640024404128,
+   1.7636400244041286,
+   1.763640024404132,
+   2.1364713463951333,
+   2.1364713463951426,
+   2.1364713463951452,
+   2.531790984444067,
+   2.5317909844440996,
+   2.607747081772837,
+   2.9112273151595778,
+   2.9112273151595955,
+   2.911227315159617
+  ],
+  "wall_seconds": 2.99
+ }
+}

@@ -9,6 +9,7 @@ Charts are plotly.js figures. Python makes each figure's data and layout
 (`figure`), and a short script in the page draws them in the page's colours.
 plotly.js comes from a CDN, pinned to the same build as the project log, so
 charts need a network connection; every chart's numbers are also in a table.
+The page is always light, whatever the browser's theme.
 """
 
 import html
@@ -20,8 +21,8 @@ from orbitall.delphi.log.reports import state
 
 # The same build as log/_quarto.yml. To update it, see the note there.
 PLOTLY = (
-    '<script defer src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@4.3.0/plotly.min.js" '
-    'integrity="sha384-AtW63zbFwwiEVUeSPFC1ydmqJUwWWoXmyZHP8OC449teZ+00wVajF4cFhd/hy7jG" '
+    '<script defer src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@4.3.1/plotly.min.js" '
+    'integrity="sha384-2dY9TdhIWbG8s33TJPPNN2Yo8Bn2ix8Ju4MmH3wjMYGsISIpKhitUz5QB1NO15i4" '
     'crossorigin="anonymous"></script>'
 )
 
@@ -109,7 +110,13 @@ def figure(chart):
                 "name": series.name,
                 "x": series.x,
                 "y": series.y,
-                "hovertemplate": "%{x}: %{y:.3g} ms<extra></extra>",
+                "hovertemplate": (
+                    f"%{{fullData.name}}: %{{y:.3g}} {chart.unit}<extra></extra>"
+                    if chart.stacked
+                    else f"%{{x}}: %{{y:.3g}} {chart.unit}<extra></extra>"
+                ),
+                # The page's script reads this to choose the colour.
+                **({} if series.color is None else {"meta": {"color": series.color}}),
             }
             for series in chart.series
         ]
@@ -132,7 +139,11 @@ def figure(chart):
         "hovermode": "x unified" if chart.kind == "line" else "closest",
     }
     if chart.kind == "bar":
-        layout["bargap"] = 0.5
+        layout["bargap"] = 0.3 if chart.stacked else 0.5
+    if chart.stacked:
+        layout["barmode"] = "stack"
+        layout["hovermode"] = "x unified"
+        layout["xaxis"]["dtick"] = max(1, len(chart.series[0].x) // 12)
     if chart.log_y:
         layout["yaxis"]["type"] = "log"
         layout["yaxis"]["exponentformat"] = "power"

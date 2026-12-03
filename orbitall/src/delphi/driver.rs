@@ -1,8 +1,8 @@
 //! Run a whole calculation from a config.
 //!
-//! This is the same loop as `orbitall.delphi.scf.hartree_fock` in Python, made
-//! of the same steps, so the two give the same numbers at every step and emit
-//! the same events.
+//! This is the same loop as `orbitall.delphi.scf.self_consistent_field` in
+//! Python, made of the same steps, so the two give the same numbers at every
+//! step and emit the same events.
 
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -11,13 +11,15 @@ use serde::{Deserialize, Serialize};
 use tracing::field::valuable;
 
 use super::basis::Basis;
-use super::config::Config;
+use super::config::{self, Config};
 use super::error::{Error, Result};
+use super::grid::Grid;
 use super::integrals;
 use super::method::Method;
 use super::molecule::Molecule;
 use super::scf::{self, Diis};
 use super::stream;
+use super::xc;
 
 /// One step of the SCF loop.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -43,7 +45,12 @@ pub struct ScfResult {
     pub scf_total_energy: f64,
     pub nuclear_repulsion_energy: f64,
     pub scf_one_electron_energy: f64,
+    /// The Coulomb repulsion and the method's share of exact exchange.
     pub scf_two_electron_energy: f64,
+    /// The functional's exchange-correlation energy. Left out for
+    /// Hartree-Fock.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub scf_xc_energy: Option<f64>,
     pub calcinfo_natom: usize,
     pub calcinfo_nbasis: usize,
     pub calcinfo_nalpha: usize,
@@ -63,22 +70,18 @@ pub fn run(config: &Config) -> Result<ScfResult> {
 /// JSON lines, if given.
 ///
 /// The calculation is a `run` span with a new `run_id`. Its events are
-/// `run started`, `scf step` for each step, and `scf converged` or `scf did
-/// not converge` (or `run failed`), with spans for the integrals, the guess, the SCF loop and
-/// each of its steps.
+/// `run started`, `grid built` for a density functional, `scf step` for each
+/// step, and `scf converged` or `scf did not converge` (or `run failed`),
+/// with spans for the integrals, the grid, the guess, the SCF loop and each of
+/// its steps.
 pub fn run_logged(config: &Config, log: Option<&Path>) -> Result<ScfResult> {
     let method = Method::parse(&config.method)?;
+    config.scf.check()?;
     let molecule = config.molecule.build()?;
     if molecule.multiplicity != 1 {
         return Err(Error::NotImplemented(format!(
             "open shells: multiplicity {} (only singlets work so far)",
             molecule.multiplicity
-        )));
-    }
-    if method.has_exchange_correlation() {
-        return Err(Error::NotImplemented(format!(
-            "method {:?}: density functionals",
-            method.name()
         )));
     }
     let basis = Basis::new(&molecule, &config.basis)?;
@@ -127,6 +130,13 @@ fn calculate(
     let electron_repulsion = integrals::electron_repulsion(basis);
     drop(integrals_span);
     let nuclear_repulsion = molecule.nuclear_repulsion();
+    // A density functional is summed over a grid. Hartree-Fock needs none.
+    let grid = if method.has_exchange_correlation() {
+        Some(Grid::new(molecule, config.grid.level)?)
+    } else {
+        None
+    };
+    let exact_exchange = method.exact_exchange();
 
     let mut density = tracing::info_span!("guess")
         .in_scope(|| scf::core_guess(core_hamiltonian.view(), overlap.view(), n_electrons))?;
@@ -134,21 +144,37 @@ fn calculate(
     let mut steps: Vec<ScfStep> = Vec::new();
     let mut converged = false;
     let mut one_electron_energy = 0.0;
+    let mut functional = None;
     let mut fock = core_hamiltonian.clone();
 
     let scf_span = tracing::info_span!("scf").entered();
     for iteration in 1..=config.scf.max_iterations {
         let iteration_span = tracing::debug_span!("iteration", iteration).entered();
         let (coulomb, exchange) = scf::coulomb_exchange(electron_repulsion.view(), density.view())?;
+        functional = match &grid {
+            Some(grid) => Some(xc::exchange_correlation(
+                method,
+                basis,
+                grid,
+                density.view(),
+            )?),
+            None => None,
+        };
         fock = scf::fock_matrix(
             core_hamiltonian.view(),
             coulomb.view(),
             exchange.view(),
-            method.exact_exchange(),
-            None,
+            exact_exchange,
+            functional.as_ref().map(|xc| xc.potential.view()),
         )?;
-        let energy = scf::hf_energy(density.view(), core_hamiltonian.view(), fock.view())?
-            + nuclear_repulsion;
+        let energy = scf::scf_energy(
+            density.view(),
+            core_hamiltonian.view(),
+            coulomb.view(),
+            exchange.view(),
+            exact_exchange,
+            functional.as_ref().map_or(0.0, |xc| xc.energy),
+        )? + nuclear_repulsion;
         one_electron_energy = (&density * &core_hamiltonian).sum();
         let error = scf::scf_error(fock.view(), density.view(), overlap.view())?;
         let error_size = scf::max_abs(error.view());
@@ -181,8 +207,12 @@ fn calculate(
 
     let (orbital_energies, _) = scf::solve_roothaan(fock.view(), overlap.view())?;
     let orbital_energies = orbital_energies.to_vec();
+    // `ScfConfig::check` makes sure there is at least one step.
     let total_energy = steps.last().map_or(f64::NAN, |step| step.energy);
-    let two_electron_energy = total_energy - nuclear_repulsion - one_electron_energy;
+    let xc_energy = functional.as_ref().map(|xc| xc.energy);
+    let grid_electrons = functional.as_ref().map(|xc| xc.electrons);
+    let two_electron_energy =
+        total_energy - nuclear_repulsion - one_electron_energy - xc_energy.unwrap_or(0.0);
     if converged {
         tracing::info!(
             energy = total_energy,
@@ -191,6 +221,8 @@ fn calculate(
             two_electron_energy,
             iterations = steps.len(),
             orbital_energies = valuable(&orbital_energies),
+            xc_energy,
+            grid_electrons,
             "scf converged"
         );
     } else {
@@ -201,6 +233,8 @@ fn calculate(
             two_electron_energy,
             iterations = steps.len(),
             orbital_energies = valuable(&orbital_energies),
+            xc_energy,
+            grid_electrons,
             "scf did not converge"
         );
     }
@@ -214,6 +248,7 @@ fn calculate(
         nuclear_repulsion_energy: nuclear_repulsion,
         scf_one_electron_energy: one_electron_energy,
         scf_two_electron_energy: two_electron_energy,
+        scf_xc_energy: xc_energy,
         calcinfo_natom: molecule.n_atoms(),
         calcinfo_nbasis: basis.n_functions,
         calcinfo_nalpha: n_electrons / 2,
@@ -224,13 +259,15 @@ fn calculate(
 }
 
 /// Where a YAML input file's result and event stream go: the files it names,
-/// or else its own name with `.json` and `.jsonl`.
+/// or else its own name with `.json` and `.jsonl`. It is an error if either
+/// would overwrite the molecule file or the input file: a molecule file
+/// `water.json` next to `water.yaml` needs an `output`.
 pub fn yaml_paths(input: &Path) -> Result<(PathBuf, PathBuf)> {
     let config = Config::from_yaml_file(input)?;
-    Ok(paths_for(&config, input))
+    paths_for(&config, input)
 }
 
-fn paths_for(config: &Config, input: &Path) -> (PathBuf, PathBuf) {
+fn paths_for(config: &Config, input: &Path) -> Result<(PathBuf, PathBuf)> {
     let output = config
         .output
         .clone()
@@ -238,8 +275,9 @@ fn paths_for(config: &Config, input: &Path) -> (PathBuf, PathBuf) {
     let log = config
         .log
         .clone()
-        .unwrap_or_else(|| output.with_extension("jsonl"));
-    (output, log)
+        .unwrap_or_else(|| config::default_log_path(&output));
+    config.check_outputs(Some(input), Some(&output), Some(&log))?;
+    Ok((output, log))
 }
 
 /// Do what the `delphi` program does with a YAML input file: run its
@@ -247,7 +285,7 @@ fn paths_for(config: &Config, input: &Path) -> (PathBuf, PathBuf) {
 /// including a failure.
 pub fn run_yaml_file(input: &Path) -> Result<ScfResult> {
     let started = Config::from_yaml_file(input).and_then(|config| {
-        let (output, log) = paths_for(&config, input);
+        let (output, log) = paths_for(&config, input)?;
         let log_sink = stream::attach_file(&log, None)?;
         Ok((config, output, log_sink))
     });

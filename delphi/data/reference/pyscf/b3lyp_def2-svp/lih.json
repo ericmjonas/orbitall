@@ -1,0 +1,189 @@
+{
+ "schema_name": "qcschema_atomic_result",
+ "schema_version": 2,
+ "id": null,
+ "input_data": {
+  "id": null,
+  "schema_name": "qcschema_atomic_input",
+  "schema_version": 2,
+  "molecule": {
+   "schema_name": "qcschema_molecule",
+   "schema_version": 3,
+   "validated": true,
+   "symbols": [
+    "Li",
+    "H"
+   ],
+   "geometry": [
+    0.0,
+    0.0,
+    0.77478771,
+    0.0,
+    0.0,
+    -2.32436313
+   ],
+   "name": "lih",
+   "comment": "G2 test set geometry (MP2(full)/6-31G(d)), ASE name LiH.",
+   "molecular_charge": 0.0,
+   "molecular_multiplicity": 1.0,
+   "fix_com": true,
+   "fix_orientation": true,
+   "provenance": {
+    "creator": "QCElemental",
+    "version": "0.51.4",
+    "routine": "qcelemental.molparse.from_schema"
+   },
+   "extras": {
+    "g2_name": "LiH",
+    "geometry_from": "ASE 3.29.0",
+    "made_by": "delphi/scripts/make_molecules.py",
+    "angstrom_per_bohr": 0.52917721067
+   }
+  },
+  "specification": {
+   "schema_name": "qcschema_atomic_specification",
+   "keywords": {
+    "conv_tol": 1e-12,
+    "conv_tol_grad": 1e-8,
+    "max_cycle": 200,
+    "xc": "b3lyp",
+    "grid_level": 3,
+    "small_rho_cutoff": 0,
+    "grid_response": true
+   },
+   "program": "pyscf",
+   "driver": "gradient",
+   "model": {
+    "method": "b3lyp",
+    "basis": "def2-svp"
+   },
+   "protocols": {
+    "schema_name": "qcschema_atomic_protocols",
+    "wavefunction": "none",
+    "stdout": true,
+    "error_correction": {
+     "default_policy": true,
+     "policies": null
+    },
+    "native_files": "none"
+   },
+   "extras": {}
+  },
+  "provenance": {
+   "creator": "QCElemental",
+   "version": "0.51.4",
+   "routine": "qcelemental.models.v2.atomic"
+  }
+ },
+ "molecule": {
+  "schema_name": "qcschema_molecule",
+  "schema_version": 3,
+  "validated": true,
+  "symbols": [
+   "Li",
+   "H"
+  ],
+  "geometry": [
+   0.0,
+   0.0,
+   0.77478771,
+   0.0,
+   0.0,
+   -2.32436313
+  ],
+  "name": "lih",
+  "comment": "G2 test set geometry (MP2(full)/6-31G(d)), ASE name LiH.",
+  "molecular_charge": 0.0,
+  "molecular_multiplicity": 1.0,
+  "fix_com": true,
+  "fix_orientation": true,
+  "provenance": {
+   "creator": "QCElemental",
+   "version": "0.51.4",
+   "routine": "qcelemental.molparse.from_schema"
+  },
+  "extras": {
+   "g2_name": "LiH",
+   "geometry_from": "ASE 3.29.0",
+   "made_by": "delphi/scripts/make_molecules.py",
+   "angstrom_per_bohr": 0.52917721067
+  }
+ },
+ "properties": {
+  "schema_name": "qcschema_atomic_properties",
+  "calcinfo_nbasis": 14,
+  "calcinfo_nmo": 14,
+  "calcinfo_nalpha": 2,
+  "calcinfo_nbeta": 2,
+  "calcinfo_natom": 2,
+  "nuclear_repulsion_energy": 0.9680070944852752,
+  "return_energy": -8.07918306178713,
+  "return_gradient": [
+   4.3341066494937205e-18,
+   3.7962444751817046e-19,
+   0.006070181528468832,
+   -4.334106649493427e-18,
+   -3.796244475200671e-19,
+   -0.0060701815284684435
+  ],
+  "scf_one_electron_energy": -12.400616211768801,
+  "scf_two_electron_energy": 5.1622411680226445,
+  "scf_xc_energy": -1.8088151125262493,
+  "scf_dipole_moment": [
+   -9.711531319515267e-16,
+   7.756009686666581e-16,
+   2.206398879817952
+  ],
+  "scf_total_energy": -8.07918306178713,
+  "scf_total_gradient": [
+   4.3341066494937205e-18,
+   3.7962444751817046e-19,
+   0.006070181528468832,
+   -4.334106649493427e-18,
+   -3.796244475200671e-19,
+   -0.0060701815284684435
+  ],
+  "scf_iterations": 9
+ },
+ "wavefunction": null,
+ "return_result": [
+  4.3341066494937205e-18,
+  3.7962444751817046e-19,
+  0.006070181528468832,
+  -4.334106649493427e-18,
+  -3.796244475200671e-19,
+  -0.0060701815284684435
+ ],
+ "stdout": null,
+ "stderr": null,
+ "native_files": {},
+ "success": true,
+ "provenance": {
+  "creator": "PySCF",
+  "version": "2.15.1",
+  "routine": "delphi/scripts/make_reference.py"
+ },
+ "extras": {
+  "reference": "RKS",
+  "grid_level": 3,
+  "grid_points": 23530,
+  "exact_exchange": 0.2,
+  "orbital_energies": [
+   -2.001145191897236,
+   -0.19084238098242823,
+   -0.04299979089536743,
+   0.024870965014110565,
+   0.0248709650141139,
+   0.046126918170446674,
+   0.15663975926866014,
+   0.4737633779459711,
+   0.5238901797675918,
+   0.5238901797675939,
+   0.7144914112716636,
+   1.551381326668246,
+   1.5513813266682464,
+   1.7271717780906877
+  ],
+  "wall_seconds": 1.08
+ }
+}

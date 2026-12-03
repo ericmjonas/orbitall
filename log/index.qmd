@@ -27,6 +27,23 @@ projects.
     shows it.
   - Not yet checked: the web page and the HTML report in a browser, the
     terminal app by a person, and anything on macOS.
+- [delphi-03](research/delphi-03/README.md): DFT in Delphi. Built on
+  2026-12-03, on Linux.
+
+  Delphi now does closed-shell LDA, PBE and B3LYP in def2-SVP, as the Python
+  loop and as the Rust driver and program. For all 24 singlets and all three
+  functionals, its total energy is within 1.7e-12 Hartree of PySCF's. The
+  functionals are libxc's, and the integration grid is PySCF's default grid
+  rebuilt in Rust: the same points, with weights that agree to 1e-12. Each
+  piece was checked against PySCF on its own before the whole. Benzene with
+  B3LYP takes about 35 seconds, against 4 for Hartree–Fock, and 82% of its SCF
+  time is the sum over the grid, where nothing is cached, screened or run on
+  more than one thread yet. The reports grew with it: they show the grid, the
+  time of every SCF step, and a table and stacked bar chart of where each step's
+  time goes, and the HTML page is now always light. The phase began with a code
+  review of Delphi, which found that a run could overwrite its own molecule
+  file; Delphi now refuses to. Not yet checked: anything on macOS, a whole
+  calculation with f functions, and the HTML report in a browser.
 
 ## Delphi
 

@@ -5,7 +5,8 @@
 //! interpreter because other threads could change the arrays if they detached
 //! (released the GIL).
 
-use numpy::{PyArray1, PyUntypedArrayMethods};
+use ndarray::Dimension;
+use numpy::{PyArray, PyUntypedArrayMethods};
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
 
@@ -14,7 +15,7 @@ use pyo3::prelude::*;
 /// rust-numpy doesn't check this when it makes a view, and reading misaligned
 /// values through one is undefined behavior. Call this before `as_array` or
 /// `as_array_mut`.
-fn ensure_aligned(array: &Bound<'_, PyArray1<f64>>) -> PyResult<()> {
+pub(crate) fn ensure_aligned<D: Dimension>(array: &Bound<'_, PyArray<f64, D>>) -> PyResult<()> {
     if array.is_aligned() {
         Ok(())
     } else {
@@ -34,9 +35,11 @@ mod native {
     // Delphi. The `orbitall.delphi` package gives these their public names.
     #[pymodule_export]
     use crate::delphi::python::{
-        PyBasis, PyDiis, PyMolecule, PySpan, attach_file, core_guess, coulomb_exchange,
-        density_matrix, detach, emit, finish_capture, fock_matrix, hf_energy, run, run_yaml,
-        scf_error, set_stderr, solve_roothaan, start_capture, yaml_paths,
+        PyBasis, PyDiis, PyExchangeCorrelation, PyGrid, PyMolecule, PySpan, attach_file,
+        core_guess, coulomb_exchange, density_matrix, detach, emit, exact_exchange,
+        exchange_correlation, finish_capture, fock_matrix, functional_values,
+        has_exchange_correlation, hf_energy, lebedev_grid, run, run_yaml, scf_energy, scf_error,
+        set_stderr, solve_roothaan, start_capture, yaml_paths,
     };
 
     #[pymodule_init]

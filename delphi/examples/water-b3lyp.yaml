@@ -1,0 +1,10 @@
+# B3LYP for water. Run it with:  delphi water-b3lyp.yaml
+# Paths are relative to this file. The result goes to water-b3lyp.json.
+molecule:
+  file: water.xyz
+  charge: 0
+  multiplicity: 1
+method: b3lyp  # or lda, pbe, hf
+basis: def2-svp
+grid:
+  level: 3  # 0 to 4; a higher level has more points

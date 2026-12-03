@@ -28,8 +28,8 @@
    All integrals           0.06 ms
 
  SCF ITERATIONS
-   Iter     Energy (Eh)   Delta E (Eh)       Error
-      1   -0.5000000000     -5.000e-01   3.000e-01
+   Iter     Energy (Eh)   Delta E (Eh)       Error   Step (s)   Total (s)
+      1   -0.5000000000     -5.000e-01   3.000e-01      0.000       0.000
 
  RESULT
    Run                     FAILED

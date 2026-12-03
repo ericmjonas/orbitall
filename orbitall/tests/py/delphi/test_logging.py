@@ -55,6 +55,46 @@ def both_loops(standard, water, water_basis):
 
 def test_python_loop_and_driver_emit_the_same_events(both_loops):
     from_python, _, from_rust, _ = both_loops
+    assert_same_events(from_python, from_rust)
+
+
+def test_they_emit_the_same_events_for_a_density_functional(standard, functional):
+    molecule = standard.molecule("h2")
+    with log.capture() as from_python:
+        delphi.kohn_sham(molecule, delphi.Basis(molecule, standard.basis), functional)
+    with log.capture() as from_rust:
+        delphi.run(standard.config("h2", functional))
+    from_python, from_rust = in_run(from_python), in_run(from_rust)
+    assert_same_events(from_python, from_rust)
+
+    # What a functional adds to the stream: the grid, and its energy.
+    [grid] = named(from_rust, "grid built")
+    assert (grid["grid_level"], grid["points"]) == (3, 19616)
+    assert [event["spans"] for event in named(from_rust, "grid built")] == [
+        ["run", "grid"]
+    ]
+    [final] = named(from_rust, "scf converged")
+    assert final["xc_energy"] < 0
+    np.testing.assert_allclose(final["grid_electrons"], 2, rtol=0, atol=1e-6)
+    np.testing.assert_allclose(
+        final["nuclear_repulsion_energy"]
+        + final["one_electron_energy"]
+        + final["two_electron_energy"]
+        + final["xc_energy"],
+        final["energy"],
+        rtol=0,
+        atol=1e-10,
+    )
+
+
+def test_hartree_fock_events_have_no_grid_or_functional(both_loops):
+    for events in (both_loops[0], both_loops[2]):
+        assert not named(events, "grid built")
+        [final] = named(events, "scf converged")
+        assert "xc_energy" not in final and "grid_electrons" not in final
+
+
+def assert_same_events(from_python, from_rust):
     assert {event["source"] for event in from_rust} == {"rust"}
     assert "python" in {event["source"] for event in from_python}
 

@@ -10,6 +10,7 @@ use ndarray::Array2;
 use serde::{Deserialize, Serialize};
 
 use super::error::{Error, Result};
+use super::grid;
 use super::molecule::Molecule;
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -22,6 +23,9 @@ pub struct Config {
     pub basis: String,
     #[serde(default)]
     pub scf: ScfConfig,
+    /// The integration grid, for methods with a density functional.
+    #[serde(default)]
+    pub grid: GridConfig,
     /// Where to write the result, as JSON.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output: Option<PathBuf>,
@@ -65,6 +69,48 @@ pub struct ScfConfig {
     pub diis_vectors: usize,
 }
 
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields, default)]
+pub struct GridConfig {
+    /// How fine the grid is: 0 to 4. A higher level has more points.
+    pub level: u32,
+}
+
+impl Default for GridConfig {
+    fn default() -> GridConfig {
+        GridConfig {
+            level: grid::DEFAULT_LEVEL,
+        }
+    }
+}
+
+impl ScfConfig {
+    /// Refuse settings the SCF loop can't run with.
+    pub fn check(&self) -> Result<()> {
+        if self.max_iterations == 0 {
+            return Err(Error::Input(
+                "config: scf.max_iterations must be at least 1, got 0".into(),
+            ));
+        }
+        Ok(())
+    }
+}
+
+/// Where the event stream goes when the config doesn't say: next to the
+/// result, with `.jsonl` in place of its extension.
+pub fn default_log_path(output: &Path) -> PathBuf {
+    output.with_extension("jsonl")
+}
+
+/// Whether two paths name the same file, however each is spelled.
+fn same_file(first: &Path, second: &Path) -> bool {
+    first == second
+        || matches!(
+            (fs::canonicalize(first), fs::canonicalize(second)),
+            (Ok(first), Ok(second)) if first == second
+        )
+}
+
 impl Default for ScfConfig {
     fn default() -> ScfConfig {
         ScfConfig {
@@ -104,11 +150,45 @@ impl Config {
     /// Where the event stream goes: `log`, or else next to `output`. None if
     /// neither is given.
     pub fn log_path(&self) -> Option<PathBuf> {
-        self.log.clone().or_else(|| {
-            self.output
-                .as_ref()
-                .map(|output| output.with_extension("jsonl"))
-        })
+        self.log
+            .clone()
+            .or_else(|| self.output.as_deref().map(default_log_path))
+    }
+
+    /// Refuse to write the result (`output`) or the event stream (`log`) over
+    /// the molecule file, over `input` (the YAML file, if there is one), or
+    /// over each other. Call this before opening either: opening empties it.
+    pub fn check_outputs(
+        &self,
+        input: Option<&Path>,
+        output: Option<&Path>,
+        log: Option<&Path>,
+    ) -> Result<()> {
+        let written = [("output", output), ("log", log)];
+        let read = [
+            ("the molecule file", self.molecule.file.as_deref()),
+            ("the input file", input),
+        ];
+        for (setting, target) in written {
+            let Some(target) = target else { continue };
+            for (what, source) in read {
+                if source.is_some_and(|source| same_file(target, source)) {
+                    return Err(Error::Input(format!(
+                        "config: `{setting}` would overwrite {what}, {}: set `{setting}` to another file",
+                        target.display()
+                    )));
+                }
+            }
+        }
+        if let (Some(output), Some(log)) = (output, log)
+            && same_file(output, log)
+        {
+            return Err(Error::Input(format!(
+                "config: `output` and `log` are the same file, {}",
+                output.display()
+            )));
+        }
+        Ok(())
     }
 }
 

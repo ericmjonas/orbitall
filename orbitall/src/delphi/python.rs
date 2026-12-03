@@ -5,10 +5,9 @@
 use std::fs;
 use std::path::PathBuf;
 
-use ndarray::Dimension;
 use numpy::{
-    IntoPyArray, PyArray1, PyArray2, PyArray4, PyReadonlyArray, PyReadonlyArray2, PyReadonlyArray4,
-    PyUntypedArrayMethods, ToPyArray,
+    IntoPyArray, PyArray1, PyArray2, PyArray3, PyArray4, PyReadonlyArray1, PyReadonlyArray2,
+    PyReadonlyArray4, ToPyArray,
 };
 use pyo3::exceptions::{PyArithmeticError, PyNotImplementedError, PyOSError, PyValueError};
 use pyo3::prelude::*;
@@ -17,9 +16,13 @@ use pyo3::types::PyDict;
 use super::basis::Basis;
 use super::config::Config;
 use super::error::Error;
+use super::grid::{self, Grid};
+use super::method::Method;
 use super::molecule::Molecule;
 use super::stream::{self, Severity, SinkGuard, StderrMode};
+use super::xc::{self, ExchangeCorrelation, Functional};
 use super::{driver, integrals, scf};
+use crate::bindings::ensure_aligned;
 
 impl From<Error> for PyErr {
     fn from(error: Error) -> PyErr {
@@ -30,16 +33,6 @@ impl From<Error> for PyErr {
             Error::Numerical(_) => PyArithmeticError::new_err(message),
             Error::Io(_) => PyOSError::new_err(message),
         }
-    }
-}
-
-/// Reject misaligned arrays. rust-numpy doesn't check this when it makes a
-/// view, and reading misaligned values through one is undefined behavior.
-fn ensure_aligned<D: Dimension>(array: &PyReadonlyArray<'_, f64, D>) -> PyResult<()> {
-    if array.is_aligned() {
-        Ok(())
-    } else {
-        Err(PyValueError::new_err("array must be aligned"))
     }
 }
 
@@ -227,12 +220,197 @@ impl PyBasis {
         integrals::electron_repulsion(&self.inner).into_pyarray(py)
     }
 
+    /// The value of every basis function at each point, as a (points,
+    /// functions) array. `points` is a (points, 3) array of positions in bohr.
+    fn values<'py>(
+        &self,
+        py: Python<'py>,
+        points: PyReadonlyArray2<'py, f64>,
+    ) -> PyResult<Bound<'py, PyArray2<f64>>> {
+        ensure_aligned(&points)?;
+        Ok(self.inner.values(points.as_array())?.into_pyarray(py))
+    }
+
+    /// The derivatives of every basis function along x, y and z at each
+    /// point, as a (3, points, functions) array.
+    fn gradients<'py>(
+        &self,
+        py: Python<'py>,
+        points: PyReadonlyArray2<'py, f64>,
+    ) -> PyResult<Bound<'py, PyArray3<f64>>> {
+        ensure_aligned(&points)?;
+        let (_, gradients) = self.inner.values_and_gradients(points.as_array())?;
+        Ok(gradients.into_pyarray(py))
+    }
+
     fn __repr__(&self) -> String {
         format!(
             "Basis({:?}, n_functions={})",
             self.inner.name, self.inner.n_functions
         )
     }
+}
+
+/// The integration grid for density functionals: points around the atoms of
+/// a molecule, and their weights. The integral of a function is the sum of
+/// weight times value over the points.
+#[pyclass(name = "Grid", module = "orbitall.delphi", frozen)]
+pub struct PyGrid {
+    pub inner: Grid,
+}
+
+#[pymethods]
+impl PyGrid {
+    /// Build the grid for a molecule. A higher level has more points; 3 is
+    /// the usual one, and PySCF's default.
+    #[new]
+    #[pyo3(signature = (molecule, level=grid::DEFAULT_LEVEL))]
+    fn new(molecule: &PyMolecule, level: u32) -> PyResult<PyGrid> {
+        Ok(PyGrid {
+            inner: Grid::new(&molecule.inner, level)?,
+        })
+    }
+
+    /// Positions in bohr, as a new (points, 3) array.
+    #[getter]
+    fn points<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray2<f64>> {
+        self.inner.points.to_pyarray(py)
+    }
+
+    #[getter]
+    fn weights<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<f64>> {
+        self.inner.weights.to_pyarray(py)
+    }
+
+    #[getter]
+    fn n_points(&self) -> usize {
+        self.inner.n_points()
+    }
+
+    #[getter]
+    fn level(&self) -> u32 {
+        self.inner.level
+    }
+
+    fn __repr__(&self) -> String {
+        format!(
+            "Grid(level={}, n_points={})",
+            self.inner.level,
+            self.inner.n_points()
+        )
+    }
+}
+
+/// The Lebedev grid with `count` points, as a (count, 4) array: x, y and z on
+/// the unit sphere, and a weight. The weights sum to 1.
+#[pyfunction]
+pub fn lebedev_grid<'py>(py: Python<'py>, count: usize) -> PyResult<Bound<'py, PyArray2<f64>>> {
+    let points = grid::lebedev(count)?;
+    let rows: Vec<Vec<f64>> = points.iter().map(|point| point.to_vec()).collect();
+    PyArray2::from_vec2(py, &rows).map_err(|error| PyValueError::new_err(error.to_string()))
+}
+
+/// The fraction of exact exchange a method uses: 1 for "hf", 0.2 for "b3lyp",
+/// 0 for "lda" and "pbe".
+#[pyfunction]
+pub fn exact_exchange(method: &str) -> PyResult<f64> {
+    Ok(Method::parse(method)?.exact_exchange())
+}
+
+/// Whether a method has a density functional, and so needs a grid.
+#[pyfunction]
+pub fn has_exchange_correlation(method: &str) -> PyResult<bool> {
+    Ok(Method::parse(method)?.has_exchange_correlation())
+}
+
+/// A method's functional at points where the density is `density` and the
+/// squared length of its gradient is `gradient_squared` (needed for "pbe" and
+/// "b3lyp"). Returns three arrays: the energy per electron, its energy
+/// density's derivative with respect to the density, and with respect to the
+/// squared gradient (None for "lda").
+#[pyfunction]
+#[pyo3(signature = (method, density, gradient_squared=None))]
+#[allow(clippy::type_complexity)]
+pub fn functional_values<'py>(
+    py: Python<'py>,
+    method: &str,
+    density: PyReadonlyArray1<'py, f64>,
+    gradient_squared: Option<PyReadonlyArray1<'py, f64>>,
+) -> PyResult<(
+    Bound<'py, PyArray1<f64>>,
+    Bound<'py, PyArray1<f64>>,
+    Option<Bound<'py, PyArray1<f64>>>,
+)> {
+    ensure_aligned(&density)?;
+    if let Some(values) = &gradient_squared {
+        ensure_aligned(values)?;
+    }
+    let functional = Functional::new(Method::parse(method)?)?;
+    let values = functional.evaluate(
+        density.as_array(),
+        gradient_squared.as_ref().map(|values| values.as_array()),
+    )?;
+    Ok((
+        values.energy_per_electron.into_pyarray(py),
+        values.d_density.into_pyarray(py),
+        values
+            .d_gradient_squared
+            .map(|values| values.into_pyarray(py)),
+    ))
+}
+
+/// What a functional adds to an SCF step: its energy and its matrix.
+#[pyclass(name = "ExchangeCorrelation", module = "orbitall.delphi", frozen)]
+pub struct PyExchangeCorrelation {
+    inner: ExchangeCorrelation,
+}
+
+#[pymethods]
+impl PyExchangeCorrelation {
+    /// The exchange-correlation energy, in Hartree.
+    #[getter]
+    fn energy(&self) -> f64 {
+        self.inner.energy
+    }
+
+    /// The matrix V_xc to add to the Fock matrix, as a new array.
+    #[getter]
+    fn potential<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray2<f64>> {
+        self.inner.potential.to_pyarray(py)
+    }
+
+    /// The density summed over the grid, which should be the number of
+    /// electrons.
+    #[getter]
+    fn electrons(&self) -> f64 {
+        self.inner.electrons
+    }
+
+    fn __repr__(&self) -> String {
+        format!(
+            "ExchangeCorrelation(energy={}, electrons={})",
+            self.inner.energy, self.inner.electrons
+        )
+    }
+}
+
+/// A method's exchange-correlation energy and matrix for a density matrix,
+/// summed over a grid.
+#[pyfunction]
+pub fn exchange_correlation(
+    py: Python<'_>,
+    method: &str,
+    basis: &PyBasis,
+    grid: &PyGrid,
+    density: PyReadonlyArray2<'_, f64>,
+) -> PyResult<PyExchangeCorrelation> {
+    ensure_aligned(&density)?;
+    let method = Method::parse(method)?;
+    let density = density.as_array().to_owned();
+    // Nothing here calls Python, so let other threads run.
+    let inner =
+        py.detach(|| xc::exchange_correlation(method, &basis.inner, &grid.inner, density.view()))?;
+    Ok(PyExchangeCorrelation { inner })
 }
 
 /// Solve the Roothaan equations F C = S C e. Returns the orbital energies,
@@ -333,6 +511,32 @@ pub fn hf_energy(
     )?)
 }
 
+/// The energy of the electrons for any method, from its parts:
+/// sum D H + (1/2) sum D J - (exact_exchange / 4) sum D K + xc_energy.
+#[pyfunction]
+#[pyo3(signature = (density, core_hamiltonian, coulomb, exchange, exact_exchange=1.0, xc_energy=0.0))]
+pub fn scf_energy(
+    density: PyReadonlyArray2<'_, f64>,
+    core_hamiltonian: PyReadonlyArray2<'_, f64>,
+    coulomb: PyReadonlyArray2<'_, f64>,
+    exchange: PyReadonlyArray2<'_, f64>,
+    exact_exchange: f64,
+    xc_energy: f64,
+) -> PyResult<f64> {
+    ensure_aligned(&density)?;
+    ensure_aligned(&core_hamiltonian)?;
+    ensure_aligned(&coulomb)?;
+    ensure_aligned(&exchange)?;
+    Ok(scf::scf_energy(
+        density.as_array(),
+        core_hamiltonian.as_array(),
+        coulomb.as_array(),
+        exchange.as_array(),
+        exact_exchange,
+        xc_energy,
+    )?)
+}
+
 /// The SCF error F D S - S D F, which is zero at self-consistency.
 #[pyfunction]
 pub fn scf_error<'py>(
@@ -396,6 +600,7 @@ pub fn run<'py>(py: Python<'py>, config: &Bound<'py, PyAny>) -> PyResult<Bound<'
     let config: Config = pythonize::depythonize(config)
         .map_err(|error| PyValueError::new_err(format!("config: {error}")))?;
     let log = config.log_path();
+    config.check_outputs(None, config.output.as_deref(), log.as_deref())?;
     // Nothing in the calculation calls Python, so let other threads run.
     let result = py.detach(|| driver::run_logged(&config, log.as_deref()))?;
     if let Some(output) = &config.output {

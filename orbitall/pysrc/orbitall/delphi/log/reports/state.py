@@ -12,7 +12,7 @@ spans with their timings.
 import dataclasses
 from dataclasses import dataclass, field
 
-from orbitall.delphi.log.records import RunStart, ScfEnd, ScfStep, parse
+from orbitall.delphi.log.records import GridBuilt, RunStart, ScfEnd, ScfStep, parse
 
 # Keys every line has; the rest of a line is the event's own fields.
 FIXED_KEYS = ("time", "level", "source", "run_id", "spans", "span_id", "event")
@@ -88,7 +88,9 @@ class Run:
     status: str = RUNNING
     provenance: dict = field(default_factory=dict)
     start: RunStart | None = None
+    grid: GridBuilt | None = None  # only with a density functional
     steps: list[ScfStep] = field(default_factory=list)
+    step_times: list[str] = field(default_factory=list)  # when each step's event came
     end: ScfEnd | None = None
     converged: bool | None = None
     error: str | None = None
@@ -129,10 +131,17 @@ class Session:
             self.close_span(event, run)
         elif run is not None and name == RunStart.event:
             run.start = parse(RunStart, event) or run.start
+        elif run is not None and name == GridBuilt.event:
+            grid = parse(GridBuilt, event)
+            if grid is None:
+                self.add_message(event, run)
+            else:
+                run.grid = grid
         elif run is not None and name == ScfStep.event:
             step = parse(ScfStep, event)
             if step is not None:
                 run.steps.append(step)
+                run.step_times.append(event.get("time", ""))
         elif run is not None and name in (
             ScfEnd.converged_event,
             ScfEnd.not_converged_event,
@@ -253,6 +262,7 @@ class Session:
                 **{
                     **entry,
                     "start": entry["start"] and RunStart(**entry["start"]),
+                    "grid": entry.get("grid") and GridBuilt(**entry["grid"]),
                     "steps": [ScfStep(**step) for step in entry["steps"]],
                     "end": entry["end"] and ScfEnd(**entry["end"]),
                     "span": session.span_index.get(entry["span"]),

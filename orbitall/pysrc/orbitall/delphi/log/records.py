@@ -37,6 +37,16 @@ class RunStart:
 
 
 @dataclass(frozen=True)
+class GridBuilt:
+    """The integration grid of a calculation with a density functional."""
+
+    event = "grid built"
+
+    grid_level: int  # 0 to 4; a higher level has more points
+    points: int
+
+
+@dataclass(frozen=True)
 class ScfStep:
     """One step of the SCF loop."""
 
@@ -62,19 +72,32 @@ class ScfEnd:
     two_electron_energy: float
     iterations: int
     orbital_energies: list[float]  # lowest first
+    # Only for a density functional:
+    xc_energy: float | None = None  # the exchange-correlation energy
+    grid_electrons: float | None = None  # the density summed over the grid
+
+
+def is_optional(field):
+    return field.default is not dataclasses.MISSING
 
 
 def fields(record):
-    """A record's fields as a dict, in order, to emit as an event's fields."""
+    """A record's fields as a dict, in order, to emit as an event's fields.
+    An optional field that is None is left out."""
     return {
-        field.name: getattr(record, field.name) for field in dataclasses.fields(record)
+        field.name: getattr(record, field.name)
+        for field in dataclasses.fields(record)
+        if not (is_optional(field) and getattr(record, field.name) is None)
     }
 
 
 def parse(record_type, event):
     """Make a record from an event's fields, ignoring the event's other keys.
-    Returns None if a field is missing."""
-    names = [field.name for field in dataclasses.fields(record_type)]
-    if any(name not in event for name in names):
-        return None
-    return record_type(**{name: event[name] for name in names})
+    Returns None if a field is missing, unless the field is optional."""
+    values = {}
+    for field in dataclasses.fields(record_type):
+        if field.name in event:
+            values[field.name] = event[field.name]
+        elif not is_optional(field):
+            return None
+    return record_type(**values)

@@ -199,7 +199,7 @@ def test_a_session_with_two_runs_and_the_users_own_span():
 def test_unknown_events_and_fields_are_kept_as_messages():
     [run] = state.load(stream("unknown")).runs
     assert run.status == state.CONVERGED
-    assert [m.event for m in run.messages] == ["grid built", "something new"]
+    assert [m.event for m in run.messages] == ["density fitted", "something new"]
     assert run.messages[0].fields == {"points": 12345}
     assert run.messages[1].fields == {"nested": {"a": [1, 2]}}
     assert len(run.steps) == run.end.iterations

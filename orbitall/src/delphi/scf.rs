@@ -31,7 +31,8 @@ pub fn solve_roothaan(
     fock: ArrayView2<'_, f64>,
     overlap: ArrayView2<'_, f64>,
 ) -> Result<(Array1<f64>, Array2<f64>)> {
-    linalg::symmetric_generalized_eigen(fock, overlap)
+    tracing::debug_span!("eigenproblem")
+        .in_scope(|| linalg::symmetric_generalized_eigen(fock, overlap))
 }
 
 /// The density matrix of a closed-shell molecule: D = 2 C_occ C_occ^T, where
@@ -82,6 +83,7 @@ pub fn coulomb_exchange(
             electron_repulsion.dim()
         )));
     }
+    let span = tracing::debug_span!("coulomb_exchange").entered();
     let mut coulomb = Array2::zeros((n, n));
     let mut exchange = Array2::zeros((n, n));
     for i in 0..n {
@@ -100,6 +102,7 @@ pub fn coulomb_exchange(
             }
         }
     }
+    drop(span);
     Ok((coulomb, exchange))
 }
 
@@ -135,6 +138,30 @@ pub fn hf_energy(
     same_shape(&density, &core_hamiltonian)?;
     same_shape(&density, &fock)?;
     Ok(0.5 * (&density * &(&core_hamiltonian + &fock)).sum())
+}
+
+/// The energy of the electrons for any method, from its parts:
+/// sum D H + (1/2) sum D J - (exact_exchange / 4) sum D K + E_xc.
+///
+/// The first term is the one-electron energy, the next two are the Coulomb
+/// repulsion and exact exchange, and `xc_energy` is a functional's
+/// exchange-correlation energy (0 for Hartree-Fock). Add the nuclear repulsion
+/// to get the total energy.
+pub fn scf_energy(
+    density: ArrayView2<'_, f64>,
+    core_hamiltonian: ArrayView2<'_, f64>,
+    coulomb: ArrayView2<'_, f64>,
+    exchange: ArrayView2<'_, f64>,
+    exact_exchange: f64,
+    xc_energy: f64,
+) -> Result<f64> {
+    same_shape(&density, &core_hamiltonian)?;
+    same_shape(&density, &coulomb)?;
+    same_shape(&density, &exchange)?;
+    let one_electron = (&density * &core_hamiltonian).sum();
+    let coulomb_energy = 0.5 * (&density * &coulomb).sum();
+    let exchange_energy = -0.25 * exact_exchange * (&density * &exchange).sum();
+    Ok(one_electron + coulomb_energy + exchange_energy + xc_energy)
 }
 
 /// How far the density is from self-consistent: F D S - S D F. It is zero
@@ -189,6 +216,17 @@ impl Diis {
         if self.max_vectors < 2 {
             return Ok(fock.to_owned());
         }
+        let span = tracing::debug_span!("diis").entered();
+        let mixed = self.mix(fock, error);
+        drop(span);
+        mixed
+    }
+
+    fn mix(
+        &mut self,
+        fock: ArrayView2<'_, f64>,
+        error: ArrayView2<'_, f64>,
+    ) -> Result<Array2<f64>> {
         if let Some(previous) = self.focks.first()
             && previous.dim() != fock.dim()
         {

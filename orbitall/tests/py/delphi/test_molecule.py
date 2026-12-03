@@ -143,3 +143,18 @@ def test_nuclear_repulsion_matches_pyscf(standard, closed_shell_name):
     ]
     molecule = standard.molecule(closed_shell_name)
     np.testing.assert_allclose(molecule.nuclear_repulsion(), expected, rtol=1e-13)
+
+
+def test_from_file_checks_the_values_it_uses_not_the_files(tmp_path):
+    # With no multiplicity in the file it would be 1, which CH3's nine
+    # electrons can't have. A given multiplicity is used instead.
+    path = tmp_path / "ch3.json"
+    path.write_text(
+        json.dumps({"symbols": ["C", "H", "H", "H"], "geometry": list(range(12))})
+    )
+    with pytest.raises(ValueError, match="multiplicity 1"):
+        delphi.Molecule.from_file(path)
+    radical = delphi.Molecule.from_file(path, multiplicity=2)
+    assert (radical.charge, radical.multiplicity) == (0, 2)
+    cation = delphi.Molecule.from_file(path, charge=1)
+    assert (cation.charge, cation.multiplicity) == (1, 1)

@@ -1,5 +1,7 @@
 """How numbers, times and names are written, the same in every renderer."""
 
+from datetime import datetime
+
 HARTREE_TO_EV = 27.211386245988  # CODATA 2018
 
 
@@ -38,6 +40,24 @@ def clock(time):
     if len(time) < 19:
         return time
     return f"{time[:10]} {time[11:19]} UTC"
+
+
+def seconds_between(earlier, later):
+    """The seconds from one stream timestamp to another, or None if either
+    isn't a timestamp."""
+    if not (isinstance(earlier, str) and isinstance(later, str)):
+        return None
+    try:
+        start = datetime.fromisoformat(earlier)
+        end = datetime.fromisoformat(later)
+    except ValueError:
+        return None
+    return (end - start).total_seconds()
+
+
+def seconds(value):
+    """A number of seconds, to the millisecond. Empty if there is none."""
+    return "" if value is None else f"{value:.3f}"
 
 
 def time_of_day(time):

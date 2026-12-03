@@ -33,14 +33,16 @@ Always run Cargo and maturin from `orbitall/`, so they use the 14-day cooldown i
 ## Delphi
 
 `orbitall.delphi` is our own electronic structure program. So far it does
-closed-shell Hartree–Fock in the def2-SVP basis, for hydrogen to krypton. The
-plan and results are in
-[`research/delphi-01`](../research/delphi-01/README.md).
+closed-shell Hartree–Fock and DFT (LDA, PBE and B3LYP) in the def2-SVP basis,
+for hydrogen to krypton. The plan and results are in
+[`research/delphi-01`](../research/delphi-01/README.md), and DFT is in
+[`research/delphi-03`](../research/delphi-03/README.md).
 
-It links one C library from the conda env: libcint, for integrals. `build.rs`
-finds it through `$CONDA_PREFIX`, so build inside the env (activated, or with
-`micromamba run`). To use a copy in another folder, set `DELPHI_LIB_DIR`. Linear
-algebra is done by faer, a Rust crate.
+It links two C libraries from the conda env: libcint, for integrals, and
+libxc, for density functionals. `build.rs` finds them through `$CONDA_PREFIX`,
+so build inside the env (activated, or with `micromamba run`). To use copies in
+another folder, set `DELPHI_LIB_DIR`. Linear algebra is done by faer, a Rust
+crate.
 
 From Python, the pieces are separate calls, and the SCF loop is a short Python
 function you can read in `pysrc/orbitall/delphi/scf.py`:
@@ -52,6 +54,7 @@ molecule = delphi.Molecule.from_xyz("water.xyz", charge=0, multiplicity=1)
 basis = delphi.Basis(molecule, "def2-svp")
 result = delphi.hartree_fock(molecule, basis)
 result.energy  # total energy, in Hartree
+result = delphi.kohn_sham(molecule, basis, "b3lyp")  # or "lda", "pbe"
 ```
 
 XYZ files are in Ångström; everything else is in atomic units (bohr and
@@ -77,11 +80,13 @@ target/debug/delphi ../delphi/examples/water.yaml    # writes water.json and wat
 
 Paths in the YAML file are relative to that file. The result goes to the file
 named by `output`, or to the input's name with `.json`. The event stream goes to
-the file named by `log`, or next to the result with `.jsonl`. The exit status is 0 if
+the file named by `log`, or next to the result with `.jsonl`. Delphi refuses to
+write either over the molecule file or the input file, so a molecule file
+`water.json` next to `water.yaml` needs an `output`. The exit status is 0 if
 the calculation converged, 2 if it ran but didn't, and 1 for an error.
 
-Any method other than `hf`, and any molecule that isn't a singlet, gives a "not
-implemented" error.
+`method` is `hf`, `lda`, `pbe` or `b3lyp`. A molecule that isn't a singlet
+gives a "not implemented" error.
 
 **Every step emits structured events into one stream of JSON lines**, from
 Rust (`tracing`) and Python (structlog) alike. The `delphi` program writes the

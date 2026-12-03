@@ -45,6 +45,9 @@ def main():
     # Hydrogen, by the Rust driver.
     delphi.run(config("h2", log=str(HERE / "h2-driver.jsonl")))
 
+    # Hydrogen with a density functional, which adds a grid.
+    delphi.run(config("h2", method="b3lyp", log=str(HERE / "h2-b3lyp.jsonl")))
+
     # Water, by the Python loop.
     delphi.hartree_fock(*molecule_and_basis("h2o"), log=HERE / "water-loop.jsonl")
 
@@ -105,7 +108,9 @@ def main():
         key: first[key] for key in ("time", "source", "run_id", "spans", "span_id")
     }
     extra = [
-        json.dumps({**place, "level": "info", "event": "grid built", "points": 12345}),
+        json.dumps(
+            {**place, "level": "info", "event": "density fitted", "points": 12345}
+        ),
         "this line is not JSON",
         json.dumps(
             {

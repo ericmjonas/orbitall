@@ -202,6 +202,96 @@ def test_the_scf_table_grows_while_later_sections_wait():
     assert " RESULT" not in lines and " TIMINGS" not in lines
 
 
+def test_scf_rows_say_how_long_each_step_took():
+    [run] = state.load(stream("water-loop")).runs
+    step_seconds, total_seconds = sections.step_timings(run)
+    assert len(step_seconds) == len(total_seconds) == len(run.steps)
+    assert all(seconds >= 0 for seconds in step_seconds)
+    # The total is the steps added up, and it fits inside the SCF loop's span.
+    np.testing.assert_allclose(np.cumsum(step_seconds), total_seconds, atol=1e-9)
+    assert total_seconds[-1] <= run.span.find("scf").elapsed_ms / 1000
+    table = section(sections.build(state.load(stream("water-loop")))[0], "scf").blocks[
+        -2
+    ]
+    assert table.columns[-2:] == ["Step (s)", "Total (s)"]
+    assert table.rows[-1][-1] == fmt.seconds(total_seconds[-1])
+
+    # A stream without times still gives the rows, with those cells empty.
+    session = state.Session()
+    session.apply({"event": "span opened", "span": "run", "span_id": 1, "run_id": "a"})
+    start = next(
+        e for e in source.read(stream("water-loop")) if e["event"] == "run started"
+    )
+    session.apply({**start, "run_id": "a"})
+    session.apply(
+        {
+            "event": "scf step",
+            "run_id": "a",
+            "iteration": 1,
+            "energy": -1.0,
+            "energy_change": -1.0,
+            "error": 0.1,
+        }
+    )
+    table = section(sections.build(session)[0], "scf").blocks[-2]
+    assert table.rows == [["1", "-1.0000000000", "-1.000e+00", "1.000e-01", "", ""]]
+    assert (
+        fmt.seconds_between(
+            "2026-12-03T10:00:00.250000Z", "2026-12-03T10:00:01.500000Z"
+        )
+        == 1.25
+    )
+
+
+def test_step_timings_split_each_step_into_its_parts():
+    [run] = state.load(stream("h2-b3lyp")).runs
+    rows = sections.step_parts(run)
+    assert [iteration for iteration, _, _ in rows] == [s.iteration for s in run.steps]
+    for _, total, parts in rows:
+        assert 0 < sum(parts.values()) <= total
+    # The step that converges stops before DIIS and the eigenproblem.
+    assert set(rows[0][2]) == {
+        "coulomb_exchange",
+        "exchange_correlation",
+        "diis",
+        "eigenproblem",
+    }
+    assert set(rows[-1][2]) == {"coulomb_exchange", "exchange_correlation"}
+
+    timings = section(sections.build(state.load(stream("h2-b3lyp")))[0], "step-timings")
+    table, chart = timings.blocks
+    assert table.columns == [
+        "Iter",
+        "Coulomb and exchange",
+        "Functional",
+        "DIIS",
+        "Eigenproblem",
+        "Other",
+        "Step",
+    ]
+    assert len(table.rows) == len(run.steps)
+    assert chart.stacked and chart.kind == "bar" and chart.unit == "s"
+    assert [series.name for series in chart.series] == table.columns[1:-1]
+    assert chart.series[-1].color == "muted"
+    # The parts of a step add up to the step.
+    for index, (_, total, _) in enumerate(rows):
+        stacked = sum(series.y[index] for series in chart.series)
+        np.testing.assert_allclose(stacked, total / 1000, rtol=1e-9)
+
+
+def test_hartree_fock_steps_have_no_functional_part(standard, tmp_path):
+    path = tmp_path / "h2.jsonl"
+    delphi.run(standard.hf_config("h2", log=str(path)))
+    table = section(sections.build(state.load(path))[0], "step-timings").blocks[0]
+    assert "Functional" not in table.columns and "Eigenproblem" in table.columns
+
+
+def test_streams_without_timed_parts_have_no_step_timings():
+    # Streams made before the parts were timed.
+    group = sections.build(state.load(stream("water-loop")))[0]
+    assert "step-timings" not in [s.key for s in group.sections]
+
+
 def test_a_step_is_announced_when_it_starts_and_finished_on_the_same_line():
     events = source.read(stream("water-loop"))
 
@@ -268,6 +358,70 @@ def test_text_of_a_fresh_calculation(standard, water, water_basis, tmp_path):
     assert "converged after" in printed and "TIMINGS" in printed
 
 
+def test_text_of_a_density_functional_calculation(standard, tmp_path):
+    path = tmp_path / "h2.jsonl"
+    result = delphi.run(standard.config("h2", "b3lyp", log=str(path)))
+    out = io.StringIO()
+    session = reports.text(path, out=out)
+    printed = out.getvalue().splitlines()
+    assert session.runs[0].grid.points == 19616
+
+    def values_of(label):
+        [line] = [line for line in printed if label in line]
+        return line.split()[len(label.split()) :]
+
+    assert values_of("Method") == ["b3lyp"]
+    assert values_of("Level") == ["3"]
+    assert values_of("Points") == ["19616"]
+    # The grid has its own section, after the integrals and before the SCF.
+    titles = [
+        line.strip()
+        for line in printed
+        if line.startswith(" ") and line.strip().isupper()
+    ]
+    assert (
+        titles.index("INTEGRALS")
+        < titles.index("GRID")
+        < titles.index("SCF ITERATIONS")
+    )
+    assert values_of("Exchange-correlation energy") == [
+        fmt.energy(result["scf_xc_energy"]),
+        "Eh",
+    ]
+    assert values_of("Electrons on the grid") == ["2.000000"]
+    # Building the grid is timed like the other steps.
+    assert any(line.split()[:1] == ["grid"] for line in printed)
+
+
+def test_launcher_prints_a_density_functional_run_as_it_goes(standard, tmp_path):
+    # Followed live, the text must come out the same as read afterwards: the
+    # grid arrives after the input has been printed.
+    path = tmp_path / "input.yaml"
+    path.write_text(
+        f"molecule:\n  file: {standard.molecule_path('h2')}\nmethod: pbe\nbasis: def2-svp\n"
+    )
+    finished = subprocess.run(
+        [sys.executable, "-m", "orbitall.delphi", str(path)],
+        capture_output=True,
+        text=True,
+    )
+    assert finished.returncode == 0, finished.stderr
+    out = io.StringIO()
+    reports.text(tmp_path / "input.jsonl", out=out)
+    assert finished.stdout == out.getvalue()
+    assert "Starting guess ... done (" in finished.stdout
+    assert finished.stdout.count("All integrals") == 1
+
+
+def test_a_grid_event_no_reader_knows_is_kept_as_a_message():
+    session = state.Session()
+    session.apply({"event": "span opened", "span": "run", "span_id": 1, "run_id": "a"})
+    session.apply({"event": "grid built", "points": 5, "run_id": "a", "level": "info"})
+    [run] = session.runs
+    assert run.grid is None
+    assert [message.event for message in run.messages] == ["grid built"]
+
+
 # The command line.
 
 
@@ -276,6 +430,24 @@ def test_command_prints_text_to_standard_output():
     assert finished.returncode == 0, finished.stderr
     assert finished.stdout == (STREAMS / "water-loop.txt").read_text()
     assert finished.stderr == ""
+
+
+def test_commands_refuse_a_file_that_is_not_a_stream(standard, tmp_path):
+    # The result file sits next to the stream and is easy to give by mistake.
+    delphi.run(standard.hf_config("h2", output=str(tmp_path / "h2.json")))
+    for command in ("html", "text"):
+        finished = run_cli(command, str(tmp_path / "h2.json"))
+        assert finished.returncode == 1
+        assert "no Delphi events" in finished.stderr
+        assert f"its stream is {tmp_path / 'h2.jsonl'}" in finished.stderr
+        assert finished.stdout == ""
+    assert not (tmp_path / "h2.html").exists()
+
+    (tmp_path / "notes.txt").write_text("hello\n")
+    finished = run_cli("html", str(tmp_path / "notes.txt"))
+    assert finished.returncode == 1
+    assert "usually ends in .jsonl" in finished.stderr
+    assert run_cli("html", str(tmp_path / "h2.jsonl")).returncode == 0
 
 
 def test_command_reports_a_missing_file():

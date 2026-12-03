@@ -4,6 +4,26 @@ Both the script that makes the reference results and the tests use this, so
 PySCF always computes with exactly the basis functions Delphi has.
 """
 
+# What PySCF calls each of Delphi's functionals. The names are spelled out in
+# full because the short ones don't all mean the same: PySCF's "lda" is
+# exchange only.
+PYSCF_FUNCTIONALS = {"lda": "lda,vwn", "pbe": "pbe,pbe", "b3lyp": "b3lyp"}
+
+
+def pyscf_calculation(mol, method, grid_level=3):
+    """Return PySCF's calculation object for one of Delphi's methods, set up
+    to do what Delphi does. It hasn't been run."""
+    from pyscf import dft, scf
+
+    if method == "hf":
+        return scf.RHF(mol)
+    calculation = dft.RKS(mol, xc=PYSCF_FUNCTIONALS[method])
+    calculation.grids.level = grid_level
+    # Never drop grid points where the density is small. This is PySCF's
+    # default; we set it so the reference can't change if the default does.
+    calculation.small_rho_cutoff = 0
+    return calculation
+
 
 def pyscf_molecule(molecule, basis):
     """Return a PySCF `Mole` for a Delphi molecule and basis."""

@@ -12,8 +12,10 @@ PACKAGE_DIR = Path(__file__).resolve().parents[3]
 DATA_DIR = PACKAGE_DIR.parent / "delphi" / "data"
 EXAMPLES_DIR = PACKAGE_DIR.parent / "delphi" / "examples"
 MOLECULE_DIR = DATA_DIR / "molecules"
-REFERENCE_DIR = DATA_DIR / "reference" / "pyscf" / "hf_def2-svp"
 BASIS = "def2-svp"
+REFERENCE_ROOT = DATA_DIR / "reference" / "pyscf"
+REFERENCE_DIR = REFERENCE_ROOT / f"hf_{BASIS}"
+FUNCTIONALS = ["lda", "pbe", "b3lyp"]
 
 ALL_MOLECULES = sorted(path.stem for path in MOLECULE_DIR.glob("*.json"))
 # The molecules PySCF has Hartree-Fock results for: the singlets.
@@ -35,18 +37,36 @@ class Standard:
     def molecule(self, name):
         return delphi.Molecule.from_qcschema(self.molecule_path(name))
 
-    def reference(self, name):
-        """PySCF's result for a molecule, as a dict."""
-        return json.loads((REFERENCE_DIR / f"{name}.json").read_text())
+    def reference_path(self, name, method="hf"):
+        return REFERENCE_ROOT / f"{method}_{BASIS}" / f"{name}.json"
 
-    def hf_config(self, name, **extra):
-        """A config dict for Hartree-Fock on one of the molecules."""
+    def reference(self, name, method="hf"):
+        """PySCF's result for a molecule, as a dict."""
+        return json.loads(self.reference_path(name, method).read_text())
+
+    def config(self, name, method, **extra):
+        """A config dict for one method on one of the molecules."""
         return {
             "molecule": {"file": str(self.molecule_path(name))},
-            "method": "hf",
+            "method": method,
             "basis": BASIS,
             **extra,
         }
+
+    def hf_config(self, name, **extra):
+        """A config dict for Hartree-Fock on one of the molecules."""
+        return self.config(name, "hf", **extra)
+
+    def pyscf(self, name, method):
+        """PySCF's molecule with Delphi's basis functions, and its calculation
+        for a method, not yet run."""
+        from orbitall.delphi.reference import pyscf_calculation, pyscf_molecule
+
+        molecule = self.molecule(name)
+        mol = pyscf_molecule(molecule, delphi.Basis(molecule, BASIS))
+        calculation = pyscf_calculation(mol, method)
+        calculation.conv_tol = 1e-12
+        return mol, calculation
 
 
 def pytest_generate_tests(metafunc):
@@ -56,6 +76,7 @@ def pytest_generate_tests(metafunc):
         "closed_shell_name": CLOSED_SHELL,
         "open_shell_name": OPEN_SHELL,
         "small_name": SMALL,
+        "functional": FUNCTIONALS,
     }
     for argument, names in groups.items():
         if argument in metafunc.fixturenames:

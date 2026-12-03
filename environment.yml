@@ -16,6 +16,7 @@ dependencies:
   - structlog  # orbitall.delphi's logging
   - textual  # orbitall.delphi.log.reports.tui, the terminal app
   - libcint  # Delphi's integrals; the Rust code links it
+  - libxc-c  # Delphi's density functionals; the Rust code links it
   - pyscf  # Delphi's reference program, for tests and delphi/scripts
   - qcelemental  # the format of Delphi's molecule and result files
   - basis_set_exchange  # for delphi/scripts/make_basis.py

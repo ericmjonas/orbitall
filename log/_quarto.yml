@@ -13,6 +13,8 @@ project:
     - research/delphi-01/README.md
     - research/delphi-02/
     - research/delphi-02/README.md
+    - research/delphi-03/
+    - research/delphi-03/README.md
     - delphi/
     - delphi/README.md
 
@@ -33,6 +35,8 @@ website:
             text: delphi-01
           - href: research/delphi-02/README.md
             text: delphi-02
+          - href: research/delphi-03/README.md
+            text: delphi-03
       - href: delphi/README.md
         text: Delphi
 
@@ -60,7 +64,9 @@ format:
       # plotly.js, the default for figures (see README.md). To update it, choose
       # a version at least 14 days old, check the file against the npm package,
       # and change the version and integrity hash together.
+      # 4.3.1 went in on 2026-12-03, six days after its release: an exception
+      # to the 14 days, approved that day. It is 14 days old on 2026-12-11.
       - text: |
-          <script defer src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@4.3.0/plotly.min.js" integrity="sha384-AtW63zbFwwiEVUeSPFC1ydmqJUwWWoXmyZHP8OC449teZ+00wVajF4cFhd/hy7jG" crossorigin="anonymous"></script>
+          <script defer src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@4.3.1/plotly.min.js" integrity="sha384-2dY9TdhIWbG8s33TJPPNN2Yo8Bn2ix8Ju4MmH3wjMYGsISIpKhitUz5QB1NO15i4" crossorigin="anonymous"></script>
     grid: {sidebar-width: 0px, body-width: 1250px, margin-width: 260px, gutter-width: 2rem}
     html-math-method: katex

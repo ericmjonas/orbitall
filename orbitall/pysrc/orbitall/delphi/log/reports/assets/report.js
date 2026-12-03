@@ -4,12 +4,15 @@ function drawCharts(root) {
   if (!window.Plotly) return;
   const style = getComputedStyle(document.documentElement);
   const token = (name) => style.getPropertyValue(name).trim();
-  const series = [token("--series-1"), token("--series-2")];
+  const series = [1, 2, 3, 4].map((slot) => token(`--series-${slot}`));
   for (const element of root.querySelectorAll("figure.chart")) {
     const figure = JSON.parse(element.dataset.figure);
     const plot = element.querySelector(".plot");
     const data = figure.data.map((trace, index) => {
-      const color = series[index % series.length];
+      // A series can name one of the page's colours; the rest take the
+      // palette's slots in order.
+      const named = trace.meta && trace.meta.color;
+      const color = named ? token(`--${named}`) : series[index % series.length];
       return trace.type === "bar"
         ? { ...trace, marker: { color, line: { color: token("--surface"), width: 2 } } }
         : { ...trace, line: { color, width: 2 }, marker: { color, size: 8 } };
@@ -34,6 +37,3 @@ function drawCharts(root) {
   }
 }
 window.addEventListener("load", () => drawCharts(document));
-window
-  .matchMedia("(prefers-color-scheme: dark)")
-  .addEventListener("change", () => drawCharts(document));

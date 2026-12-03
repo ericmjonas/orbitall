@@ -1,0 +1,86 @@
+
+ =============================================================================
+                             D E L P H I   0.1.0
+ =============================================================================
+
+ RUN
+   Run                     0f409cc30225-1
+   Started                 2026-12-03 22:15:13 UTC
+   Host                    delphi-03
+   Delphi                  0.1.0
+   Process                 53613
+
+ INPUT
+   Molecule                H2  (H H)
+   Atoms                   2
+   Charge                  0
+   Multiplicity            1
+   Electrons               2
+   Method                  b3lyp
+   Basis                   def2-svp  (10 functions)
+   SCF steps, at most      100
+   Energy tolerance        1.0e-10 Eh
+   Error tolerance         1.0e-08
+   DIIS vectors            8
+
+ INTEGRALS
+   Overlap integrals ... done (0.04 ms)
+   Kinetic integrals ... done (0.03 ms)
+   Nuclear attraction integrals ... done (0.03 ms)
+   Electron repulsion integrals ... done (0.36 ms)
+   All integrals           0.50 ms
+
+ GRID
+   Integration grid ... done (2.2 ms)
+   Level                   3
+   Points                  19616
+
+ SCF ITERATIONS
+   Starting guess ... done (0.63 ms)
+   Iter     Energy (Eh)   Delta E (Eh)       Error   Step (s)   Total (s)
+      1   -1.1177985255     -1.118e+00   2.020e-01      0.025       0.025
+      2   -1.1714223267     -5.362e-02   3.803e-02      0.025       0.050
+      3   -1.1734087048     -1.986e-03   4.571e-04      0.026       0.076
+      4   -1.1734090340     -3.291e-07   2.503e-06      0.026       0.102
+      5   -1.1734090340     -4.357e-12   5.164e-09      0.026       0.128
+
+ RESULT
+   SCF                          converged after 5 steps
+   Total energy                      -1.1734090340 Eh
+   Nuclear repulsion                  0.7178535284 Eh
+   One-electron energy               -2.5072420894 Eh
+   Two-electron energy                1.1891501816 Eh
+   Exchange-correlation energy       -0.5731706545 Eh
+   Electrons on the grid        2.000000
+
+ ORBITAL ENERGIES
+   Orbital   Electrons     Energy (Eh)   Energy (eV)
+         1           2   -0.4306342351      -11.7182
+         2           0    0.0759175056        2.0658
+         3           0    0.3276598493        8.9161
+         4           0    0.7294583002       19.8496
+         5           0    1.1673368639       31.7649
+         6           0    1.1673368639       31.7649
+         7           0    1.8163107874       49.4243
+         8           0    1.9481574465       53.0121
+         9           0    1.9481574465       53.0121
+        10           0    3.4665429111       94.3294
+
+ SCF STEP TIMINGS
+   Iter   Coulomb and exchange   Functional      DIIS   Eigenproblem     Other      Step
+      1                0.09 ms      25.3 ms   0.01 ms        0.03 ms   0.07 ms   25.5 ms
+      2                0.09 ms      24.6 ms   0.02 ms        0.03 ms   0.07 ms   24.8 ms
+      3                0.09 ms      25.6 ms   0.01 ms        0.03 ms   0.06 ms   25.8 ms
+      4                0.09 ms      25.5 ms   0.02 ms        0.03 ms   0.06 ms   25.7 ms
+      5                0.09 ms      25.6 ms   0.00 ms        0.00 ms   0.05 ms   25.7 ms
+
+ TIMINGS
+   run                          131.2 ms
+     integrals                   0.50 ms
+       overlap                   0.04 ms
+       kinetic                   0.03 ms
+       nuclear_attraction        0.03 ms
+       electron_repulsion        0.36 ms
+     grid                         2.2 ms
+     guess                       0.63 ms
+     scf                        127.6 ms

@@ -1,0 +1,7 @@
+# B3LYP for benzene. Run it with:  delphi benzene-b3lyp.yaml
+# Paths are relative to this file. The result goes to benzene-b3lyp.json.
+# It takes about half a minute and 1.4 GB of memory.
+molecule:
+  file: ../data/molecules/benzene.json
+method: b3lyp  # or lda, pbe, hf
+basis: def2-svp

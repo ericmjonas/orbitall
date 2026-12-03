@@ -6,28 +6,40 @@ for everything a person reads and drives. This folder holds its examples, data
 and scripts.
 
 The work happens in phases, each with its own folder in `research/`. The plan
-and the first results are in [delphi-01](/research/delphi-01/README.md).
+and the first results are in [delphi-01](/research/delphi-01/README.md), and
+DFT is in [delphi-03](/research/delphi-03/README.md).
 
 ## What it does today
 
-Closed-shell Hartree–Fock in the def2-SVP basis, for hydrogen to krypton. DFT
-itself isn't implemented yet: asking for a functional such as `b3lyp`, or for a
-molecule that isn't a singlet, gives a "not implemented" error.
+Closed-shell Hartree–Fock and DFT in the def2-SVP basis, for hydrogen to
+krypton. The methods are:
+
+| `method` | What it is |
+|---|---|
+| `hf` | Hartree–Fock |
+| `lda` | Slater exchange with VWN5 correlation |
+| `pbe` | the PBE functional |
+| `b3lyp` | B3LYP as Gaussian and PySCF define it. ORCA's default B3LYP is a different functional, which we'd call `b3lyp5`; it isn't implemented. |
+
+The functionals come from libxc. They are summed over PySCF's default
+integration grid, which Delphi builds itself. A molecule that isn't a singlet
+gives a "not implemented" error.
 
 For the 24 singlets among our 30 test molecules, Delphi's total energy is within
-2.1e-12 Hartree of PySCF's. It has been built and tested on Linux only, not yet
-on macOS.
+2.1e-12 Hartree of PySCF's for every method. It has been built and tested on
+Linux only, not yet on macOS.
 
 Delphi stores every electron-repulsion integral and runs on one thread, so it
-is for small molecules: benzene takes about 4 seconds and 1.4 GB.
+is for small molecules: for benzene, Hartree–Fock takes about 4 seconds and 1.4
+GB, and a functional takes 20 to 40 seconds.
 
 ## Run a calculation
 
 Build the package first; see `orbitall/README.md`. There are three ways to run
 the same calculation, and they give the same numbers.
 
-**From Python, piece by piece.** `hartree_fock` is a short Python loop you can
-read in `orbitall/pysrc/orbitall/delphi/scf.py`:
+**From Python, piece by piece.** `hartree_fock` and `kohn_sham` run a short
+Python loop you can read in `orbitall/pysrc/orbitall/delphi/scf.py`:
 
 ```python
 from orbitall import delphi
@@ -38,6 +50,8 @@ molecule = delphi.Molecule.from_xyz(
 basis = delphi.Basis(molecule, "def2-svp")
 result = delphi.hartree_fock(molecule, basis)
 result.energy  # -75.96016..., in Hartree
+result = delphi.kohn_sham(molecule, basis, "b3lyp")
+result.energy  # -76.35828..., in Hartree
 ```
 
 **From Python, all in Rust.** `run` takes the settings as a dict:
@@ -46,7 +60,7 @@ result.energy  # -75.96016..., in Hartree
 result = delphi.run(
     {
         "molecule": {"file": "delphi/examples/water.xyz"},
-        "method": "hf",
+        "method": "hf",  # or "lda", "pbe", "b3lyp"
         "basis": "def2-svp",
     }
 )
@@ -70,6 +84,10 @@ cd orbitall
 cargo build --locked --bin delphi
 target/debug/delphi ../delphi/examples/water.yaml    # writes water.json and water.jsonl next to it
 ```
+
+[`examples/water-b3lyp.yaml`](examples/water-b3lyp.yaml) is the same with
+`method: b3lyp`. For a functional, `grid: {level: 3}` sets how fine the
+integration grid is, from 0 to 4; 3 is the default, and PySCF's.
 
 XYZ files are in Ångström; everything else is in atomic units (bohr and
 Hartree). Multiplicity is 2S + 1: 1 for a singlet, 2 for a doublet. A molecule
@@ -100,16 +118,20 @@ a minute (26 SCF steps, and 3 GB of memory), use
 
 ## What's here
 
-- `examples/`: example inputs with their molecules. `water.yaml` takes a
-  fraction of a second. `benzonitrile.yaml` takes about half a minute and 3 GB
+- `examples/`: example inputs with their molecules. `water.yaml` and
+  `water-b3lyp.yaml` take about a second or less. `benzene-b3lyp.yaml` takes
+  about half a minute. `benzonitrile.yaml` takes about half a minute and 3 GB
   of memory, which is long enough to watch. Running them in place writes their
   results next to them; Git ignores those files.
 - `data/basis/`: basis sets from the Basis Set Exchange, in its JSON format.
   Delphi's Rust code reads these when it's built.
 - `data/molecules/`: the 30 standard test molecules, as QCElemental molecule
   files (QCSchema JSON). Geometries are in bohr, from the G2 test set.
-- `data/reference/pyscf/hf_def2-svp/`: PySCF's Hartree–Fock energy and
-  gradient for each singlet, as QCElemental result files.
+- `data/grid/lebedev.json`: the Lebedev points for the integration grid, from
+  PySCF's table. Delphi's Rust code reads this when it's built, too.
+- `data/reference/pyscf/<method>_def2-svp/`: PySCF's energy and gradient for
+  each singlet, as QCElemental result files, for `hf`, `lda`, `pbe` and
+  `b3lyp`.
 - `scripts/`: the scripts that made the data.
 
 ## Remake the data
@@ -119,11 +141,16 @@ In the project's env, with the `orbitall` package built:
 ```sh
 python delphi/scripts/make_basis.py def2-svp
 python delphi/scripts/make_molecules.py
+python delphi/scripts/make_lebedev.py
 python delphi/scripts/make_reference.py --basis def2-svp --force
+python delphi/scripts/make_reference.py --basis def2-svp --method b3lyp --force
 ```
 
-Rebuild the package after changing a basis set file, because the file is built
-into the Rust code. The scripts log to standard error and write nothing to
+The last line is the same for `lda` and `pbe`. The three functionals together
+take about 11 minutes on 24 cores, most of it the gradients.
+
+Rebuild the package after changing a basis set file or the Lebedev file,
+because they are built into the Rust code. The scripts log to standard error and write nothing to
 standard output.
 
 In a reference file, `return_result` is the gradient of the energy in

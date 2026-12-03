@@ -3,6 +3,7 @@
 
 use ndarray::{Array2, array};
 use orbitall::delphi::config::ScfConfig;
+use orbitall::delphi::grid::Grid;
 use orbitall::delphi::linalg::{solve_linear, symmetric_generalized_eigen};
 use orbitall::delphi::molecule::ANGSTROM_PER_BOHR;
 use orbitall::delphi::{Basis, Config, Error, Method, Molecule, run, stream};
@@ -82,12 +83,24 @@ fn nuclear_repulsion_is_charge_product_over_distance() {
 }
 
 #[test]
-fn only_hartree_fock_is_implemented() {
+fn methods_are_read_by_name() {
     assert_eq!(Method::parse("hf").unwrap(), Method::HartreeFock);
     assert_eq!(Method::parse("HF").unwrap(), Method::HartreeFock);
     assert_eq!(Method::HartreeFock.exact_exchange(), 1.0);
     assert!(!Method::HartreeFock.has_exchange_correlation());
-    for planned in ["b3lyp", "B3LYP", "pbe", "lda", "b3lyp5"] {
+
+    // libxc says how much exact exchange a functional has.
+    for (name, method, exact_exchange) in [
+        ("lda", Method::Lda, 0.0),
+        ("PBE", Method::Pbe, 0.0),
+        ("b3lyp", Method::B3lyp, 0.2),
+    ] {
+        assert_eq!(Method::parse(name).unwrap(), method);
+        assert!(method.has_exchange_correlation());
+        assert_close(method.exact_exchange(), exact_exchange, 1e-15);
+    }
+
+    for planned in ["b3lyp5", "B3LYP5"] {
         assert!(
             matches!(Method::parse(planned), Err(Error::NotImplemented(_))),
             "{planned}"
@@ -189,7 +202,7 @@ fn driver_runs_inline_hydrogen_and_refuses_what_is_not_implemented() {
         1e-12,
     );
 
-    for (method, multiplicity) in [("b3lyp", 1), ("hf", 3)] {
+    for (method, multiplicity) in [("b3lyp5", 1), ("hf", 3)] {
         let config = Config::from_yaml_str(&yaml(method, multiplicity)).unwrap();
         assert!(
             matches!(run(&config), Err(Error::NotImplemented(_))),
@@ -260,4 +273,73 @@ fn stream_writes_lists_spans_and_python_events_as_json() {
 #[test]
 fn run_ids_differ() {
     assert_ne!(stream::new_run_id(), stream::new_run_id());
+}
+
+#[test]
+fn qcschema_text_takes_a_given_charge_and_multiplicity() {
+    // OH's nine electrons can't have the multiplicity 1 a file leaves out.
+    let radical = r#"{"symbols": ["O", "H"], "geometry": [0, 0, 0, 0, 0, 1.8]}"#;
+    let doublet = Molecule::from_qcschema_str_with(radical, None, Some(2)).unwrap();
+    assert_eq!((doublet.charge, doublet.multiplicity), (0, 2));
+    let anion = Molecule::from_qcschema_str_with(radical, Some(-1), None).unwrap();
+    assert_eq!((anion.charge, anion.multiplicity), (-1, 1));
+    assert!(matches!(
+        Molecule::from_qcschema_str_with(radical, None, Some(3)),
+        Err(Error::Input(_))
+    ));
+}
+
+#[test]
+fn zero_scf_steps_are_refused() {
+    let text = "molecule: {symbols: [H, H], geometry: [0, 0, 0, 0, 0, 1.4]}\nmethod: hf\nbasis: def2-svp\nscf: {max_iterations: 0}\n";
+    let config = Config::from_yaml_str(text).unwrap();
+    assert!(matches!(run(&config), Err(Error::Input(_))));
+}
+
+#[test]
+fn grid_integrates_a_gaussian_and_grows_with_its_level() {
+    let positions = array![[0.0, 0.0, 0.0], [0.0, 0.0, 1.4]];
+    let hydrogen = Molecule::new(vec!["H".into(), "H".into()], positions, 0, 1).unwrap();
+    let grid = Grid::new(&hydrogen, 3).unwrap();
+    assert_eq!(grid.n_points(), grid.points.nrows());
+    assert_eq!(grid.n_points(), 19616);
+    // The integral of exp(-r^2) over all space is pi^(3/2).
+    let integral: f64 = grid
+        .points
+        .rows()
+        .into_iter()
+        .zip(&grid.weights)
+        .map(|(point, weight)| weight * (-point.dot(&point)).exp())
+        .sum();
+    assert_close(integral, std::f64::consts::PI.powf(1.5), 1e-6);
+
+    assert!(Grid::new(&hydrogen, 0).unwrap().n_points() < grid.n_points());
+    assert!(matches!(
+        Grid::new(&hydrogen, 5),
+        Err(Error::NotImplemented(_))
+    ));
+}
+
+#[test]
+fn driver_runs_a_density_functional() {
+    let text = "molecule: {symbols: [H, H], geometry: [0, 0, 0, 0, 0, 1.4]}\nmethod: lda\nbasis: def2-svp\ngrid: {level: 1}\n";
+    let config = Config::from_yaml_str(text).unwrap();
+    assert_eq!(config.grid.level, 1);
+    let result = run(&config).unwrap();
+    assert!(result.converged);
+    assert_eq!(result.method, "lda");
+    let xc_energy = result.scf_xc_energy.unwrap();
+    assert!(xc_energy < 0.0);
+    assert_close(
+        result.nuclear_repulsion_energy
+            + result.scf_one_electron_energy
+            + result.scf_two_electron_energy
+            + xc_energy,
+        result.scf_total_energy,
+        1e-12,
+    );
+    // Hartree-Fock has no functional, and its result says so by omission.
+    let hartree_fock = run(&Config::from_yaml_str(&text.replace("lda", "hf")).unwrap()).unwrap();
+    assert_eq!(hartree_fock.scf_xc_energy, None);
+    assert!(!serde_json::to_string(&hartree_fock).unwrap().contains("xc"));
 }

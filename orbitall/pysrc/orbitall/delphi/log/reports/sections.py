@@ -73,6 +73,9 @@ class Series:
     name: str
     x: list
     y: list[float]
+    # A colour of the page's to draw it in, by name, in place of the next
+    # colour in order: "muted" for what is left over.
+    color: str | None = None
 
 
 @dataclass
@@ -83,6 +86,8 @@ class Chart:
     series: list[Series]
     kind: str = "line"  # or "bar"
     log_y: bool = False
+    stacked: bool = False  # for bars: one bar per x, its series on top of each other
+    unit: str = "ms"  # for bars: what y is in
 
 
 @dataclass
@@ -136,9 +141,11 @@ def run_sections(run):
         run_section,
         input_section,
         integrals_section,
+        grid_section,
         scf_section,
         result_section,
         orbitals_section,
+        step_timings_section,
         timings_section,
         messages_section,
     ]
@@ -206,6 +213,24 @@ def integrals_section(run):
     return Section("integrals", "Integrals", blocks, settled=done)
 
 
+def grid_section(run):
+    """The integration grid, which only a density functional has. It is its
+    own section, not a line of the input, because it's built after the
+    integrals: the text renderer has printed the input by then."""
+    span = None if run.span is None else run.span.find("grid")
+    if span is None:
+        return None
+    done = not span.open or run.ended
+    blocks = [Progress([("Integration grid", step_time(span, run))])]
+    if done and run.grid is not None:
+        blocks.append(
+            Fields(
+                [("Level", str(run.grid.grid_level)), ("Points", str(run.grid.points))]
+            )
+        )
+    return Section("grid", "Grid", blocks, settled=done)
+
+
 def step_time(span, run):
     """How long a step took; None while it runs."""
     if span.open and not run.ended:
@@ -225,18 +250,30 @@ def scf_section(run):
         if blocks:
             return Section("scf", "SCF iterations", blocks, settled=done)
         return None if done else waiting("scf", "SCF iterations")
+    step_seconds, total_seconds = step_timings(run)
     table = Table(
-        columns=["Iter", "Energy (Eh)", "Delta E (Eh)", "Error"],
+        columns=[
+            "Iter",
+            "Energy (Eh)",
+            "Delta E (Eh)",
+            "Error",
+            "Step (s)",
+            "Total (s)",
+        ],
         rows=[
             [
                 str(step.iteration),
                 fmt.energy(step.energy),
                 fmt.scientific(step.energy_change),
                 fmt.scientific(step.error),
+                fmt.seconds(step_time),
+                fmt.seconds(total_time),
             ]
-            for step in run.steps
+            for step, step_time, total_time in zip(
+                run.steps, step_seconds, total_seconds
+            )
         ],
-        numeric=[True, True, True, True],
+        numeric=[True, True, True, True, True, True],
     )
     iterations = [step.iteration for step in run.steps]
     chart = Chart(
@@ -261,6 +298,26 @@ def energy_value(hartree):
     return f"{fmt.energy(hartree):>18} Eh"
 
 
+def step_timings(run):
+    """For each SCF step, how long it took and how long the SCF loop had been
+    going when its energy was known, in seconds. Both come from the times of
+    the `scf step` events, so a step's row is complete as soon as it's there.
+    A step's time runs from the one before it, so it includes the end of
+    that step: making the next density. A value is None if the stream doesn't
+    say."""
+    scf = None if run.span is None else run.span.find("scf")
+    started = "" if scf is None else scf.opened
+    times = list(run.step_times) + [""] * (len(run.steps) - len(run.step_times))
+    step_seconds = []
+    total_seconds = []
+    previous = started
+    for time in times:
+        step_seconds.append(fmt.seconds_between(previous, time))
+        total_seconds.append(fmt.seconds_between(started, time))
+        previous = time
+    return step_seconds, total_seconds
+
+
 def result_section(run):
     end = run.end
     if end is None and not run.ended:
@@ -278,6 +335,10 @@ def result_section(run):
             ("One-electron energy", energy_value(end.one_electron_energy)),
             ("Two-electron energy", energy_value(end.two_electron_energy)),
         ]
+        if end.xc_energy is not None:
+            items.append(("Exchange-correlation energy", energy_value(end.xc_energy)))
+        if end.grid_electrons is not None:
+            items.append(("Electrons on the grid", f"{end.grid_electrons:.6f}"))
     if run.error is not None:
         items.append(("Run", "FAILED"))
         items.append(("Error", run.error))
@@ -333,6 +394,91 @@ def tree_node(span, run):
         running=span.open and not run.ended,
         minor=span.level == "debug",
         children=[tree_node(child, run) for child in span.children],
+    )
+
+
+# The parts of an SCF step that are timed, by their span's name, in the order
+# they happen. What a step spends outside them is "Other": building the Fock
+# matrix from its parts, the energy, the error and the density.
+STEP_PARTS = [
+    ("coulomb_exchange", "Coulomb and exchange"),
+    ("exchange_correlation", "Functional"),
+    ("diis", "DIIS"),
+    ("eigenproblem", "Eigenproblem"),
+]
+
+
+def step_parts(run):
+    """For each finished SCF step: its number, its whole time, and its time
+    in each part, all in milliseconds. Empty for a stream whose steps aren't
+    timed by part."""
+    scf = None if run.span is None else run.span.find("scf")
+    if scf is None:
+        return []
+    rows = []
+    for index, span in enumerate(scf.children, start=1):
+        if span.name != "iteration" or span.open:
+            continue
+        parts = {}
+        for child in span.children:
+            if not child.open:
+                parts[child.name] = parts.get(child.name, 0.0) + child.elapsed_ms
+        rows.append((span.fields.get("iteration", index), span.elapsed_ms, parts))
+    return rows if any(parts for _, _, parts in rows) else []
+
+
+def step_timings_section(run):
+    rows = step_parts(run)
+    if not rows:
+        return None
+    shown = [
+        (name, label)
+        for name, label in STEP_PARTS
+        if any(name in parts for _, _, parts in rows)
+    ]
+    known = {name for name, _ in STEP_PARTS}
+
+    def other(total, parts):
+        timed = sum(time for name, time in parts.items() if name in known)
+        return max(total - timed, 0.0)
+
+    table = Table(
+        columns=["Iter", *[label for _, label in shown], "Other", "Step"],
+        rows=[
+            [
+                str(iteration),
+                *[fmt.duration(parts.get(name, 0.0)) for name, _ in shown],
+                fmt.duration(other(total, parts)),
+                fmt.duration(total),
+            ]
+            for iteration, total, parts in rows
+        ],
+        numeric=[True] * (len(shown) + 3),
+    )
+    iterations = [iteration for iteration, _, _ in rows]
+    series = [
+        Series(label, iterations, [parts.get(name, 0.0) / 1000 for _, _, parts in rows])
+        for name, label in shown
+    ]
+    series.append(
+        Series(
+            "Other",
+            iterations,
+            [other(total, parts) / 1000 for _, total, parts in rows],
+            color="muted",
+        )
+    )
+    chart = Chart(
+        title="Time in each part of each SCF step",
+        x_label="SCF step",
+        y_label="Time (s)",
+        series=series,
+        kind="bar",
+        stacked=True,
+        unit="s",
+    )
+    return Section(
+        "step-timings", "SCF step timings", [table, chart], settled=run.ended
     )
 
 

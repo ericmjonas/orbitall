@@ -192,6 +192,16 @@ impl Molecule {
     /// Read the text of a QCElemental (QCSchema) molecule file. Positions are
     /// in bohr. A missing charge is 0 and a missing multiplicity is 1.
     pub fn from_qcschema_str(text: &str) -> Result<Molecule> {
+        Molecule::from_qcschema_str_with(text, None, None)
+    }
+
+    /// Read the text of a QCSchema molecule file, as `from_qcschema_str`
+    /// does, but with a given charge or multiplicity in place of the file's.
+    pub fn from_qcschema_str_with(
+        text: &str,
+        charge: Option<i32>,
+        multiplicity: Option<u32>,
+    ) -> Result<Molecule> {
         let data: QcschemaMolecule = serde_json::from_str(text)
             .map_err(|error| Error::Input(format!("not a QCSchema molecule: {error}")))?;
         let atoms = data.symbols.len();
@@ -204,22 +214,27 @@ impl Molecule {
         }
         let coordinates = Array2::from_shape_vec((atoms, 3), data.geometry)
             .map_err(|error| Error::Input(error.to_string()))?;
-        let charge = whole_number(data.molecular_charge.unwrap_or(0.0), "molecular_charge")?;
-        let multiplicity = whole_number(
-            data.molecular_multiplicity.unwrap_or(1.0),
-            "molecular_multiplicity",
-        )?;
-        if multiplicity < 0 {
-            return Err(Error::Input(
-                "molecular_multiplicity must be at least 1".into(),
-            ));
-        }
-        Molecule::new(
-            data.symbols,
-            coordinates,
-            charge as i32,
-            multiplicity as u32,
-        )
+        // The file's own values are only checked if they're used.
+        let charge = match charge {
+            Some(charge) => charge,
+            None => whole_number(data.molecular_charge.unwrap_or(0.0), "molecular_charge")? as i32,
+        };
+        let multiplicity = match multiplicity {
+            Some(multiplicity) => multiplicity,
+            None => {
+                let multiplicity = whole_number(
+                    data.molecular_multiplicity.unwrap_or(1.0),
+                    "molecular_multiplicity",
+                )?;
+                if multiplicity < 1 {
+                    return Err(Error::Input(
+                        "molecular_multiplicity must be at least 1".into(),
+                    ));
+                }
+                multiplicity as u32
+            }
+        };
+        Molecule::new(data.symbols, coordinates, charge, multiplicity)
     }
 
     /// Read a molecule file: `.xyz`, or `.json` for a QCSchema molecule.
@@ -240,15 +255,7 @@ impl Molecule {
             .to_ascii_lowercase();
         match extension.as_str() {
             "xyz" => Molecule::from_xyz_str(&text, charge.unwrap_or(0), multiplicity.unwrap_or(1)),
-            "json" => {
-                let molecule = Molecule::from_qcschema_str(&text)?;
-                Molecule::new(
-                    molecule.symbols,
-                    molecule.coordinates,
-                    charge.unwrap_or(molecule.charge),
-                    multiplicity.unwrap_or(molecule.multiplicity),
-                )
-            }
+            "json" => Molecule::from_qcschema_str_with(&text, charge, multiplicity),
             _ => Err(Error::Input(format!(
                 "{}: molecule files must end in .xyz or .json",
                 path.display()

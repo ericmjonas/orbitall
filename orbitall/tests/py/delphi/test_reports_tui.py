@@ -58,6 +58,8 @@ def test_a_finished_run_is_all_there():
             "Energy (Eh)",
             "Delta E (Eh)",
             "Error",
+            "Step (s)",
+            "Total (s)",
         ]
         assert table.get_row_at(13)[1] == "-75.9601657776"
         summary = str(app.query_one("#summary", Static).render())

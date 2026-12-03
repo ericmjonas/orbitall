@@ -6,7 +6,7 @@ import subprocess
 import numpy as np
 import pytest
 
-from orbitall import delphi
+from orbitall import delphi, native
 from orbitall.delphi import log
 
 
@@ -105,10 +105,10 @@ def test_output_file_holds_the_returned_result(standard, tmp_path):
     assert json.loads(output.read_text()) == result
 
 
-@pytest.mark.parametrize("method", ["b3lyp", "B3LYP", "pbe", "lda"])
-def test_density_functionals_are_not_implemented_yet(standard, method):
+@pytest.mark.parametrize("method", ["b3lyp5", "B3LYP5"])
+def test_orcas_b3lyp_is_not_implemented_yet(standard, method):
     config = standard.hf_config("h2o") | {"method": method}
-    with pytest.raises(NotImplementedError, match="density functionals"):
+    with pytest.raises(NotImplementedError, match="(?i)b3lyp5"):
         delphi.run(config)
 
 
@@ -195,7 +195,7 @@ def test_program_writes_the_stream_next_to_the_result(
 def test_program_logs_a_failure_to_its_stream(standard, delphi_binary, tmp_path):
     yaml_path = write_yaml(
         tmp_path,
-        f"molecule:\n  file: {standard.molecule_path('h2')}\nmethod: b3lyp\nbasis: def2-svp\n",
+        f"molecule:\n  file: {standard.molecule_path('h2')}\nmethod: b3lyp5\nbasis: def2-svp\n",
     )
     finished = run_binary(delphi_binary, yaml_path, tmp_path)
     assert finished.returncode == 1
@@ -232,12 +232,17 @@ def test_program_takes_paths_from_the_yaml_files_folder(
     assert list(elsewhere.iterdir()) == []
 
 
-def test_example_input_runs(standard, delphi_binary, tmp_path):
-    for name in ("water.xyz", "water.yaml"):
+def test_example_inputs_run(standard, delphi_binary, tmp_path):
+    for name in ("water.xyz", "water.yaml", "water-b3lyp.yaml"):
         (tmp_path / name).write_text((standard.examples_dir / name).read_text())
-    finished = run_binary(delphi_binary, tmp_path / "water.yaml", tmp_path)
-    assert finished.returncode == 0, finished.stderr
-    assert json.loads((tmp_path / "water.json").read_text())["converged"]
+    energies = {}
+    for name in ("water", "water-b3lyp"):
+        finished = run_binary(delphi_binary, tmp_path / f"{name}.yaml", tmp_path)
+        assert finished.returncode == 0, finished.stderr
+        result = json.loads((tmp_path / f"{name}.json").read_text())
+        assert result["converged"]
+        energies[result["method"]] = result["scf_total_energy"]
+    assert energies["b3lyp"] < energies["hf"]
 
 
 def test_program_exit_status_tells_errors_from_not_converging(
@@ -246,7 +251,7 @@ def test_program_exit_status_tells_errors_from_not_converging(
     molecule = f"molecule:\n  file: {standard.molecule_path('h2o')}\n"
     not_implemented = run_binary(
         delphi_binary,
-        write_yaml(tmp_path, molecule + "method: b3lyp\nbasis: def2-svp\n"),
+        write_yaml(tmp_path, molecule + "method: b3lyp5\nbasis: def2-svp\n"),
         tmp_path,
     )
     assert not_implemented.returncode == 1
@@ -269,3 +274,81 @@ def test_program_exit_status_tells_errors_from_not_converging(
     assert no_arguments.returncode == 1
     assert "usage" in no_arguments.stderr
     assert no_arguments.stdout == ""
+
+
+def test_zero_scf_steps_are_refused(standard, water, water_basis):
+    with pytest.raises(ValueError, match="max_iterations must be at least 1"):
+        delphi.run(standard.hf_config("h2", scf={"max_iterations": 0}))
+    with pytest.raises(ValueError, match="max_iterations must be at least 1"):
+        delphi.hartree_fock(water, water_basis, max_iterations=0)
+
+
+def test_driver_and_python_loop_agree_when_they_run_out_of_steps(
+    standard, water, water_basis, water_matrices
+):
+    from_rust = delphi.run(standard.hf_config("h2o", scf={"max_iterations": 3}))
+    from_python = delphi.hartree_fock(water, water_basis, max_iterations=3)
+    assert not from_rust["converged"] and not from_python.converged
+    for rust_name, python_name in [
+        ("scf_total_energy", "energy"),
+        ("scf_one_electron_energy", "one_electron_energy"),
+        ("scf_two_electron_energy", "two_electron_energy"),
+    ]:
+        np.testing.assert_allclose(
+            from_rust[rust_name], getattr(from_python, python_name), rtol=0, atol=1e-10
+        )
+
+    # The Python result's pieces belong to the same step: its density and Fock
+    # matrix give its energy, and the energy's parts add up to it.
+    _, H, _ = water_matrices
+    result = from_python
+    electronic = native.hf_energy(result.density, H, result.fock)
+    np.testing.assert_allclose(
+        electronic + result.nuclear_repulsion_energy, result.energy, rtol=0, atol=1e-12
+    )
+    np.testing.assert_allclose(
+        float(np.sum(result.density * H)),
+        result.one_electron_energy,
+        rtol=0,
+        atol=1e-12,
+    )
+
+
+def test_outputs_never_replace_the_inputs(standard, tmp_path):
+    # A molecule file named like the YAML file is where the result would go.
+    molecule = tmp_path / "h2.json"
+    original = standard.molecule_path("h2").read_text()
+    molecule.write_text(original)
+    path = tmp_path / "h2.yaml"
+    path.write_text("molecule:\n  file: h2.json\nmethod: hf\nbasis: def2-svp\n")
+    for call in (native.yaml_paths, native.run_yaml):
+        with pytest.raises(ValueError, match="would overwrite the molecule file"):
+            call(path)
+    assert molecule.read_text() == original
+
+    # Naming another output makes it run.
+    path.write_text(path.read_text() + "output: result.json\n")
+    with log.capture():
+        assert native.run_yaml(path)["converged"]
+    assert molecule.read_text() == original
+
+    for extra, complaint in [
+        ("output: ./h2.json\n", "`output` would overwrite the molecule file"),
+        ("output: r.json\nlog: h2.json\n", "`log` would overwrite the molecule file"),
+        ("output: h2.yaml\n", "`output` would overwrite the input file"),
+        ("output: a.json\nlog: a.json\n", "`output` and `log` are the same file"),
+    ]:
+        path.write_text(
+            "molecule:\n  file: h2.json\nmethod: hf\nbasis: def2-svp\n" + extra
+        )
+        with pytest.raises(ValueError, match=complaint):
+            native.run_yaml(path)
+        assert molecule.read_text() == original
+
+    # The same from a dict.
+    config = {"molecule": {"file": str(molecule)}, "method": "hf", "basis": "def2-svp"}
+    with pytest.raises(ValueError, match="would overwrite the molecule file"):
+        delphi.run(config | {"output": str(molecule)})
+    with pytest.raises(ValueError, match="would overwrite the molecule file"):
+        delphi.run(config | {"output": str(tmp_path / "r.json"), "log": str(molecule)})
+    assert molecule.read_text() == original

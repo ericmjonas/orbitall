@@ -60,7 +60,7 @@ def test_exit_status_and_errors(standard, tmp_path):
 
     path = tmp_path / "dft.yaml"
     path.write_text(
-        f"molecule:\n  file: {standard.molecule_path('h2')}\nmethod: b3lyp\nbasis: def2-svp\n"
+        f"molecule:\n  file: {standard.molecule_path('h2')}\nmethod: b3lyp5\nbasis: def2-svp\n"
     )
     failed = launch(path, cwd=tmp_path)
     assert failed.returncode == 1

@@ -75,7 +75,7 @@ def test_the_page_is_well_formed_and_has_every_section(name):
     assert checked.ids == expected
     # The page's only outside file is the pinned plotly.js.
     assert checked.links == [
-        "https://cdn.jsdelivr.net/npm/plotly.js-dist-min@4.3.0/plotly.min.js"
+        "https://cdn.jsdelivr.net/npm/plotly.js-dist-min@4.3.1/plotly.min.js"
     ]
     assert "EventSource" not in page.page(session)
 
@@ -99,6 +99,35 @@ def test_the_page_shows_the_runs_values():
 def test_the_same_plotly_build_as_the_project_log():
     quarto = (Path(__file__).parents[4] / "log" / "_quarto.yml").read_text()
     assert page.PLOTLY in quarto
+
+
+def test_step_timings_are_a_stacked_bar_chart():
+    session = state.load(stream("h2-b3lyp"))
+    figures = check(page.page(session)).figures
+    [stacked] = [f for f in figures if f["layout"].get("barmode") == "stack"]
+    assert [trace["name"] for trace in stacked["data"]] == [
+        "Coulomb and exchange",
+        "Functional",
+        "DIIS",
+        "Eigenproblem",
+        "Other",
+    ]
+    assert all(trace["type"] == "bar" for trace in stacked["data"])
+    assert stacked["data"][-1]["meta"] == {"color": "muted"}
+    assert all("meta" not in trace for trace in stacked["data"][:-1])
+    assert stacked["layout"]["yaxis"]["title"]["text"] == "Time (s)"
+    assert stacked["layout"]["showlegend"] is True
+    steps = len(session.runs[0].steps)
+    assert all(len(trace["y"]) == steps for trace in stacked["data"])
+
+
+def test_the_page_is_always_light():
+    text = page.page(state.load(stream("h2-b3lyp")))
+    assert "color-scheme: light;" in text
+    assert "prefers-color-scheme" not in text
+    # A colour for each series the stacked chart can have, besides "Other".
+    for slot in (1, 2, 3, 4):
+        assert f"--series-{slot}:" in text
 
 
 def test_figures_hold_the_runs_numbers():

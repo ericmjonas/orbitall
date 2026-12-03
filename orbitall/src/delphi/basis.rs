@@ -8,6 +8,7 @@ use std::collections::BTreeMap;
 use std::f64::consts::PI;
 use std::os::raw::c_int;
 
+use ndarray::{Array2, Array3, ArrayView2};
 use serde::Deserialize;
 
 use super::error::{Error, Result};
@@ -255,5 +256,164 @@ impl Basis {
 
     pub(crate) fn n_atoms(&self) -> usize {
         self.atm.len() / ATM_SLOTS
+    }
+}
+
+/// One term of a polynomial in x, y and z: a coefficient and the three powers.
+type Term = (f64, [i32; 3]);
+
+/// The angular parts of a shell's functions, as polynomials in the position
+/// relative to the nucleus: the real spherical harmonics times r^l, in
+/// libcint's order (for p: x, y, z; otherwise m from -l to l) and with its
+/// signs. Each is normalized over the sphere.
+fn angular_polynomials(angular_momentum: usize) -> Result<Vec<Vec<Term>>> {
+    let root = |value: f64| (value / PI).sqrt();
+    Ok(match angular_momentum {
+        0 => vec![vec![(root(1.0) / 2.0, [0, 0, 0])]],
+        1 => {
+            let scale = root(3.0) / 2.0;
+            vec![
+                vec![(scale, [1, 0, 0])],
+                vec![(scale, [0, 1, 0])],
+                vec![(scale, [0, 0, 1])],
+            ]
+        }
+        2 => {
+            let mixed = root(15.0) / 2.0;
+            let axial = root(5.0) / 4.0;
+            vec![
+                vec![(mixed, [1, 1, 0])],
+                vec![(mixed, [0, 1, 1])],
+                vec![
+                    (2.0 * axial, [0, 0, 2]),
+                    (-axial, [2, 0, 0]),
+                    (-axial, [0, 2, 0]),
+                ],
+                vec![(mixed, [1, 0, 1])],
+                vec![(mixed / 2.0, [2, 0, 0]), (-mixed / 2.0, [0, 2, 0])],
+            ]
+        }
+        3 => {
+            let three = root(35.0 / 2.0) / 4.0;
+            let two = root(105.0) / 4.0;
+            let one = root(21.0 / 2.0) / 4.0;
+            let zero = root(7.0) / 4.0;
+            vec![
+                vec![(3.0 * three, [2, 1, 0]), (-three, [0, 3, 0])],
+                vec![(2.0 * two, [1, 1, 1])],
+                vec![(4.0 * one, [0, 1, 2]), (-one, [2, 1, 0]), (-one, [0, 3, 0])],
+                vec![
+                    (2.0 * zero, [0, 0, 3]),
+                    (-3.0 * zero, [2, 0, 1]),
+                    (-3.0 * zero, [0, 2, 1]),
+                ],
+                vec![(4.0 * one, [1, 0, 2]), (-one, [3, 0, 0]), (-one, [1, 2, 0])],
+                vec![(two, [2, 0, 1]), (-two, [0, 2, 1])],
+                vec![(three, [3, 0, 0]), (-3.0 * three, [1, 2, 0])],
+            ]
+        }
+        higher => {
+            return Err(Error::NotImplemented(format!(
+                "basis functions on a grid for angular momentum {higher} (g functions and above)"
+            )));
+        }
+    })
+}
+
+/// A polynomial's value and its three derivatives at (x, y, z).
+fn polynomial_at(terms: &[Term], position: [f64; 3]) -> (f64, [f64; 3]) {
+    let mut value = 0.0;
+    let mut gradient = [0.0; 3];
+    for &(coefficient, powers) in terms {
+        let factors = [0, 1, 2].map(|axis| position[axis].powi(powers[axis]));
+        value += coefficient * factors[0] * factors[1] * factors[2];
+        for axis in 0..3 {
+            if powers[axis] > 0 {
+                let mut product =
+                    coefficient * powers[axis] as f64 * position[axis].powi(powers[axis] - 1);
+                for (other, factor) in factors.iter().enumerate() {
+                    if other != axis {
+                        product *= factor;
+                    }
+                }
+                gradient[axis] += product;
+            }
+        }
+    }
+    (value, gradient)
+}
+
+impl Basis {
+    /// Where an atom is, in bohr.
+    fn center(&self, atom: usize) -> [f64; 3] {
+        let at = self.atm[ATM_SLOTS * atom + 1] as usize;
+        [self.env[at], self.env[at + 1], self.env[at + 2]]
+    }
+
+    /// The value of every basis function at each point: one row per point,
+    /// one column per function. `points` has one row of x, y, z per point, in
+    /// bohr.
+    pub fn values(&self, points: ArrayView2<'_, f64>) -> Result<Array2<f64>> {
+        Ok(self.evaluate(points, false)?.0)
+    }
+
+    /// The values, as `values` gives them, and the derivatives of every basis
+    /// function along x, y and z, as an array of shape (3, points, functions).
+    pub fn values_and_gradients(
+        &self,
+        points: ArrayView2<'_, f64>,
+    ) -> Result<(Array2<f64>, Array3<f64>)> {
+        self.evaluate(points, true)
+    }
+
+    fn evaluate(
+        &self,
+        points: ArrayView2<'_, f64>,
+        with_gradients: bool,
+    ) -> Result<(Array2<f64>, Array3<f64>)> {
+        if points.ncols() != 3 {
+            return Err(Error::Input(format!(
+                "points must have 3 columns (x, y, z), got {}",
+                points.ncols()
+            )));
+        }
+        let count = points.nrows();
+        let mut values = Array2::zeros((count, self.n_functions));
+        let mut gradients = if with_gradients {
+            Array3::zeros((3, count, self.n_functions))
+        } else {
+            Array3::zeros((3, 0, 0))
+        };
+        for (shell, &offset) in self.shells.iter().zip(&self.offsets) {
+            // A function is a radial part, sum_k c_k exp(-a_k r^2), times an
+            // angular polynomial.
+            let coefficients = libcint_coefficients(shell);
+            let polynomials = angular_polynomials(shell.angular_momentum)?;
+            let center = self.center(shell.atom);
+            for point in 0..count {
+                let position = [0, 1, 2].map(|axis| points[[point, axis]] - center[axis]);
+                let distance_squared: f64 = position.iter().map(|value| value * value).sum();
+                let mut radial = 0.0;
+                // The radial part's derivative along x is this times x.
+                let mut radial_slope = 0.0;
+                for (&exponent, &coefficient) in shell.exponents.iter().zip(&coefficients) {
+                    let term = coefficient * (-exponent * distance_squared).exp();
+                    radial += term;
+                    radial_slope -= 2.0 * exponent * term;
+                }
+                for (function, terms) in polynomials.iter().enumerate() {
+                    let (angular, angular_gradient) = polynomial_at(terms, position);
+                    values[[point, offset + function]] = radial * angular;
+                    if with_gradients {
+                        for axis in 0..3 {
+                            gradients[[axis, point, offset + function]] =
+                                radial_slope * position[axis] * angular
+                                    + radial * angular_gradient[axis];
+                        }
+                    }
+                }
+            }
+        }
+        Ok((values, gradients))
     }
 }

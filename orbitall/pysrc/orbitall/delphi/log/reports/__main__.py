@@ -2,8 +2,31 @@
 
 import argparse
 import sys
+from pathlib import Path
 
 from orbitall.delphi.log import reports
+from orbitall.delphi.log.reports import source
+
+
+class NotAStream(Exception):
+    pass
+
+
+def check_has_events(path):
+    """Refuse a finished file with no events in it, such as a calculation's
+    result (`.json`) given in place of its stream (`.jsonl`). Otherwise the
+    report would be an empty page, with nothing to say why."""
+    if source.read(path):
+        return
+    message = f"{path} has no Delphi events in it, so there is nothing to show."
+    stream = Path(path).with_suffix(".jsonl")
+    if Path(path).suffix == ".json" and stream.exists():
+        message += f" It looks like a result file; its stream is {stream}"
+    else:
+        message += (
+            " A stream file has one JSON event per line and usually ends in .jsonl"
+        )
+    raise NotAStream(message)
 
 
 def parser():
@@ -42,8 +65,11 @@ def main(arguments=None):
     options = parser().parse_args(arguments)
     try:
         if options.command == "text":
+            if not options.follow:
+                check_has_events(options.stream)
             reports.text(options.stream, follow=options.follow)
         elif options.command == "html":
+            check_has_events(options.stream)
             written = reports.html(options.stream, options.output)
             print(f"wrote {written}", file=sys.stderr)
         elif options.command == "tui":
@@ -62,6 +88,9 @@ def main(arguments=None):
         if (error.name or "").split(".")[0] != "textual":
             raise
         print(error.msg, file=sys.stderr)
+        return 1
+    except NotAStream as error:
+        print(error, file=sys.stderr)
         return 1
     except FileNotFoundError as error:
         print(f"can't read {error.filename}: no such file", file=sys.stderr)
