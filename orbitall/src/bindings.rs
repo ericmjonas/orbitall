@@ -31,6 +31,20 @@ mod native {
     use super::ensure_aligned;
     use crate::kernels;
 
+    // Delphi. The `orbitall.delphi` package gives these their public names.
+    #[pymodule_export]
+    use crate::delphi::python::{
+        PyBasis, PyDiis, PyMolecule, core_guess, coulomb_exchange, density_matrix, fock_matrix,
+        hf_energy, run, scf_error, solve_roothaan,
+    };
+
+    #[pymodule_init]
+    fn init(module: &Bound<'_, PyModule>) -> PyResult<()> {
+        let _ = module;
+        crate::delphi::python::install_logging();
+        Ok(())
+    }
+
     /// Return a greeting.
     #[pyfunction]
     fn hello(name: &str) -> String {

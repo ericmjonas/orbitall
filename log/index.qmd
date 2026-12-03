@@ -11,3 +11,10 @@ projects.
   `dftiaw2` book
 - [orca-01](research/orca-01/README.md): the ORCA settings behind the OMol25
   dataset, checked by rerunning its structures
+- [delphi-01](research/delphi-01/README.md): the plan for Delphi and the
+  results of its first phase, Hartree–Fock that matches PySCF
+
+## Delphi
+
+- [Delphi](delphi/README.md): our own DFT program. What it does today, how to
+  run it, and its examples and data

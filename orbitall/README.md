@@ -3,7 +3,8 @@
 The `orbitall` package: Rust and Python code, built with maturin and PyO3.
 
 - `src/`: Rust code. `kernels.rs` is plain Rust; `bindings.rs` makes it available
-  to Python.
+  to Python. `src/delphi/` is [Delphi](#delphi), and `src/bin/delphi.rs` is its
+  program.
 - `pysrc/orbitall/`: Python code, including [tools for asking ChatGPT and
   Gemini questions](#ask-chatgpt-and-gemini)
 - `tests/py/` and `tests/rust/`: tests
@@ -28,6 +29,67 @@ cargo test --locked         # Rust tests; these don't need Python
 Always run Cargo and maturin from `orbitall/`, so they use the 14-day cooldown in
 `.cargo/config.toml`. List each new Rust test file in `Cargo.toml` under its own
 `[[test]]` section.
+
+## Delphi
+
+`orbitall.delphi` is our own electronic structure program. So far it does
+closed-shell Hartree–Fock in the def2-SVP basis, for hydrogen to krypton. The
+plan and results are in
+[`research/delphi-01`](../research/delphi-01/README.md).
+
+It links one C library from the conda env: libcint, for integrals. `build.rs`
+finds it through `$CONDA_PREFIX`, so build inside the env (activated, or with
+`micromamba run`). To use a copy in another folder, set `DELPHI_LIB_DIR`. Linear
+algebra is done by faer, a Rust crate.
+
+From Python, the pieces are separate calls, and the SCF loop is a short Python
+function you can read in `pysrc/orbitall/delphi/scf.py`:
+
+```python
+from orbitall import delphi
+
+molecule = delphi.Molecule.from_xyz("water.xyz", charge=0, multiplicity=1)
+basis = delphi.Basis(molecule, "def2-svp")
+result = delphi.hartree_fock(molecule, basis)
+result.energy      # total energy, in Hartree
+```
+
+XYZ files are in Ångström; everything else is in atomic units (bohr and
+Hartree). Multiplicity is 2S + 1. `Molecule.from_qcschema` reads a QCElemental
+molecule file, which holds the charge and multiplicity too.
+
+`delphi.run` does the same calculation entirely in Rust, from a dict:
+
+```python
+result = delphi.run({"molecule": {"file": "water.xyz"}, "method": "hf", "basis": "def2-svp"})
+result["scf_total_energy"]
+```
+
+The `delphi` program takes the same settings as a YAML file. There is an
+example in [`delphi/examples/`](../delphi/examples/):
+
+```sh
+cargo build --locked --bin delphi
+target/debug/delphi ../delphi/examples/water.yaml    # writes water.json next to it
+```
+
+Paths in the YAML file are relative to that file. The result goes to the file
+named by `output`, or to the input's name with `.json`. The exit status is 0 if
+the calculation converged, 2 if it ran but didn't, and 1 for an error.
+
+Any method other than `hf`, and any molecule that isn't a singlet, gives a "not
+implemented" error.
+
+**Delphi never writes to standard output.** In Python it logs through
+structlog, including the events from its Rust code. Importing `orbitall.delphi`
+points structlog at standard error unless you have already configured it. The
+`delphi` program logs JSON lines to standard error.
+
+`maturin develop` may warn that it can't set an rpath without `patchelf`. That's
+harmless here: `build.rs` already sets one.
+
+Dev builds are optimized (`opt-level = 3` in `Cargo.toml`), because unoptimized
+numerical code makes the tests take minutes.
 
 ## Ask ChatGPT and Gemini
 

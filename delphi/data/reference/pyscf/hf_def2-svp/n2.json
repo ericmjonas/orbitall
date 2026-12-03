@@ -1,0 +1,195 @@
+{
+ "schema_name": "qcschema_atomic_result",
+ "schema_version": 2,
+ "id": null,
+ "input_data": {
+  "id": null,
+  "schema_name": "qcschema_atomic_input",
+  "schema_version": 2,
+  "molecule": {
+   "schema_name": "qcschema_molecule",
+   "schema_version": 3,
+   "validated": true,
+   "symbols": [
+    "N",
+    "N"
+   ],
+   "geometry": [
+    0.0,
+    0.0,
+    1.06767636,
+    0.0,
+    0.0,
+    -1.06767636
+   ],
+   "name": "n2",
+   "comment": "G2 test set geometry (MP2(full)/6-31G(d)), ASE name N2.",
+   "molecular_charge": 0.0,
+   "molecular_multiplicity": 1.0,
+   "fix_com": true,
+   "fix_orientation": true,
+   "provenance": {
+    "creator": "QCElemental",
+    "version": "0.51.4",
+    "routine": "qcelemental.molparse.from_schema"
+   },
+   "extras": {
+    "g2_name": "N2",
+    "geometry_from": "ASE 3.29.0",
+    "made_by": "delphi/scripts/make_molecules.py",
+    "angstrom_per_bohr": 0.52917721067
+   }
+  },
+  "specification": {
+   "schema_name": "qcschema_atomic_specification",
+   "keywords": {
+    "conv_tol": 1e-12,
+    "conv_tol_grad": 1e-8,
+    "max_cycle": 200
+   },
+   "program": "pyscf",
+   "driver": "gradient",
+   "model": {
+    "method": "hf",
+    "basis": "def2-svp"
+   },
+   "protocols": {
+    "schema_name": "qcschema_atomic_protocols",
+    "wavefunction": "none",
+    "stdout": true,
+    "error_correction": {
+     "default_policy": true,
+     "policies": null
+    },
+    "native_files": "none"
+   },
+   "extras": {}
+  },
+  "provenance": {
+   "creator": "QCElemental",
+   "version": "0.51.4",
+   "routine": "qcelemental.models.v2.atomic"
+  }
+ },
+ "molecule": {
+  "schema_name": "qcschema_molecule",
+  "schema_version": 3,
+  "validated": true,
+  "symbols": [
+   "N",
+   "N"
+  ],
+  "geometry": [
+   0.0,
+   0.0,
+   1.06767636,
+   0.0,
+   0.0,
+   -1.06767636
+  ],
+  "name": "n2",
+  "comment": "G2 test set geometry (MP2(full)/6-31G(d)), ASE name N2.",
+  "molecular_charge": 0.0,
+  "molecular_multiplicity": 1.0,
+  "fix_com": true,
+  "fix_orientation": true,
+  "provenance": {
+   "creator": "QCElemental",
+   "version": "0.51.4",
+   "routine": "qcelemental.molparse.from_schema"
+  },
+  "extras": {
+   "g2_name": "N2",
+   "geometry_from": "ASE 3.29.0",
+   "made_by": "delphi/scripts/make_molecules.py",
+   "angstrom_per_bohr": 0.52917721067
+  }
+ },
+ "properties": {
+  "schema_name": "qcschema_atomic_properties",
+  "calcinfo_nbasis": 28,
+  "calcinfo_nmo": 28,
+  "calcinfo_nalpha": 7,
+  "calcinfo_nbeta": 7,
+  "calcinfo_natom": 2,
+  "nuclear_repulsion_energy": 22.947028629537133,
+  "return_energy": -108.84382827525104,
+  "return_gradient": [
+   -1.1375740041411665e-16,
+   -1.7723240803248573e-17,
+   0.18295818410951092,
+   1.1375740041410353e-16,
+   1.7723240803230035e-17,
+   -0.18295818410949316
+  ],
+  "scf_one_electron_energy": -192.68875117068504,
+  "scf_two_electron_energy": 60.89789426589687,
+  "scf_dipole_moment": [
+   1.5970354654441382e-15,
+   1.3735093803798675e-15,
+   -1.0411897038986595e-13
+  ],
+  "scf_total_energy": -108.84382827525104,
+  "scf_total_gradient": [
+   -1.1375740041411665e-16,
+   -1.7723240803248573e-17,
+   0.18295818410951092,
+   1.1375740041410353e-16,
+   1.7723240803230035e-17,
+   -0.18295818410949316
+  ],
+  "scf_iterations": 9
+ },
+ "wavefunction": null,
+ "return_result": [
+  -1.1375740041411665e-16,
+  -1.7723240803248573e-17,
+  0.18295818410951092,
+  1.1375740041410353e-16,
+  1.7723240803230035e-17,
+  -0.18295818410949316
+ ],
+ "stdout": null,
+ "stderr": null,
+ "native_files": {},
+ "success": true,
+ "provenance": {
+  "creator": "PySCF",
+  "version": "2.15.1",
+  "routine": "delphi/scripts/make_reference.py"
+ },
+ "extras": {
+  "reference": "RHF",
+  "orbital_energies": [
+   -15.698330554887109,
+   -15.695551428714836,
+   -1.440042145317193,
+   -0.7736091412526536,
+   -0.6315195519127093,
+   -0.6037142516327368,
+   -0.6037142516327298,
+   0.1499691496098921,
+   0.14996914960989538,
+   0.6846132240550618,
+   0.6937332248918069,
+   0.8428928852840638,
+   0.8649074025922419,
+   0.8857169956784163,
+   0.8857169956784218,
+   1.0460078694837012,
+   1.046007869483703,
+   1.3416609528372412,
+   2.105757580930861,
+   2.105757580930862,
+   2.1662497946302337,
+   2.1662497946302404,
+   2.6491498748993,
+   2.649149874899306,
+   2.999604819599407,
+   3.381162888762589,
+   3.3811628887625953,
+   3.7626221972691276
+  ],
+  "wall_seconds": 0.05
+ }
+}

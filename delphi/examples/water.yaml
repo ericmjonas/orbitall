@@ -1,0 +1,13 @@
+# Hartree-Fock for water. Run it with:  delphi water.yaml
+# Paths are relative to this file. The result goes to water.json.
+molecule:
+  file: water.xyz
+  charge: 0
+  multiplicity: 1
+method: hf
+basis: def2-svp
+scf:
+  max_iterations: 100
+  energy_tolerance: 1.0e-10
+  error_tolerance: 1.0e-8
+  diis_vectors: 8

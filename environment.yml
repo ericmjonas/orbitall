@@ -13,6 +13,12 @@ dependencies:
   - google-auth  # for orbitall.tools.gdoctex
   - requests  # for orbitall.tools.gdoctex
   - pillow  # for orbitall.tools.gdoctex: converts images to PNG
+  - structlog  # orbitall.delphi's logging
+  - libcint  # Delphi's integrals; the Rust code links it
+  - pyscf  # Delphi's reference program, for tests and delphi/scripts
+  - qcelemental  # the format of Delphi's molecule and result files
+  - basis_set_exchange  # for delphi/scripts/make_basis.py
+  - ase  # for delphi/scripts/make_molecules.py: the G2 geometries
   - rust>=1.100  # needed for cargo package cooldowns
   - maturin>=1.16,<2
   - pytest

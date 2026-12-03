@@ -9,6 +9,10 @@ project:
     - research/dftiaw2-01/README.md
     - research/orca-01/
     - research/orca-01/README.md
+    - research/delphi-01/
+    - research/delphi-01/README.md
+    - delphi/
+    - delphi/README.md
 
 website:
   title: "OrbitAll log"
@@ -23,6 +27,10 @@ website:
             text: dftiaw2-01
           - href: research/orca-01/README.md
             text: orca-01
+          - href: research/delphi-01/README.md
+            text: delphi-01
+      - href: delphi/README.md
+        text: Delphi
 
 format:
   html:

@@ -7,7 +7,7 @@ name = "orbitall"
 description = "Rust/Python code for OrbitAll, a collection of computational chemistry projects"
 requires-python = ">=3.14"
 dynamic = ["version"]  # from Cargo.toml
-dependencies = ["numpy>=2"]
+dependencies = ["numpy>=2", "structlog"]  # structlog: orbitall.delphi's logging
 classifiers = ["Private :: Do Not Upload"]
 
 [project.scripts]
@@ -16,7 +16,7 @@ ask = "orbitall.tools.agents.cli:main"  # needs the agents extra
 [project.optional-dependencies]
 agents = ["click", "google-genai>=3", "openai>=3"]  # for orbitall.tools.agents
 gdoctex = ["click", "google-auth", "pillow", "requests"]  # for orbitall.tools.gdoctex
-test = ["pytest", "pytest-xdist"]
+test = ["pytest", "pytest-xdist", "pyscf", "qcelemental"]  # the last two: Delphi's tests
 
 [tool.maturin]
 python-source = "pysrc"

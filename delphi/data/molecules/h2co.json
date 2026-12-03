@@ -1,0 +1,42 @@
+{
+ "schema_name": "qcschema_molecule",
+ "schema_version": 3,
+ "validated": true,
+ "symbols": [
+  "O",
+  "C",
+  "H",
+  "H"
+ ],
+ "geometry": [
+  0.0,
+  0.0,
+  1.2916297,
+  0.0,
+  0.0,
+  -1.0140535,
+  0.0,
+  1.76574119,
+  -2.12436208,
+  0.0,
+  -1.76574119,
+  -2.12436208
+ ],
+ "name": "h2co",
+ "comment": "G2 test set geometry (MP2(full)/6-31G(d)), ASE name H2CO.",
+ "molecular_charge": 0.0,
+ "molecular_multiplicity": 1.0,
+ "fix_com": true,
+ "fix_orientation": true,
+ "provenance": {
+  "creator": "QCElemental",
+  "version": "0.51.4",
+  "routine": "qcelemental.molparse.from_schema"
+ },
+ "extras": {
+  "g2_name": "H2CO",
+  "geometry_from": "ASE 3.29.0",
+  "made_by": "delphi/scripts/make_molecules.py",
+  "angstrom_per_bohr": 0.52917721067
+ }
+}

@@ -1,0 +1,208 @@
+{
+ "schema_name": "qcschema_atomic_result",
+ "schema_version": 2,
+ "id": null,
+ "input_data": {
+  "id": null,
+  "schema_name": "qcschema_atomic_input",
+  "schema_version": 2,
+  "molecule": {
+   "schema_name": "qcschema_molecule",
+   "schema_version": 3,
+   "validated": true,
+   "symbols": [
+    "O",
+    "H",
+    "H"
+   ],
+   "geometry": [
+    0.0,
+    0.0,
+    0.22537252,
+    0.0,
+    1.44231268,
+    -0.90148818,
+    0.0,
+    -1.44231268,
+    -0.90148818
+   ],
+   "name": "h2o",
+   "comment": "G2 test set geometry (MP2(full)/6-31G(d)), ASE name H2O.",
+   "molecular_charge": 0.0,
+   "molecular_multiplicity": 1.0,
+   "fix_com": true,
+   "fix_orientation": true,
+   "provenance": {
+    "creator": "QCElemental",
+    "version": "0.51.4",
+    "routine": "qcelemental.molparse.from_schema"
+   },
+   "extras": {
+    "g2_name": "H2O",
+    "geometry_from": "ASE 3.29.0",
+    "made_by": "delphi/scripts/make_molecules.py",
+    "angstrom_per_bohr": 0.52917721067
+   }
+  },
+  "specification": {
+   "schema_name": "qcschema_atomic_specification",
+   "keywords": {
+    "conv_tol": 1e-12,
+    "conv_tol_grad": 1e-8,
+    "max_cycle": 200
+   },
+   "program": "pyscf",
+   "driver": "gradient",
+   "model": {
+    "method": "hf",
+    "basis": "def2-svp"
+   },
+   "protocols": {
+    "schema_name": "qcschema_atomic_protocols",
+    "wavefunction": "none",
+    "stdout": true,
+    "error_correction": {
+     "default_policy": true,
+     "policies": null
+    },
+    "native_files": "none"
+   },
+   "extras": {}
+  },
+  "provenance": {
+   "creator": "QCElemental",
+   "version": "0.51.4",
+   "routine": "qcelemental.models.v2.atomic"
+  }
+ },
+ "molecule": {
+  "schema_name": "qcschema_molecule",
+  "schema_version": 3,
+  "validated": true,
+  "symbols": [
+   "O",
+   "H",
+   "H"
+  ],
+  "geometry": [
+   0.0,
+   0.0,
+   0.22537252,
+   0.0,
+   1.44231268,
+   -0.90148818,
+   0.0,
+   -1.44231268,
+   -0.90148818
+  ],
+  "name": "h2o",
+  "comment": "G2 test set geometry (MP2(full)/6-31G(d)), ASE name H2O.",
+  "molecular_charge": 0.0,
+  "molecular_multiplicity": 1.0,
+  "fix_com": true,
+  "fix_orientation": true,
+  "provenance": {
+   "creator": "QCElemental",
+   "version": "0.51.4",
+   "routine": "qcelemental.molparse.from_schema"
+  },
+  "extras": {
+   "g2_name": "H2O",
+   "geometry_from": "ASE 3.29.0",
+   "made_by": "delphi/scripts/make_molecules.py",
+   "angstrom_per_bohr": 0.52917721067
+  }
+ },
+ "properties": {
+  "schema_name": "qcschema_atomic_properties",
+  "calcinfo_nbasis": 24,
+  "calcinfo_nmo": 24,
+  "calcinfo_nalpha": 5,
+  "calcinfo_nbeta": 5,
+  "calcinfo_natom": 3,
+  "nuclear_repulsion_energy": 9.088293746578772,
+  "return_energy": -75.96016577760791,
+  "return_gradient": [
+   1.2655218799080052e-16,
+   2.351011125624012e-15,
+   0.03210631518727558,
+   -6.069085681172e-16,
+   0.019663117360349425,
+   -0.01605315759363979,
+   4.803563801263937e-16,
+   -0.019663117360351645,
+   -0.01605315759364112
+  ],
+  "scf_one_electron_energy": -122.85170144011602,
+  "scf_two_electron_energy": 37.80324191592934,
+  "scf_dipole_moment": [
+   1.5181530176806885e-16,
+   2.220446049250313e-15,
+   -0.8467632139353427
+  ],
+  "scf_total_energy": -75.96016577760791,
+  "scf_total_gradient": [
+   1.2655218799080052e-16,
+   2.351011125624012e-15,
+   0.03210631518727558,
+   -6.069085681172e-16,
+   0.019663117360349425,
+   -0.01605315759363979,
+   4.803563801263937e-16,
+   -0.019663117360351645,
+   -0.01605315759364112
+  ],
+  "scf_iterations": 11
+ },
+ "wavefunction": null,
+ "return_result": [
+  1.2655218799080052e-16,
+  2.351011125624012e-15,
+  0.03210631518727558,
+  -6.069085681172e-16,
+  0.019663117360349425,
+  -0.01605315759363979,
+  4.803563801263937e-16,
+  -0.019663117360351645,
+  -0.01605315759364112
+ ],
+ "stdout": null,
+ "stderr": null,
+ "native_files": {},
+ "success": true,
+ "provenance": {
+  "creator": "PySCF",
+  "version": "2.15.1",
+  "routine": "delphi/scripts/make_reference.py"
+ },
+ "extras": {
+  "reference": "RHF",
+  "orbital_energies": [
+   -20.547837805060723,
+   -1.3135595005839242,
+   -0.6966402760778472,
+   -0.5671326678930217,
+   -0.4974385634558889,
+   0.17437527829510113,
+   0.25365265490592304,
+   0.7847558061491315,
+   0.8597395938717414,
+   1.1853406337777614,
+   1.2018123850500797,
+   1.2705476546477454,
+   1.3414771552624454,
+   1.5965397104453904,
+   1.6595052663270873,
+   1.8037328466624434,
+   2.0508746821411066,
+   2.5344141541374308,
+   2.5787746979409585,
+   3.319460764722308,
+   3.3715540557783927,
+   3.5575609400085635,
+   3.885000502926304,
+   4.224273511294751
+  ],
+  "wall_seconds": 0.04
+ }
+}

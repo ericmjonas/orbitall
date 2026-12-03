@@ -1,0 +1,50 @@
+{
+ "schema_name": "qcschema_molecule",
+ "schema_version": 3,
+ "validated": true,
+ "symbols": [
+  "C",
+  "O",
+  "H",
+  "H",
+  "H",
+  "H"
+ ],
+ "geometry": [
+  -0.08906468,
+  1.25551325,
+  0.0,
+  -0.08906468,
+  -1.43345364,
+  0.0,
+  -2.06546121,
+  1.83262805,
+  0.0,
+  1.66018865,
+  -1.98129847,
+  0.0,
+  0.82608433,
+  2.04161475,
+  1.68520485,
+  0.82608433,
+  2.04161475,
+  -1.68520485
+ ],
+ "name": "ch3oh",
+ "comment": "G2 test set geometry (MP2(full)/6-31G(d)), ASE name CH3OH.",
+ "molecular_charge": 0.0,
+ "molecular_multiplicity": 1.0,
+ "fix_com": true,
+ "fix_orientation": true,
+ "provenance": {
+  "creator": "QCElemental",
+  "version": "0.51.4",
+  "routine": "qcelemental.molparse.from_schema"
+ },
+ "extras": {
+  "g2_name": "CH3OH",
+  "geometry_from": "ASE 3.29.0",
+  "made_by": "delphi/scripts/make_molecules.py",
+  "angstrom_per_bohr": 0.52917721067
+ }
+}
