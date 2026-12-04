@@ -181,6 +181,14 @@ use it instead of your subscription.
 
 The keys stay in the container until it's removed.
 
+To let a workcontainer deploy the log with `fab log_deploy`, make a Cloudflare
+API token: in the Cloudflare dashboard, under My Profile, API Tokens, create one
+from the "Edit Cloudflare Workers" template. Save it in
+`~/.ssh/cloudflare-api-token` with `chmod 600`, then run
+`fab workcontainer_credentials:<slug>,only=CLOUDFLARE_API_TOKEN`. Wrangler uses
+it in place of a login. Workcontainers made before Wrangler was added to the
+image don't have it.
+
 When the work is done, run `fab workcontainer_fetch:<slug>`, then squash-merge
 branch `<slug>` from the main checkout as for a worktree.
 

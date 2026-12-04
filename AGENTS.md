@@ -85,6 +85,8 @@ If the `WORKCONTAINER` environment variable is set, you're inside one:
   installed, so they can add it to `environment.yml`.
 - If the user had API keys put in, they're in `~/credentials.sh`, which your
   shells load. Never print, copy or commit them.
+- `fab log_deploy` on your branch makes a Cloudflare preview of the log. Never
+  run it on `main`, which replaces the live site.
 - You can't push. The main checkout is mounted read-only, so you can fetch
   from it (`git fetch origin`) but not change it.
 

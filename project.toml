@@ -43,6 +43,12 @@ export = ["ANTHROPIC_KEY"]
 file = "~/.ssh/gemini-api-key"
 export = ["GEMINI_KEY", "GEMINI_API_KEY"]
 
+# A Cloudflare API token for Wrangler (fab log_deploy), made from the "Edit
+# Cloudflare Workers" template, rather than your own login.
+[credentials.CLOUDFLARE_API_TOKEN]
+file = "~/.ssh/cloudflare-api-token"
+export = ["CLOUDFLARE_API_TOKEN"]
+
 [workcontainers]
 # The size of /dev/shm, shared memory, in new workcontainers. Docker's default
 # of 64m is too small for parallel programs such as ORCA. It's memory, used
