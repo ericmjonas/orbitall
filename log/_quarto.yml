@@ -19,6 +19,8 @@ project:
     - research/reorgo-01/README.md
     - delphi/
     - delphi/README.md
+    - reorgo/
+    - reorgo/README.md
 
 website:
   title: "OrbitAll log"
@@ -43,6 +45,8 @@ website:
             text: reorgo-01
       - href: delphi/README.md
         text: Delphi
+      - href: reorgo/README.md
+        text: Reorgo
 
 format:
   html:

@@ -1,0 +1,139 @@
+# The allowed values for the fields of reactions/*.yaml.
+# compile_reactions.py rejects any value that isn't listed here.
+
+weeks:
+  S1-W1: Organic structure
+  S1-W2: Bonding and molecular orbitals
+  S1-W3: Acids and bases
+  S1-W4: Alkanes and conformations
+  S1-W5: Stereochemistry I
+  S1-W6: Stereochemistry II
+  S1-W7: Substitution
+  S1-W8: Elimination
+  S1-W9: Alkenes I
+  S1-W10: Alkenes II
+  S1-W11: Alkynes and alcohols
+  S1-W12: Carbonyl chemistry I
+  S1-W13: Carbonyl chemistry II
+  S1-W14: Aromatic chemistry
+  S2-W1: Mass spectrometry
+  S2-W2: IR and NMR I
+  S2-W3: NMR II and structure elucidation
+  S2-W4: Ethers, epoxides and sulfides
+  S2-W5: Conjugated systems
+  S2-W6: Pericyclic reactions I
+  S2-W7: Pericyclic reactions II
+  S2-W8: Amines and nitrogen chemistry
+  S2-W9: Carboxylic acids and derivatives I
+  S2-W10: Carboxylic acids and derivatives II
+  S2-W11: Enols and enolates I
+  S2-W12: Enols and enolates II
+  S2-W13: Reactive intermediates
+  S2-W14: Synthesis and mechanism together
+
+# Each area's main weeks, in the order the by-area page lists them.
+areas:
+  acid-base:
+    name: Acids and bases
+    weeks: [S1-W3]
+  substitution-elimination:
+    name: Substitution and elimination
+    weeks: [S1-W7, S1-W8]
+  alkenes:
+    name: Alkenes
+    weeks: [S1-W9, S1-W10]
+  alkynes:
+    name: Alkynes
+    weeks: [S1-W11]
+  alcohols:
+    name: Alcohols
+    weeks: [S1-W11]
+  carbonyl-addition:
+    name: Addition to aldehydes and ketones
+    weeks: [S1-W12, S1-W13]
+  aromatic-substitution:
+    name: Aromatic substitution
+    weeks: [S1-W14]
+  ethers-epoxides-sulfides:
+    name: Ethers, epoxides and sulfides
+    weeks: [S2-W4]
+  conjugated-systems:
+    name: Conjugated systems
+    weeks: [S2-W5]
+  pericyclic:
+    name: Pericyclic reactions
+    weeks: [S2-W6, S2-W7]
+  amines:
+    name: Amines and nitrogen chemistry
+    weeks: [S2-W8]
+  acyl-derivatives:
+    name: Carboxylic acids and their derivatives
+    weeks: [S2-W9, S2-W10]
+  enols-enolates:
+    name: Enols and enolates
+    weeks: [S2-W11, S2-W12]
+  rearrangements:
+    name: Rearrangements
+    weeks: [S2-W13]
+  radicals:
+    name: Radicals
+    weeks: [S2-W13]
+
+# Elementary events that mechanism steps are built from. A step lists one or
+# more. These are single events, not multistep pathways: tautomerization, for
+# example, is written as two proton transfers.
+primitives:
+  proton-transfer: A proton moves from one atom to another (acid–base step).
+  heterolysis: A bond breaks with both electrons going to one fragment, such as a leaving group departing to give a cation.
+  cation-capture: A nucleophile bonds to a carbocation or other cationic intermediate.
+  backside-substitution: Concerted SN2 displacement, with the nucleophile attacking opposite the leaving group.
+  concerted-elimination: A base removes a β-proton as the leaving group departs, in one step (E2 and E2-like oxidations).
+  nucleophilic-addition: A nucleophile, including a hydride donor or carbanion, adds to a π acceptor (C=O, C=N, C≡N, C=C–C=O) or to an empty orbital on B, Al, Si or P.
+  electrophilic-addition: A π system (alkene, alkyne, arene, enol) donates electrons to an electrophile, including arenium ion formation.
+  tetrahedral-collapse: A tetrahedral intermediate reforms the π bond and expels a leaving group.
+  concerted-addition: A reagent adds across a π bond in one non-pericyclic step, as in hydroboration, peracid epoxidation and carbene addition.
+  1-2-shift: A group moves with its bonding pair to an adjacent electron-poor atom (C, N or O).
+  homolysis: A bond breaks with one electron going to each fragment.
+  atom-transfer: A radical abstracts an atom (H or a halogen) from a molecule.
+  radical-addition: A radical adds to a π bond.
+  radical-coupling: Two radicals combine (chain termination).
+  electron-transfer: A single electron moves from a donor to an acceptor.
+  electrocyclic: A concerted ring closure or ring opening of a conjugated π system.
+  cycloaddition: A concerted cycloaddition, or its reverse.
+  sigmatropic: A concerted migration of a σ bond across a π system.
+  ligand-exchange: One group on a non-carbon atom (Si, P, S, I, B, Cr, Os, Ti, Hg or another metal) replaces another, by whatever path. Used instead of splitting the event into addition and loss.
+  ene: An ene reaction or its reverse, including the cyclic decarboxylation of a β-keto acid or malonic acid through a six-membered transition state.
+  surface-catalysis: Steps on a metal surface, such as heterogeneous hydrogenation.
+  oxidative-addition: A metal inserts into a bond and its oxidation state rises by two.
+  transmetalation: A group moves from one metal to another.
+  reductive-elimination: Two ligands on a metal bond to each other and leave, and the metal's oxidation state falls by two.
+
+priorities:
+  core: Every student should know it.
+  recommended: Teach it if there's time; a strong course would.
+  optional: Enrichment.
+
+relations:
+  variant: The same reaction with a different substrate class or reagent.
+  contrast: A different reaction worth comparing with this one.
+  reverse: The reverse reaction.
+  same-as: The same chemistry, filed under another name or week.
+  intramolecular-version: The intramolecular form of this reaction.
+  step-of: This reaction is one step of the linked one.
+  uses: The linked reaction is a step of this one.
+  next-step: The linked reaction usually comes next in a synthesis, using this reaction's product.
+  previous-step: The linked reaction usually comes before, making this reaction's starting material.
+
+via-kinds: [intermediate, transition-state]
+
+# How closely an example's source matches it.
+source-matches:
+  exact: >-
+    The source runs this example: the same substrate, reagents and product.
+    Scale, amounts and workup may differ.
+  close: >-
+    The same substrate and product, but the source's reagents, solvent or
+    temperature differ. The note says how.
+  analogous: >-
+    The source runs the same reaction on a related compound, which the note
+    names. It supports the conditions, not this particular example.

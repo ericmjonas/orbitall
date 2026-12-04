@@ -1,0 +1,88 @@
+id: dissolving-metal-alkyne-reduction
+name: Dissolving-metal reduction of alkynes
+also_known_as: [Na/NH₃ reduction of alkynes, Li/NH₃ reduction of alkynes]
+area: alkynes
+weeks:
+  taught: S1-W11
+  order: 4
+  revisited: [S2-W13]
+priority: core
+summary: >
+  Sodium or lithium in liquid ammonia reduces an internal alkyne to the (E)
+  alkene. The alkyne takes one electron at a time from the metal and a proton
+  at a time from ammonia. The vinyl intermediates along the way prefer the
+  trans shape. The reaction stops at the alkene, because an isolated C=C bond
+  doesn't accept an electron under these conditions. The partner to Lindlar
+  reduction, which gives the (Z) alkene.
+outcome:
+  regiochemistry: Not applicable. Both atoms added are H.
+  stereochemistry: >
+    Anti overall, giving the (E) (trans) alkene. The geometry is set at the
+    vinyl intermediates, before the last proton arrives. The bent vinyl
+    radical inverts quickly and prefers the trans shape, which keeps the
+    alkyl groups apart. The second electron then gives the trans vinyl
+    anion, and NH₃ protonates it with that geometry kept. It is not a
+    concerted anti addition of H₂.
+steps:
+  - primitives: [electron-transfer]
+    text: The alkyne takes an electron from the metal (as a solvated electron) into a π* orbital.
+    via: {kind: intermediate, name: radical anion}
+  - primitives: [proton-transfer]
+    text: >
+      The radical anion takes a proton from NH₃. The vinyl radical formed is
+      bent at the radical carbon and flips easily between its two shapes,
+      and the trans (E) shape is favored.
+    via: {kind: intermediate, name: (E)-vinyl radical}
+  - primitives: [electron-transfer]
+    text: The vinyl radical takes a second electron.
+    via: {kind: intermediate, name: (E)-vinyl anion}
+  - primitives: [proton-transfer]
+    text: The vinyl anion takes a proton from NH₃, giving the (E) alkene.
+examples:
+  - shows: anti addition, giving the (E) alkene
+    substrate: hex-3-yne
+    product: (E)-hex-3-ene
+    reagents: [Na (at least 2 equivalents), then NH₄Cl]
+    solvent: liquid NH₃
+    temperature: −33 °C
+    notes: Each alkyne needs two electrons, so two Na, and two protons from NH₃, which leaves two NaNH₂. Solid NH₄Cl in the workup destroys the NaNH₂ and any leftover Na.
+    sources:
+      - url: https://chem.libretexts.org/Courses/can/CHEM_231:_Organic_Chemistry_I_Textbook/09:_Alkynes_-_An_Introduction_to_Organic_Synthesis/9.07:_An_Introduction_to_Organic_Synthesis
+        match: exact
+        read: true
+        note: "LibreTexts, CHEM 231 textbook, section 9.7, synthesis scheme: hex-3-yne with Na and NH₃ gives (E)-hex-3-ene. A textbook scheme; it gives no temperature, amounts or workup."
+      - url: https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Organic_Chemistry_(OpenStax)/09:_Alkynes_-_An_Introduction_to_Organic_Synthesis/9.05:_Reduction_of_Alkynes
+        match: analogous
+        read: true
+        note: "OpenStax Organic Chemistry, section 9.5: 5-decyne with lithium in liquid ammonia gives trans-5-decene (78%). It says the alkali metals dissolve in liquid ammonia at −33 °C. Lithium, not sodium, and a longer alkyne."
+competes_with:
+  - With a terminal alkyne, the amide formed deprotonates the alkyne, and the acetylide is not reduced.
+fails_when:
+  - The alkyne is terminal, under the usual conditions. Adding a proton source such as an ammonium salt keeps the alkyne protonated and lets it be reduced to the terminal alkene.
+  - The molecule has other groups that take electrons from the metal, such as a ketone, an aldehyde, a conjugated C=C bond, an aromatic ring (slowly, faster with an added alcohol) or a C–halogen bond.
+evidence:
+  - Internal alkynes give mainly (E) alkenes, the opposite of the syn addition on a catalyst surface, so the two hydrogens can't be delivered together.
+  - The deep blue color of the solution comes from solvated electrons, the reducing agent.
+related:
+  - id: lindlar-hydrogenation
+    relation: contrast
+    note: gives the (Z) alkene
+  - id: catalytic-hydrogenation
+    relation: contrast
+    note: syn addition of H₂ on a metal surface, which takes an alkyne all the way to the alkane
+  - id: birch-reduction
+    relation: variant
+    note: the same electron–proton sequence on an arene, with an added alcohol as the proton source
+  - id: acetylide-alkylation
+    relation: previous-step
+    note: makes the internal alkyne
+safety:
+  - Sodium reacts violently with water. Liquid ammonia is toxic and boils at −33 °C.
+provenance:
+  origin: original table, section 3, "Dissolving-metal reduction"
+  changes:
+    - Named the intermediates (radical anion, vinyl radical, vinyl anion), said where the trans geometry is set, and that NH₃ is the proton source (all three reviews).
+    - Product named (E)-hex-3-ene (Gemini 4 Carbon).
+    - "v2: revised from the GPT-6.2 Astra and Gemini 4 Carbon reviews, judged by Fable 5.2: said that the trans geometry is chosen at the rapidly inverting vinyl radical and kept by the vinyl anion, instead of 'set at the radical and the anion'; moved 'alkenes are not reduced' out of fails_when into the summary and replaced it with other reducible groups; reworded the terminal-alkyne limit; added Li, the Na stoichiometry and NH₄Cl workup, and links to catalytic-hydrogenation and acetylide-alkylation."
+    - "v3: looked for sources for the examples (Fable 5.2). The one example got two sources, both LibreTexts pages that were read: one exact (a textbook scheme) and one analogous. No Organic Syntheses title fitted. The example was not changed."
+  checked: false

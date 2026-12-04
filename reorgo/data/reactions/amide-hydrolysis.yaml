@@ -1,0 +1,102 @@
+id: amide-hydrolysis
+name: Amide hydrolysis
+area: acyl-derivatives
+weeks:
+  taught: S2-W9
+  order: 10
+priority: core
+summary: >
+  Amides are the least reactive of the common carboxylic acid derivatives, so
+  hydrolysis needs strong acid or base and long heating. In acid, the amide
+  is protonated on oxygen, water adds, and nitrogen leaves only after it has
+  been protonated. The amine then picks up a proton and becomes an ammonium
+  ion, which is not a nucleophile, so the reaction does not go back. In base,
+  the final carboxylate does the same job. Neither version is catalytic: each
+  uses up a full equivalent of acid or base. The steps below are for acid.
+outcome:
+  regiochemistry: Not applicable. The acyl–nitrogen bond breaks.
+  stereochemistry: >
+    No bond to a stereocenter is broken, so configurations are kept, though
+    long heating can epimerize an α-stereocenter.
+steps:
+  - primitives: [proton-transfer]
+    text: Acid protonates the amide on oxygen, the more basic site, because the cation is delocalized over O, C and N.
+  - primitives: [nucleophilic-addition]
+    text: Water adds to the protonated C=O carbon.
+    via: {kind: intermediate, name: tetrahedral intermediate}
+  - primitives: [proton-transfer, proton-transfer]
+    text: >
+      Two proton transfers through the solvent: water removes a proton from
+      the added –OH₂⁺ group, and H₃O⁺ protonates nitrogen. This makes the
+      amine a leaving group. The proton does not jump directly from O to N.
+  - primitives: [tetrahedral-collapse]
+    text: The C=O reforms and the neutral amine leaves.
+  - primitives: [proton-transfer, proton-transfer]
+    text: >
+      Water removes a proton from the protonated carboxylic acid, and the
+      acid protonates the amine. The ammonium ion can't attack the acid, so
+      in acid the hydrolysis is effectively irreversible, and it uses up one
+      equivalent of acid.
+examples:
+  - shows: acid hydrolysis, giving the ammonium salt
+    substrate: N-phenylacetamide (acetanilide)
+    product: acetic acid and anilinium chloride (aniline after basic workup)
+    reagents: [aqueous HCl (about 6 M)]
+    solvent: H₂O
+    temperature: reflux
+    notes: This removes an acetyl group used to tame NH₂ during electrophilic aromatic substitution.
+  - shows: basic hydrolysis, giving the carboxylate
+    substrate: benzamide
+    product: sodium benzoate and NH₃ (benzoic acid after acid workup)
+    reagents: [aqueous NaOH]
+    solvent: H₂O
+    temperature: reflux
+    notes: >
+      Hydroxide adds to the C=O, giving an anionic tetrahedral intermediate.
+      Losing nitrogen is the hard step, because NH₂⁻ is a very poor leaving
+      group; it leaves with the help of a proton from water, as NH₃. The
+      carboxylic acid is deprotonated at once to the carboxylate, which uses
+      up one equivalent of hydroxide.
+    sources:
+      - url: "https://chem.libretexts.org/Courses/Matanuska-Susitna_College/MatSu_College-CHEM_A104_Introduction_to_Organic_and_Biochemistry/15:_Organic_Acids_and_Bases_and_Some_of_Their_Derivatives/15.17:_Chemical_Properties_of_Amides-_Hydrolysis"
+        match: exact
+        read: true
+        note: "LibreTexts course page, section 15.17 (secondary source). It gives the equation for benzamide and NaOH forming sodium benzoate and NH₃. It states no solvent, temperature or procedure, so it supports the reagents and products only."
+competes_with:
+  - Hydrolysis of more reactive acyl groups in the molecule, such as esters, which usually react first.
+fails_when:
+  - The molecule can't survive strong acid or base at reflux. Acetals, silyl ethers and Boc groups are lost in hot acid, for example, and esters in hot base.
+evidence:
+  - NMR of amides in strong acid shows the proton on oxygen, not on nitrogen. In protonated N,N-dimethylformamide the two N-methyl groups stay different, so the C–N bond keeps its double-bond character.
+  - In basic hydrolysis, benzamide labeled with ¹⁸O at the carbonyl oxygen loses label to the water. Amide recovered before the reaction is complete has less ¹⁸O, so hydroxide adds reversibly to give a tetrahedral intermediate. In acid, little or no such exchange is seen, because the tetrahedral intermediate loses nitrogen much faster than it loses water.
+related:
+  - id: ester-saponification
+    relation: contrast
+    note: esters hydrolyze under much milder conditions
+  - id: nitrile-hydrolysis
+    relation: step-of
+    note: nitriles hydrolyze through the amide
+  - id: anhydride-acyl-substitution
+    relation: contrast
+    note: acetic anhydride puts on the acetyl group that the first example removes
+  - id: acid-catalyzed-ester-hydrolysis
+    relation: variant
+    note: similar steps with an alcohol leaving, but catalytic in acid and reversible
+  - id: lialh4-amide-reduction
+    relation: contrast
+    note: removes the C=O oxygen and keeps the C–N bond
+  - id: boc-deprotection
+    relation: contrast
+    note: a carbamate on nitrogen that comes off in acid at room temperature
+  - id: carbodiimide-amide-coupling
+    relation: contrast
+    note: makes the amide bond that this breaks
+provenance:
+  origin: original table, section 9, "Acidic amide hydrolysis"
+  changes:
+    - Added O-protonation, the proton transfer to nitrogen before it leaves, and the irreversible protonation to the ammonium ion (GPT-6.2 Astra, Gemini 4 Carbon).
+    - Said that NH₄⁺ or the anilinium ion is the by-product (GPT-6.2 Astra, Gemini 4 Carbon).
+    - Main example changed from acetamide to acetanilide, a real use of the reaction; added base-promoted hydrolysis as a second example (Fable 5.2).
+    - "v2: revised from the GPT-6.2 Astra and Gemini 4 Carbon reviews, judged by Fable 5.2: limited the ¹⁸O-exchange evidence to basic hydrolysis and said it is seen in recovered amide; removed the acid workup from the basic example's reagents so they match the product; rewrote the basic mechanism note so NH₂⁻ is not shown leaving free; tagged the two-proton-transfer steps as two proton transfers and said they go through the solvent; said both versions use a full equivalent of acid or base; corrected the ester-hydrolysis link note; added links to amide reduction, Boc deprotection and amide coupling."
+    - "v3: 1 of 2 examples got a source (a LibreTexts page, read; no Organic Syntheses procedure fits). No changes to the examples."
+  checked: false

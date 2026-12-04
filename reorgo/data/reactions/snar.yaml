@@ -1,0 +1,114 @@
+id: snar
+name: Nucleophilic aromatic substitution (SNAr)
+also_known_as: [addition–elimination aromatic substitution]
+area: aromatic-substitution
+weeks:
+  taught: S2-W8
+  order: 10
+priority: core
+summary: >
+  A nucleophile replaces a leaving group, usually a halide, on an aromatic ring
+  that carries a strong electron-withdrawing group (NO₂, CN, C=O) ortho or para
+  to it. In the usual picture the nucleophile adds first, giving an anionic
+  Meisenheimer complex, and the leaving group then leaves. It is the mirror
+  image of electrophilic substitution: electron-poor rings react, and the
+  groups that slow EAS speed SNAr when they are ortho or para to the leaving
+  group.
+outcome:
+  regiochemistry: >
+    Ipso substitution: the nucleophile takes the leaving group's place. On a
+    benzene ring the leaving group needs a π-accepting group ortho or para to
+    it, so the negative charge of the adduct can be delocalized onto that
+    group. A meta group withdraws only inductively, and the reaction is far
+    slower. Electron-poor heteroaromatic rings, such as 2- and
+    4-halopyridines, react in the same way with the ring nitrogen as the
+    acceptor.
+  stereochemistry: Not applicable. The substitution is at an sp² ring carbon and makes no stereocenter.
+steps:
+  - primitives: [nucleophilic-addition]
+    text: >
+      Methoxide adds to the ring carbon bearing fluorine. This breaks the
+      aromaticity and is usually the slow step. The negative charge spreads
+      over the ortho and para ring carbons and onto the oxygens of the para
+      nitro group.
+    via:
+      kind: intermediate
+      name: Meisenheimer complex
+  - primitives: [tetrahedral-collapse]
+    text: >
+      The ring's electrons re-form the aromatic π system as fluoride leaves
+      from the sp³ carbon. This is the aromatic version of the collapse of a
+      tetrahedral intermediate; no aryl cation is involved.
+examples:
+  - shows: ipso substitution activated by a para nitro group
+    substrate: 1-fluoro-4-nitrobenzene
+    product: 1-methoxy-4-nitrobenzene (4-nitroanisole)
+    reagents: [NaOMe]
+    solvent: methanol
+    sources:
+      - doi: 10.15227/orgsyn.014.0066
+        match: analogous
+        read: false
+        note: "Title: p-NITRODIPHENYL ETHER. The compound is the product of an oxygen nucleophile, phenoxide, replacing a halide para to a nitro group. Wikipedia's 4-Fluoronitrobenzene article cites this procedure for 'reaction with phenoxide gives the mononitrodiphenylether', but which halide the procedure uses was not read. Chosen from the title; conditions not read."
+  - shows: an amine nucleophile and a doubly activated ring
+    substrate: 1-fluoro-2,4-dinitrobenzene
+    product: 1-(2,4-dinitrophenyl)piperidine
+    reagents: [piperidine (2 equiv or more)]
+    solvent: ethanol
+    notes: >
+      With two nitro groups the reaction is fast at room temperature. A
+      neutral amine gives a zwitterionic adduct, with N⁺–H, and a second
+      molecule of piperidine takes the proton, so the by-product is
+      piperidinium fluoride. The same aryl fluoride (Sanger's reagent) labels
+      the free amino groups of peptides: the N-terminal amine and also lysine
+      side chains.
+    sources:
+      - doi: 10.15227/orgsyn.013.0036
+        match: analogous
+        read: false
+        note: "Title: 2,4-DINITROPHENYLHYDRAZINE. The compound is the product of a nitrogen nucleophile, hydrazine, on a 2,4-dinitrophenyl halide. Wikipedia's 2,4-Dinitrophenylhydrazine article cites this procedure for 'the reaction of hydrazine sulfate with 2,4-dinitrochlorobenzene', so the leaving group is chloride, not fluoride. Chosen from the title; conditions not read."
+competes_with:
+  - With very strong bases and an unactivated aryl halide, elimination to a benzyne can take over.
+fails_when:
+  - The ring is a benzene with no electron-withdrawing group ortho or para to the leaving group.
+  - The activating group is meta. The negative charge then can't be delocalized onto it.
+evidence:
+  - >
+    With activated aryl halides, fluorides react fastest and the order is
+    roughly F > Cl ≈ Br > I, the reverse of SN2. This fits a slow step in
+    which the C–X bond is not yet breaking: the electronegative F speeds the
+    addition.
+  - >
+    Meisenheimer complexes have been isolated as colored salts, for example
+    from 2,4,6-trinitroanisole and alkoxides. So such adducts can exist,
+    though not every SNAr reaction need go through one.
+  - >
+    Some SNAr reactions turn out to be concerted, with no intermediate,
+    especially with weakly activated rings and good leaving groups. The
+    stepwise picture fits best for strongly activated rings, such as
+    nitroarenes, with fluoride as the leaving group.
+related:
+  - id: benzyne-substitution
+    relation: contrast
+    note: unactivated ring and strong base; the nucleophile can end up on the next carbon
+  - id: eas-meta-director
+    relation: contrast
+    note: the same groups slow electrophilic substitution
+  - id: sn2
+    relation: contrast
+    note: no backside attack is possible at an aryl carbon
+  - id: suzuki-coupling
+    relation: contrast
+    note: substitutes at an aryl halide carbon without needing an activated ring
+safety:
+  - 1-Fluoro-2,4-dinitrobenzene is a potent skin sensitizer as well as an irritant; avoid all skin contact. Other nitroaryl halides are toxic too, and many are sensitizers.
+provenance:
+  origin: original table, section 8, "Nucleophilic aromatic substitution (SNAr)"
+  changes:
+    - Moved from amine chemistry to aromatic substitution (all three reviews).
+    - Added that addition is the slow step, which is why fluoride is the best leaving group, and that the activating group must be ortho or para (Fable 5.2, GPT-6.2 Astra).
+    - Noted that not every SNAr has a long-lived Meisenheimer intermediate (GPT-6.2 Astra).
+    - Added a doubly activated example with an amine nucleophile (not from a review).
+    - "v2: revised from the GPT-6.2 Astra review, judged by Fable 5.2: limited the ortho/para requirement to benzene rings and mentioned halopyridines; said that a meta group still withdraws inductively; worded the halide order as consistent with slow addition rather than as proof; described the zwitterionic adduct and the second equivalent of amine in the piperidine example; said that Sanger's reagent also labels lysine; named 1-fluoro-2,4-dinitrobenzene as a sensitizer."
+    - "v3: added one Organic Syntheses procedure, chosen from its title, to each of the two examples (Fable 5.2). Both are analogous, and none was read; no open source with conditions for either example was found. No example was changed."
+  checked: false

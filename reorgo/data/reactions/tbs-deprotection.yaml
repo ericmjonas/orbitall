@@ -1,0 +1,68 @@
+id: tbs-deprotection
+name: TBS deprotection with fluoride
+also_known_as: [TBAF desilylation, silyl ether cleavage]
+area: alcohols
+weeks:
+  taught: S2-W10
+  order: 21
+priority: core
+summary: >
+  Fluoride removes a TBS group from oxygen. It adds to silicon to give a
+  pentacoordinate silicate, which expels the alkoxide. The very strong Si–F
+  bond drives the reaction, so it is selective for silicon and leaves most
+  other groups alone. Water or workup protonates the alkoxide.
+outcome:
+  regiochemistry: Only the O–Si bond breaks. The free OH is where the silyl ether was.
+  stereochemistry: Retention at carbon, since the C–O bond doesn't break.
+steps:
+  - primitives: [nucleophilic-addition]
+    text: Fluoride adds to silicon.
+    via: {kind: intermediate, name: pentacoordinate fluorosilicate}
+  - primitives: [heterolysis]
+    text: The Si–O bond breaks, with both electrons going to oxygen, releasing the alkoxide and TBSF.
+  - primitives: [proton-transfer]
+    text: Water in the TBAF, or the aqueous workup, protonates the alkoxide to give the alcohol.
+examples:
+  - shows: configuration at carbon kept
+    substrate: (S)-2-[(tert-butyldimethylsilyl)oxy]octane
+    product: (S)-octan-2-ol
+    reagents: [TBAF]
+    solvent: THF
+    notes: Fluoride is used up, one for each TBS group, so at least one equivalent of TBAF is needed.
+    sources:
+      - doi: 10.15227/orgsyn.099.0053
+        match: analogous
+        read: false
+        note: "Title: A Convenient Method for the Removal of Tetrabutylammonium Salts from Desilylation Reactions. A TBAF desilylation with a special workup; the title does not name the substrate. Chosen from the title; conditions not read."
+  - shows: the simple case
+    substrate: benzyl tert-butyldimethylsilyl ether
+    product: benzyl alcohol
+    reagents: [TBAF]
+    solvent: THF
+competes_with:
+  - Reactions of the basic alkoxide and fluoride, such as elimination, epimerization or acyl migration; AcOH is added as a buffer when this is a risk.
+fails_when:
+  - The molecule has other silyl ethers that should stay; fluoride cleaves them too. More hindered silyl groups (TIPS, TBDPS) come off more slowly, so a TBS group can sometimes be removed selectively.
+  - The substrate is very base-sensitive; acid (AcOH/H₂O or HCl in MeOH) or HF·pyridine is used instead, if the substrate tolerates it.
+evidence:
+  - Pentacoordinate fluorosilicates are real, isolable species; TASF, a source of fluoride used for the same job, is a salt of the difluorotrimethylsilicate anion, Me₃SiF₂⁻. This shows such species can exist; it is not the intermediate of this reaction itself.
+  - The Si–F bond is much stronger than the Si–O bond, which is the main reason the reaction is favorable.
+related:
+  - id: tbs-protection
+    relation: reverse
+    note: the reverse overall change, by a different mechanism
+  - id: acetal-hydrolysis
+    relation: contrast
+    note: removes a C=O protecting group with aqueous acid
+  - id: boc-deprotection
+    relation: contrast
+    note: removes an amine protecting group with acid
+provenance:
+  origin: original table, section 9, "Alcohol deprotection"
+  changes:
+    - Named the pentacoordinate silicon intermediate and the Si–F bond strength as the driving force (Fable 5.2, Gemini 4 Carbon).
+    - Added the protonation of the alkoxide by water or workup (Gemini 4 Carbon, GPT-6.2 Astra).
+    - Added a stereodefined example to show retention at carbon (beyond the reviews).
+    - "v2: revised from the GPT-6.2 Astra review, judged by Fable 5.2: narrowed 'other silicon groups' to other silyl ethers and said TBS can sometimes be removed selectively; no longer called HCl in MeOH aqueous; said the TASF anion shows that pentacoordinate silicates exist but is not this reaction's intermediate; softened the bond-strength claim; kept the two-step addition and loss at silicon."
+    - "v3: 1 of 2 examples got a source, an Organic Syntheses procedure chosen from its title (none read). No changes to the examples."
+  checked: false

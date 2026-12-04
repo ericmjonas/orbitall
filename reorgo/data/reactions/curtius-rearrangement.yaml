@@ -1,0 +1,113 @@
+id: curtius-rearrangement
+name: Curtius rearrangement
+area: rearrangements
+weeks:
+  taught: S2-W13
+  order: 7
+priority: recommended
+summary: >
+  An acyl azide, made from an acid chloride or directly from a carboxylic
+  acid, loses N₂ on heating while the R group moves from carbon to nitrogen.
+  The isocyanate can be trapped by water (giving an amine with one carbon
+  fewer), an alcohol (a carbamate) or an amine (a urea). Only the water route
+  loses the old carbonyl carbon, as CO₂.
+outcome:
+  regiochemistry: The R group of the acyl azide ends up on nitrogen; the carbonyl carbon becomes the isocyanate carbon.
+  stereochemistry: Retention. The migrating carbon keeps its configuration, with nitrogen taking the place of the carbonyl carbon.
+steps:
+  - primitives: [nucleophilic-addition, tetrahedral-collapse]
+    text: Azide ion adds to the acid chloride's carbonyl, and the tetrahedral intermediate expels chloride.
+    via: {kind: intermediate, name: acyl azide}
+  - primitives: [1-2-shift]
+    text: >
+      On heating, the R group moves with its bonding pair from carbon to the
+      nitrogen attached to the carbonyl, as N₂ leaves from that nitrogen, in
+      one step. No free nitrene forms in the thermal reaction.
+    via: {kind: intermediate, name: isocyanate}
+  - primitives: [nucleophilic-addition, proton-transfer]
+    text: >
+      An alcohol adds to the isocyanate carbon, and a proton transfer from
+      oxygen to nitrogen gives the carbamate. The reaction stops here with an
+      alcohol. Water adds in the same way and gives a carbamic acid.
+    via: {kind: intermediate, name: carbamic acid (when the trap is water)}
+  - primitives: [proton-transfer, heterolysis]
+    text: Only with water, the carbamic acid loses CO₂ by breaking its C–N bond, and a proton transfer gives the amine.
+examples:
+  - shows: trapping the isocyanate as a carbamate
+    substrate: benzoyl chloride
+    product: ethyl N-phenylcarbamate
+    reagents:
+      - NaN₃
+      - then heat in ethanol
+    solvent: acetone and water, then ethanol
+    temperature: 0 °C, then reflux
+    notes: >
+      The two stages are separate. Benzoyl azide is made cold, taken up in a
+      dry solvent and dried, but never isolated dry, because it can explode.
+      It is then heated with dry ethanol. Any water carried over turns
+      phenyl isocyanate into aniline and N,N′-diphenylurea.
+    sources:
+      - url: https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Organic_Chemistry_(OpenStax)/24:_Amines_and_Heterocycles/24.06:_Synthesis_of_Amines
+        match: analogous
+        read: true
+        note: "OpenStax Organic Chemistry, section 24.6: an acid chloride and sodium azide give the acyl azide, which rearranges on heating; the named case is trans-2-phenylcyclopropanecarbonyl chloride, on the way to tranylcypromine. The isocyanate is hydrolyzed to the amine there, not trapped with ethanol; no solvent or temperature given."
+      - url: https://en.wikipedia.org/wiki/Curtius_rearrangement
+        match: analogous
+        read: true
+        note: "Wikipedia, Curtius rearrangement, 'Darapsky degradation': heating the acyl azide in ethanol gives the ethyl carbamate. The azide there comes from an acylhydrazine and nitrous acid, and is not benzoyl azide."
+      - doi: 10.15227/orgsyn.059.0001
+        match: analogous
+        read: false
+        note: "Title: 1-N-ACYLAMINO-1,3-DIENES FROM 2,4-PENTADIENOIC ACIDS BY THE CURTIUS REARRANGEMENT: BENZYL trans-1,3-BUTADIENE-1-CARBAMATE. A Curtius rearrangement of a pentadienoic acid, with the isocyanate trapped as its benzyl carbamate. Chosen from the title; conditions not read."
+  - shows: retention of configuration
+    substrate: (S)-2-phenylpropanoic acid
+    product: (S)-1-phenylethan-1-amine
+    reagents:
+      - diphenylphosphoryl azide (DPPA) and Et₃N, with heat
+      - then aqueous HCl, with heat
+      - then aqueous NaOH
+    solvent: toluene
+    notes: >
+      DPPA and Et₃N turn the acid into the acyl azide in the same flask,
+      through a mixed carboxylic–phosphoric anhydride, so no acid chloride
+      is needed. Aqueous acid hydrolyzes the isocyanate and gives the
+      ammonium salt, and NaOH then frees the amine. The descriptor stays (S)
+      because NH₂ takes the same top priority that CO₂H had.
+    sources:
+      - doi: 10.15227/orgsyn.086.0113
+        match: analogous
+        read: false
+        note: "Title: MILD AND EFFICIENT ONE-POT CURTIUS REARRANGEMENT: PREPARATION OF N-tert-BUTYL ADAMANTANYL-1-YL-CARBAMATE. A one-pot Curtius rearrangement that gives the tert-butyl carbamate of 1-aminoadamantane. Chosen from the title; conditions not read. The title doesn't say whether it uses DPPA."
+competes_with:
+  - During hydrolysis to the amine, the amine product adds to remaining isocyanate, giving a symmetrical urea. Hydrolysis in strong acid avoids this, because the amine is protonated as it forms.
+  - A free OH or NH group in the molecule can trap the isocyanate first, giving a cyclic carbamate or urea.
+fails_when:
+  - Water is present when the carbamate or the isocyanate itself is wanted. The isocyanate is hydrolyzed to the amine, which goes on to the urea.
+evidence:
+  - A stereocenter at the migrating carbon keeps its configuration.
+  - Photolysis of some acyl azides gives products of nitrene C–H insertion along with the isocyanate. Heating the same azides gives no insertion products, so the thermal reaction doesn't go through a free nitrene.
+  - Without a nucleophile, the isocyanate can be isolated or seen by its strong IR band near 2270 cm⁻¹.
+related:
+  - id: hofmann-rearrangement
+    relation: variant
+    note: the same isocyanate, from an amide with Br₂ and base
+  - id: beckmann-rearrangement
+    relation: contrast
+    note: another shift from carbon to nitrogen with retention, turning an oxime into an amide
+  - id: acid-chloride-formation
+    relation: previous-step
+    note: makes the acid chloride that azide attacks
+  - id: azide-reduction-amine-synthesis
+    relation: contrast
+    note: another use of azide to make amines, without losing a carbon
+safety:
+  - Sodium azide is very toxic, and acyl azides can explode. Sodium azide with acid gives toxic, explosive HN₃, and with CH₂Cl₂ can form explosive diazidomethane. Azide waste must be kept away from acid and from metal drains, where explosive heavy-metal azides form.
+  - The rearrangement gives off N₂, and the hydrolysis gives off CO₂, so never run it in a sealed vessel.
+  - Isocyanates are irritants and respiratory sensitizers.
+provenance:
+  origin: added from the reviews (Fable 5.2, Gemini 4 Carbon)
+  changes:
+    - Concerted migration with retention, as Gemini 4 Carbon described.
+    - "v2: revised from the GPT-6.2 Astra and Gemini 4 Carbon reviews, judged by Fable 5.2: added the NaOH workup to example 2, since aqueous acid alone gives the ammonium salt; split the loss of CO₂ from the carbamic acid into its own step with its own primitives; relabeled acid-chloride-formation as previous-step; moved free OH and NH groups to competes_with and made water the failure condition; narrowed the nitrene evidence to the acyl azides it was shown for; added notes on both examples (separate stages, the DPPA mixed anhydride), the isocyanate IR evidence, a link to beckmann-rearrangement and more safety notes."
+    - "v3: looked for sources for the examples (Fable 5.2). Both examples got sources, all analogous: two were read (OpenStax on LibreTexts, Wikipedia), both for example 1, and two are Organic Syntheses procedures chosen from their titles. Example 2 has no read source. No example was changed."
+  checked: false

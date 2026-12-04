@@ -1,0 +1,110 @@
+id: cuprate-conjugate-addition
+name: Conjugate addition of organocuprates
+also_known_as: ["Gilman reagent 1,4-addition"]
+area: enols-enolates
+weeks:
+  taught: S2-W5
+  order: 1
+  revisited: [S2-W12]
+priority: core
+summary: >
+  A lithium dialkylcuprate (Gilman reagent) adds its alkyl group to the β
+  carbon of an α,β-unsaturated ketone, where an organolithium, and usually a
+  Grignard reagent, would mainly add to the carbonyl carbon. The direct
+  product is a lithium enolate, which gives the ketone at workup or can be
+  trapped by an electrophile at the α carbon.
+outcome:
+  regiochemistry: >
+    1,4-Addition: the alkyl group goes to the β carbon. Even a β carbon that
+    already carries two carbon groups (a β,β-disubstituted enone) reacts,
+    making a quaternary carbon.
+  stereochemistry: >
+    If the β carbon becomes a stereocenter, it forms as a racemate from an
+    achiral enone. In a cyclohexenone with a substituent at C4 or C5, the
+    alkyl group adds mainly trans to it. Other substitution patterns need
+    case-by-case analysis.
+steps:
+  - primitives: [oxidative-addition]
+    text: >
+      In the usual copper(I)/copper(III) model, the cuprate first forms a π
+      complex with the C=C bond, copper(I) donating into the C=C–C=O π*
+      orbital. Copper then bonds to the β carbon and becomes copper(III).
+      Lithium holds the carbonyl oxygen, which now carries the enolate charge.
+    via: {kind: intermediate, name: β-cuprio(III) lithium enolate}
+  - primitives: [reductive-elimination]
+    text: >
+      One alkyl group on copper bonds to the β carbon and leaves copper as
+      copper(I) (RCu), giving the lithium enolate.
+    via: {kind: intermediate, name: lithium enolate}
+  - primitives: [proton-transfer]
+    text: Aqueous NH₄Cl at workup protonates the enolate on carbon (directly or through the enol), giving the ketone.
+examples:
+  - shows: 1,4-regiochemistry and a racemic new stereocenter
+    substrate: cyclohex-2-en-1-one
+    product: (±)-3-methylcyclohexan-1-one
+    reagents: [Me₂CuLi (from 2 MeLi + CuI), then NH₄Cl (aq)]
+    solvent: Et₂O
+    temperature: −78 °C to 0 °C
+    notes: >
+      The cuprate is made first, and the enone is then added to it. Only one
+      of the two methyl groups of Me₂CuLi is transferred; the other is left on
+      copper as MeCu.
+    sources:
+      - url: https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Organic_Chemistry_(OpenStax)/19:_Aldehydes_and_Ketones-_Nucleophilic_Addition_Reactions/19.13:_Conjugate_Nucleophilic_Addition_to_Unsaturated_Aldehydes_and_Ketones
+        match: close
+        read: true
+        note: "LibreTexts (OpenStax) 19.13, a secondary text: a figure takes 2-cyclohexenone to 3-methylcyclohexanone with the Gilman reagent, then H₃O⁺, and the text makes the reagent from 2 RLi and CuI in ether. It gives no temperature, and its workup is H₃O⁺, not NH₄Cl."
+  - shows: addition trans to an existing ring substituent
+    substrate: (±)-5-methylcyclohex-2-en-1-one
+    product: (±)-trans-3,5-dimethylcyclohexan-1-one (major)
+    reagents: [Me₂CuLi, then NH₄Cl (aq)]
+    solvent: Et₂O
+    temperature: −78 °C to 0 °C
+    notes: The cis isomer, which is meso, is the minor product.
+competes_with:
+  - 1,2-Addition to the carbonyl group, which is usually negligible with dialkylcuprates and simple enones.
+fails_when:
+  - The substrate has an unprotected acidic proton, such as OH, NH or CO₂H, which protonates the cuprate to give R–H. The same groups can't be present in the organolithium the cuprate is made from.
+  - The R group is valuable. Only one of the two R groups of R₂CuLi is transferred, so half is wasted. A mixed cuprate with a group that doesn't transfer, such as an alkynyl group, avoids this.
+evidence:
+  - >
+    Adding Me₃SiCl or methyl iodide after the addition, in place of the
+    aqueous workup, gives the silyl enol ether or the α-methylated ketone,
+    with the C=C or the new group on the former α carbon. So the product
+    before workup is an enolate.
+  - >
+    Simple enones give mainly the 1,2-adduct with MeLi, and often with
+    MeMgBr, but the 1,4-adduct with Me₂CuLi, so copper changes the site of
+    attack.
+  - Low-temperature NMR has detected copper(III) intermediates in the addition of Me₂CuLi to enones, which supports the oxidative addition and reductive elimination steps.
+related:
+  - id: grignard-enone-1-2-addition
+    relation: contrast
+    note: hard organometallic, attacks the carbonyl carbon
+  - id: michael-addition
+    relation: variant
+    note: a stabilized enolate as the nucleophile
+  - id: enolate-alkylation
+    relation: next-step
+    note: the cuprate's product enolate can be alkylated at the α carbon before workup
+  - id: suzuki-coupling
+    relation: contrast
+    note: also oxidative addition then reductive elimination at a metal, but in a catalytic cycle with a transmetalation step
+  - id: diene-hbr-1-4-addition
+    relation: contrast
+    note: electrophilic 1,4-addition to a diene, through an allylic cation
+  - id: epoxide-opening-grignard
+    relation: contrast
+    note: cuprates also open epoxides, by SN2
+safety:
+  - MeLi is pyrophoric; cuprates are air- and moisture-sensitive.
+provenance:
+  origin: original table, section 7, "Conjugate 1,4-addition"
+  changes:
+    - Added the lithium enolate as the product before workup, and that it can be trapped at the α carbon (all three reviews).
+    - Added copper(III) oxidative addition and reductive elimination as the steps (Gemini 4 Carbon).
+    - Named the substrate cyclohex-2-en-1-one and labeled the product racemic (GPT-6.2 Astra).
+    - Added a second example to show addition trans to a ring substituent.
+    - "v2: revised from the GPT-6.2 Astra and Gemini 4 Carbon reviews, judged by Fable 5.2: corrected the quaternary-carbon claim, which needs a β,β-disubstituted enone; limited the trans rule to 4- and 5-substituted cyclohexenones; added the π complex and called Cu(I)/Cu(III) a model; corrected the acidic-proton failure, since it is the cuprate that is protonated; softened the Grignard 1,2 claim; relabeled enolate-alkylation as next-step; added the copper(III) NMR evidence and links to diene-hbr-1-4-addition and epoxide-opening-grignard."
+    - "v3: looked for sources for the examples: 1 of 2 has a source (a LibreTexts page, read); no Organic Syntheses procedure was found. No example was changed."
+  checked: false

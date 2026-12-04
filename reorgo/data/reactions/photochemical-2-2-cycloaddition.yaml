@@ -1,0 +1,104 @@
+id: photochemical-2-2-cycloaddition
+name: Photochemical [2+2] cycloaddition
+area: pericyclic
+weeks:
+  taught: S2-W7
+  order: 2
+priority: core
+summary: >
+  Two alkenes can give a cyclobutane under light, but ordinary alkenes do not
+  on heating. With four π electrons, the concerted suprafacial–suprafacial
+  reaction is forbidden thermally and allowed photochemically, the
+  counterpart to the Diels–Alder reaction. The common synthetic case, an
+  enone with an alkene, actually goes stepwise through a triplet excited
+  state and a 1,4-biradical.
+outcome:
+  regiochemistry: >
+    With enones, the regiochemistry depends on the alkene and is often
+    mixed; it isn't predicted reliably by a simple rule at this level.
+  stereochemistry: >
+    In the concerted model, both alkenes keep their geometry. Enone reactions
+    go through a biradical that can rotate before it closes, so alkene
+    geometry is often partly lost, and cyclohexenones can give some
+    trans-fused products.
+steps:
+  - primitives: [radical-addition]
+    text: >
+      The enone absorbs light, giving a singlet excited state that crosses to
+      the triplet. In the triplet, the β-carbon (or α-carbon) bonds to one
+      carbon of the alkene, giving a triplet 1,4-biradical.
+    via: {kind: intermediate, name: "triplet 1,4-biradical"}
+  - primitives: [radical-coupling]
+    text: >
+      After spin inversion, the two radical centers bond and close the
+      cyclobutane. The biradical can also fall apart again to the enone and
+      the alkene.
+examples:
+  - shows: an enone and an alkene giving a cyclobutane
+    substrate: cyclohex-2-en-1-one and ethylene
+    product: (±)-cis-bicyclo[4.2.0]octan-2-one
+    reagents:
+      - hν (UV light)
+      - excess ethylene
+    solvent: CH₂Cl₂
+    notes: >
+      Ethylene adds across the enone's C=C, not its C=O. Cyclohexenone
+      photoadditions can give some trans-fused product; base epimerizes it at
+      C1, next to the ketone, to the more stable cis-fused ketone.
+    sources:
+      - doi: 10.1021/jacs.8b01011
+        match: analogous
+        read: true
+        note: "J. Am. Chem. Soc. 2018, 140, 3228 (read at PMC5849358). Cyclohex-2-en-1-one with 2-methyl-1-butene, and other cyclic enones with ethylene, with a chiral Lewis acid, 20 mM in CH₂Cl₂. It says the alkene is commonly used in excess, and that basic alumina epimerizes the stereocenter α to the ketone. Cyclohexenone with ethylene itself was not found in the text read."
+      - doi: 10.15227/orgsyn.062.0118
+        match: analogous
+        read: false
+        note: "Title: PHOTOCYCLIZATION OF AN ENONE TO AN ALKENE: 6-METHYLBICYCLO[4.2.0]OCTAN-2-ONE. The title names this example's product with one more methyl group, at a ring-fusion carbon. Chosen from the title; conditions not read."
+  - shows: alkene geometry kept when the alignment is fixed
+    substrate: (E)-cinnamic acid (α crystal form)
+    product: α-truxillic acid, 2,4-diphenylcyclobutane-1,3-dicarboxylic acid (the head-to-tail dimer)
+    reagents:
+      - hν (UV light)
+    solvent: none (solid state)
+    notes: >
+      The crystal packing holds the two alkenes parallel and head-to-tail,
+      which sets the product. Each phenyl stays trans to the CO₂H next to it
+      from the same alkene. The product has a center of symmetry and is
+      achiral.
+    sources:
+      - doi: 10.1016/j.tet.2025.134706
+        match: exact
+        read: true
+        note: "Tetrahedron 2025, 183, 134706, a review (read at PMC12092067). It says cinnamic acid can be crystallized with head-to-head or head-to-tail stacking, and that a two-day solid-state irradiation of cinnamic acid was used to make α-truxillic acid. It gives no wavelength. A review, not the experimental procedure."
+      - url: https://en.wikipedia.org/wiki/Truxillic_acid
+        match: exact
+        read: true
+        note: "Wikipedia, Truxillic acid: the truxillic acids come from [2+2] photocycloaddition of cinnamic acid, in which the two trans alkenes react head-to-tail. It does not mention the solid state or the crystal form."
+competes_with:
+  - E/Z isomerization of the alkene or of an acyclic enone, where they have E and Z forms.
+  - Dimerization of the enone with itself. Excess alkene suppresses it.
+fails_when:
+  - The mixture is only heated; a concerted thermal [2+2] of two ordinary alkenes is forbidden. Ketenes are the exception, because they can react antarafacially.
+evidence:
+  - Simple alkenes do not dimerize to cyclobutanes on heating, but photodimerizations such as that of crystalline cinnamic acid go readily, as orbital symmetry predicts for a concerted reaction.
+  - With enones, the geometry of the alkene partner is often scrambled in the product, which points to an intermediate that can rotate. Triplet quenchers slow the reaction, which points to a triplet excited state.
+related:
+  - id: diels-alder
+    relation: contrast
+    note: the thermally allowed [4+2]
+  - id: electrocyclic-photochemical
+    relation: contrast
+    note: light changes the rules there too
+  - id: wittig-reaction
+    relation: contrast
+    note: there a C=O and an ylide form the four-membered oxaphosphetane thermally, in a polar, asynchronous [2+2]
+safety:
+  - UV light damages eyes and skin. Ethylene is a flammable gas.
+provenance:
+  origin: added from the reviews (Fable 5.2, GPT-6.2 Astra, Gemini 4 Carbon)
+  changes:
+    - Said that the enone reaction is stepwise through a triplet, not a concerted [π2s+π2s] (GPT-6.2 Astra).
+    - Mentioned the thermal ketene [2+2] as the exception (Gemini 4 Carbon).
+    - "v2: revised from the GPT-6.2 Astra review, judged by Fable 5.2: the selection rule is now stated for the concerted reaction only; the main product named as (±)-cis-fused and the trans-fused claim made general; α-truxillic acid given its systematic name and marked achiral; step 1 separates excitation from intersystem crossing; the Wittig note no longer says the oxaphosphetane step is not a cycloaddition; evidence and competes_with qualified."
+    - "v3: sources added by Fable 5.2: 2 of 2 examples sourced, both with a read source (a primary paper on related enones, and a review and Wikipedia for α-truxillic acid); one Organic Syntheses procedure chosen from its title. No changes to the examples."
+  checked: false

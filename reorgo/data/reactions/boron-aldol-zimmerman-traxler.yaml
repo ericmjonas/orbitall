@@ -1,0 +1,107 @@
+id: boron-aldol-zimmerman-traxler
+name: Boron aldol reaction (Zimmerman–Traxler model)
+area: enols-enolates
+weeks:
+  taught: S2-W12
+  order: 5
+priority: recommended
+summary: >
+  A dialkylboron enolate, made from a ketone with R₂BOTf or R₂BCl and an amine
+  base, adds to an aldehyde through a closed six-membered chair transition
+  state. Enolate geometry decides the relative configuration: (Z)-enolates
+  give syn aldols and (E)-enolates give anti aldols. Short B–O bonds make the
+  chair tight, so the selectivity is usually higher than with lithium.
+outcome:
+  regiochemistry: The enolate carbon bonds to the aldehyde carbonyl carbon, as in any directed aldol.
+  stereochemistry: >
+    (Z)-Enolate → syn aldol; (E)-enolate → anti aldol, with high
+    diastereoselectivity. In the chair, the aldehyde's R group sits
+    equatorial. When the ketone, the aldehyde and the boron reagent are all
+    achiral, each diastereomer forms as a racemate.
+steps:
+  - primitives: [ligand-exchange]
+    text: >
+      The ketone oxygen bonds to the boron of R₂BOTf or R₂BCl. With the
+      triflate, triflate leaves. Boron on oxygen makes the α-H much more
+      acidic.
+    via: {kind: intermediate, name: ketone–boron Lewis acid complex}
+  - primitives: [proton-transfer]
+    text: >
+      The amine removes an α-H, giving the boron enolate. With ethyl ketones
+      such as pentan-3-one, Bu₂BOTf with i-Pr₂NEt gives mainly the
+      (Z)-enolate, and (c-C₆H₁₁)₂BCl with Et₃N gives mainly the (E)-enolate.
+    via: {kind: intermediate, name: boron enolate}
+  - primitives: [nucleophilic-addition]
+    text: The aldehyde oxygen coordinates to boron.
+  - primitives: [nucleophilic-addition]
+    text: >
+      The enolate carbon adds to the aldehyde carbonyl carbon through a
+      six-membered chair, with the aldehyde's R group equatorial. The
+      enolate's α substituent, fixed by its geometry, sets the syn or anti
+      relationship. Boron ends up on the former aldehyde oxygen, and the
+      ketone C=O reforms, giving a boron aldolate.
+    via: {kind: transition-state, name: Zimmerman–Traxler chair transition state}
+  - primitives: [nucleophilic-addition, 1-2-shift, ligand-exchange]
+    text: >
+      The workup removes boron from the aldolate. Hydroperoxide adds to
+      boron, and an alkyl group of the reagent (butyl or cyclohexyl) moves
+      from B to O; this repeats for the second alkyl group. The borate ester
+      that results is hydrolyzed, freeing the β-hydroxy ketone. The aldol's
+      own C–O bond came from the aldehyde and does not change.
+examples:
+  - shows: (Z)-enolate giving the syn aldol
+    substrate: pentan-3-one + benzaldehyde
+    product: (±)-syn-1-hydroxy-2-methyl-1-phenylpentan-3-one
+    reagents: [Bu₂BOTf, i-Pr₂NEt, then benzaldehyde, then H₂O₂ in MeOH and pH 7 buffer]
+    solvent: CH₂Cl₂
+    temperature: −78 °C for the aldehyde addition; the workup is done warmer
+    notes: The syn racemate is the (1R,2R) and (1S,2S) pair.
+    sources:
+      - doi: 10.15227/orgsyn.068.0083
+        match: analogous
+        read: false
+        note: "Title: DIASTEREOSELECTIVE ALDOL CONDENSATION USING A CHIRAL OXAZOLIDINONE AUXILIARY: (2S,3S)-3-HYDROXY-3-PHENYL-2-METHYLPROPANOIC ACID. A syn aldol of a propionyl oxazolidinone with benzaldehyde, not of pentan-3-one; the title does not name the boron reagent. Chosen from the title; conditions not read."
+  - shows: (E)-enolate giving the anti aldol
+    substrate: pentan-3-one + benzaldehyde
+    product: (±)-anti-1-hydroxy-2-methyl-1-phenylpentan-3-one
+    reagents: [(c-C₆H₁₁)₂BCl, Et₃N, then benzaldehyde, then H₂O₂ in MeOH and pH 7 buffer]
+    solvent: Et₂O
+    temperature: −78 °C for the aldehyde addition; the workup is done warmer
+    notes: The anti racemate is the (1R,2S) and (1S,2R) pair.
+    sources:
+      - doi: 10.15227/orgsyn.079.0116
+        match: analogous
+        read: false
+        note: "Title: ANTI-SELECTIVE BORON-MEDIATED ASYMMETRIC ALDOL REACTION OF CARBOXYLIC ESTERS: SYNTHESIS OF (2S, 3R)-2,4-DIMETHYL-1,3-PENTANEDIOL. An anti boron aldol of a chiral propionate ester, not of pentan-3-one. Chosen from the title; conditions not read."
+competes_with:
+  - A minor amount of the other diastereomer, from the minor enolate geometry or from a less favored transition state.
+fails_when:
+  - >
+    The enolate has no α substituent (an acetate-type or methyl ketone
+    enolate). The reaction still works, but no stereocenter forms at the α
+    carbon, so there is no syn/anti pair to control.
+  - The electrophile is a ketone. Boron enolates add well to aldehydes but poorly to ketones.
+evidence:
+  - >
+    The enolate geometry can be measured, by NMR, before the aldehyde is
+    added, and it predicts the syn or anti product consistently, as a closed
+    chair transition state requires.
+related:
+  - id: directed-aldol-lda
+    relation: variant
+    note: lithium enolates, usually less selective
+  - id: aldol-addition
+    relation: variant
+    note: under catalytic base there is no control of enolate geometry, so none of syn versus anti
+  - id: hydroboration-oxidation
+    relation: contrast
+    note: the same peroxide oxidation of C–B bonds at the end, but here it only removes boron
+safety:
+  - Bu₂BOTf and dialkylboron chlorides react with moisture and air; handle them under inert gas.
+  - The peroxide workup gives off heat; add the H₂O₂ slowly with cooling.
+provenance:
+  origin: added from the reviews (Gemini 4 Carbon)
+  changes:
+    - "v2: revised from the GPT-6.2 Astra and Gemini 4 Carbon reviews, judged by Fable 5.2: corrected the workup step, where peroxide oxidizes the reagent's B–alkyl bonds and hydrolysis of the borate then frees the aldol (added ligand-exchange); corrected the hydroboration link note to match; said the product is racemic only when all partners are achiral; rewrote the no-α-substituent entry as a limit of the model, not a failure; added that ketones are poor electrophiles; generalized the first step to R₂BCl; gave the R/S pairs for syn and anti; said −78 °C is for the addition only; relabeled the aldol-addition link as variant."
+    - "v3: 2 of 2 examples got sources, both Organic Syntheses procedures chosen from their titles (none read). No changes to the examples."
+  checked: false

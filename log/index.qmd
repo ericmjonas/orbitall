@@ -53,3 +53,10 @@ projects.
 
 - [Delphi](delphi/README.md): our own DFT program. What it does today, how to
   run it, and its examples and data
+
+## Reorgo
+
+- [Reorgo](reorgo/README.md): organic chemistry. A two-semester syllabus and
+  the 149 reactions it teaches, one file each, listed by week, by area and by
+  mechanism step, with a page for each. Copied from reorgo-01. None of the
+  reactions is checked against a textbook yet

@@ -1,0 +1,111 @@
+id: alkene-bromination
+name: Bromination of alkenes
+also_known_as: [Halogenation of alkenes, Br₂ addition]
+area: alkenes
+weeks:
+  taught: S1-W10
+  order: 3
+priority: core
+summary: >
+  In an inert solvent such as CH₂Cl₂, Br₂ adds across a C=C bond to give a
+  vicinal dibromide. A bridged bromonium ion forms first and bromide opens it
+  from the back, so the two Br atoms add anti. The textbook case of a
+  stereospecific addition. Cl₂ adds in the same way to give a vicinal
+  dichloride.
+outcome:
+  regiochemistry: Not applicable. Both atoms added are Br.
+  stereochemistry: >
+    Anti addition, stereospecific. (E)-but-2-ene gives meso-2,3-dibromobutane,
+    and (Z)-but-2-ene gives the racemate. A ring alkene gives the trans
+    dibromide. From an achiral alkene such as cyclohexene, it forms as a
+    racemate.
+steps:
+  - primitives: [electrophilic-addition]
+    text: >
+      The π bond attacks one Br of Br₂, and the Br–Br bond breaks, so bromide
+      leaves. In the same step, a lone pair on the attacked Br bonds to the
+      other alkene carbon. The Br is now bonded to both carbons, in a
+      three-membered bromonium ion. No free Br⁺ or open carbocation forms.
+    via: {kind: intermediate, name: bromonium ion}
+  - primitives: [backside-substitution]
+    text: >
+      Bromide attacks one carbon of the bromonium ion from the face opposite
+      the bridging Br. That carbon's bond to the bridging Br breaks, opening
+      the ring.
+examples:
+  - shows: anti addition on a ring
+    substrate: cyclohexene
+    product: (±)-trans-1,2-dibromocyclohexane
+    reagents: [Br₂]
+    solvent: CH₂Cl₂
+    notes: The (1R,2R) and (1S,2S) enantiomers form in equal amounts.
+    sources:
+      - doi: 10.15227/orgsyn.012.0026
+        match: exact
+        read: false
+        note: "Title: 1,2-DIBROMOCYCLOHEXANE. The title names the product, without its stereochemistry. Chosen from the title; conditions not read."
+      - url: https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Organic_Chemistry_I_(Liu)/10:_Alkenes_and_Alkynes/10.04:_Reactions_of_Alkenes-_Addition_of_Bromine_and_Chlorine_to_Alkenes
+        match: exact
+        read: true
+        note: "LibreTexts, Liu, Organic Chemistry I, section 10.4. A scheme shows cyclohexene with Br₂ in CH₂Cl₂ giving the two enantiomers of trans-1,2-dibromocyclohexane as a racemic mixture. A textbook scheme, with no temperature or amounts."
+  - shows: stereospecificity on an acyclic alkene
+    substrate: (E)-but-2-ene
+    product: meso-2,3-dibromobutane
+    reagents: [Br₂]
+    solvent: CH₂Cl₂
+    notes: >
+      The meso product is (2R,3S) and is achiral. (Z)-But-2-ene gives
+      (±)-2,3-dibromobutane, an equal mixture of (2R,3R) and (2S,3S).
+    sources:
+      - url: https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Organic_Chemistry_I_(Liu)/10:_Alkenes_and_Alkynes/10.04:_Reactions_of_Alkenes-_Addition_of_Bromine_and_Chlorine_to_Alkenes
+        match: exact
+        read: true
+        note: "LibreTexts, Liu, Organic Chemistry I, section 10.4. The text and a scheme say (E)-2-butene with Br₂ in CH₂Cl₂ gives the meso compound (2R,3S)-2,3-dibromobutane, and (Z)-2-butene gives the racemic mixture. A textbook scheme, with no temperature or amounts."
+competes_with:
+  - >-
+    In water or an alcohol, the solvent opens the bromonium ion and loses a
+    proton, and a halohydrin or its ether forms. On an unsymmetrical
+    bromonium ion, the solvent attacks the more substituted carbon.
+  - >-
+    With alkenes that can give a stabilized cation, such as
+    (E)-1-phenylpropene, the bridging is weaker. An open benzylic cation can
+    form in part, and then some syn product appears.
+fails_when:
+  - The alkene is strongly electron-poor, such as one conjugated to a carbonyl group. The alkene is the nucleophile in step 1, so it reacts only slowly.
+  - The halogen is I₂ or F₂. Addition of I₂ is reversible and the vicinal diiodide loses I₂ easily. F₂ reacts violently and without selectivity.
+evidence:
+  - The reaction is stereospecific, with (E)- and (Z)-but-2-ene giving different diastereomers, which an open, freely rotating carbocation would not do.
+  - Bromonium ions have been observed directly, by NMR in superacid and as a stable salt of the very hindered adamantylideneadamantane.
+  - With added chloride, or in methanol or water, the alkene and Br₂ give mixed products with Br on one carbon and Cl, OMe or OH on the other. So the two new bonds form in separate steps, through an intermediate that another nucleophile can intercept.
+related:
+  - id: halohydrin-formation
+    relation: variant
+    note: water opens the bromonium ion instead of bromide
+  - id: syn-dihydroxylation
+    relation: contrast
+    note: a syn addition
+  - id: anti-dihydroxylation
+    relation: contrast
+    note: another anti addition, through an epoxide
+  - id: alkene-hydrohalogenation
+    relation: contrast
+    note: goes through an open carbocation, so it is not stereospecific and can rearrange
+  - id: allylic-bromination-nbs
+    relation: contrast
+    note: under radical conditions (NBS with light or an initiator, which keeps the Br₂ concentration very low), allylic substitution wins over addition
+  - id: eas-bromination
+    relation: contrast
+    note: benzene does not add Br₂; with a Lewis acid it substitutes instead
+  - id: alkyne-double-elimination
+    relation: next-step
+    note: double elimination from the vicinal dibromide with strong base gives an alkyne
+safety:
+  - Br₂ is corrosive and toxic, and its vapor causes severe burns to the eyes and lungs.
+provenance:
+  origin: original table, section 2, "Bromination"
+  changes:
+    - Product labeled (±)-trans, since both enantiomers form (GPT-6.2 Astra, Gemini 4 Carbon).
+    - Added the (E)-but-2-ene example to show stereospecificity on an acyclic alkene (not from the reviews).
+    - "v2: revised from the GPT-6.2 Astra and Gemini 4 Carbon reviews, judged by Fable 5.2: step 1 now says the Br lone pair forms the bridge as bromide leaves; the syn-leakage example changed from styrene, which cannot show it, to (E)-1-phenylpropene; the racemic claim limited to achiral ring alkenes; added fails_when and the nucleophile-trapping evidence; the alkyne-double-elimination link changed to next-step; the NBS note now names radical conditions; added links to alkene-hydrohalogenation and eas-bromination; added R/S descriptors to the example notes."
+    - "v3: sources added by Fable 5.2: 2 of 2 examples sourced, both from a read LibreTexts page; one Organic Syntheses procedure chosen from its title. No changes to the examples."
+  checked: false

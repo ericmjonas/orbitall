@@ -1,0 +1,111 @@
+id: imine-formation
+name: Imine formation
+also_known_as: [Schiff base formation]
+area: carbonyl-addition
+weeks:
+  taught: S1-W12
+  order: 5
+priority: core
+summary: >
+  A primary amine adds to an aldehyde or ketone, and the carbinolamine that
+  forms loses water to give an imine (C=N). It goes through an iminium ion,
+  which loses its N–H proton. Mild acid speeds up the loss of water, but too
+  much acid turns the amine into its unreactive ammonium salt, so the rate
+  is highest at a mildly acidic pH, about 4–5 for typical cases.
+  Hydroxylamine and hydrazines react the same way at their NH₂ group to give
+  oximes and hydrazones.
+outcome:
+  regiochemistry: Not applicable. Nitrogen bonds to the carbonyl carbon, which becomes the C=N carbon.
+  stereochemistry: >
+    The C=N bond can be E or Z when the two groups on carbon differ; the lone
+    pair on nitrogen has the lowest priority. Imines interconvert fairly
+    easily, and the isomer with the larger groups on opposite sides, which
+    is E for aldimines, is the major one.
+steps:
+  - primitives: [nucleophilic-addition]
+    text: The amine nitrogen adds to the carbonyl carbon.
+    via:
+      kind: intermediate
+      name: zwitterionic tetrahedral adduct
+  - primitives: [proton-transfer]
+    text: >
+      Proton transfers, by way of the solvent or the catalyst, take a proton
+      off N and put one on O, giving the neutral carbinolamine (hemiaminal).
+    via:
+      kind: intermediate
+      name: carbinolamine
+  - primitives: [proton-transfer]
+    text: The acid catalyst protonates the OH, making water the leaving group.
+  - primitives: [heterolysis]
+    text: >
+      Water leaves, pushed out by the nitrogen lone pair, which forms the C=N
+      π bond as the C–O bond breaks. This gives an iminium ion; no carbocation
+      without the C=N bond forms. Near neutral pH this dehydration is usually
+      the slow step.
+    via:
+      kind: intermediate
+      name: iminium ion
+  - primitives: [proton-transfer]
+    text: A base removes the N–H proton of the iminium ion, giving the neutral imine and returning the acid catalyst.
+examples:
+  - shows: an aldimine and its E geometry
+    substrate: benzaldehyde and aniline
+    product: (E)-N-benzylideneaniline
+    reagents: [aniline, acetic acid (catalytic)]
+    solvent: ethanol
+    sources:
+      - doi: 10.1038/s41598-024-76775-2
+        match: exact
+        read: true
+        note: "Sci. Rep. 2024, 14, 29772, read on PMC (PMC11608231). The imine is an intermediate for an aza-Diels–Alder reaction: aniline and benzaldehyde (10 mmol each) with two drops of glacial acetic acid were stirred in EtOH at room temperature for 8 h, then cooled in ice, filtered and washed with cold ethanol. The paper doesn't assign the E geometry."
+      - doi: 10.15227/orgsyn.008.0022
+        match: exact
+        read: false
+        note: "Title: BENZALANILINE, an older name for N-benzylideneaniline. Chosen from the title; conditions not read."
+  - shows: a ketimine, with water removed to pull the equilibrium over
+    substrate: cyclohexanone and benzylamine
+    product: N-benzylcyclohexanimine
+    reagents: [benzylamine, 4 Å molecular sieves]
+    solvent: toluene or CH₂Cl₂
+    notes: >
+      The equilibrium is less favorable for ketones than for aldehydes, so
+      water is taken up by sieves or a Dean–Stark trap. This imine has no E
+      or Z form, because the two ring carbons on the C=N carbon are
+      equivalent.
+competes_with:
+  - Hydrolysis back to the carbonyl compound and amine, since every step is reversible.
+  - With an aldehyde or ketone that has α-hydrogens, the imine can tautomerize to an enamine, which can add to unreacted carbonyl compound in an aldol-type reaction.
+fails_when:
+  - The solution is strongly acidic. The amine is then almost all ammonium ion and can't add.
+  - The solution is basic. The carbinolamine OH then isn't protonated, and dehydration is very slow. In neutral solution the reaction still goes, more slowly.
+evidence:
+  - >
+    For oxime and semicarbazone formation in water, the rate goes through a
+    maximum near pH 4–5. On the basic side, the slow step is acid-catalyzed
+    loss of water; on the acidic side, it is attack by the shrinking amount
+    of free amine. The change of slow step was shown by Jencks.
+  - Carbinolamine intermediates build up and can be seen by spectroscopy in some of these reactions before the imine forms.
+related:
+  - id: enamine-formation
+    relation: contrast
+    note: a secondary amine, whose iminium ion has no N–H and loses an α C–H proton instead
+  - id: reductive-amination
+    relation: step-of
+  - id: wolff-kishner-reduction
+    relation: step-of
+    note: as the hydrazone
+  - id: mannich-reaction
+    relation: step-of
+    note: the same steps as far as the iminium ion, which a carbon nucleophile then attacks
+  - id: acetal-formation
+    relation: contrast
+    note: the same addition then loss of water, with an alcohol
+provenance:
+  origin: original table, section 4, "Imine formation"
+  changes:
+    - Added the iminium ion and the step that loses water, and the pH optimum near 4–5 (Gemini 4 Carbon, GPT-6.2 Astra).
+    - Named the product (E)-N-benzylideneaniline (Gemini 4 Carbon).
+    - Added a ketone example with water removal (GPT-6.2 Astra, on water activity).
+    - "v2: revised from the GPT-6.2 Astra review, judged by Fable 5.2: acid is no longer said to be needed, and neutral solution no longer counts as a failure (example 2 uses no acid); the pH–rate evidence now names the oxime and semicarbazone systems Jencks studied; the water-loss step says the nitrogen lone pair forms the C=N bond as water leaves; said when an imine has E and Z forms and that example 2 has none; α-hydrogen side reactions now cover ketones too; clarified the Mannich note. Kept heterolysis for the water-loss step and step-of for the Mannich link, against Astra."
+    - "v3: sources added to 1 of 2 examples (1 read: a primary paper on PMC that runs example 1 as written; 1 Organic Syntheses procedure chosen from its title). No source found for the cyclohexanone example. No examples changed."
+  checked: false

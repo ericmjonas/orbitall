@@ -6,6 +6,12 @@ reaction, compiled into pages by week, by area and by mechanism step.
 
 ## Status
 
+**Copied to [`reorgo/`](../../reorgo/README.md) on 2026-12-04.** The v3
+reaction files, the schema, the vocabulary and the scripts were copied there,
+and the syllabus, without its notes on MIT's courses, is in its docs. Further
+work on them happens there. Everything here stays as it was, as the record of
+this experiment.
+
 Started on 2026-12-04, on Linux.
 
 - **Syllabus:** written.

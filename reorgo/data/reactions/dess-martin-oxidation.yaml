@@ -1,0 +1,88 @@
+id: dess-martin-oxidation
+name: Dess–Martin oxidation
+also_known_as: [Dess–Martin periodinane oxidation, DMP oxidation]
+area: alcohols
+weeks:
+  taught: S1-W11
+  order: 14
+priority: core
+summary: >
+  Dess–Martin periodinane, an iodine(V) reagent, oxidizes primary alcohols
+  to aldehydes and secondary alcohols to ketones at room temperature under
+  nearly neutral conditions, with no chromium. The alcohol replaces an
+  acetate on iodine, then the α-hydrogen is lost as iodine is reduced to
+  iodine(III).
+outcome:
+  regiochemistry: >
+    In a simple alcohol, only the carbinol carbon is oxidized: primary to
+    aldehyde, secondary to ketone. Primary alcohols stop at the aldehyde.
+  stereochemistry: >
+    Not applicable at the carbinol carbon, which becomes trigonal. Because the
+    conditions are nearly neutral, a stereocenter α to the new C=O usually
+    survives without epimerizing.
+steps:
+  - primitives: [ligand-exchange, proton-transfer]
+    text: >
+      Ligand exchange. The alcohol oxygen replaces one of the three acetates
+      on iodine, and the O–H proton goes to that acetate, giving acetic acid.
+    via: {kind: intermediate, name: alkoxyperiodinane}
+  - primitives: [concerted-elimination]
+    text: >
+      An acetate removes the hydrogen on the carbinol carbon as the O–I bond
+      breaks, with the electrons going to iodine. C=O forms. Iodine also loses
+      a second acetate in this step, so the hydrogen ends up in a second
+      molecule of acetic acid, and iodine(V) is reduced to an iodine(III)
+      iodinane that keeps one acetate.
+examples:
+  - shows: a secondary alcohol to a ketone
+    substrate: cyclohexanol
+    product: cyclohexanone
+    reagents: [Dess–Martin periodinane]
+    solvent: CH₂Cl₂
+    temperature: rt
+  - shows: a stereocenter next to the new C=O kept
+    substrate: (−)-menthol
+    product: (−)-menthone
+    reagents: [Dess–Martin periodinane]
+    solvent: CH₂Cl₂
+    temperature: rt
+    notes: (−)-Menthol is (1R,2S,5R) and (−)-menthone is (2S,5R). C1 stops being a stereocenter and the other two are unchanged. Acid or base can epimerize menthone at C2, the carbon bearing the isopropyl group, to isomenthone; the mild conditions keep this to a minimum.
+  - shows: a primary alcohol stops at the aldehyde
+    substrate: octan-1-ol
+    product: octanal
+    reagents: [Dess–Martin periodinane]
+    solvent: CH₂Cl₂
+    temperature: rt
+competes_with:
+  - Acetic acid released by the reagent can harm very acid-sensitive substrates; NaHCO₃ or pyridine is added as a buffer.
+  - A 1,2-diol can be cleaved at the C–C bond between its two carbinol carbons, instead of each OH simply being oxidized.
+fails_when:
+  - The alcohol is tertiary (no α-H).
+evidence:
+  - Tertiary alcohols, which have no α-H, aren't oxidized. This fits a mechanism in which the α-C–H bond breaks.
+  - The alkoxyperiodinane forms quickly when an alcohol is mixed with the reagent and can be seen by ¹H NMR before the carbonyl compound appears.
+  - Adding about one equivalent of water speeds the oxidation up (Meyer and Schreiber). They proposed that water replaces an acetate on iodine with OH, and that this partly hydrolyzed alkoxyperiodinane breaks down to the carbonyl compound faster.
+related:
+  - id: pcc-oxidation
+    relation: variant
+    note: Cr(VI) instead of I(V), same outcome
+  - id: swern-oxidation
+    relation: variant
+    note: also mild and chromium-free
+  - id: jones-oxidation
+    relation: contrast
+    note: takes primary alcohols on to the acid
+  - id: nabh4-reduction
+    relation: contrast
+    note: the opposite change, from an aldehyde or ketone back to the alcohol
+safety:
+  - Dess–Martin periodinane and its precursor IBX can explode on impact or strong heating. Use small amounts and don't heat the solid.
+  - This hazard and the reagent's cost make it a poor choice on a large scale.
+provenance:
+  origin: original table, section 3, "Secondary alcohol oxidation"
+  changes:
+    - Named the intermediate an alkoxyperiodinane, not an alkoxyiodinane, formed by ligand exchange at iodine(V) (Fable 5.2), and made clear it is an iodine species, not a chromate ester (GPT-6.2 Astra).
+    - Added (−)-menthol as a second example, to show the α-stereocenter is kept (beyond the reviews).
+    - "v2: revised from the GPT-6.2 Astra and Gemini 4 Carbon reviews, judged by Fable 5.2: step 2 now accounts for the second acetate that iodine loses; step 1 gained its proton transfer; the water effect is now attributed to faster breakdown of the intermediate, not to ligand exchange; added a primary alcohol example, the menthol and menthone descriptors, diol cleavage and NMR evidence; moved the scale limit from fails_when to safety."
+    - "v3: looked for published sources for the examples (Fable 5.2). 0 of 3 examples have sources: nothing found ran these oxidations, and the general statements on Wikipedia were not used. No example was changed."
+  checked: false

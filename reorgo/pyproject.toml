@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reorgo"
+description = "Organic chemistry reactions, mechanisms and a course that teaches them, for OrbitAll"
+readme = "README.md"
+requires-python = ">=3.14"
+version = "0.1.0"
+dependencies = []
+classifiers = ["Private :: Do Not Upload"]
+
+[project.optional-dependencies]
+scripts = ["pyyaml", "jsonschema"]  # for scripts/, which read and check data/
+test = ["pytest", "pyyaml", "jsonschema"]  # the tests import the scripts
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["--import-mode=importlib"]

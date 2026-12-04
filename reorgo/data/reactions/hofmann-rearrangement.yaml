@@ -1,0 +1,108 @@
+id: hofmann-rearrangement
+name: Hofmann rearrangement
+area: rearrangements
+weeks:
+  taught: S2-W13
+  order: 6
+priority: recommended
+summary: >
+  A primary amide with Br₂ and NaOH gives an amine with one carbon fewer. The
+  amide is N-brominated, and its anion loses bromide as the alkyl or aryl
+  group moves from carbon to nitrogen, giving an isocyanate. Hydroxide adds
+  to give a carbamate, which is protonated on nitrogen and loses CO₂. The
+  CO₂ ends up as carbonate in the basic solution.
+outcome:
+  regiochemistry: The carbonyl carbon is lost as CO₂; the group on it ends up bonded to nitrogen.
+  stereochemistry: The migrating group keeps its configuration.
+steps:
+  - primitives: [proton-transfer]
+    text: Hydroxide removes an N–H proton from the amide.
+  - primitives: [backside-substitution]
+    text: >
+      The amide anion's nitrogen attacks one bromine of Br₂, displacing
+      bromide. (Br₂ and NaOH also give hypobromite, which can deliver the
+      bromine in the same way.)
+    via: {kind: intermediate, name: N-bromoamide}
+  - primitives: [proton-transfer]
+    text: Hydroxide removes the second, now more acidic, N–H proton.
+  - primitives: [1-2-shift]
+    text: >
+      The R group moves from carbon to nitrogen with its bonding pair as
+      bromide leaves, in one step. A lone pair on nitrogen becomes the C=N π
+      bond of the isocyanate. No free nitrene forms.
+    via: {kind: intermediate, name: isocyanate}
+  - primitives: [nucleophilic-addition, proton-transfer, proton-transfer]
+    text: >
+      Hydroxide adds to the isocyanate carbon. Water then protonates the
+      nitrogen, and hydroxide removes the O–H proton, giving the carbamate,
+      R–NH–CO₂⁻.
+    via: {kind: intermediate, name: carbamate}
+  - primitives: [proton-transfer, heterolysis]
+    text: >
+      Water protonates the carbamate nitrogen, and the C–N bond then breaks,
+      releasing CO₂ and the neutral amine. The nitrogen must be protonated
+      first: loss of CO₂ from R–NH–CO₂⁻ itself would give R–NH⁻, far too
+      strong a base to form in water. Hydroxide turns the CO₂ into carbonate.
+examples:
+  - shows: loss of one carbon
+    substrate: benzamide
+    product: aniline
+    reagents:
+      - Br₂ (1 equiv)
+      - excess aqueous NaOH
+    solvent: water
+    temperature: heat after the bromination
+    notes: >
+      Overall, RCONH₂ + Br₂ + 4 NaOH gives RNH₂ + Na₂CO₃ + 2 NaBr + 2 H₂O.
+      More than one equivalent of Br₂ would brominate the aniline ring.
+    sources:
+      - doi: 10.15227/orgsyn.030.0003
+        match: analogous
+        read: false
+        note: "Title: 3-AMINOPYRIDINE. Wikipedia's 'Hofmann rearrangement' article cites it for the conversion of nicotinamide, the pyridine analog of benzamide, into 3-aminopyridine. Chosen from the title and that citation; conditions not read."
+  - shows: retention of configuration
+    substrate: (S)-2-methylbutanamide
+    product: (S)-butan-2-amine
+    reagents:
+      - Br₂ (1 equiv)
+      - excess aqueous NaOH
+    solvent: water
+    temperature: heat after the bromination
+    notes: >
+      The stereocenter's priorities are C(=O)NH₂ > ethyl > methyl > H before
+      and NH₂ > ethyl > methyl > H after, so retention keeps the descriptor S
+      here.
+competes_with:
+  - Reaction of the amine product with the isocyanate, giving a urea.
+  - Reaction of Br₂ and base with other groups in the molecule, such as methyl ketones (haloform) or alkenes.
+fails_when:
+  - The amide is secondary or tertiary; it needs two N–H protons.
+evidence:
+  - A stereocenter on the migrating group keeps its configuration.
+  - Run with Br₂ and NaOMe in methanol instead of aqueous NaOH, the isocyanate is trapped as a methyl carbamate.
+  - When two different amides rearrange in the same flask, each amine keeps its own R group and nitrogen, so the group never leaves the molecule as it moves.
+  - N-Bromobenzamide anions rearrange faster when the ring carries electron-donating groups, as expected if the aryl group moves as bromide leaves and not afterward.
+related:
+  - id: curtius-rearrangement
+    relation: variant
+    note: the same isocyanate, from an acyl azide
+  - id: beckmann-rearrangement
+    relation: contrast
+    note: another 1,2-shift to nitrogen
+  - id: hofmann-elimination
+    relation: contrast
+    note: the same name, an unrelated E2 of ammonium salts
+  - id: lialh4-amide-reduction
+    relation: contrast
+    note: turns the amide into RCH₂NH₂, keeping the carbonyl carbon
+  - id: acid-chloride-aminolysis
+    relation: previous-step
+    note: makes the primary amide, from the acid chloride and NH₃
+safety:
+  - Br₂ is volatile, toxic and corrosive; use a fume hood. Hot aqueous NaOH is corrosive.
+provenance:
+  origin: added from the reviews (Fable 5.2, GPT-6.2 Astra)
+  changes:
+    - "v2: revised from the GPT-6.2 Astra and Gemini 4 Carbon reviews, judged by Fable 5.2: the carbamate is now protonated on nitrogen before it loses CO₂, since the old order would expel R–NH⁻; the summary and step 5 now have hydroxide adding to the isocyanate, with both proton transfers to the carbamate; gave the stoichiometry and the fate of CO₂ as carbonate; said that Br₂ is still needed in the methanol trapping experiment; moved the haloform and alkene side reactions to competes_with; added crossover and substituent-effect evidence, and two links."
+    - "v3: looked for sources for the examples (Fable 5.2). 1 of 2 examples has a source, an Organic Syntheses procedure on a related amide, chosen from its title; none was read. No example was changed."
+  checked: false

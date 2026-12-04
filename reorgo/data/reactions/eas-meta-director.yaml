@@ -1,0 +1,111 @@
+id: eas-meta-director
+name: Electrophilic substitution of a deactivated ring (meta director)
+area: aromatic-substitution
+weeks:
+  taught: S1-W14
+  order: 7
+priority: core
+summary: >
+  A substituent that withdraws electrons by resonance and induction (NO₂,
+  CO₂R, COR, CN, SO₃H), or by strong induction alone (NR₃⁺, CF₃), makes the
+  ring react more slowly than benzene and sends the electrophile meta. Ortho
+  or para attack would put positive charge on the ipso carbon, the ring
+  carbon that bears the electron-poor group; meta attack avoids that. Meta
+  is the least bad position, not a good one.
+outcome:
+  regiochemistry: Meta major. Ortho and para minor.
+  stereochemistry: Not applicable. The products differ in where the new group is on the ring, and no stereocenter forms.
+steps:
+  - primitives: [proton-transfer]
+    text: >
+      The steps are for the nitration of methyl benzoate. Sulfuric acid
+      protonates the OH oxygen of nitric acid.
+    via:
+      kind: intermediate
+      name: protonated nitric acid (H₂O⁺–NO₂)
+  - primitives: [heterolysis]
+    text: Water leaves, giving the nitronium ion.
+    via:
+      kind: intermediate
+      name: nitronium ion
+  - primitives: [electrophilic-addition]
+    text: >
+      The ring attacks NO₂⁺ meta to the ester. In the arenium ion from meta
+      attack, the positive charge sits on C2, C4 and C6 but never on C1, the
+      carbon bearing the ester. Ortho or para attack would put it on C1, right
+      next to the δ+ carbonyl carbon. This is the slow step, slower than for
+      benzene.
+    via:
+      kind: intermediate
+      name: arenium ion with the charge kept off the ester-bearing carbon
+  - primitives: [proton-transfer]
+    text: HSO₄⁻ or water removes the proton from the sp³ carbon, and the ring becomes aromatic again.
+examples:
+  - shows: meta selectivity on a deactivated ring
+    substrate: methyl benzoate
+    product: methyl 3-nitrobenzoate (major)
+    reagents: [concentrated HNO₃, concentrated H₂SO₄]
+    solvent: none (the acid mixture)
+    temperature: ice bath, kept below about 15 °C
+    notes: >
+      Kept cold to control the heat given off and to limit a second
+      nitration. The ortho and para isomers are minor. Pouring the mixture
+      onto ice afterward makes the product come out as a solid.
+    sources:
+      - doi: 10.15227/orgsyn.003.0071
+        match: exact
+        read: false
+        note: "Title: METHYL m-NITROBENZOATE. The title names this example's product. Chosen from the title; conditions not read."
+  - shows: the same rule with a different electrophile
+    substrate: nitrobenzene
+    product: 1-bromo-3-nitrobenzene (major)
+    reagents: [Br₂, FeBr₃]
+    solvent: none
+    temperature: heated
+    notes: >
+      The reaction needs heating because the ring is strongly deactivated.
+      Here FeBr₃ polarizes Br₂, and the ring attacks the end bromine meta to
+      NO₂ as the Br–Br bond breaks, giving the arenium ion and FeBr₄⁻. Loss of
+      the proton then gives the product, HBr and FeBr₃.
+    sources:
+      - doi: 10.15227/orgsyn.008.0046
+        match: exact
+        read: false
+        note: "Title: m-BROMONITROBENZENE. The title names this example's product; it doesn't show the catalyst. Chosen from the title; conditions not read."
+competes_with:
+  - Ortho and para substitution, as minor products.
+fails_when:
+  - Friedel–Crafts alkylation or acylation is tried. A ring with a meta director, whether a nitro group or a ketone or ester, is too deactivated to react, and a carbonyl group also ties up the Lewis acid.
+evidence:
+  - Nitrobenzene is so unreactive in Friedel–Crafts reactions that it can be used as their solvent.
+  - Rates measured against benzene, combined with the ratio of isomers, give a partial rate factor for each position. For a meta director all of them are well below 1, and the meta one is the largest, so every position is deactivated and meta the least.
+  - Across substituted benzenes, electron-withdrawing groups slow electrophilic substitution and donating groups speed it up (a large negative Hammett ρ), which fits positive charge building up on the ring in the transition state.
+related:
+  - id: eas-ortho-para-activator
+    relation: contrast
+  - id: eas-halogen-director
+    relation: contrast
+    note: also deactivating, but ortho/para
+  - id: eas-nitration
+    relation: variant
+    note: the same reaction on benzene
+  - id: eas-bromination
+    relation: variant
+    note: the second example's reaction on benzene
+  - id: snar
+    relation: contrast
+    note: a nitro group ortho or para to a leaving group speeds up SNAr by stabilizing the anionic intermediate, while it slows EAS
+  - id: nitroarene-reduction
+    relation: next-step
+    note: reducing NO₂ to NH₂ turns a meta director into a strong ortho/para director
+safety:
+  - The nitrating mixture is strongly corrosive and the reaction is exothermic.
+  - Bromine is volatile, corrosive and toxic to breathe, and the bromination gives off HBr. Nitrobenzene is toxic and is absorbed through the skin.
+provenance:
+  origin: added from the reviews (Fable 5.2, GPT-6.2 Astra, Gemini 4 Carbon)
+  changes:
+    - Added a meta-director, using nitration of methyl benzoate (Fable 5.2, GPT-6.2 Astra).
+    - Added why deactivated rings fail in Friedel–Crafts reactions (GPT-6.2 Astra).
+    - "v2: revised from the GPT-6.2 Astra and Gemini 4 Carbon reviews, judged by Fable 5.2: said that NR₃⁺ (and CF₃) withdraw by induction only, not resonance; named the ipso carbon as the one the charge must avoid; replaced the evidence line that used positive σ values as proof of a cationic transition state with partial rate factors and a negative ρ; split nitronium formation into two steps; described the bromination's electrophile; extended fails_when to ketones and esters; added bromination hazards and links to bromination and nitroarene reduction."
+    - "v3: 2 of 2 examples got Organic Syntheses procedures whose titles name the products; neither was read. No changes to the examples."
+  checked: false

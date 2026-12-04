@@ -1,0 +1,93 @@
+id: boc-deprotection
+name: Removal of a Boc group with acid
+area: amines
+weeks:
+  taught: S2-W10
+  order: 23
+priority: recommended
+summary: >
+  Strong acid, usually trifluoroacetic acid, protonates the carbamate C=O. The
+  tert-butyl–oxygen bond then breaks to give the relatively stable tert-butyl
+  cation and a carbamic acid, which loses CO₂. The amine is left as its salt.
+  The C–O bond that breaks is the alkyl one, not the acyl one, because a
+  tertiary cation can form.
+outcome:
+  regiochemistry: >
+    Not applicable as regiochemistry. Of the bonds in the carbamate, the
+    O–C(CH₃)₃ bond is the one that breaks, because it gives a tertiary
+    cation.
+  stereochemistry: >
+    No bond to a stereocenter of the amine is broken, so its configuration is
+    kept.
+steps:
+  - primitives: [proton-transfer]
+    text: TFA protonates the carbamate C=O oxygen.
+    via: {kind: intermediate, name: O-protonated carbamate}
+  - primitives: [heterolysis]
+    text: >
+      The O–C(CH₃)₃ bond breaks, giving the tert-butyl cation and the
+      carbamic acid. The two then react separately.
+    via: {kind: intermediate, name: tert-butyl cation and carbamic acid (R–NH–CO₂H)}
+  - primitives: [proton-transfer]
+    text: >
+      Trifluoroacetate removes a proton from a methyl group of the tert-butyl
+      cation, giving isobutylene.
+  - primitives: [proton-transfer, heterolysis]
+    text: >
+      In the carbamic acid, the O–H proton moves to nitrogen, and the N–C bond
+      breaks with its electrons going to nitrogen. This releases CO₂ and the
+      free amine.
+  - primitives: [proton-transfer]
+    text: TFA protonates the free amine at once, giving the ammonium trifluoroacetate salt.
+examples:
+  - shows: removal under conditions that keep a methyl ester and a stereocenter
+    substrate: N-Boc-L-phenylalanine methyl ester ((S))
+    product: L-phenylalanine methyl ester trifluoroacetate salt ((S))
+    reagents: ["CF₃CO₂H (TFA, excess)"]
+    solvent: CH₂Cl₂
+    temperature: rt
+    notes: >
+      HCl in 1,4-dioxane does the same and gives the hydrochloride salt. The
+      amine product uses up one equivalent of acid, so the acid is used in
+      excess. A separate wash with aqueous base gives the free amine if it's
+      wanted.
+    sources:
+      - doi: 10.1021/acs.jmedchem.9b01508
+        match: analogous
+        read: true
+        note: "J. Med. Chem. 2020, General Procedure E: Boc-protected pyrrolidines, with TFA (10 equivalents) in CH₂Cl₂ at room temperature for 3–12 h, give the amine TFA salts. The compounds are pyrrolidines, not this amino ester."
+competes_with:
+  - >
+    Alkylation of electron-rich groups, such as indoles, phenols and
+    thioethers, by the tert-butyl cation. A scavenger such as
+    triisopropylsilane or anisole suppresses it.
+  - Capture of the tert-butyl cation by trifluoroacetate, giving tert-butyl trifluoroacetate instead of isobutylene.
+fails_when:
+  - >
+    Another acid-sensitive group has to survive. tert-Butyl esters are
+    cleaved as well, and acetals and some silyl ethers can be, depending on
+    the conditions.
+evidence:
+  - CO₂ is given off, and so is isobutylene unless the cation is trapped.
+  - Without a scavenger, tert-butylated side products form on electron-rich rings, as expected if a tert-butyl cation is released.
+related:
+  - id: boc-protection
+    relation: reverse
+  - id: acid-catalyzed-ester-hydrolysis
+    relation: contrast
+    note: methyl and ethyl esters break at the acyl–oxygen bond and need water, so they survive TFA; tert-butyl esters break like Boc, through the tert-butyl cation
+  - id: sn1
+    relation: contrast
+    note: the same ionization to a tertiary cation, but here the cation mostly loses a proton
+  - id: tbs-deprotection
+    relation: contrast
+    note: removes a silyl group from an alcohol with fluoride instead of acid
+safety:
+  - TFA is volatile and very corrosive, so use it in a fume hood. The reaction gives off CO₂ and flammable isobutylene, so don't seal the flask.
+provenance:
+  origin: added from the reviews (Gemini 4 Carbon; also Fable 5.2)
+  changes:
+    - New reaction, Boc removal with TFA through the tert-butyl cation, isobutylene and decarboxylation (Gemini 4 Carbon; also Fable 5.2).
+    - "v2: revised from the GPT-6.2 Astra and Gemini 4 Carbon reviews, judged by Fable 5.2: split the decarboxylation from the final protonation of the amine and described its proton transfer and N–C cleavage; moved the carbamic acid to the step that makes it; limited the cation step to loss of a proton and moved capture to competes_with; replaced triethylsilane, which reduces indoles in TFA, with triisopropylsilane; relabeled the sn1 link as contrast; noted excess acid and the basic wash; added the tbs-deprotection link."
+    - "v3: looked for published sources for the examples (Fable 5.2). 1 of 1 example got a source, which was read: a general procedure on other Boc amines. No example was changed."
+  checked: false

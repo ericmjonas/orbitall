@@ -1,0 +1,95 @@
+id: eas-bromination
+name: Bromination of arenes
+area: aromatic-substitution
+weeks:
+  taught: S1-W14
+  order: 2
+priority: core
+summary: >
+  Benzene doesn't react with Br₂ alone at a useful rate, though an alkene
+  does. A Lewis acid such as FeBr₃ binds Br₂ and polarizes it, and the ring
+  attacks the outer bromine. The arenium ion then loses a proton, giving
+  bromobenzene and HBr. Chlorination with Cl₂ and FeCl₃ or AlCl₃ works the
+  same way.
+outcome:
+  regiochemistry: Not applicable for benzene. For substituted rings, see the directing-effect reactions.
+  stereochemistry: Not applicable. The product is a planar aromatic ring.
+steps:
+  - primitives: [electrophilic-addition]
+    text: >
+      A lone pair on Br₂ bonds to FeBr₃, giving the polarized complex
+      Br–Br⁺–Fe⁻Br₃. This complex is the electrophile; no free Br⁺ forms. A
+      π bond of the ring attacks the outer bromine, the Br–Br bond breaks,
+      and FeBr₄⁻ leaves. The attacked carbon is now sp³ and still has its H,
+      and the positive charge is spread over the ring. This is the slow step.
+    via:
+      kind: intermediate
+      name: arenium ion (σ complex)
+  - primitives: [proton-transfer]
+    text: >
+      FeBr₄⁻ removes the proton from the sp³ carbon, and the C–H bonding pair
+      goes back into the ring. The ring becomes aromatic again, and HBr and
+      FeBr₃ are released, so FeBr₃ is a catalyst.
+examples:
+  - shows: the basic reaction
+    substrate: benzene
+    product: bromobenzene
+    reagents:
+      - Br₂ (1 equiv, or less than the benzene)
+      - FeBr₃ (catalytic), or iron filings that form it
+    solvent: none (benzene in excess), or CH₂Cl₂
+    sources:
+      - url: https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Organic_Chemistry_(OpenStax)/16:_Chemistry_of_Benzene_-_Electrophilic_Aromatic_Substitution/16.01:_Electrophilic_Aromatic_Substitution_Reactions_-_Bromination
+        match: exact
+        read: true
+        note: "OpenStax Organic Chemistry, section 16.1: benzene with Br₂ and an FeBr₃ catalyst gives bromobenzene. It gives no amounts, solvent or temperature for the catalyzed reaction; it mentions CH₂Cl₂ only as the solvent in which Br₂ alone does not react with benzene."
+      - url: https://en.wikipedia.org/wiki/Bromobenzene
+        match: exact
+        read: true
+        note: "Wikipedia, 'Bromobenzene', preparation: bromine with benzene and a Lewis acid catalyst such as aluminium chloride or ferric bromide. It gives no amounts, solvent or temperature."
+competes_with:
+  - A second bromination, giving mainly 1,4-dibromobenzene with some 1,2-dibromobenzene, if Br₂ is in excess. Bromobenzene is less reactive than benzene, so with one equivalent of Br₂ the reaction stops cleanly at one bromine.
+  - Addition of Br₂ to an alkene elsewhere in the molecule, which is much faster than substitution on the ring.
+fails_when:
+  - The Lewis acid is left out, for benzene or a deactivated ring. Strongly activated rings such as anisole and phenol need no catalyst.
+  - The ring is strongly deactivated, as in nitrobenzene. It then needs heat, and a ring with several such groups may not react at all.
+  - One bromine is wanted on a very activated ring. Phenol and aniline with Br₂ in water go straight to the 2,4,6-tribromo compounds.
+evidence:
+  - Benzene doesn't react with Br₂ at a useful rate unless a Lewis acid is added, unlike an alkene. And the product is a substitution product, not an addition product, so aromaticity is restored rather than lost.
+  - Arenium ions have been seen directly by NMR in superacid solutions, and some, such as the heptamethylbenzenium ion, are stable enough to isolate as salts.
+  - C₆D₆ reacts at about the same rate as C₆H₆, as in most electrophilic aromatic substitutions. So the C–H bond breaks after the slow step, which is the attack on the electrophile.
+related:
+  - id: eas-nitration
+    relation: variant
+    note: a different electrophile, the same mechanism
+  - id: eas-sulfonation
+    relation: variant
+    note: a different electrophile, the same mechanism
+  - id: eas-ortho-para-activator
+    relation: variant
+    note: bromination of anisole, with no Lewis acid
+  - id: eas-halogen-director
+    relation: next-step
+    note: bromobenzene is deactivated, but sends a second electrophile ortho and para
+  - id: alkene-bromination
+    relation: contrast
+    note: an alkene adds Br₂; an arene substitutes
+  - id: allylic-bromination-nbs
+    relation: contrast
+    note: with NBS and light, an alkylbenzene with a benzylic H is brominated at the benzylic carbon by a radical chain, not on the ring
+  - id: grignard-formation
+    relation: next-step
+    note: the aryl bromide gives an aryl Grignard reagent
+  - id: suzuki-coupling
+    relation: next-step
+    note: the aryl bromide is a cross-coupling partner
+safety:
+  - Br₂ is volatile, very toxic and corrosive. HBr gas is given off. Work in a fume hood.
+  - Benzene is a carcinogen and is flammable.
+provenance:
+  origin: original table, section 5, "Bromination"
+  changes:
+    - Drew the electrophile as Br₂ polarized by FeBr₃, not free Br⁺, and named the arenium ion (GPT-6.2 Astra, Fable 5.2).
+    - "v2: revised from the GPT-6.2 Astra and Gemini 4 Carbon reviews, judged by Fable 5.2: no chemical errors found in v1; said how the Br₂–FeBr₃ complex forms; added the lack of a kinetic isotope effect as evidence for the slow step; added tribromination of phenol and aniline, deactivated rings and alkene addition as limits; said the NBS reaction is at the benzylic carbon; softened the claim that benzene doesn't react with Br₂; added four links and the benzene hazard."
+    - "v3: looked for sources for the examples (Fable 5.2). 1 of 1 example has sources, and both were read (a LibreTexts page and a Wikipedia article). No example was changed."
+  checked: false

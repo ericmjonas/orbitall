@@ -1,0 +1,93 @@
+id: mitsunobu-reaction
+name: Mitsunobu reaction
+area: alcohols
+weeks:
+  taught: S2-W14
+priority: recommended
+summary: >
+  PPh₃ and DIAD (or DEAD) turn an alcohol's oxygen into an alkoxyphosphonium
+  leaving group. The conjugate base of an acidic partner, often a carboxylic
+  acid, then displaces it by SN2. A secondary alcohol is inverted in one pot.
+  The by-products are Ph₃P=O and the reduced hydrazine.
+outcome:
+  regiochemistry: The nucleophile bonds to the carbinol carbon. No rearrangement.
+  stereochemistry: >
+    Inversion at the carbinol carbon. Saponifying the ester product breaks
+    its acyl–oxygen bond and leaves that carbon alone, so it gives the alcohol
+    with the opposite configuration from the starting one.
+steps:
+  - primitives: [nucleophilic-addition]
+    text: PPh₃ adds to an N of the N=N bond of DIAD.
+    via: {kind: intermediate, name: phosphonium betaine}
+  - primitives: [proton-transfer]
+    text: >
+      The betaine's nitrogen anion takes the proton of the acid. This gives
+      the carboxylate, with the N-phosphonium hydrazide as its counterion.
+  - primitives: [ligand-exchange, proton-transfer]
+    text: >
+      The alcohol oxygen attacks phosphorus and displaces the hydrazide
+      nitrogen, which takes the alcohol's proton and becomes the reduced
+      hydrazine.
+    via: {kind: intermediate, name: alkoxyphosphonium ion}
+  - primitives: [backside-substitution]
+    text: >
+      The carboxylate attacks the carbinol carbon from the back side and
+      displaces Ph₃P=O, whose strong P=O bond drives the step. The alcohol's
+      own oxygen leaves in Ph₃P=O; the oxygen now on carbon comes from the
+      acid.
+examples:
+  - shows: inversion of a secondary alcohol
+    substrate: (S)-octan-2-ol
+    product: (R)-octan-2-yl 4-nitrobenzoate
+    reagents: [4-nitrobenzoic acid, PPh₃, DIAD]
+    solvent: THF
+    temperature: 0 °C to rt
+    notes: Hydrolysis of the ester (NaOH, then acid) gives (R)-octan-2-ol.
+    sources:
+      - url: https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/7947816
+        citation: "US Patent 7,947,816 B2, Comparative Example 9"
+        match: close
+        read: true
+        note: "US Patent 7,947,816 B2, Comparative Example 9. (S)-2-Octanol, PPh₃ and 4-nitrobenzoic acid (1.2 equiv each) in THF; DIAD (a 40% solution in toluene, 1.2 equiv) is added dropwise at 20 °C; after 2 h, (R)-2-(4-nitrobenzoyloxy)octane is isolated in 96% yield. The DIAD is added at 20 °C, not at 0 °C."
+      - doi: 10.15227/orgsyn.073.0110
+        match: analogous
+        read: false
+        note: "Title: A GENERAL PROCEDURE FOR MITSUNOBU INVERSION OF STERICALLY HINDERED ALCOHOLS: INVERSION OF MENTHOL. (1S,2S,5R)-5-METHYL-2-(1-METHYLETHYL)CYCLOHEXYL 4-NITROBENZOATE. The alcohol is menthol, not octan-2-ol; the product is also a 4-nitrobenzoate. Chosen from the title; conditions not read."
+  - shows: a nitrogen nucleophile, also with inversion
+    substrate: (S)-octan-2-ol
+    product: (R)-2-(octan-2-yl)isoindoline-1,3-dione (the N-alkyl phthalimide)
+    reagents: [phthalimide, PPh₃, DIAD]
+    solvent: THF
+competes_with:
+  - Elimination, at hindered secondary alcohols.
+  - When the partner is too weak an acid, the hydrazide anion from DIAD attacks the alkoxyphosphonium ion instead and is alkylated on nitrogen.
+fails_when:
+  - The nucleophile isn't acidic enough to protonate the betaine. As a rule of thumb it needs a pKa below about 11 to 13.
+  - The alcohol is tertiary, or very hindered at the back side.
+evidence:
+  - >
+    Enantiopure secondary alcohols give inverted products. So the nucleophile
+    attacks the carbinol carbon and the alcohol's C–O bond breaks. In an
+    ordinary esterification that bond is kept, and so is the configuration.
+  - ³¹P NMR spectra of the reacting mixture show phosphorus intermediates, including the betaine and alkoxyphosphonium salts.
+related:
+  - id: sn2
+    relation: uses
+  - id: sulfonate-ester-formation
+    relation: contrast
+    note: activate, isolate, then displace
+  - id: alcohol-to-bromide-pbr3
+    relation: contrast
+    note: also O–P activation then inversion, with bromide as the nucleophile
+  - id: gabriel-synthesis
+    relation: contrast
+    note: also uses phthalimide, but with an alkyl halide
+safety:
+  - DEAD is shock- and heat-sensitive. DIAD is less hazardous, but it is still toxic and should be added slowly, with cooling.
+provenance:
+  origin: added from the reviews (Fable 5.2, Gemini 4 Carbon as optional)
+  changes:
+    - Added as the one-pot way to invert an alcohol (Fable 5.2, Gemini 4 Carbon).
+    - "v2: revised from the GPT-6.2 Astra review, judged by Fable 5.2: said that the conjugate base of the acidic partner is the nucleophile; said that saponification leaves the inverted carbon alone; named the hydrazide anion as the competing nucleophile and made the pKa limit a rule of thumb; said where each oxygen ends up; replaced the ¹⁸O-labeling evidence, which we couldn't trace to a published experiment, by the argument from inversion and by the ³¹P NMR observation of intermediates."
+    - "v3: looked for published sources for the examples (Fable 5.2). 1 of 2 examples got sources: a patent example that was read, and an Organic Syntheses procedure chosen from its title. No example was changed."
+  checked: false
