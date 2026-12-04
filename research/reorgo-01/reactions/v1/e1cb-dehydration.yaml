@@ -1,0 +1,75 @@
+id: e1cb-dehydration
+name: E1cB dehydration of aldols
+also_known_as: [E1cB elimination]
+area: enols-enolates
+weeks:
+  taught: S2-W12
+  order: 2
+priority: core
+summary: >
+  In base, a β-hydroxy carbonyl compound loses water in two steps: removal of
+  the acidic α-H gives an enolate, which then expels hydroxide from the β
+  carbon. Hydroxide is a poor leaving group, but the carbonyl group makes the
+  carbanion easy to form and the conjugated product stable.
+outcome:
+  regiochemistry: >
+    The new C=C forms between the α and β carbons, in conjugation with the
+    carbonyl group.
+  stereochemistry: >
+    The (E)-alkene is the major product, because the enolate step is
+    reversible and the E isomer is more stable. It is not stereospecific:
+    unlike E2, no antiperiplanar geometry is needed.
+steps:
+  - primitives: [proton-transfer]
+    text: Hydroxide removes the α-H reversibly, giving the enolate.
+    via: {kind: intermediate, name: "enolate (the conjugate base, cB)"}
+  - primitives: [heterolysis]
+    text: >
+      The enolate pushes its electrons down to form the C=C, and hydroxide
+      leaves from the β carbon. This step is usually rate-determining.
+examples:
+  - shows: the basic reaction and the E alkene
+    substrate: (±)-3-hydroxybutanal
+    product: (E)-but-2-enal (crotonaldehyde)
+    reagents: [NaOH]
+    solvent: H₂O/EtOH
+    temperature: 60–80 °C
+  - shows: that the C=C forms in conjugation with the carbonyl group
+    substrate: (±)-4-hydroxy-4-phenylbutan-2-one
+    product: (E)-4-phenylbut-3-en-2-one
+    reagents: [NaOH]
+    solvent: H₂O/EtOH
+    notes: The C=C forms toward the β carbon, not on the far side of the ketone.
+competes_with:
+  - Retro-aldol cleavage of the β-hydroxy carbonyl compound.
+fails_when:
+  - The carbon α to the carbonyl group has no H.
+  - There is no carbonyl group to acidify the α-H; ordinary alcohols don't dehydrate in base.
+evidence:
+  - >
+    In D₂O with base, the α-H of the starting material exchanges for D faster
+    than elimination takes place, so the carbanion forms reversibly before
+    hydroxide leaves.
+  - >
+    Hydroxide is not lost from alcohols without an acidifying group, so the
+    carbonyl group, through the enolate, is what makes the leaving group go.
+related:
+  - id: aldol-condensation
+    relation: step-of
+  - id: aldol-addition
+    relation: contrast
+    note: the step before; warming turns one into the other
+  - id: e2
+    relation: contrast
+    note: concerted, and needs an antiperiplanar H and leaving group
+  - id: e1-alcohol-dehydration
+    relation: contrast
+    note: acid, through a carbocation
+  - id: robinson-annulation
+    relation: step-of
+provenance:
+  origin: original table, section 10, "E1cB elimination"
+  changes:
+    - Said that the alkene is mainly E, and how E1cB differs from E2 and from acid-catalyzed dehydration (GPT-6.2 Astra).
+    - Labeled the substrate racemic, and added a second example that shows where the C=C forms.
+  checked: false

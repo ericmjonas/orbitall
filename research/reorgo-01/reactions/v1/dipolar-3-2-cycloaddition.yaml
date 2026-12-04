@@ -1,0 +1,68 @@
+id: dipolar-3-2-cycloaddition
+name: 1,3-Dipolar cycloaddition
+also_known_as: [Huisgen cycloaddition, "[3+2] cycloaddition"]
+area: pericyclic
+weeks:
+  taught: S2-W7
+  order: 3
+priority: recommended
+summary: >
+  A 1,3-dipole (azide, nitrone, nitrile oxide, diazoalkane, ozone) adds to an
+  alkene or alkyne in one concerted step, giving a five-membered ring. Four
+  electrons from the dipole and two from the dipolarophile make it a
+  thermally allowed six-electron reaction, like the Diels–Alder. The first
+  step of ozonolysis is one.
+outcome:
+  regiochemistry: >
+    Thermal azide–alkyne cycloaddition gives a mixture of 1,4- and
+    1,5-disubstituted triazoles. Copper catalysis (CuAAC, "click") gives only
+    the 1,4-isomer, by a different, stepwise path.
+  stereochemistry: The dipolarophile's cis or trans geometry is kept in the product (suprafacial on both components).
+steps:
+  - primitives: [cycloaddition]
+    text: >
+      The two ends of the dipole bond to the two carbons of the dipolarophile
+      at the same time, from one face of each.
+    via: {kind: transition-state, name: five-membered cyclic transition state}
+examples:
+  - shows: regiochemistry, with the copper-catalyzed version
+    substrate: benzyl azide and phenylacetylene
+    product: 1-benzyl-4-phenyl-1H-1,2,3-triazole
+    reagents:
+      - CuSO₄ (catalytic)
+      - sodium ascorbate
+    solvent: tert-butanol and water
+    notes: >
+      Heating the same pair without copper gives both the 1,4- and the
+      1,5-isomer. CuAAC goes through copper acetylides and is not a concerted
+      cycloaddition.
+  - shows: stereospecificity in the dipolarophile
+    substrate: diazomethane and dimethyl maleate
+    product: (±)-dimethyl cis-4,5-dihydro-3H-pyrazole-3,4-dicarboxylate
+    reagents:
+      - diazomethane in ether
+    solvent: diethyl ether
+    notes: Dimethyl fumarate gives the trans pyrazoline.
+competes_with:
+  - With diazomethane, loss of N₂ from the pyrazoline to give a cyclopropane.
+fails_when:
+  - The alkyne or alkene is unactivated and copper is absent; then the thermal reaction is slow and unselective.
+evidence:
+  - cis and trans dipolarophiles give cis and trans products, so both bonds form in one step on one face.
+related:
+  - id: diels-alder
+    relation: variant
+    note: the same six-electron count with a four-atom diene
+  - id: ozonolysis
+    relation: step-of
+    note: ozone adds to the alkene by this reaction
+  - id: syn-dihydroxylation
+    relation: contrast
+    note: OsO₄ adds in a related [3+2] fashion
+safety:
+  - Small organic azides and diazomethane can explode, and diazomethane is very toxic. Sodium azide and acid give toxic, explosive HN₃.
+provenance:
+  origin: added from the reviews (Gemini 4 Carbon, Fable 5.2)
+  changes:
+    - Azide–alkyne and CuAAC example, and links to ozonolysis and OsO₄, as Gemini 4 Carbon suggested.
+  checked: false

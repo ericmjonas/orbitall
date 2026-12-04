@@ -1,0 +1,111 @@
+id: diazotization
+name: Diazotization of aromatic amines
+area: amines
+weeks:
+  taught: S2-W8
+  order: 7
+priority: core
+summary: >
+  A primary arylamine reacts with nitrous acid, made in the flask from NaNO₂
+  and a strong acid, to give an arenediazonium salt. The amine nitrogen is
+  nitrosated, and proton transfers and loss of water turn the N-nitrosamine
+  into Ar–N⁺≡N. The mechanism is drawn with the nitrosonium ion, NO⁺, as
+  the electrophile; in dilute aqueous acid a carrier of NO⁺ such as N₂O₃ or
+  NOCl often does the transfer. Arenediazonium ions last for a while at
+  0–5 °C and are used at once for Sandmeyer, substitution and azo coupling
+  reactions.
+outcome:
+  regiochemistry: >
+    Not applicable. The amine nitrogen stays bonded to the ring and becomes
+    the inner nitrogen of the diazonium group. Nitrite supplies the outer
+    nitrogen.
+  stereochemistry: Not applicable. The C–N⁺≡N unit is linear.
+steps:
+  - primitives: [proton-transfer, proton-transfer]
+    text: >
+      The strong acid protonates nitrite to nitrous acid, HO–N=O, and then
+      protonates its OH oxygen, giving H₂O⁺–N=O.
+  - primitives: [heterolysis]
+    text: Water leaves, giving the nitrosonium ion, N≡O⁺.
+    via: {kind: intermediate, name: nitrosonium ion}
+  - primitives: [cation-capture]
+    text: The lone pair of the free (unprotonated) amine attacks the nitrogen of NO⁺.
+    via: {kind: intermediate, name: N-nitrosoammonium ion (Ar–NH₂⁺–N=O)}
+  - primitives: [proton-transfer]
+    text: Water removes an N–H proton, giving the N-nitrosamine.
+    via: {kind: intermediate, name: N-nitrosamine (Ar–NH–N=O)}
+  - primitives: [proton-transfer, proton-transfer]
+    text: >
+      Acid protonates the nitroso oxygen, and water then removes the
+      remaining N–H proton, giving the diazohydroxide. The proton is moved
+      from N to O by the solvent, not by a direct shift.
+    via: {kind: intermediate, name: diazohydroxide (Ar–N=N–OH)}
+  - primitives: [proton-transfer]
+    text: Acid protonates the OH, giving Ar–N=N–OH₂⁺.
+  - primitives: [heterolysis]
+    text: >
+      Water leaves as the lone pair on the ring-bound nitrogen forms the third
+      N–N bond. This gives the arenediazonium ion, Ar–N⁺≡N, with the formal
+      positive charge on the ring-bound nitrogen.
+examples:
+  - shows: the transformation
+    substrate: aniline
+    product: benzenediazonium chloride
+    reagents: [HCl (about 2.5 equiv), then aqueous NaNO₂ added slowly]
+    solvent: H₂O
+    temperature: 0–5 °C
+    notes: >
+      The amine is dissolved in the cold acid first, and the nitrite is added
+      to it. The product is used at once in solution, not isolated.
+    sources:
+      - url: https://en.wikipedia.org/wiki/Benzenediazonium_chloride
+        match: exact
+        read: true
+        note: "Wikipedia, 'Benzenediazonium chloride', Synthesis section: aniline with nitrous acid, made in the flask from sodium nitrite and hydrochloric acid, gives the diazonium chloride. It gives no temperature, amounts or order of addition."
+      - url: https://en.wikipedia.org/wiki/Diazonium_compound
+        match: analogous
+        read: true
+        note: "Wikipedia, 'Diazonium compound', Preparation section. A general statement about arenediazonium chlorides, not aniline by name: they are made from the aniline, sodium nitrite and hydrochloric acid at 0–5 °C, and are often used in situ, not isolated. It supports the temperature and the note."
+competes_with:
+  - Attack of unreacted, unprotonated amine on the diazonium ion, if too little acid is used. With aniline the amine nitrogen attacks, giving a triazene (Ar–N=N–NH–Ar, diazoaminobenzene). Azo coupling at a ring carbon is also possible with activated arylamines.
+  - Loss of N₂ to give the phenol, with water supplying the oxygen, if the solution warms.
+fails_when:
+  - The amine is a primary alkylamine. The alkyldiazonium ion loses N₂ at once, usually giving a mixture of substitution, elimination and rearranged products.
+  - The amine is secondary. It stops at the N-nitrosamine, which has no N–H proton left to move to oxygen.
+  - The amine is tertiary. It has no N–H proton at all, so no diazonium ion can form. A tertiary arylamine such as N,N-dimethylaniline is nitrosated on the ring instead, para to nitrogen.
+evidence:
+  - When attack on the nitrosating agent is the slow step, the rate depends on the concentration of the free amine and of the nitrosating agent, consistent with the amine nitrogen acting as the nucleophile.
+  - In dilute acid the rate is second order in nitrous acid, which points to N₂O₃, made from two molecules of HNO₂, as the species that transfers NO there.
+  - Arenediazonium salts such as the tetrafluoroborates can be isolated and show a strong N≡N stretch in the IR.
+related:
+  - id: sandmeyer-reaction
+    relation: next-step
+    note: a common next step
+  - id: azo-coupling
+    relation: next-step
+    note: a common next step
+  - id: diazonium-to-phenol
+    relation: next-step
+    note: warming the aqueous solution gives the phenol, on purpose or as a side reaction
+  - id: diazonium-to-iodide
+    relation: next-step
+    note: KI gives the aryl iodide
+  - id: balz-schiemann-reaction
+    relation: next-step
+    note: the route to aryl fluorides
+  - id: diazonium-deamination
+    relation: next-step
+    note: H₃PO₂ replaces the diazonium group by H
+  - id: nitroarene-reduction
+    relation: previous-step
+    note: makes the aniline
+safety:
+  - Dry diazonium salts, especially chlorides, can explode. Make them cold and use them in solution.
+  - Many N-nitrosamines are potent carcinogens.
+provenance:
+  origin: original table, section 8, "Diazotization"
+  changes:
+    - Added the proton transfers to the diazohydroxide and its protonation and loss of water (GPT-6.2 Astra).
+    - "v2: revised from the GPT-6.2 Astra and Gemini 4 Carbon reviews, judged by Fable 5.2: moved the formal charge to the ring-bound nitrogen (Ar–N⁺≡N) and wrote H₂O⁺–N=O; changed the side reaction with free aniline from azo coupling to triazene formation; put the acid before the nitrite in the example; tagged each double proton transfer with two primitives and gave the order of the two; said that N₂O₃ or NOCl can carry NO⁺, with the kinetic evidence; added the tertiary amine case; relabeled diazonium-to-phenol as a next step and added links to the iodide, Balz–Schiemann and deamination reactions."
+    - "v3: looked for sources for the examples (Fable 5.2). 1 of 1 example has sources, and both were read (Wikipedia articles). No example was changed."
+  checked: false

@@ -1,0 +1,64 @@
+id: acetylide-alkylation
+name: Alkylation of acetylide anions
+area: alkynes
+weeks:
+  taught: S1-W11
+  order: 1
+priority: core
+summary: >
+  A terminal alkyne (pKa about 25) is deprotonated by NaNH₂, and the acetylide
+  anion displaces halide from a methyl or primary alkyl halide by SN2. This
+  makes a new C–C bond and a longer alkyne. It joins the acid–base chemistry
+  of S1-W3 to the SN2 of S1-W7.
+outcome:
+  regiochemistry: Only the terminal C–H is acidic enough, so the new C–C bond forms at the terminal carbon.
+  stereochemistry: Not applicable to the examples. At a stereocenter in the alkyl halide the SN2 would invert, but secondary halides mostly eliminate instead.
+steps:
+  - primitives: [proton-transfer]
+    text: >
+      Amide removes the terminal alkyne proton. The equilibrium lies far to
+      the right, because NH₃ (pKa about 38) is a much weaker acid than the
+      alkyne. The sp carbon holds the negative charge well.
+    via: {kind: intermediate, name: sodium acetylide}
+  - primitives: [backside-substitution]
+    text: The acetylide carbon attacks the alkyl halide from the back, displacing halide.
+examples:
+  - shows: C–C bond formation at the terminal carbon
+    substrate: but-1-yne
+    product: pent-2-yne
+    reagents: [NaNH₂, then CH₃I]
+    solvent: liquid NH₃
+    temperature: −33 °C
+  - shows: two alkylations of acetylene
+    substrate: ethyne (acetylene)
+    product: hept-2-yne
+    reagents: [NaNH₂, then 1-bromobutane, then NaNH₂, then CH₃I]
+    solvent: liquid NH₃
+    temperature: −33 °C
+competes_with:
+  - E2 elimination of HX from the alkyl halide, since the acetylide is also a strong base.
+fails_when:
+  - The alkyl halide is secondary or tertiary. E2 wins and gives an alkene.
+  - The base is too weak, such as hydroxide or alkoxide, which leave most of the alkyne protonated.
+evidence:
+  - With base in D₂O, a terminal alkyne exchanges its C–H for C–D, showing that the C–H is acidic.
+  - Methyl and primary halides give substitution, while secondary and tertiary halides give alkenes, the SN2 against E2 pattern.
+related:
+  - id: proton-transfer-equilibrium
+    relation: uses
+  - id: sn2
+    relation: uses
+  - id: e2
+    relation: contrast
+    note: wins with secondary and tertiary halides
+  - id: alkyne-double-elimination
+    relation: contrast
+    note: another way to make an alkyne
+safety:
+  - NaNH₂ reacts violently with water. Old, yellowed samples can explode.
+provenance:
+  origin: original table, section 3, "Acetylide formation and SN2 alkylation"
+  changes:
+    - Stated that the alkyl halide must be methyl or primary, because secondary and tertiary halides eliminate (GPT-6.2 Astra).
+    - Added a double alkylation of acetylene (not from the reviews).
+  checked: false

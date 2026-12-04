@@ -1,0 +1,123 @@
+id: enamine-formation
+name: Enamine formation
+area: carbonyl-addition
+weeks:
+  taught: S1-W12
+  order: 6
+  revisited: [S2-W12]
+priority: core
+summary: >
+  A secondary amine and an aldehyde or ketone that has an α-hydrogen give an
+  enamine (N–C=C) and water, with an acid catalyst. The path is the same as
+  for an imine as far as the iminium ion. That ion has no N–H, so it loses a
+  proton from the α-carbon instead. Enamines are neutral enolate equivalents,
+  used in the Stork enamine reaction.
+outcome:
+  regiochemistry: >
+    The C=C forms between the old carbonyl carbon and an α-carbon that has a
+    hydrogen. With an unsymmetrical ketone such as 2-methylcyclohexanone, the
+    less substituted enamine is usually the major one. In the more
+    substituted one the α-substituent clashes with the groups on nitrogen
+    (A(1,3) strain), which twists the nitrogen lone pair out of conjugation
+    with the C=C bond. The ratio depends on the ketone and the amine.
+  stereochemistry: >
+    Not applicable for cyclohexanone, where the ring fixes the geometry of
+    the C=C bond. An open-chain aldehyde or ketone can give (E) and (Z)
+    enamines, and the (E) isomer, with the substituent on the far carbon
+    away from nitrogen, usually predominates. With racemic
+    2-methylcyclohexanone, the major enamine is racemic too. Making it
+    doesn't touch the methyl-bearing stereocenter, but the minor enamine has
+    lost that stereocenter, and the reaction is reversible, so a single
+    enantiomer of the ketone would be expected to racemize.
+steps:
+  - primitives: [nucleophilic-addition]
+    text: The amine nitrogen adds to the carbonyl carbon.
+    via:
+      kind: intermediate
+      name: zwitterionic tetrahedral adduct
+  - primitives: [proton-transfer]
+    text: >
+      Proton transfers take a proton off N⁺ and put one on O⁻, giving the
+      neutral carbinolamine. Acid and base in the solution carry the
+      protons. The proton doesn't jump directly from N to O.
+    via:
+      kind: intermediate
+      name: carbinolamine
+  - primitives: [proton-transfer, heterolysis]
+    text: The OH is protonated and leaves as water, pushed out by the nitrogen lone pair, which forms the C=N⁺ bond as water leaves.
+    via:
+      kind: intermediate
+      name: iminium ion
+  - primitives: [proton-transfer]
+    text: >
+      The iminium ion has no N–H to lose, so a base (the amine, or water)
+      removes a proton from the α-carbon, giving the enamine.
+examples:
+  - shows: the basic reaction, with water removed
+    substrate: cyclohexanone
+    product: 1-(cyclohex-1-en-1-yl)pyrrolidine
+    reagents: [pyrrolidine, p-TsOH (catalytic)]
+    solvent: toluene
+    temperature: reflux, with a Dean–Stark trap
+    notes: The acid is catalytic, so that most of the pyrrolidine stays unprotonated. The enamine is isolated without an aqueous acid workup, which would hydrolyze it.
+    sources:
+      - url: https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Organic_Chemistry_(OpenStax)/23:_Carbonyl_Condensation_Reactions/23.11:_Carbonyl_Condensations_with_Enamines_-_The_Stork_Enamine_Reaction
+        match: close
+        read: true
+        note: "OpenStax Organic Chemistry, section 23.11: cyclohexanone and pyrrolidine give 1-pyrrolidinocyclohexene (87%) and water. It names no acid catalyst, solvent or temperature."
+      - url: https://patents.google.com/patent/US8889710B2/en
+        match: analogous
+        read: true
+        note: "US patent 8,889,710 B2, section C, 'Synthesis of 1-cyclopentenylpyrrolidine': cyclopentanone, pyrrolidine and toluene-4-sulfonic acid in refluxing toluene for 4 hours, then distillation (91.8%). Cyclopentanone, not cyclohexanone; the text read doesn't mention a Dean–Stark trap."
+      - doi: 10.15227/orgsyn.041.0065
+        match: analogous
+        read: false
+        note: "Title: 1-MORPHOLINO-1-CYCLOHEXENE. The enamine of cyclohexanone with morpholine, not pyrrolidine. Chosen from the title; conditions not read."
+  - shows: regiochemistry with an unsymmetrical ketone
+    substrate: (±)-2-methylcyclohexanone
+    product: (±)-1-(6-methylcyclohex-1-en-1-yl)pyrrolidine (major)
+    reagents: [pyrrolidine, p-TsOH (catalytic)]
+    solvent: toluene
+    temperature: reflux, with a Dean–Stark trap
+    notes: >
+      The more substituted enamine, 1-(2-methylcyclohex-1-en-1-yl)pyrrolidine,
+      is minor. In the major isomer the methyl group sits pseudoaxial, away
+      from the pyrrolidine ring.
+competes_with:
+  - Self-aldol reaction of the ketone, which acid also catalyzes.
+fails_when:
+  - Water isn't removed. Water hydrolyzes the enamine, so the equilibrium then usually lies on the ketone side.
+  - The amine is primary. Its iminium ion loses the N–H proton instead, and gives the imine.
+  - The aldehyde or ketone has no α-hydrogen, as in formaldehyde, benzaldehyde or benzophenone. The iminium ion then has no proton to lose. The hydrogen on an aldehyde's C=O carbon doesn't count.
+  - A full equivalent of strong acid is used. It turns all the amine into its ammonium salt, which can't add to the carbonyl.
+evidence:
+  - Enamines hydrolyze back to the ketone and amine in aqueous acid by protonation on carbon, the same path in reverse, through the iminium ion.
+  - The same ketone gives an imine with a primary amine and an enamine with a secondary amine. That fits a shared iminium ion, which loses its N–H proton when it has one and an α-C–H proton when it doesn't.
+related:
+  - id: imine-formation
+    relation: contrast
+    note: a primary amine; its iminium ion loses the N–H proton
+  - id: stork-enamine-reaction
+    relation: step-of
+  - id: keto-enol-tautomerization
+    relation: contrast
+    note: the enol is the oxygen analog of the enamine
+  - id: kinetic-enolate-formation
+    relation: contrast
+    note: with 2-methylcyclohexanone it also favors the less substituted side, for a different reason
+  - id: reductive-amination
+    relation: contrast
+    note: a hydride donor reduces the same iminium ion to an amine
+  - id: mannich-reaction
+    relation: contrast
+    note: formaldehyde's iminium ion has no α-hydrogen, so it stays an electrophile
+provenance:
+  origin: original table, section 4, "Enamine formation"
+  changes:
+    - Renamed the product 1-(cyclohex-1-en-1-yl)pyrrolidine (all three reviews).
+    - Made the catalytic acid and water removal with a Dean–Stark trap explicit (all three reviews).
+    - Contrasted α-C–H loss here with N–H loss in imine formation (GPT-6.2 Astra).
+    - Added 2-methylcyclohexanone, to show regiochemistry (not from a review).
+    - "v2: revised from the GPT-6.2 Astra and Gemini 4 Carbon reviews, judged by Fable 5.2: added the need for an α-hydrogen; marked 2-methylcyclohexanone as (±) and rewrote the stereochemistry (the major enamine is racemic because the ketone is, and (E)/(Z) isomers exist for open-chain enamines); limited the 'less substituted enamine' rule to typical cases and gave the lone-pair twisting reason; corrected the evidence wording, since a primary amine's iminium ion has both N–H and α-C–H; named the zwitterionic adduct and said the N-to-O proton transfer isn't direct; added two failure cases and links to reductive-amination and mannich-reaction."
+    - "v3: looked for sources for the examples (Fable 5.2). Example 1 got three sources: two were read (OpenStax on LibreTexts, close; a US patent, analogous), and one is an Organic Syntheses procedure chosen from its title. Example 2 has no source. No example was changed."
+  checked: false

@@ -1,0 +1,88 @@
+id: grignard-formation
+name: Grignard reagent formation
+area: carbonyl-addition
+weeks:
+  taught: S1-W13
+  order: 2
+priority: core
+summary: >
+  An alkyl, aryl or vinyl halide reacts with magnesium metal in dry ether or
+  THF to give RMgX. This inverts the polarity of the carbon: δ+ in the halide,
+  δ− in the Grignard reagent. The insertion happens on the metal surface, by
+  electron transfer and radicals. The reagent is a strong base as well as a
+  nucleophile, so it is destroyed by water, alcohols and other acidic O–H,
+  N–H and C–H bonds.
+outcome:
+  regiochemistry: Not applicable. Magnesium goes where the halogen was.
+  stereochemistry: >
+    A stereocenter at an sp³ carbon bearing the halogen is mostly lost,
+    because the carbon passes through a radical. Don't count on either
+    retention or inversion.
+steps:
+  - primitives: [electron-transfer]
+    text: >
+      An electron moves from the magnesium surface into the C–X σ* orbital.
+      The C–X bond breaks to give a carbon radical, held at or near the
+      surface, and a halide ion, which stays with the magnesium(I) center
+      left behind (written •MgX).
+    via:
+      kind: intermediate
+      name: carbon radical and •MgX at the magnesium surface
+  - primitives: [radical-coupling]
+    text: >
+      In the usual picture, the carbon radical combines with •MgX on the
+      surface, giving RMgX. Ether or THF molecules coordinate to magnesium
+      and hold the reagent in solution.
+examples:
+  - shows: making an aryl Grignard reagent
+    substrate: bromobenzene
+    product: phenylmagnesium bromide
+    reagents: [Mg turnings, a crystal of I₂ to start the reaction]
+    solvent: dry diethyl ether or THF
+  - shows: the reagent is a strong base, so D₂O (or water) replaces MgBr with D (or H)
+    substrate: bromobenzene
+    product: benzene-d (C₆H₅D)
+    reagents: [Mg turnings, then D₂O]
+    solvent: dry diethyl ether
+    notes: >
+      The second step is a separate reaction, a proton (here deuteron)
+      transfer to the carbon of phenylmagnesium bromide. Water gives benzene
+      in the same way. This is why the glassware and solvent must be dry.
+competes_with:
+  - Coupling to R–R (Wurtz-type coupling), such as biphenyl from bromobenzene. Two carbon radicals can combine, or Grignard reagent already formed can react with halide not yet consumed, which is worst with allylic and benzylic halides. Adding the halide slowly and dilute limits it.
+fails_when:
+  - Water, alcohols, carboxylic acids, amines with N–H or terminal alkynes are present, in the solvent or the same molecule. Each uses up one equivalent of reagent.
+  - The same molecule has an aldehyde, ketone, ester, nitrile or epoxide, which the Grignard reagent attacks. Such groups must be protected or left out.
+  - The halide is a fluoride, whose C–F bond is too strong. The order of reactivity is I > Br > Cl. Aryl and vinyl chlorides are sluggish and need THF.
+  - There is a leaving group, such as a second halide, on the next carbon. The reagent eliminates at once to an alkene, as when 1,2-dibromoethane gives ethene and MgBr₂.
+evidence:
+  - A 5-hexenyl halide gives some cyclized (cyclopentylmethyl) products, the mark of a 5-hexenyl radical, which closes to a five-membered ring. An optically active cyclopropyl halide gives a mostly racemized Grignard reagent, which fits a radical too.
+  - R–R coupling products such as biphenyl are common by-products. This fits radicals, though it does not prove them, since the Grignard reagent can also couple with the halide.
+related:
+  - id: grignard-addition
+    relation: next-step
+  - id: grignard-carboxylation
+    relation: next-step
+  - id: grignard-ester-addition
+    relation: next-step
+  - id: epoxide-opening-grignard
+    relation: next-step
+  - id: nitrile-grignard-ketone
+    relation: next-step
+  - id: grignard-enone-1-2-addition
+    relation: next-step
+  - id: alcohol-to-bromide-pbr3
+    relation: previous-step
+    note: one way to make the alkyl bromide
+  - id: proton-transfer-equilibrium
+    relation: contrast
+    note: why water, alcohols and terminal alkynes destroy the reagent
+safety:
+  - Diethyl ether and THF are very flammable and form explosive peroxides on storage.
+  - The reaction can be slow to start and then sudden and strongly exothermic. Start it with a small part of the halide, and never keep adding halide to a mixture that hasn't started.
+provenance:
+  origin: added from the reviews (Fable 5.2, GPT-6.2 Astra, Gemini 4 Carbon)
+  changes:
+    - Added Grignard formation and the destruction of the reagent by proton sources (Fable 5.2, GPT-6.2 Astra).
+    - "v2: revised from the GPT-6.2 Astra and Gemini 4 Carbon reviews, judged by Fable 5.2: corrected the coupling side reaction (a radical does not couple with a halide molecule; radicals combine, or RMgX reacts with RX); changed the four Grignard links from step-of to next-step and added three links; made the D₂O example start from bromobenzene and marked the quench as a separate proton transfer; said where •MgX comes from; added unreactive halides and β-elimination to fails_when; softened what the evidence proves; added the delayed-start hazard."
+  checked: false

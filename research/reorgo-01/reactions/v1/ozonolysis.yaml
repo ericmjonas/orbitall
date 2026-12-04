@@ -1,0 +1,73 @@
+id: ozonolysis
+name: Ozonolysis of alkenes
+area: alkenes
+weeks:
+  taught: S1-W10
+  order: 8
+  revisited: [S2-W7]
+priority: core
+summary: >
+  Ozone cleaves a C=C bond, and a reductive workup turns each alkene carbon
+  into a C=O. The Criegee mechanism has three cycloaddition steps: O₃ adds to
+  give a primary ozonide, which falls apart into a carbonyl compound and a
+  carbonyl oxide, which recombine as the more stable ozonide.
+outcome:
+  regiochemistry: >
+    Each alkene carbon becomes a carbonyl carbon. A carbon with one H becomes
+    an aldehyde, a carbon with two alkyl groups becomes a ketone and a CH₂
+    becomes formaldehyde. A cyclic alkene gives one chain with two carbonyl
+    groups.
+  stereochemistry: Not applicable. The alkene's stereocenters and geometry are lost when the C=C bond breaks.
+steps:
+  - primitives: [cycloaddition]
+    text: Ozone adds across the C=C bond in a 1,3-dipolar cycloaddition.
+    via: {kind: intermediate, name: "primary ozonide (molozonide, 1,2,3-trioxolane)"}
+  - primitives: [cycloaddition]
+    text: >
+      The primary ozonide breaks apart in a reverse cycloaddition, giving a
+      carbonyl compound and a carbonyl oxide.
+    via: {kind: intermediate, name: carbonyl oxide (Criegee intermediate)}
+  - primitives: [cycloaddition]
+    text: The carbonyl oxide adds to the carbonyl compound the other way round.
+    via: {kind: intermediate, name: "secondary ozonide (1,2,4-trioxolane)"}
+  - primitives: [backside-substitution]
+    text: >
+      Me₂S attacks one O of the O–O bond. The ozonide then breaks into two
+      carbonyl compounds, and the sulfur leaves as DMSO.
+examples:
+  - shows: which carbon becomes a ketone and which an aldehyde
+    substrate: 1-methylcyclohexene
+    product: 6-oxoheptanal
+    reagents: [O₃, then Me₂S]
+    solvent: CH₂Cl₂ and MeOH
+    temperature: −78 °C, then warm to rt
+  - shows: cleavage of a simple alkene
+    substrate: (E)-but-2-ene
+    product: ethanal (two equivalents)
+    reagents: [O₃, then Me₂S]
+    solvent: CH₂Cl₂
+    temperature: −78 °C, then warm to rt
+    notes: An oxidative workup with H₂O₂ gives carboxylic acids instead of aldehydes.
+competes_with:
+  - With an oxidative workup (H₂O₂), aldehydes become carboxylic acids.
+  - In methanol, the carbonyl oxide is trapped as a methoxy hydroperoxide instead of forming the ozonide.
+evidence:
+  - Ozonolysis of a mixture of two alkenes, or of an unsymmetrical alkene, gives crossed ozonides, so the primary ozonide breaks into fragments that recombine.
+  - Primary ozonides have been observed by NMR at low temperature and change into secondary ozonides on warming.
+related:
+  - id: dipolar-3-2-cycloaddition
+    relation: uses
+    note: ozone is a 1,3-dipole
+  - id: syn-dihydroxylation
+    relation: contrast
+    note: OsO₄ also adds in a cycloaddition, but keeps the C–C bond
+safety:
+  - Ozonides and other peroxides formed in the reaction can explode. Reduce them before warming or concentrating the solution.
+  - Ozone is toxic. Purge excess ozone with O₂ or N₂ before workup.
+provenance:
+  origin: original table, section 2, "Ozonolysis"
+  changes:
+    - Replaced "ozonide formation then reductive cleavage" by the Criegee mechanism, with the primary ozonide, carbonyl oxide and secondary ozonide (all three reviews).
+    - Added the Me₂S reduction to DMSO (Gemini 4 Carbon).
+    - Added 1-methylcyclohexene as the main example, to show which carbon becomes a ketone (not from the reviews).
+  checked: false

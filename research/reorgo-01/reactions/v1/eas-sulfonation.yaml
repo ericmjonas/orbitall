@@ -1,0 +1,63 @@
+id: eas-sulfonation
+name: Sulfonation of arenes
+area: aromatic-substitution
+weeks:
+  taught: S1-W14
+  order: 3
+priority: core
+summary: >
+  Fuming sulfuric acid (SO₃ in H₂SO₄) puts an SO₃H group on an aromatic ring.
+  The electrophile is SO₃ or its protonated form, HSO₃⁺. Unlike most
+  electrophilic aromatic substitutions, sulfonation is reversible: hot dilute
+  aqueous acid removes the group again. So SO₃H can be used as a temporary
+  blocking group.
+outcome:
+  regiochemistry: Not applicable for benzene. Toluene gives mainly the para product.
+  stereochemistry: Not applicable. The product is a planar aromatic ring.
+steps:
+  - primitives: [electrophilic-addition]
+    text: >
+      The ring attacks the sulfur of SO₃ (or HSO₃⁺), giving an arenium ion
+      that carries an SO₃⁻ group.
+    via:
+      kind: intermediate
+      name: arenium ion (σ complex)
+  - primitives: [proton-transfer]
+    text: HSO₄⁻ removes the proton from the sp³ carbon, and the ring becomes aromatic again.
+  - primitives: [proton-transfer]
+    text: The sulfonate is protonated in the strong acid, giving the sulfonic acid.
+examples:
+  - shows: the forward reaction
+    substrate: benzene
+    product: benzenesulfonic acid
+    reagents: [fuming sulfuric acid (SO₃ in H₂SO₄)]
+    solvent: none (the acid)
+  - shows: the reverse reaction, which removes the group
+    substrate: benzenesulfonic acid
+    product: benzene
+    reagents: [dilute aqueous H₂SO₄]
+    solvent: water
+    temperature: heated, with steam
+    notes: >
+      Large excess of water drives the equilibrium back. This lets SO₃H block
+      the para position while another group goes ortho, and then be removed.
+competes_with:
+  - Desulfonation, the reverse reaction, when water is present and the mixture is hot.
+fails_when:
+  - The aim is a permanent substituent in aqueous acid at high temperature. The group comes off.
+evidence:
+  - Heating an arenesulfonic acid in dilute acid gives back the arene, and in D₂SO₄/D₂O puts D where the SO₃H was, as expected for the reverse path through the ipso-protonated arenium ion.
+  - Unlike nitration, sulfonation often shows a kinetic isotope effect, because the arenium ion can lose SO₃ about as fast as it loses H⁺.
+related:
+  - id: eas-nitration
+    relation: variant
+  - id: eas-bromination
+    relation: variant
+safety:
+  - Fuming sulfuric acid is very corrosive and gives off SO₃ fumes.
+provenance:
+  origin: original table, section 5, "Sulfonation"
+  changes:
+    - Added that sulfonation is reversible and can be used as a blocking group, with a desulfonation example (all three reviews).
+    - Gave the electrophile as SO₃ or HSO₃⁺, depending on the acid (Fable 5.2, GPT-6.2 Astra).
+  checked: false

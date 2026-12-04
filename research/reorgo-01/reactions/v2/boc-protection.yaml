@@ -1,0 +1,91 @@
+id: boc-protection
+name: Boc protection of amines
+also_known_as: [tert-butoxycarbonylation]
+area: amines
+weeks:
+  taught: S2-W10
+  order: 22
+priority: recommended
+summary: >
+  A primary or secondary amine attacks di-tert-butyl dicarbonate (Boc₂O) at
+  one C=O, and the tetrahedral intermediate expels tert-butyl carbonate. This
+  takes the extra proton from nitrogen and falls apart to CO₂ and
+  tert-butanol. The product is a carbamate. The nitrogen lone pair is now
+  shared with the C=O, so the nitrogen is far less basic and nucleophilic
+  than an amine's and no longer reacts like one. The Boc group survives base,
+  most nucleophiles and catalytic hydrogenation, and comes off with acid.
+outcome:
+  regiochemistry: >
+    Chemoselective for nitrogen. Amines react much faster than alcohols, so an
+    amino alcohol is protected on nitrogen when no acylation catalyst is
+    added.
+  stereochemistry: >
+    No bond to a stereocenter is made or broken, so configuration is kept.
+steps:
+  - primitives: [nucleophilic-addition]
+    text: The free amine's nitrogen adds to one C=O of Boc₂O. The two C=O groups are equivalent.
+    via: {kind: intermediate, name: tetrahedral intermediate}
+  - primitives: [tetrahedral-collapse]
+    text: The C=O reforms and tert-butyl carbonate leaves, giving the N-protonated carbamate.
+  - primitives: [proton-transfer]
+    text: >
+      The N–H proton is removed, giving the neutral carbamate. tert-Butyl
+      carbonate takes it directly, or the added base takes it and passes it
+      on. Either way the proton ends up on the carbonate, as tert-butyl
+      hydrogen carbonate.
+    via: {kind: intermediate, name: tert-butyl hydrogen carbonate}
+  - primitives: [proton-transfer, heterolysis]
+    text: >
+      tert-Butyl hydrogen carbonate falls apart into CO₂ and tert-butanol.
+      This step is often drawn the other way round, with tert-butyl carbonate
+      losing CO₂ to give tert-butoxide, which then takes the proton. The
+      products are the same.
+examples:
+  - shows: configuration kept at the α-carbon of an amino acid ester
+    substrate: L-phenylalanine methyl ester hydrochloride ((S))
+    product: N-Boc-L-phenylalanine methyl ester ((S))
+    reagents: [Boc₂O, Et₃N]
+    solvent: CH₂Cl₂
+    temperature: rt
+    notes: >
+      The first equivalent of Et₃N takes HCl from the ammonium salt and frees
+      the amine, which is the nucleophile. Et₃N itself is a tertiary amine
+      and can't form a carbamate.
+  - shows: nitrogen protected in the presence of an alcohol
+    substrate: 2-aminoethan-1-ol
+    product: tert-butyl N-(2-hydroxyethyl)carbamate
+    reagents: [Boc₂O (1 equiv)]
+    solvent: CH₂Cl₂ or aqueous dioxane
+    notes: Without a catalyst such as DMAP, alcohols react with Boc₂O only slowly.
+competes_with:
+  - With DMAP and excess Boc₂O, an OH group is also acylated (giving a tert-butyl carbonate), and a primary amine can take a second Boc group.
+fails_when:
+  - The amine is very weakly nucleophilic, such as an electron-poor aniline; DMAP or heating may be needed.
+  - The amine is tertiary. It has no N–H to lose, so it can't give a neutral carbamate.
+evidence:
+  - CO₂ is given off as the reaction runs, and tert-butanol is the other byproduct. Both come from the breakdown of the tert-butyl carbonate leaving group.
+  - An enantiopure amino acid ester gives the enantiopure N-Boc product, as expected when only the N–H bond of the amine is changed.
+related:
+  - id: boc-deprotection
+    relation: reverse
+  - id: acid-chloride-aminolysis
+    relation: variant
+    note: the same addition–elimination at a C=O, with a different leaving group
+  - id: anhydride-acyl-substitution
+    relation: variant
+    note: Boc₂O is the anhydride of a carbonic acid monoester, and reacts like an anhydride
+  - id: tbs-protection
+    relation: contrast
+    note: the usual protecting group for alcohols
+  - id: carbodiimide-amide-coupling
+    relation: next-step
+    note: an N-Boc amino acid can be coupled through its CO₂H group without its own nitrogen reacting
+safety:
+  - Boc₂O is toxic if inhaled; handle it in a fume hood.
+  - The reaction gives off CO₂, so don't run it in a sealed vessel.
+provenance:
+  origin: added from the reviews (Gemini 4 Carbon; also Fable 5.2)
+  changes:
+    - New reaction, an amine protecting group (Fable 5.2, Gemini 4 Carbon).
+    - "v2: revised from the GPT-6.2 Astra and Gemini 4 Carbon reviews, judged by Fable 5.2: reordered the end of the mechanism so that proton transfer comes before loss of CO₂, with tert-butanol as the byproduct, and noted the common tert-butoxide drawing; limited the reaction to primary and secondary amines; explained what Et₃N does with the hydrochloride salt; softened the claims that the carbamate nitrogen is not basic at all, that Boc survives all nucleophiles and that alcohols need DMAP; added O-acylation and double Boc protection as competing reactions, a second evidence line, two links and safety notes."
+  checked: false

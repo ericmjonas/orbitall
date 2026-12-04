@@ -1,0 +1,106 @@
+id: acid-chloride-formation
+name: Carboxylic acids to acid chlorides (SOCl₂ or oxalyl chloride)
+area: acyl-derivatives
+weeks:
+  taught: S2-W9
+  order: 1
+priority: core
+summary: >
+  Thionyl chloride or oxalyl chloride turns the OH of a carboxylic acid into a
+  good leaving group, and chloride then does an addition–elimination at the
+  acyl carbon. This is the usual way into the top of the reactivity ladder:
+  from the acid chloride, esters (with alcohols), amides (with amines) and
+  anhydrides (with carboxylates) are all easy to make. Ketones need more
+  care: a cuprate or a Friedel–Crafts acylation stops at the ketone, but a
+  Grignard reagent adds twice. The gaseous by-products (SO₂ and HCl, or CO,
+  CO₂ and HCl) leave the flask and drive the reaction.
+outcome:
+  regiochemistry: Not applicable. Cl replaces the OH of the carboxyl group.
+  stereochemistry: >
+    Not applicable at the acyl carbon, which is sp² before and after. A
+    stereocenter elsewhere is normally kept. The exception is an α-stereocenter
+    that carries an H: acid chlorides enolize more easily than acids, so it
+    can epimerize or racemize, especially on heating. The milder oxalyl
+    chloride conditions at room temperature reduce this risk.
+steps:
+  - primitives: [ligand-exchange]
+    text: >
+      The carbonyl oxygen of the acid attacks sulfur of SOCl₂, and chloride
+      leaves from sulfur. The steps below are for SOCl₂ without added base;
+      the mixture is strongly acidic, so the intermediates stay protonated.
+    via: {kind: intermediate, name: protonated acyl chlorosulfite (RC(=OH⁺)–O–S(O)Cl)}
+  - primitives: [nucleophilic-addition]
+    text: Chloride adds to the acyl carbon, which is very electrophilic while its OH is still protonated.
+    via: {kind: intermediate, name: neutral tetrahedral intermediate (RC(OH)(Cl)–O–S(O)Cl)}
+  - primitives: [tetrahedral-collapse]
+    text: >
+      A lone pair on the OH oxygen reforms the C=O, and the chlorosulfite
+      group leaves, falling apart into SO₂ and Cl⁻. The oxygen that was the
+      acid's OH is now the carbonyl oxygen; the old carbonyl oxygen leaves in
+      SO₂.
+    via: {kind: intermediate, name: protonated acid chloride}
+  - primitives: [proton-transfer]
+    text: Chloride removes the proton from the carbonyl oxygen, giving the acid chloride and HCl.
+examples:
+  - shows: the transformation, with thionyl chloride
+    substrate: benzoic acid
+    product: benzoyl chloride
+    reagents: [SOCl₂ (excess)]
+    solvent: none (neat SOCl₂)
+    temperature: reflux
+    notes: >
+      Moisture is kept out, and the excess SOCl₂ is distilled off afterward.
+      There is no aqueous workup, because water would hydrolyze the product.
+  - shows: milder conditions, with catalytic DMF
+    substrate: cyclohexanecarboxylic acid
+    product: cyclohexanecarbonyl chloride
+    reagents: [(COCl)₂, DMF (catalytic)]
+    solvent: dry CH₂Cl₂
+    temperature: rt
+    notes: >
+      This follows a different path from the steps above, with no
+      chlorosulfite. DMF reacts with oxalyl chloride, releasing CO and CO₂, to
+      give a chloroiminium ion ([Me₂N=CHCl]⁺ Cl⁻, the Vilsmeier reagent). The
+      acid's oxygen attacks its carbon to give an acyloxyiminium ion
+      ([RCO–O–CH=NMe₂]⁺). Chloride then adds to the acyl carbon, and the
+      tetrahedral intermediate collapses to the acid chloride and gives DMF
+      back, which is why a catalytic amount is enough.
+competes_with:
+  - Anhydride formation. A diacid that can close a five- or six-membered ring, such as succinic or phthalic acid, can give the cyclic anhydride, and too little reagent leaves acid to react with the acid chloride.
+fails_when:
+  - The molecule has groups that HCl or the reagent attacks, such as alcohols (which SOCl₂ chlorinates), amines or acid-sensitive protecting groups. A free OH or NH in the same molecule can also capture the acid chloride.
+  - Water is present. It destroys the reagent and hydrolyzes the acid chloride back to the acid.
+  - The acid is formic acid. Formyl chloride is not stable at room temperature; it falls apart into CO and HCl.
+evidence:
+  - SO₂ and HCl (or CO, CO₂ and HCl) are given off, as the overall equation requires. This supports the overall equation, not the order of the steps.
+  - Nucleophilic catalysts such as DMF speed the reaction up greatly, which fits activation of the acid's oxygen followed by chloride attack at the acyl carbon.
+  - The chloroiminium salt from DMF and oxalyl chloride can be isolated, and it converts acids to acid chlorides on its own.
+related:
+  - id: alcohol-to-chloride-socl2
+    relation: variant
+    note: the same reagent on an alcohol, where chloride attacks an sp³ carbon instead of adding to a C=O
+  - id: acid-chloride-alcoholysis
+    relation: next-step
+    note: the usual next step
+  - id: acid-chloride-aminolysis
+    relation: next-step
+    note: the usual next step
+  - id: friedel-crafts-acylation
+    relation: next-step
+    note: makes aryl ketones from the acid chloride
+  - id: fischer-esterification
+    relation: contrast
+    note: the direct, equilibrium route from acid to ester
+  - id: carbodiimide-amide-coupling
+    relation: contrast
+    note: activates the acid in place without making HCl, for acid-sensitive substrates
+safety:
+  - SOCl₂ and oxalyl chloride are corrosive and react violently with water. The reaction gives off toxic and corrosive gases (SO₂ and HCl, or CO and HCl), so it is run in a fume hood and never in a closed vessel.
+  - DMF with thionyl chloride, and to a lesser extent with oxalyl chloride, can form traces of dimethylcarbamoyl chloride, a carcinogen. Use only a catalytic amount of DMF.
+provenance:
+  origin: added from the reviews (GPT-6.2 Astra, Gemini 4 Carbon; also Fable 5.2)
+  changes:
+    - New reaction, the entry from the acid into the derivative network (Fable 5.2, GPT-6.2 Astra, Gemini 4 Carbon).
+    - Added the oxalyl chloride and catalytic DMF version through the Vilsmeier chloroiminium ion (Gemini 4 Carbon).
+    - "v2: revised from the GPT-6.2 Astra and Gemini 4 Carbon reviews, judged by Fable 5.2: rewrote the SOCl₂ steps so the intermediates stay protonated in the acidic mixture, and said which oxygen ends up in the C=O; qualified the ketone claim in the summary; added the α-stereocenter caveat; spelled out the DMF catalytic cycle; said the gas evolution supports the equation and not the mechanism; corrected the dimethylcarbamoyl chloride warning to cover SOCl₂ with DMF; added anhydride formation, water and formic acid as limits; added links to Friedel–Crafts acylation and carbodiimide coupling."
+  checked: false

@@ -1,0 +1,71 @@
+id: alkene-bromination
+name: Bromination of alkenes
+also_known_as: [Halogenation of alkenes, Br₂ addition]
+area: alkenes
+weeks:
+  taught: S1-W10
+  order: 3
+priority: core
+summary: >
+  Br₂ adds across a C=C bond to give a vicinal dibromide. A bridged bromonium
+  ion forms first and bromide opens it from the back, so the two Br atoms add
+  anti. The textbook case of a stereospecific addition. Cl₂ reacts the same
+  way.
+outcome:
+  regiochemistry: Not applicable. Both atoms added are Br.
+  stereochemistry: >
+    Anti addition, stereospecific. (E)-but-2-ene gives meso-2,3-dibromobutane,
+    and (Z)-but-2-ene gives the racemate. Cyclic alkenes give the racemic trans
+    dibromide.
+steps:
+  - primitives: [electrophilic-addition]
+    text: >
+      The π bond attacks one Br of Br₂, and bromide leaves. The Br bonds to
+      both carbons at once, giving a three-membered bromonium ion.
+    via: {kind: intermediate, name: bromonium ion}
+  - primitives: [backside-substitution]
+    text: >
+      Bromide attacks one carbon of the bromonium ion from the face opposite
+      the bridging Br, opening the ring.
+examples:
+  - shows: anti addition on a ring
+    substrate: cyclohexene
+    product: (±)-trans-1,2-dibromocyclohexane
+    reagents: [Br₂]
+    solvent: CH₂Cl₂
+  - shows: stereospecificity on an acyclic alkene
+    substrate: (E)-but-2-ene
+    product: meso-2,3-dibromobutane
+    reagents: [Br₂]
+    solvent: CH₂Cl₂
+    notes: (Z)-But-2-ene gives (±)-2,3-dibromobutane.
+competes_with:
+  - In water or an alcohol, the solvent opens the bromonium ion and a halohydrin or its ether forms.
+  - With alkenes that give a stabilized cation, such as styrenes, an open cation forms in part and some syn product appears.
+evidence:
+  - The reaction is stereospecific, with (E)- and (Z)-but-2-ene giving different diastereomers, which an open, freely rotating carbocation would not do.
+  - Bromonium ions have been observed directly, by NMR in superacid and as a stable salt of the very hindered adamantylideneadamantane.
+related:
+  - id: halohydrin-formation
+    relation: variant
+    note: water opens the bromonium ion instead of bromide
+  - id: syn-dihydroxylation
+    relation: contrast
+    note: a syn addition
+  - id: anti-dihydroxylation
+    relation: contrast
+    note: another anti addition, through an epoxide
+  - id: allylic-bromination-nbs
+    relation: contrast
+    note: at very low Br₂ concentration, allylic substitution wins over addition
+  - id: alkyne-double-elimination
+    relation: contrast
+    note: double elimination from the dibromide gives an alkyne
+safety:
+  - Br₂ is corrosive and toxic, and its vapor causes severe burns to the eyes and lungs.
+provenance:
+  origin: original table, section 2, "Bromination"
+  changes:
+    - Product labeled (±)-trans, since both enantiomers form (GPT-6.2 Astra, Gemini 4 Carbon).
+    - Added the (E)-but-2-ene example to show stereospecificity on an acyclic alkene (not from the reviews).
+  checked: false

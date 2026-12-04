@@ -1,0 +1,59 @@
+id: dichlorocarbene-cyclopropanation
+name: Cyclopropanation with dichlorocarbene
+also_known_as: [Carbene addition]
+area: alkenes
+weeks:
+  taught: S2-W13
+priority: recommended
+summary: >
+  Strong base removes the proton from chloroform, and the CCl₃⁻ anion loses
+  chloride to give dichlorocarbene, a neutral, electron-poor carbon with an
+  empty p orbital and a lone pair. The singlet carbene adds to a C=C bond in
+  one step, giving a 1,1-dichlorocyclopropane. A first example of a carbene as
+  a reactive intermediate.
+outcome:
+  regiochemistry: Not applicable. Both new C–C bonds go to the same carbon.
+  stereochemistry: Syn and stereospecific. The alkene's geometry is kept, so a cis alkene gives a cis-disubstituted cyclopropane.
+steps:
+  - primitives: [proton-transfer]
+    text: tert-Butoxide removes the proton from CHCl₃, which is acidic because three Cl atoms stabilize the anion.
+    via: {kind: intermediate, name: trichloromethyl anion}
+  - primitives: [heterolysis]
+    text: The CCl₃⁻ anion loses chloride (α-elimination), giving dichlorocarbene.
+    via: {kind: intermediate, name: singlet dichlorocarbene}
+  - primitives: [concerted-addition]
+    text: >
+      The carbene adds to the C=C bond in one step. Both new C–C bonds form on
+      the same face, so the alkene substituents keep their relative positions.
+examples:
+  - shows: the basic reaction
+    substrate: cyclohexene
+    product: 7,7-dichlorobicyclo[4.1.0]heptane
+    reagents: [CHCl₃, KOtBu]
+    solvent: pentane
+    notes: 50% aqueous NaOH with a phase-transfer catalyst such as benzyltriethylammonium chloride also works.
+  - shows: stereospecificity
+    substrate: (Z)-but-2-ene
+    product: cis-1,1-dichloro-2,3-dimethylcyclopropane
+    reagents: [CHCl₃, KOtBu]
+    solvent: pentane
+    notes: (E)-But-2-ene gives the trans cyclopropane.
+competes_with:
+  - The carbene reacts with water or alcohol if it can't find an alkene, so the alkene is used in excess.
+fails_when:
+  - The alkene is electron-poor, because the carbene is an electrophile.
+evidence:
+  - Cis and trans alkenes give cis and trans cyclopropanes, so both bonds form in one step, as a singlet carbene predicts.
+  - In D₂O with base, CHCl₃ exchanges its H for D faster than it decomposes, so the CCl₃⁻ anion forms reversibly before losing chloride (Hine).
+related:
+  - id: simmons-smith-cyclopropanation
+    relation: variant
+    note: a zinc carbenoid that delivers CH₂
+  - id: epoxidation
+    relation: contrast
+    note: another syn, stereospecific one-atom addition to an alkene
+provenance:
+  origin: added from the reviews (Gemini 4 Carbon; GPT-6.2 Astra as optional carbene addition)
+  changes:
+    - Added the (Z)-but-2-ene example to show stereospecificity (Gemini 4 Carbon asked for stereospecific cyclopropanation).
+  checked: false

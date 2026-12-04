@@ -1,0 +1,81 @@
+id: e1-alcohol-dehydration
+name: E1 dehydration of alcohols
+also_known_as: [acid-catalyzed dehydration, E1 elimination]
+area: substitution-elimination
+weeks:
+  taught: S1-W8
+  order: 4
+priority: core
+summary: >
+  Strong acid turns OH into a good leaving group, water leaves to give a
+  carbocation, and loss of a β-proton gives the alkene. It is an equilibrium,
+  the reverse of acid-catalyzed hydration, driven by heat and by distilling
+  off the alkene. The carbocation can rearrange.
+outcome:
+  regiochemistry: >
+    Mainly the more substituted, more stable alkene (Zaitsev), because the
+    deprotonation is reversible under the conditions and the cation can lose
+    any β-proton. Rearranged alkenes form if a 1,2-shift gives a more stable
+    cation.
+  stereochemistry: >
+    Not stereospecific, since the cation is planar and there is no geometric
+    requirement. Where E/Z isomers are possible, the more stable (E) alkene is
+    major.
+steps:
+  - primitives: [proton-transfer]
+    text: The acid protonates the OH, turning it into a good leaving group.
+    via: {kind: intermediate, name: alkyloxonium ion}
+  - primitives: [heterolysis]
+    text: Water leaves, with the C–O electrons. This slow step sets the rate.
+    via: {kind: intermediate, name: carbocation}
+  - primitives: [proton-transfer]
+    text: >
+      Water or dihydrogen phosphate removes a proton from a carbon next to the
+      cation, and the C–H electrons form the π bond.
+examples:
+  - shows: Zaitsev regiochemistry
+    substrate: (±)-2-methylcyclohexan-1-ol (cis/trans mixture)
+    product: 1-methylcyclohexene (major), with 3-methylcyclohexene (minor)
+    reagents: [85% aqueous H₃PO₄]
+    solvent: none (the acid is the medium)
+    temperature: heat, distilling off the alkenes as they form
+    notes: The secondary cation can also reach the tertiary cation by a 1,2-hydride shift, which also gives 1-methylcyclohexene.
+  - shows: rearrangement of the carbocation
+    substrate: (±)-3,3-dimethylbutan-2-ol
+    product: 2,3-dimethylbut-2-ene (major), with 2,3-dimethylbut-1-ene and a little 3,3-dimethylbut-1-ene
+    reagents: [85% aqueous H₃PO₄]
+    solvent: none (the acid is the medium)
+    temperature: heat, distilling off the alkenes
+    notes: A methyl group shifts to the secondary cation to give a tertiary cation before the proton is lost.
+competes_with:
+  - SN1 capture of the cation by water, which is the reverse direction (hydration).
+  - Ether formation from two alcohol molecules, mainly with primary alcohols at lower temperature.
+  - Rearrangement of the carbocation by a 1,2-hydride or alkyl shift.
+fails_when:
+  - The alcohol is primary; there is no stable cation, and dehydration needs harsher conditions and goes by an E2-like path, often with rearrangement.
+  - The alkene isn't removed or the mixture is too wet, so the equilibrium lies toward the alcohol.
+evidence:
+  - Rates follow carbocation stability, tertiary > secondary >> primary.
+  - Substrates like 3,3-dimethylbutan-2-ol give rearranged alkenes, which needs a carbocation.
+  - The reaction runs either way depending on water and temperature, and acid-catalyzed hydration of the same alkenes gives the same carbocation (microscopic reversibility).
+related:
+  - id: acid-catalyzed-hydration
+    relation: reverse
+  - id: carbocation-1-2-shift
+    relation: uses
+    note: when a more stable cation is one shift away
+  - id: sn1
+    relation: contrast
+    note: the same carbocation captured by a nucleophile
+  - id: e2
+    relation: contrast
+    note: concerted, with a geometric requirement
+  - id: pinacol-rearrangement
+    relation: contrast
+    note: a 1,2-diol whose cation rearranges to a ketone instead
+provenance:
+  origin: original table, section 1, "E1"
+  changes:
+    - Changed "H₃PO₄, neat" to 85% aqueous H₃PO₄ with the alkene distilled out (Gemini 4 Carbon, GPT-6.2 Astra).
+    - Changed the main example from cyclohexanol to 2-methylcyclohexanol, so that it shows Zaitsev regiochemistry, and added a rearranging example (beyond the reviews, following the brief's rule for examples; rearrangement in E1 asked for by Fable 5.2 and GPT-6.2 Astra).
+  checked: false

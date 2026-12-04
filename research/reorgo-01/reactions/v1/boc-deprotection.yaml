@@ -1,0 +1,66 @@
+id: boc-deprotection
+name: Removal of a Boc group with acid
+area: amines
+weeks:
+  taught: S2-W10
+  order: 23
+priority: recommended
+summary: >
+  Strong acid, usually trifluoroacetic acid, protonates the carbamate C=O. The
+  tert-butyl–oxygen bond then breaks to give the stable tert-butyl cation and
+  a carbamic acid, which loses CO₂. The amine is left as its salt. The C–O
+  bond that breaks is the alkyl one, not the acyl one, because a tertiary
+  cation can form.
+outcome:
+  regiochemistry: Not applicable.
+  stereochemistry: >
+    No bond to a stereocenter of the amine is broken, so its configuration is
+    kept.
+steps:
+  - primitives: [proton-transfer]
+    text: TFA protonates the carbamate C=O oxygen.
+  - primitives: [heterolysis]
+    text: >
+      The O–C(CH₃)₃ bond breaks, giving the tert-butyl cation and the
+      carbamic acid.
+    via: {kind: intermediate, name: tert-butyl cation}
+  - primitives: [proton-transfer]
+    text: >
+      The tert-butyl cation loses a proton to give isobutylene, or is captured
+      by trifluoroacetate or by an added scavenger.
+  - primitives: [proton-transfer, heterolysis]
+    text: >
+      The carbamic acid loses CO₂, giving the free amine, which TFA protonates
+      at once.
+    via: {kind: intermediate, name: carbamic acid (R–NH–CO₂H)}
+examples:
+  - shows: removal under conditions that keep a methyl ester and a stereocenter
+    substrate: N-Boc-L-phenylalanine methyl ester ((S))
+    product: L-phenylalanine methyl ester trifluoroacetate salt ((S))
+    reagents: [CF₃CO₂H (TFA)]
+    solvent: CH₂Cl₂
+    temperature: rt
+    notes: HCl in 1,4-dioxane does the same and gives the hydrochloride salt.
+competes_with:
+  - Alkylation of electron-rich groups, such as indoles and thioethers, by the tert-butyl cation, unless a scavenger such as triethylsilane or anisole is added.
+fails_when:
+  - The molecule has other acid-sensitive groups, such as tert-butyl esters, acetals or some silyl ethers, which are also cleaved.
+evidence:
+  - Isobutylene and CO₂ are given off.
+  - Without a scavenger, tert-butylated side products form on electron-rich rings, which shows that a tert-butyl cation is released.
+related:
+  - id: boc-protection
+    relation: reverse
+  - id: acid-catalyzed-ester-hydrolysis
+    relation: contrast
+    note: tert-butyl esters are cleaved the same way, through the tert-butyl cation
+  - id: sn1
+    relation: variant
+    note: the same ionization to a tertiary cation
+safety:
+  - TFA is very corrosive. The reaction gives off gas, so don't seal the flask.
+provenance:
+  origin: added from the reviews (Gemini 4 Carbon; also Fable 5.2)
+  changes:
+    - New reaction, Boc removal with TFA through the tert-butyl cation, isobutylene and decarboxylation (Gemini 4 Carbon; also Fable 5.2).
+  checked: false

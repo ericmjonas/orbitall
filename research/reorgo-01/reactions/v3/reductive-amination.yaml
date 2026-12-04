@@ -1,0 +1,95 @@
+id: reductive-amination
+name: Reductive amination
+area: amines
+weeks:
+  taught: S2-W8
+  order: 4
+priority: core
+summary: >
+  An aldehyde or ketone and an amine form an iminium ion, which a mild
+  hydride donor reduces to the amine in the same flask. NaBH(OAc)₃ and
+  NaBH₃CN reduce iminium ions much faster than ketones, so most of the
+  carbonyl compound survives until it has condensed with the amine. Each
+  round adds one alkyl group to nitrogen, which makes it much easier to
+  control than SN2 alkylation.
+outcome:
+  regiochemistry: >
+    Not applicable. The new C–N bond forms at the former carbonyl carbon.
+  stereochemistry: >
+    If the carbonyl carbon becomes a stereocenter, hydride adds to either face
+    of the planar iminium ion. Achiral starting materials give a racemate. If
+    the amine or the carbonyl compound already has a stereocenter, the two
+    faces differ and diastereomers form in unequal amounts.
+steps:
+  - primitives: [nucleophilic-addition]
+    text: The amine nitrogen adds to the C=O carbon.
+  - primitives: [proton-transfer]
+    text: Proton transfers give the neutral hemiaminal (carbinolamine).
+    via: {kind: intermediate, name: hemiaminal}
+  - primitives: [proton-transfer]
+    text: Acid protonates the OH, turning it into a good leaving group.
+  - primitives: [heterolysis]
+    text: >
+      The nitrogen lone pair pushes out water, forming the iminium ion. With a
+      primary amine the iminium ion is in equilibrium with the neutral imine,
+      by loss and return of its N–H proton. A secondary amine's iminium ion
+      has no N–H to lose.
+    via: {kind: intermediate, name: iminium ion}
+  - primitives: [nucleophilic-addition]
+    text: >
+      Triacetoxyborohydride delivers hydride to the iminium carbon, giving the
+      amine. Basic workup gives the free amine.
+examples:
+  - shows: the transformation, with a primary amine
+    substrate: cyclohexanone
+    product: N-methylcyclohexanamine
+    reagents: [CH₃NH₂, NaBH(OAc)₃, AcOH]
+    solvent: 1,2-dichloroethane (DCE)
+    temperature: rt
+    notes: Acetic acid speeds iminium formation from ketones.
+    sources:
+      - doi: 10.15227/orgsyn.052.0124
+        match: analogous
+        read: false
+        note: "Title: REDUCTIVE AMINATION WITH SODIUM CYANOBOROHYDRIDE: N,N-DIMETHYLCYCLOHEXYLAMINE. The product is N,N-dimethylcyclohexylamine, a tertiary amine, and the reducing agent is NaBH₃CN, not NaBH(OAc)₃. Chosen from the title; conditions not read."
+  - shows: a new stereocenter formed as a racemate
+    substrate: butan-2-one and benzylamine
+    product: (±)-N-benzylbutan-2-amine
+    reagents: [NaBH(OAc)₃, AcOH]
+    solvent: 1,2-dichloroethane (DCE)
+    temperature: rt
+competes_with:
+  - Reduction of the aldehyde or ketone to the alcohol, if the hydride donor is too strong (NaBH₄ added at the start). Aldehydes are more at risk than ketones.
+  - A second reductive amination, giving some tertiary amine. The secondary amine product can condense with another molecule of the carbonyl compound, most easily with an aldehyde. An excess of the primary amine reduces it.
+fails_when:
+  - The amine is very weakly nucleophilic or the ketone very hindered, so little iminium forms.
+  - >
+    A tertiary alkyl group, such as tert-butyl, must go on nitrogen. Hydride
+    puts an H on the former carbonyl carbon, so the carbon newly bonded to N
+    always has at least one H.
+evidence:
+  - The imine from a primary amine can be made first and then reduced in a separate step, giving the same amine. This fits reduction of the C=N bond, though it doesn't prove that the one-pot reaction goes the same way.
+  - NaBH(OAc)₃ and NaBH₃CN, each under its usual mildly acidic conditions, reduce ketones only slowly but iminium ions quickly, which is why the one-pot reaction works.
+related:
+  - id: imine-formation
+    relation: uses
+  - id: nabh4-reduction
+    relation: contrast
+    note: the same hydride addition, to a C=O instead of a C=N⁺, giving an alcohol
+  - id: amine-alkylation
+    relation: contrast
+    note: SN2 alkylation overalkylates
+  - id: enamine-formation
+    relation: contrast
+    note: with no reducing agent, a secondary amine's iminium ion loses an α-proton, if it has one
+safety:
+  - NaBH₃CN gives HCN with strong acid. 1,2-Dichloroethane is toxic and a suspected carcinogen.
+provenance:
+  origin: original table, section 8, "Reductive amination"
+  changes:
+    - Spelled out DCE as 1,2-dichloroethane (GPT-6.2 Astra).
+    - Added acetic acid, the hemiaminal and the loss of water as separate steps.
+    - Added a second example in which a new stereocenter forms as a racemate.
+    - "v2: revised from the GPT-6.2 Astra review, judged by Fable 5.2: removed the claim that there is no overalkylation, which contradicted the second competing reaction; softened the claims that the carbonyl compound always survives and that reducing a premade imine proves the pathway; added the imine–iminium equilibrium for primary amines and the diastereomer case; restated the tertiary alkyl limit; relabeled the nabh4-reduction link from variant to contrast."
+    - "v3: looked for published sources for the examples (Fable 5.2). 1 of 2 examples got a source, an Organic Syntheses procedure chosen from its title; no source was read. No example was changed."
+  checked: false

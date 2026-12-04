@@ -1,0 +1,99 @@
+id: nitrile-hydrolysis
+name: Nitrile hydrolysis
+area: acyl-derivatives
+weeks:
+  taught: S2-W10
+  order: 1
+priority: core
+summary: >
+  Hot aqueous acid or base turns a C≡N group into CO₂H, using two molecules
+  of water overall. The first hydrates the nitrile to a primary amide, and
+  the second hydrolyzes the amide. In base, hydroxide adds to the nitrile
+  carbon, and the imidic acid tautomerizes to the amide, which is then
+  hydrolyzed to the carboxylate; an acid workup gives the acid. In acid, the
+  nitrile nitrogen is protonated first and water is the nucleophile, and the
+  nitrogen ends up as NH₄⁺. With SN2 by cyanide, this adds one carbon to an
+  alkyl halide.
+outcome:
+  regiochemistry: Not applicable. The nitrile carbon becomes the carboxyl carbon.
+  stereochemistry: >
+    Not applicable at the nitrile carbon, which is sp before and sp² after.
+    A stereocenter next to the nitrile that carries an H can epimerize under
+    the hot basic conditions.
+steps:
+  - primitives: [nucleophilic-addition]
+    text: The steps shown are for hydrolysis in base. Hydroxide adds to the nitrile carbon.
+    via: {kind: intermediate, name: imidate anion}
+  - primitives: [proton-transfer]
+    text: Water protonates nitrogen, giving the imidic acid.
+    via: {kind: intermediate, name: imidic acid (R–C(OH)=NH)}
+  - primitives: [proton-transfer, proton-transfer]
+    text: >
+      Two proton transfers tautomerize the imidic acid to the amide.
+      Hydroxide removes the O–H proton, and water then puts a proton on
+      nitrogen.
+    via: {kind: intermediate, name: primary amide}
+  - primitives: [nucleophilic-addition]
+    text: Hydroxide adds to the amide C=O.
+    via: {kind: intermediate, name: tetrahedral intermediate}
+  - primitives: [tetrahedral-collapse, proton-transfer]
+    text: >
+      The C=O reforms and the C–N bond breaks. NH₂⁻ is a very poor leaving
+      group, so the nitrogen takes a proton from water as it leaves or just
+      after, and NH₃ is released.
+  - primitives: [proton-transfer]
+    text: The acid is deprotonated to the carboxylate. This step makes the hydrolysis irreversible.
+  - primitives: [proton-transfer]
+    text: In the workup, aqueous acid protonates the carboxylate to give the carboxylic acid (benzoic acid in the first example).
+examples:
+  - shows: basic hydrolysis, then acid workup
+    substrate: benzonitrile
+    product: benzoic acid
+    reagents: [aqueous NaOH, then H₃O⁺]
+    solvent: H₂O/EtOH
+    temperature: reflux
+  - shows: acidic hydrolysis, after a cyanide SN2 that added one carbon
+    substrate: phenylacetonitrile (from benzyl chloride and NaCN)
+    product: phenylacetic acid
+    reagents: [aqueous H₂SO₄]
+    solvent: H₂O
+    temperature: reflux
+    notes: >
+      In acid the mechanism differs from the steps above: the nitrile
+      nitrogen is protonated, water adds to carbon, and the amide is
+      hydrolyzed by the acid-catalyzed path, giving NH₄⁺. The nitrile is
+      isolated before this step, because acid and leftover NaCN give HCN.
+competes_with:
+  - Stopping at the amide under mild conditions.
+fails_when:
+  - The molecule has another group that can't survive the hot acid or the hot base, whichever is used.
+evidence:
+  - The amide can be isolated from some nitriles when the hydrolysis is run under milder conditions, and it goes on to the acid under the full conditions.
+related:
+  - id: amide-hydrolysis
+    relation: uses
+    note: the second half of the reaction
+  - id: sn2
+    relation: previous-step
+    note: cyanide and an alkyl halide make the nitrile, adding one carbon
+  - id: sandmeyer-reaction
+    relation: previous-step
+    note: CuCN and a diazonium salt make aryl nitriles
+  - id: nitrile-reduction
+    relation: contrast
+    note: hydride instead of water, giving an amine
+  - id: nitrile-grignard-ketone
+    relation: contrast
+    note: a carbon nucleophile adds once, giving a ketone after hydrolysis
+  - id: grignard-carboxylation
+    relation: contrast
+    note: the other way to add one carbon as CO₂H
+provenance:
+  origin: original table, section 9, "Nitrile hydrolysis"
+  changes:
+    - Added the imidate, imidic acid and amide intermediates (GPT-6.2 Astra).
+    - Added the protonation of benzoate in the acid workup (GPT-6.2 Astra, Gemini 4 Carbon).
+    - Wrote "reflux" instead of 80–100 °C, since the boiling point depends on the solvent mix (GPT-6.2 Astra).
+    - Added an acidic hydrolysis example after a cyanide SN2.
+    - "v2: revised from the GPT-6.2 Astra review, judged by Fable 5.2: said that the steps are the basic pathway and outlined the acidic one, which the second example uses; tagged the tautomerization as two proton transfers; no longer states the exact timing of the proton transfer to the leaving nitrogen; made the last step generic; relabeled the Sandmeyer link as previous-step and added the cyanide SN2 link; reworded 'water adds twice to C≡N'; added a warning about α-epimerization and about HCN."
+  checked: false

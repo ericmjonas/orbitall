@@ -1,0 +1,84 @@
+id: aldol-condensation
+name: Aldol condensation
+also_known_as: [Claisen–Schmidt condensation (with an aromatic aldehyde)]
+area: enols-enolates
+weeks:
+  taught: S2-W12
+  order: 3
+priority: core
+summary: >
+  An aldol addition followed by E1cB loss of water, giving an
+  α,β-unsaturated carbonyl compound. Dehydration pulls the reversible aldol
+  equilibrium forward. A crossed reaction is clean when one partner has no
+  α-H and is the better electrophile, and an intramolecular one when it makes
+  a five- or six-membered ring.
+outcome:
+  regiochemistry: >
+    The enolizable partner is the nucleophile, the other the electrophile. In
+    the intramolecular case, the enolate that closes a five- or six-membered
+    ring wins over one that would close a strained ring.
+  stereochemistry: The (E)-alkene is the major product. No stereocenter remains in these examples.
+steps:
+  - primitives: [proton-transfer]
+    text: Hydroxide removes an α-H of the enolizable partner, giving the enolate.
+    via: {kind: intermediate, name: enolate}
+  - primitives: [nucleophilic-addition]
+    text: The enolate adds to the carbonyl carbon of the electrophile.
+    via: {kind: intermediate, name: alkoxide (aldolate)}
+  - primitives: [proton-transfer]
+    text: Water protonates the alkoxide, giving the β-hydroxy ketone.
+    via: {kind: intermediate, name: aldol (β-hydroxy ketone)}
+  - primitives: [proton-transfer]
+    text: Hydroxide removes the α-H of the aldol, giving a new enolate.
+  - primitives: [heterolysis]
+    text: >
+      The enolate expels hydroxide from the β carbon (E1cB), giving the
+      conjugated enone. This step is effectively irreversible.
+examples:
+  - shows: a clean crossed condensation and the E alkene
+    substrate: benzaldehyde + acetone (excess)
+    product: (E)-4-phenylbut-3-en-2-one (benzalacetone)
+    reagents: [NaOH]
+    solvent: EtOH/H₂O
+    notes: >
+      Benzaldehyde has no α-H and is the more reactive electrophile. Excess
+      acetone limits the second condensation, which gives dibenzylideneacetone.
+  - shows: regiochemistry in an intramolecular condensation
+    substrate: hexane-2,5-dione
+    product: 3-methylcyclopent-2-en-1-one
+    reagents: [NaOH]
+    solvent: H₂O/EtOH
+    temperature: reflux
+    notes: >
+      The enolate of a terminal methyl group attacks the other C=O to close a
+      five-membered ring. The CH₂ enolate would close a three-membered ring and
+      does not.
+competes_with:
+  - Self-condensation of the enolizable partner.
+  - Double condensation, when the enolizable partner has α-H on both sides.
+fails_when:
+  - Both partners are enolizable and similar in reactivity, which gives a mixture.
+evidence:
+  - >
+    At low temperature the β-hydroxy carbonyl compound can be isolated, and
+    it gives the enone under the same basic conditions on warming.
+related:
+  - id: aldol-addition
+    relation: uses
+  - id: e1cb-dehydration
+    relation: uses
+  - id: directed-aldol-lda
+    relation: contrast
+    note: a preformed enolate makes crossed aldols with two enolizable partners possible
+  - id: robinson-annulation
+    relation: step-of
+    note: its ring-closing stage is an intramolecular aldol condensation
+  - id: wittig-reaction
+    relation: contrast
+    note: another way to make a C=C from a C=O
+provenance:
+  origin: original table, section 10, "Aldol condensation"
+  changes:
+    - Named the product (E)-4-phenylbut-3-en-2-one and said that excess acetone limits double condensation (GPT-6.2 Astra, Gemini 4 Carbon).
+    - Added an intramolecular aldol condensation as a second example (Fable 5.2, GPT-6.2 Astra).
+  checked: false

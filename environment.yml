@@ -21,6 +21,8 @@ dependencies:
   - qcelemental  # the format of Delphi's molecule and result files
   - basis_set_exchange  # for delphi/scripts/make_basis.py
   - ase  # for delphi/scripts/make_molecules.py: the G2 geometries
+  - pyyaml  # research/reorgo-01: reads the reaction files
+  - jsonschema  # research/reorgo-01: checks the reaction files
   - rust>=1.100  # needed for cargo package cooldowns
   - maturin>=1.16,<2
   - pytest

@@ -1,0 +1,91 @@
+id: amine-alkylation
+name: Alkylation of amines by alkyl halides
+also_known_as: [N-alkylation of amines, Menshutkin reaction (when it gives an ammonium salt)]
+area: amines
+weeks:
+  taught: S2-W8
+  order: 1
+priority: core
+summary: >
+  An amine attacks an alkyl halide by SN2, giving an ammonium salt that loses
+  a proton to a second molecule of base. The product amine is usually at
+  least as nucleophilic as the starting one, so it reacts again. This
+  overalkylation is the main lesson, and the reason the Gabriel synthesis,
+  the azide route and reductive amination exist.
+outcome:
+  regiochemistry: >
+    Not applicable in the usual sense. The question is how many times nitrogen
+    is alkylated. One alkylation needs a large excess of the amine, and even
+    then some dialkylated amine forms.
+  stereochemistry: >
+    Inversion at carbon, as in any SN2. In the main example the benzylic carbon
+    is not a stereocenter, so nothing is seen.
+steps:
+  - primitives: [backside-substitution]
+    text: >
+      The nitrogen lone pair attacks the carbon bearing bromide from the back
+      side, and bromide leaves.
+    via: {kind: transition-state, name: SN2 transition state}
+  - primitives: [proton-transfer]
+    text: >
+      A second molecule of methylamine removes an N–H proton from the
+      ammonium salt, giving the neutral secondary amine and methylammonium
+      bromide.
+    via: {kind: intermediate, name: N-benzyl-N-methylammonium bromide}
+  - primitives: [backside-substitution, proton-transfer]
+    text: >
+      The secondary amine can attack another molecule of benzyl bromide in the
+      same way, giving the tertiary amine and, in the end, a quaternary
+      ammonium salt. A large excess of methylamine makes this less likely,
+      but doesn't stop it.
+examples:
+  - shows: one alkylation, made likely by an excess of the amine
+    substrate: benzyl bromide
+    product: N-methylbenzylamine
+    reagents: [excess CH₃NH₂]
+    solvent: EtOH
+    temperature: rt
+    notes: >
+      Some N,N-dibenzylmethylamine forms as well. Methylammonium bromide is
+      the by-product.
+  - shows: overalkylation run to completion on purpose (exhaustive methylation)
+    substrate: benzylamine
+    product: benzyltrimethylammonium iodide
+    reagents: [excess CH₃I, K₂CO₃]
+    solvent: MeOH
+    notes: >
+      Each N-methylation makes the next one at least as easy, so the reaction
+      runs on to the quaternary salt. This is the first stage of the Hofmann
+      elimination.
+competes_with:
+  - Further alkylation of the product amine (overalkylation).
+  - E2 elimination with secondary and tertiary alkyl halides, since amines are also bases.
+fails_when:
+  - The halide is tertiary (E2 instead) or an aryl or vinyl halide (no SN2).
+  - A single, clean monoalkylation is needed and the amine can't be used in large excess.
+evidence:
+  - The reaction of amines with alkyl halides is second order, first order in each, as for SN2.
+  - A stereocenter at the attacked carbon is inverted.
+related:
+  - id: sn2
+    relation: variant
+    note: the same reaction with nitrogen as the nucleophile
+  - id: gabriel-synthesis
+    relation: contrast
+    note: makes primary amines without overalkylation
+  - id: azide-reduction-amine-synthesis
+    relation: contrast
+    note: makes primary amines without overalkylation
+  - id: reductive-amination
+    relation: contrast
+    note: the usual way to add one alkyl group to an amine
+  - id: hofmann-elimination
+    relation: step-of
+    note: exhaustive methylation is its first stage
+provenance:
+  origin: original table, section 8, "Amine alkylation"
+  changes:
+    - Added the proton transfer from the ammonium salt to a second amine (GPT-6.2 Astra, Gemini 4 Carbon).
+    - Said that excess amine reduces overalkylation but doesn't stop it (GPT-6.2 Astra).
+    - Added an exhaustive methylation example, to show overalkylation and link to the Hofmann elimination.
+  checked: false

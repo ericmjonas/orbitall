@@ -1,0 +1,81 @@
+id: suzuki-coupling
+name: Suzuki–Miyaura coupling
+also_known_as: [Suzuki coupling]
+area: aromatic-substitution
+weeks:
+  taught: S2-W14
+priority: recommended
+summary: >
+  A palladium(0) catalyst joins an aryl or vinyl halide to an aryl or vinyl
+  boronic acid, with a base, making a new C–C bond between the two carbons that
+  held the halogen and the boron. The catalytic cycle has three steps:
+  oxidative addition, transmetalation and reductive elimination. It is the
+  standard way to make biaryls, and tolerates most functional groups.
+outcome:
+  regiochemistry: >
+    The new bond forms exactly between the carbon that held the halogen and
+    the one that held boron. Aryl iodides react faster than bromides, and
+    bromides much faster than chlorides, so a bromide can be coupled
+    selectively in the presence of a chloride.
+  stereochemistry: The geometry of a vinyl halide or vinylboronic acid is kept in the product.
+steps:
+  - primitives: [oxidative-addition]
+    text: >
+      Pd(0), with its phosphine ligands, inserts into the C–Br bond, giving an
+      arylpalladium(II) bromide.
+    via:
+      kind: intermediate
+      name: ArPd(II)(L)₂Br
+  - primitives: [nucleophilic-addition]
+    text: >
+      The base (hydroxide or carbonate) adds to the empty orbital on boron,
+      giving a more nucleophilic boronate, and also exchanges with bromide on
+      palladium.
+    via:
+      kind: intermediate
+      name: aryl boronate
+  - primitives: [transmetalation]
+    text: The second aryl group moves from boron to palladium, giving a diarylpalladium(II) complex.
+    via:
+      kind: intermediate
+      name: Ar–Pd(II)–Ar′
+  - primitives: [reductive-elimination]
+    text: >
+      The two aryl groups, cis on palladium, bond to each other and leave. This
+      gives the biaryl and regenerates Pd(0).
+examples:
+  - shows: a biaryl from an aryl bromide and an arylboronic acid
+    substrate: 4-bromoanisole and phenylboronic acid
+    product: 4-methoxybiphenyl
+    reagents: [Pd(PPh₃)₄ (catalytic), aqueous Na₂CO₃]
+    solvent: toluene, ethanol and water
+    temperature: reflux
+  - shows: the alkene geometry is kept
+    substrate: iodobenzene and (E)-hex-1-en-1-ylboronic acid
+    product: (E)-hex-1-en-1-ylbenzene
+    reagents: [Pd(PPh₃)₄ (catalytic), aqueous NaOH or Na₂CO₃]
+    solvent: THF and water
+    temperature: reflux
+competes_with:
+  - Homocoupling of the boronic acid to Ar′–Ar′, especially if O₂ gets in.
+  - Protodeboronation, which replaces the boron with H.
+fails_when:
+  - The partner is an unactivated aryl chloride and the catalyst is Pd(PPh₃)₄. Chlorides need more electron-rich, bulky phosphine ligands.
+  - No base is added. Transmetalation from the neutral boronic acid is very slow.
+evidence:
+  - Arylpalladium(II) halide complexes from oxidative addition can be isolated, and with a boronic acid and base they give the biaryl.
+  - The coupling needs a base and keeps the geometry of vinyl partners, consistent with a transmetalation from boron and a stereoretentive reductive elimination.
+related:
+  - id: snar
+    relation: contrast
+    note: another way to replace an aryl halide, but only on an activated ring
+  - id: grignard-formation
+    relation: contrast
+    note: another way to turn an aryl halide into a carbon nucleophile, but incompatible with most functional groups
+safety:
+  - Palladium phosphine complexes and boronic acids are irritants. Remove O₂ from the solvents for good results.
+provenance:
+  origin: added from the reviews (Fable 5.2, GPT-6.2 Astra, Gemini 4 Carbon)
+  changes:
+    - Added as one palladium cross-coupling, taught through its catalytic cycle (all three reviews; Fable 5.2 calls it optional, GPT-6.2 Astra strongly recommended, Gemini 4 Carbon essential).
+  checked: false

@@ -1,0 +1,61 @@
+id: e2-bulky-base-hofmann
+name: E2 with a bulky base (Hofmann product)
+area: substitution-elimination
+weeks:
+  taught: S1-W8
+  order: 2
+priority: core
+summary: >
+  A bulky base such as potassium tert-butoxide removes the most accessible
+  β-hydrogen, usually on a CH₃ or CH₂ group, so the less substituted alkene
+  (Hofmann product) becomes major. Same mechanism as ordinary E2; only the
+  regiochemistry changes.
+outcome:
+  regiochemistry: >
+    Mainly the less substituted alkene (Hofmann). The bulkier the base and the
+    more crowded the substrate, the larger the shift away from the Zaitsev
+    alkene.
+  stereochemistry: >
+    Still anti-periplanar and stereospecific. In the example the new alkene
+    has no E/Z isomers, so this doesn't show.
+steps:
+  - primitives: [concerted-elimination]
+    text: >
+      tert-Butoxide removes a hydrogen from the less hindered β-carbon (here
+      the CH₃) as bromide leaves, in one step. Reaching a hydrogen on the
+      inner CH₂ means crowding the base against the substrate's alkyl groups.
+    via: {kind: transition-state, name: anti-periplanar E2 transition state at the less hindered β-carbon}
+examples:
+  - shows: Hofmann regiochemistry with a bulky base
+    substrate: 2-bromo-2-methylbutane
+    product: 2-methylbut-1-ene (major), with 2-methylbut-2-ene (minor)
+    reagents: [KOt-Bu]
+    solvent: tert-butanol
+  - shows: the Zaitsev result with a small base, for comparison
+    substrate: 2-bromo-2-methylbutane
+    product: 2-methylbut-2-ene (major), with 2-methylbut-1-ene (minor)
+    reagents: [NaOEt]
+    solvent: ethanol
+    notes: At this tertiary carbon, SN1 and E1 products can also form in ethanol.
+competes_with:
+  - The Zaitsev alkene as the minor product.
+  - SN2 at primary carbons, although tert-butoxide is a poor nucleophile.
+fails_when:
+  - The only β-hydrogens that can become anti-periplanar lead to the more substituted alkene; geometry then wins over base size.
+evidence:
+  - The share of less substituted alkene rises steadily as the alkoxide gets bulkier (ethoxide, tert-butoxide, then larger tertiary alkoxides), which points to a steric effect in the transition state.
+related:
+  - id: e2
+    relation: variant
+    note: the same mechanism with a small base, giving Zaitsev
+  - id: hofmann-elimination
+    relation: contrast
+    note: also gives the Hofmann alkene, but because of the bulky leaving group
+  - id: e2-trans-diaxial-cyclohexane
+    relation: contrast
+    note: regiochemistry set by geometry instead of base size
+provenance:
+  origin: added from the reviews (Fable 5.2, GPT-6.2 Astra, Gemini 4 Carbon)
+  changes:
+    - Added because the syllabus names Hofmann products and the original table has no bulky-base E2 (all three reviews). Example from Fable 5.2 and Gemini 4 Carbon.
+  checked: false

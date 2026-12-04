@@ -1,0 +1,111 @@
+id: robinson-annulation
+name: Robinson annulation
+area: enols-enolates
+weeks:
+  taught: S2-W12
+  order: 11
+  revisited: [S2-W14]
+priority: core
+summary: >
+  A Michael addition of an enolate to methyl vinyl ketone (or another enone),
+  then an intramolecular aldol condensation, builds a new six-membered ring
+  that contains an α,β-unsaturated ketone. It works best with a stabilized
+  enolate donor such as a 1,3-diketone. With 2-methylcyclohexane-1,3-dione
+  and MVK it gives the Wieland–Miescher ketone.
+outcome:
+  regiochemistry: >
+    The donor's α carbon bonds to the β carbon of MVK. In the ring closure,
+    the enolate of MVK's terminal methyl group attacks a carbonyl of the
+    original ring, which closes a fused six-membered ring. Other enolates of
+    the triketone could close only four-membered or bridged rings. The aldol
+    steps are reversible, and only the fused aldol can lose water to give a
+    stable conjugated enone, so that is the product. The C=C ends up
+    conjugated with the new ring ketone.
+  stereochemistry: >
+    The triketone from the Michael step is achiral: its quaternary carbon is
+    not yet a stereocenter. The aldol step attacks one of the two equivalent
+    ring carbonyls, and that makes the quaternary carbon at the ring fusion a
+    stereocenter. Without a chiral catalyst the product is racemic. With
+    L-proline as catalyst it forms enantioenriched, mainly as the
+    (S)-enantiomer (Hajos–Parrish–Eder–Sauer–Wiechert). The stereocenter at
+    the aldol's OH carbon is lost on dehydration.
+steps:
+  - primitives: [proton-transfer]
+    text: Base removes the acidic H between the two ketones of the donor.
+    via: {kind: intermediate, name: dione enolate}
+  - primitives: [nucleophilic-addition]
+    text: The enolate adds to the β carbon of MVK (Michael addition).
+    via: {kind: intermediate, name: MVK-derived enolate}
+  - primitives: [proton-transfer]
+    text: Protonation gives the triketone.
+    via: {kind: intermediate, name: "2-methyl-2-(3-oxobutyl)cyclohexane-1,3-dione"}
+  - primitives: [proton-transfer]
+    text: >
+      Proton transfers equilibrate the enolates. The one at the terminal
+      methyl group of the side chain is the one that leads to the fused
+      six-membered ring. This step and the ones after it show the ring
+      closure with base; with an amine catalyst such as pyrrolidine an
+      enamine takes the enolate's place.
+  - primitives: [nucleophilic-addition]
+    text: That enolate adds to a ring carbonyl carbon (intramolecular aldol).
+    via: {kind: intermediate, name: bicyclic alkoxide}
+  - primitives: [proton-transfer]
+    text: Protonation gives the β-hydroxy ketone.
+  - primitives: [proton-transfer]
+    text: Base removes the α-H next to the new ring ketone.
+  - primitives: [heterolysis]
+    text: The enolate expels hydroxide from the β carbon (E1cB), giving the conjugated enone.
+examples:
+  - shows: the classic case, with a stabilized donor
+    substrate: 2-methylcyclohexane-1,3-dione + methyl vinyl ketone
+    product: (±)-8a-methyl-3,4,8,8a-tetrahydronaphthalene-1,6(2H,7H)-dione (Wieland–Miescher ketone)
+    reagents: [MVK and catalytic KOH, then catalytic pyrrolidine with water removal]
+    solvent: MeOH, then benzene
+    temperature: reflux
+    notes: >
+      The Michael adduct (the triketone) can be isolated. With pyrrolidine the
+      ring closure runs through an enamine rather than an enolate.
+  - shows: the textbook case with a simple ketone, and its limits
+    substrate: cyclohexanone + methyl vinyl ketone
+    product: 4,4a,5,6,7,8-hexahydronaphthalen-2(3H)-one (Δ¹⁽⁹⁾-2-octalone), racemic at C4a
+    reagents: [NaOEt]
+    solvent: EtOH
+    notes: >
+      Works poorly. MVK polymerizes and the ketone reacts more than once. The
+      better way is the Stork enamine route: make the enamine of
+      cyclohexanone, add MVK, hydrolyze to the 1,5-diketone, then do the
+      aldol condensation.
+competes_with:
+  - Polymerization of MVK under basic conditions.
+  - Multiple Michael additions to a simple ketone.
+fails_when:
+  - The donor is a simple ketone with alkoxide base. The reaction still goes, but the yield is often poor, for the reasons above.
+evidence:
+  - >
+    The Michael adduct (the triketone) can be isolated and then cyclized in a
+    separate step, so the reaction is Michael addition followed by aldol
+    condensation.
+related:
+  - id: michael-addition
+    relation: uses
+  - id: aldol-condensation
+    relation: uses
+    note: intramolecular
+  - id: e1cb-dehydration
+    relation: uses
+  - id: stork-enamine-reaction
+    relation: contrast
+    note: the better first step for a simple ketone
+  - id: diels-alder
+    relation: contrast
+    note: another way to build a six-membered ring
+safety:
+  - MVK is highly toxic and a lachrymator. Benzene is a carcinogen; toluene is the usual replacement.
+provenance:
+  origin: original table, section 10, "Robinson annulation"
+  changes:
+    - Main example changed from cyclohexanone + MVK to 2-methylcyclohexane-1,3-dione + MVK, giving the Wieland–Miescher ketone; the original kept as a second example with its limits (Fable 5.2, Gemini 4 Carbon).
+    - Named the octalone product (Fable 5.2, Gemini 4 Carbon).
+    - Added the proton-transfer step that forms the methyl enolate before ring closure (Gemini 4 Carbon), and said which carbon closes the ring (GPT-6.2 Astra).
+    - "v2: revised from the GPT-6.2 Astra review, judged by Fable 5.2: corrected the stereochemistry, since the triketone is achiral and the ring-fusion carbon becomes a stereocenter only in the aldol step; corrected the claim that other enolates would only make strained rings (a bridged six-membered ring is possible, but it can't give the conjugated enone); said the steps show the base pathway while the main example's ring closure uses an enamine; separated the Wieland–Miescher ketone from the general statement about stabilized donors; softened the simple-ketone failure to a poor yield."
+  checked: false

@@ -1,0 +1,83 @@
+id: wolff-kishner-reduction
+name: Wolff–Kishner reduction
+also_known_as: [Huang Minlon modification]
+area: aromatic-substitution
+weeks:
+  taught: S1-W14
+  order: 9
+priority: recommended
+summary: >
+  Hydrazine and strong base at high temperature turn the C=O of a ketone or
+  aldehyde into CH₂. The ketone first forms a hydrazone. Base then moves the
+  N–H protons to carbon, and N₂ is lost. Paired with Friedel–Crafts acylation,
+  it gives straight-chain alkylbenzenes that alkylation can't make without
+  rearrangement.
+outcome:
+  regiochemistry: Not applicable. The C=O carbon becomes the CH₂ carbon.
+  stereochemistry: >
+    Not applicable for the examples here. A stereocenter next to the carbonyl
+    can epimerize under the strongly basic conditions.
+steps:
+  - primitives: [nucleophilic-addition, proton-transfer, heterolysis]
+    text: >
+      Hydrazine adds to the C=O, and the carbinolamine loses water, giving the
+      hydrazone. This is the same path as imine formation.
+    via:
+      kind: intermediate
+      name: hydrazone
+  - primitives: [proton-transfer]
+    text: Hydroxide removes an N–H proton, giving an anion delocalized onto carbon.
+  - primitives: [proton-transfer]
+    text: >
+      The solvent protonates that carbon, giving a diazene, R₂CH–N=N–H. This
+      is the slow step.
+    via:
+      kind: intermediate
+      name: alkyldiazene
+  - primitives: [proton-transfer]
+    text: Hydroxide removes the remaining N–H proton.
+  - primitives: [heterolysis]
+    text: N₂ leaves, giving a carbanion. Loss of N₂ gas makes this irreversible.
+    via:
+      kind: intermediate
+      name: carbanion
+  - primitives: [proton-transfer]
+    text: The solvent protonates the carbanion, giving the CH₂ group.
+examples:
+  - shows: an aryl ketone reduced to the straight-chain alkylbenzene
+    substrate: 1-phenylpropan-1-one (propiophenone)
+    product: propylbenzene
+    reagents: [hydrazine hydrate, KOH]
+    solvent: diethylene glycol
+    temperature: about 200 °C, after distilling off water
+    notes: >
+      The ketone comes from Friedel–Crafts acylation of benzene with
+      propanoyl chloride. Alkylation with 1-chloropropane would give mainly
+      isopropylbenzene instead.
+competes_with:
+  - Azine formation, from the hydrazone reacting with a second ketone.
+fails_when:
+  - The molecule has base-sensitive groups, such as esters (hydrolyzed) or α-halo ketones. The Clemmensen reduction (Zn(Hg), HCl) is the acidic alternative.
+evidence:
+  - Run in a deuterated solvent, the reaction puts two deuteriums on the former carbonyl carbon, so both new C–H hydrogens come from the solvent.
+  - N₂ is given off, and hydrazones prepared separately are reduced under the same conditions, so the hydrazone is an intermediate.
+related:
+  - id: imine-formation
+    relation: uses
+    note: as hydrazone formation
+  - id: friedel-crafts-acylation
+    relation: contrast
+    note: the usual source of the aryl ketone
+  - id: friedel-crafts-alkylation
+    relation: contrast
+    note: alkylation rearranges; acylation then reduction doesn't
+  - id: nabh4-reduction
+    relation: contrast
+    note: stops at the alcohol
+safety:
+  - Hydrazine is toxic and a suspected carcinogen. The reaction runs near 200 °C in strong base.
+provenance:
+  origin: added from the reviews (Gemini 4 Carbon)
+  changes:
+    - Added, with Friedel–Crafts acylation, as the way to make primary alkylbenzenes without rearrangement (Gemini 4 Carbon; Fable 5.2 also suggests it).
+  checked: false

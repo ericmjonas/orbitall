@@ -1,0 +1,72 @@
+id: proton-transfer-equilibrium
+name: Proton transfer and acid–base equilibrium
+also_known_as: [Brønsted acid–base reaction]
+area: acid-base
+weeks:
+  taught: S1-W3
+  order: 1
+  revisited: [S2-W11]
+priority: core
+summary: >
+  A proton moves from an acid to a base. The equilibrium favors the side with
+  the weaker acid, and K ≈ 10^(pKa of the acid formed − pKa of the acid used).
+  Nearly every later mechanism has proton transfers in it, and pKa tables are
+  how students decide which ones happen.
+outcome:
+  regiochemistry: >
+    When a molecule has several acidic protons, a limited amount of base
+    removes the most acidic one, the one whose conjugate base is most stable
+    (charge on a more electronegative or larger atom, delocalized by
+    resonance, or helped by induction or s character).
+  stereochemistry: >
+    Not applicable for O–H and N–H acids. Removing a proton from a carbon
+    stereocenter next to C=O gives a planar enolate, so the stereocenter
+    racemizes (taken up in S2-W11).
+steps:
+  - primitives: [proton-transfer]
+    text: >
+      A lone pair on the base bonds to the proton as the H–A bond breaks, with
+      both of its electrons going to A. This is one step, with no
+      intermediate.
+examples:
+  - shows: the equilibrium lies on the side of the weaker acid
+    substrate: hex-1-yne (pKa about 25)
+    product: sodium hex-1-yn-1-ide and NH₃ (pKa about 38)
+    reagents: [NaNH₂]
+    solvent: liquid NH₃
+    temperature: −33 °C
+    notes: >
+      Hydroxide can't do this, since water (pKa about 15.7) is a much stronger
+      acid than the alkyne.
+  - shows: a limited amount of a weak base picks the most acidic site
+    substrate: 4-hydroxybenzoic acid
+    product: sodium 4-hydroxybenzoate (the carboxylate; the phenol O–H stays)
+    reagents: [NaHCO₃ (one equivalent)]
+    solvent: water
+    notes: >
+      The CO₂H (pKa about 4.5) is far more acidic than the phenol (pKa about
+      9–10). Carbonic acid (pKa about 6.4) is too strong an acid for
+      bicarbonate to remove the phenol proton to any large extent.
+competes_with:
+  - A strong base that is also a good nucleophile may add or substitute instead (taken up in S1-W7 and S1-W8).
+fails_when:
+  - The base's conjugate acid is more acidic than the substrate, so the equilibrium lies on the starting side.
+  - The solvent is more acidic than the substrate, because the base takes the solvent's proton instead (NaNH₂ in water, for example).
+evidence:
+  - Equilibrium constants measured for many acid–base pairs agree with the pKa difference, which is why pKa tables can be used to predict them.
+  - Downhill proton transfers between O and N atoms are about as fast as the molecules can meet (Eigen). Proton transfers from carbon are much slower, because the charge has to spread onto other atoms.
+related:
+  - id: keto-enol-tautomerization
+    relation: step-of
+    note: tautomerization is two proton transfers
+  - id: kinetic-enolate-formation
+    relation: step-of
+    note: proton removal from carbon, with a base chosen by pKa
+  - id: acetylide-alkylation
+    relation: step-of
+    note: the first step is this alkyne deprotonation
+provenance:
+  origin: added from the reviews (GPT-6.2 Astra; Fable 5.2 also asks for a proton-transfer entry)
+  changes:
+    - Added as a pKa-based proton-transfer entry for S1-W3, which the original table lacks (GPT-6.2 Astra, Fable 5.2).
+  checked: false

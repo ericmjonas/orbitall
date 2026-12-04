@@ -1,0 +1,54 @@
+id: balz-schiemann-reaction
+name: Balz–Schiemann reaction
+area: amines
+weeks:
+  taught: S2-W8
+  order: 12
+priority: optional
+summary: >
+  An arenediazonium tetrafluoroborate is isolated as a solid and heated. N₂
+  leaves, and the aryl cation takes fluoride from BF₄⁻, giving the aryl
+  fluoride and BF₃. It is the classic way to put fluorine on a ring, since
+  electrophilic fluorination is hard to control.
+outcome:
+  regiochemistry: Ipso. Fluorine takes the place of the diazonium group.
+  stereochemistry: Not applicable.
+steps:
+  - primitives: [heterolysis]
+    text: >
+      On heating, the C–N bond breaks with both electrons going to N₂, giving
+      an aryl cation.
+    via: {kind: intermediate, name: aryl cation}
+  - primitives: [cation-capture]
+    text: >
+      The aryl cation takes a fluoride from the BF₄⁻ counterion, releasing
+      BF₃.
+examples:
+  - shows: fluorine placed where NH₂ was
+    substrate: 4-methylaniline
+    product: 4-fluorotoluene
+    reagents: [NaNO₂ and aqueous HBF₄ at 0–5 °C, then filter off and dry the ArN₂⁺ BF₄⁻ salt, then heat]
+    solvent: H₂O for the diazotization; the dry salt is heated without solvent
+competes_with:
+  - Capture of the aryl cation by other nucleophiles, if the salt is heated in a solvent that has them.
+fails_when:
+  - The diazonium tetrafluoroborate is too soluble to precipitate, so it can't be isolated.
+evidence:
+  - The products are those expected from the same aryl cation as in phenol formation, and BF₃ is given off.
+related:
+  - id: diazonium-to-phenol
+    relation: variant
+    note: the same aryl cation, trapped by water
+  - id: diazotization
+    relation: uses
+  - id: sandmeyer-reaction
+    relation: contrast
+    note: Cl, Br and CN go in through an aryl radical
+safety:
+  - Dry diazonium tetrafluoroborates are more stable than other diazonium salts, but they can decompose violently when heated. Work on a small scale behind a shield.
+  - BF₃ and HBF₄ are toxic and corrosive.
+provenance:
+  origin: added from the reviews (Gemini 4 Carbon; also Fable 5.2)
+  changes:
+    - New reaction, the fluoride route through the tetrafluoroborate salt (Fable 5.2, Gemini 4 Carbon).
+  checked: false

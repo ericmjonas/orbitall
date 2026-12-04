@@ -1,0 +1,101 @@
+id: epoxide-opening-acidic
+name: Ring opening of epoxides under acidic conditions
+area: ethers-epoxides-sulfides
+weeks:
+  taught: S2-W4
+  order: 4
+priority: core
+summary: >
+  Acid protonates the epoxide oxygen, and a weak nucleophile such as methanol
+  or water opens the ring. When one carbon is tertiary, benzylic or allylic,
+  attack goes mainly there, because that carbon best supports the positive
+  charge that builds up as its C–O bond breaks. The attack is still from the
+  back, so the attacked carbon is inverted, and there is no free carbocation.
+  A cyclic epoxide gives a trans product.
+outcome:
+  regiochemistry: >
+    When one carbon is tertiary, benzylic or allylic, the nucleophile attacks
+    that carbon, the one that better stabilizes positive charge. It is
+    usually, but not always, the more substituted carbon. For a
+    primary/secondary epoxide such as propylene oxide, there is no reliable
+    preference and a mixture forms.
+  stereochemistry: >
+    Inversion at the attacked carbon, even at a tertiary one. The other
+    carbon keeps its configuration. Cyclic epoxides give trans products.
+    Epoxides that would give an especially stable cation can lose some of
+    this stereospecificity.
+steps:
+  - primitives: [proton-transfer]
+    text: The acid protonates the epoxide oxygen.
+    via: {kind: intermediate, name: protonated epoxide (oxonium ion)}
+  - primitives: [backside-substitution]
+    text: >
+      Methanol attacks the carbon that better stabilizes positive charge
+      (here the more substituted one) from the back. The C–O bond to that
+      carbon is long in the transition state and the carbon carries much
+      positive charge, but bond breaking and bond making are still
+      concerted. The old epoxide oxygen becomes the OH group on the other
+      carbon, and the new oxygen carries the positive charge.
+    via: {kind: transition-state, name: "loose, SN1-like SN2 transition state"}
+  - primitives: [proton-transfer]
+    text: >
+      The oxonium ion on the new methoxy group loses a proton to the solvent,
+      giving the neutral ether and regenerating the acid. With water as the
+      nucleophile, the same steps give a 1,2-diol.
+examples:
+  - shows: attack at the tertiary carbon
+    substrate: 2,2-dimethyloxirane
+    product: 2-methoxy-2-methylpropan-1-ol
+    reagents:
+      - CH₃OH
+      - catalytic H₂SO₄
+    solvent: CH₃OH
+    notes: With NaOCH₃ in methanol, the same epoxide gives 1-methoxy-2-methylpropan-2-ol instead.
+  - shows: attack at the benzylic carbon with inversion
+    substrate: (R)-2-phenyloxirane ((R)-styrene oxide)
+    product: (S)-2-methoxy-2-phenylethan-1-ol
+    reagents:
+      - CH₃OH
+      - catalytic H₂SO₄
+    solvent: CH₃OH
+    notes: The label changes from R to S because the geometry inverts; the priorities stay in the same order.
+competes_with:
+  - Attack at the other carbon, giving the regioisomer. It is a large share for primary/secondary epoxides.
+  - Rearrangement to an aldehyde or ketone (the Meinwald rearrangement), mostly with Lewis acids or when no good nucleophile is present.
+fails_when:
+  - The epoxide is unsymmetrical with no tertiary, benzylic or allylic carbon, and a single regioisomer is needed.
+  - The nucleophile is basic, such as an amine, an alkoxide or a Grignard reagent. The acid protonates it instead. Use basic conditions for these.
+evidence:
+  - Products have inverted configuration at the attacked carbon, and cyclic epoxides give trans products, so the nucleophile attacks from the back.
+  - Inversion holds even at a tertiary carbon. 1-Methylcyclohexene oxide gives the trans product, where a free, planar carbocation would give cis and trans.
+  - Attack shifts to the tertiary, benzylic or allylic carbon only under acid, so positive charge builds up on carbon in the transition state.
+related:
+  - id: epoxide-opening-basic
+    relation: contrast
+    note: attack at the less hindered carbon
+  - id: epoxide-opening-grignard
+    relation: contrast
+    note: a carbon nucleophile, also at the less hindered carbon
+  - id: anti-dihydroxylation
+    relation: step-of
+    note: opening with water and acid is the second step, after epoxidation of the alkene
+  - id: epoxidation
+    relation: previous-step
+    note: makes the epoxide from an alkene
+  - id: ether-cleavage-hx
+    relation: contrast
+    note: unstrained ethers need concentrated HBr or HI, usually with heat
+  - id: halohydrin-formation
+    relation: contrast
+    note: the bromonium ion opens the same way, from the back at the carbon that better stabilizes positive charge
+safety:
+  - Small epoxides and styrene oxide are alkylating agents, and several are suspected carcinogens. The small ones are also volatile and flammable.
+provenance:
+  origin: original table, section 6, "Acid-promoted epoxide opening"
+  changes:
+    - Substrate changed from propylene oxide, which gives a mixture, to 2,2-dimethyloxirane and (R)-styrene oxide (all three reviews).
+    - Said that the attack is backside with inversion and no free carbocation (Fable 5.2, GPT-6.2 Astra).
+    - Added the final deprotonation (Gemini 4 Carbon).
+    - Did not give a ratio for propylene oxide; the reviews disagree on it (GPT-6.2 Astra advised against one).
+    - "v2: revised from the GPT-6.2 Astra and Gemini 4 Carbon reviews, judged by Fable 5.2: said that backside attack gives inversion, and a trans product only from a cyclic epoxide; described the site of attack as the carbon that better stabilizes positive charge, not always the more substituted one; replaced the claim that rearrangements are never seen with the inversion at a tertiary carbon as the evidence against a free cation; relabeled the anti-dihydroxylation link as step-of; added basic nucleophiles to fails_when, two links and a safety note."
+  checked: false

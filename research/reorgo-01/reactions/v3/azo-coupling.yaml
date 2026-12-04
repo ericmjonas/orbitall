@@ -1,0 +1,112 @@
+id: azo-coupling
+name: Azo coupling
+area: amines
+weeks:
+  taught: S2-W8
+  order: 14
+priority: core
+summary: >
+  An arenediazonium ion, a weak electrophile, attacks a strongly activated
+  arene such as a phenoxide or an N,N-dialkylaniline, giving an azo compound
+  (Ar–N=N–Ar′). Both N atoms are kept. The pH must be chosen with care: high
+  enough to make the phenoxide, but not so high that the diazonium ion turns
+  into the unreactive diazotate. Azo compounds are the largest family of
+  synthetic dyes.
+outcome:
+  regiochemistry: >
+    Usually para to the OH or NR₂ group. If the para position is taken,
+    coupling goes ortho.
+  stereochemistry: The azo product is isolated as the (E) isomer, the more stable one.
+steps:
+  - primitives: [proton-transfer]
+    text: In mildly basic water, phenol (pKa about 10) is partly deprotonated to phenoxide.
+    via: {kind: intermediate, name: phenoxide ion}
+  - primitives: [electrophilic-addition]
+    text: >
+      The para carbon of phenoxide bonds to the terminal nitrogen of the
+      diazonium ion. A lone pair on O⁻ pushes in to make C=O as the ring
+      attacks, and one N≡N π pair moves onto the nitrogen bonded to the aryl
+      group. Because an anion and a cation combine, the adduct is neutral.
+    via: {kind: intermediate, name: neutral cyclohexadienone σ-adduct}
+  - primitives: [proton-transfer]
+    text: >
+      A base removes the proton from the carbon that was attacked. This
+      restores the aromatic ring and gives the phenoxide of the azo product.
+  - primitives: [proton-transfer]
+    text: On acidifying, the phenoxide of the product takes back a proton.
+examples:
+  - shows: para coupling to a phenol and the (E) azo product
+    substrate: benzenediazonium chloride and phenol
+    product: (E)-4-(phenyldiazenyl)phenol ((E)-4-hydroxyazobenzene)
+    reagents: [aqueous Na₂CO₃ or dilute NaOH to about pH 9–10, then dilute HCl on workup]
+    solvent: H₂O
+    temperature: 0–5 °C
+    notes: >
+      The diazonium salt is made cold in water and used at once, without
+      isolating it. The acid at the end turns the product's phenoxide into the
+      neutral phenol.
+    sources:
+      - doi: 10.1038/s41598-023-40905-z
+        match: close
+        read: true
+        note: "Sci. Rep. 2023, 13, 13766, synthesis of 4-hydroxyazobenzene (Azo-OH), read on PMC (PMC10447455). Aniline is diazotized with NaNO₂ and HCl at 0 °C, and the solution is dripped into phenol and NaOH in water at 0 °C and stirred for 2 h; 92.3%. It differs in using NaOH only (no Na₂CO₃, no pH stated), and in filtering off the precipitate with no separate HCl step."
+      - doi: 10.3390/ijms23105352
+        match: close
+        read: true
+        note: "Int. J. Mol. Sci. 2022, 23, 5352, section 3.3.3, compound 5, read on PMC (PMC9141926). Aniline is diazotized in 18% HCl at 0–5 °C, and combined with phenol in 3.5 N NaOH for 1 h at 0–5 °C; 71% after chromatography. It differs as the first source does: NaOH only, and no separate HCl step."
+  - shows: coupling to an amine, in weak acid
+    substrate: benzenediazonium chloride and N,N-dimethylaniline
+    product: (E)-N,N-dimethyl-4-(phenyldiazenyl)aniline (4-dimethylaminoazobenzene)
+    reagents: [aqueous acetic acid and sodium acetate buffer (weakly acidic)]
+    solvent: H₂O
+    temperature: 0–5 °C
+    notes: >
+      The neutral amine is the nucleophile here, so the σ-adduct is a true
+      arenium cation, and losing the ring proton gives the neutral product
+      directly. In strong acid the amine is protonated and no longer
+      activates the ring; in base the diazonium ion is converted to the
+      unreactive diazotate.
+    sources:
+      - doi: 10.15227/orgsyn.002.0047
+        match: analogous
+        read: false
+        note: "Title: METHYL RED. Chosen from the title; conditions not read. Methyl red is 2-[[4-(dimethylamino)phenyl]diazenyl]benzoic acid, so its coupler is also N,N-dimethylaniline, with a different diazonium ion (from anthranilic acid)."
+competes_with:
+  - Conversion of the diazonium ion to the diazohydroxide and diazotate in strong base, which suppresses coupling.
+  - Attack on nitrogen instead of carbon by primary and secondary arylamines, giving triazenes.
+  - Loss of N₂ from the diazonium ion in water, which gives a phenol, if the mixture warms up.
+fails_when:
+  - The arene is not strongly activated. Benzene, toluene and anisole are too weak as nucleophiles for ordinary arenediazonium ions. Anisole does couple with very electron-poor ones, such as 2,4-dinitrobenzenediazonium.
+  - The solution is strongly basic, which removes the diazonium ion, or too acidic. Acid removes the phenoxide, and strong acid protonates the nitrogen of an arylamine.
+evidence:
+  - The rate is proportional to the concentrations of phenoxide and of diazonium ion. At fixed total concentrations it rises with pH, as more phenol becomes phenoxide, and then falls as the diazonium ion becomes diazotate.
+  - Replacing the ring hydrogen by deuterium usually has no effect on the rate, so forming the σ-adduct is usually rate-determining, as in other electrophilic aromatic substitutions. With hindered couplers, Zollinger found a primary isotope effect and catalysis by bases. There the adduct goes back to reactants about as fast as it loses its proton, which shows that the adduct is a real intermediate.
+related:
+  - id: diazotization
+    relation: previous-step
+    note: makes the arenediazonium ion
+  - id: eas-ortho-para-activator
+    relation: variant
+    note: the same addition and proton-loss mechanism, with a weak electrophile
+  - id: proton-transfer-equilibrium
+    relation: uses
+    note: pH sets how much phenoxide and diazonium ion are present
+  - id: sandmeyer-reaction
+    relation: contrast
+    note: replaces the N₂⁺ group and loses N₂, where azo coupling keeps both nitrogens
+  - id: diazonium-to-phenol
+    relation: contrast
+    note: what the diazonium ion does in warm water, with loss of N₂
+safety:
+  - Dry arenediazonium salts can explode on heating or shock. Keep them cold and in solution, and use them at once.
+  - Many azo dyes and the arylamines they are made from are toxic or carcinogenic. 4-Dimethylaminoazobenzene (butter yellow), the product of the second example, is a carcinogen.
+provenance:
+  origin: original table, section 8, "Azo coupling"
+  changes:
+    - Changed the conditions from NaOH to mildly basic water at about pH 9–10, because strong base turns the diazonium ion into the unreactive diazotate (Fable 5.2, GPT-6.2 Astra, Gemini 4 Carbon).
+    - Named the nucleophile as phenoxide and the product as (E)-4-(phenyldiazenyl)phenol (Fable 5.2, Gemini 4 Carbon).
+    - Said that the ring attacks the terminal nitrogen and both nitrogens are kept (GPT-6.2 Astra).
+    - Added a second example with N,N-dimethylaniline, to show the pH needed for amine couplers.
+    - "v2: revised from the GPT-6.2 Astra and Gemini 4 Carbon reviews, judged by Fable 5.2: renamed the phenoxide adduct as a neutral cyclohexadienone σ-adduct, not an arenium ion; relabeled the diazotization link as previous-step; added the acid workup and the acetic acid in the buffer; added the isotope effect seen with hindered couplers; qualified the anisole and pH limits; added phenol formation as a competitor, links to sandmeyer-reaction and diazonium-to-phenol, and safety notes."
+    - "v3: looked for sources for the examples (Fable 5.2). 2 of 2 examples got sources: example 1 has 2 primary papers, both read; example 2 has 1 Organic Syntheses procedure, chosen from its title. No example was changed. The read procedures for example 1 use NaOH with no separate HCl step; see the sources log."
+  checked: false

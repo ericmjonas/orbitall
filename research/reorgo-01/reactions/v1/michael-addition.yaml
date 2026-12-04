@@ -1,0 +1,81 @@
+id: michael-addition
+name: Michael addition
+area: enols-enolates
+weeks:
+  taught: S2-W12
+  order: 9
+priority: core
+summary: >
+  A stabilized enolate, such as that of a malonate or β-keto ester, adds to
+  the β carbon of an α,β-unsaturated carbonyl compound. The new enolate is
+  protonated, giving a 1,5-dicarbonyl compound. Only catalytic base is
+  needed, because the product enolate deprotonates the next donor molecule.
+outcome:
+  regiochemistry: >
+    1,4-Addition: the donor's α carbon bonds to the acceptor's β carbon.
+    Stabilized, soft enolates give the conjugate adduct, not the 1,2-adduct.
+  stereochemistry: >
+    A new stereocenter at the acceptor's β carbon (and one at the donor's α
+    carbon, if it becomes one) forms as a racemate.
+steps:
+  - primitives: [proton-transfer]
+    text: Ethoxide removes the acidic H of the donor (malonate pKa about 13), giving the stabilized enolate.
+    via: {kind: intermediate, name: malonate enolate}
+  - primitives: [nucleophilic-addition]
+    text: >
+      The enolate carbon adds to the β carbon of the enone. The charge moves
+      onto the acceptor's oxygen.
+    via: {kind: intermediate, name: acceptor-derived enolate}
+  - primitives: [proton-transfer]
+    text: >
+      The new enolate takes a proton from ethanol or from another donor
+      molecule at its α carbon (directly or through the enol), giving the
+      ketone and regenerating the base.
+examples:
+  - shows: the basic reaction
+    substrate: diethyl malonate + methyl vinyl ketone
+    product: diethyl 2-(3-oxobutyl)propanedioate
+    reagents: [catalytic NaOEt]
+    solvent: EtOH
+  - shows: a racemic new stereocenter at the β carbon
+    substrate: diethyl malonate + (E)-1,3-diphenylprop-2-en-1-one (chalcone)
+    product: (±)-diethyl 2-(3-oxo-1,3-diphenylpropyl)propanedioate
+    reagents: [catalytic NaOEt]
+    solvent: EtOH
+competes_with:
+  - Polymerization of reactive acceptors such as methyl vinyl ketone.
+  - 1,2-Addition, which with stabilized enolates is reversible and does not accumulate.
+  - A second Michael addition when the donor has two acidic H.
+fails_when:
+  - The acceptor's β carbon is very hindered.
+  - The donor is an unstabilized enolate under equilibrating conditions; it gives aldol and other side reactions instead.
+evidence:
+  - >
+    The reaction needs only a catalytic amount of base, which fits a chain of
+    proton transfers in which the product enolate regenerates the donor
+    enolate.
+related:
+  - id: cuprate-conjugate-addition
+    relation: variant
+    note: an organocuprate as the nucleophile
+  - id: stork-enamine-reaction
+    relation: variant
+    note: an enamine as the donor
+  - id: robinson-annulation
+    relation: step-of
+  - id: aldol-addition
+    relation: contrast
+    note: 1,2-addition of an enolate to C=O
+  - id: malonic-ester-synthesis
+    relation: contrast
+    note: the same enolate with an alkyl halide
+  - id: diene-hbr-1-4-addition
+    relation: contrast
+    note: another 1,4-addition to a conjugated system
+provenance:
+  origin: original table, section 10, "Michael addition"
+  changes:
+    - Added the acceptor-derived enolate and its protonation as steps (GPT-6.2 Astra, Gemini 4 Carbon).
+    - Added a β-substituted acceptor (chalcone) to show a racemic new stereocenter.
+    - Wrote the product name with propanedioate, the systematic name for malonate.
+  checked: false

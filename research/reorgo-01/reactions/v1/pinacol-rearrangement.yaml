@@ -1,0 +1,78 @@
+id: pinacol-rearrangement
+name: Pinacol rearrangement
+area: rearrangements
+weeks:
+  taught: S2-W13
+  order: 1
+priority: core
+summary: >
+  Acid turns a 1,2-diol into a ketone (or aldehyde). One OH leaves as water,
+  giving a carbocation, and a group on the neighboring carbon moves over with
+  its electrons. The oxygen lone pair on that neighbor pushes the shift and
+  becomes a C=O, which is the driving force. It is a 1,2-shift with a built-in
+  reward, not the general model for carbocation rearrangements.
+outcome:
+  regiochemistry: >
+    The OH that leaves is the one that gives the more stable carbocation. The
+    group that migrates comes from the other carbon, which becomes the
+    carbonyl carbon. Aryl and hydride usually migrate before alkyl.
+  stereochemistry: >
+    The migrating group keeps its configuration. In rigid cyclic diols, the
+    group anti to the leaving water migrates. The examples have no
+    stereocenters.
+steps:
+  - primitives: [proton-transfer]
+    text: The acid protonates the OH whose loss gives the more stable carbocation.
+  - primitives: [heterolysis]
+    text: Water leaves, giving a tertiary carbocation next to a C–OH carbon.
+    via: {kind: intermediate, name: tertiary carbocation}
+  - primitives: [1-2-shift]
+    text: >
+      A methyl group moves with its bonding pair from the carbinol carbon to
+      the cationic carbon, while an oxygen lone pair forms a C=O π bond.
+    via: {kind: intermediate, name: protonated ketone (oxocarbenium ion)}
+  - primitives: [proton-transfer]
+    text: Water removes the proton from oxygen, giving the ketone and regenerating the acid.
+examples:
+  - shows: the methyl shift and C=O formation
+    substrate: pinacol (2,3-dimethylbutane-2,3-diol)
+    product: pinacolone (3,3-dimethylbutan-2-one)
+    reagents:
+      - H₂SO₄
+    solvent: water
+    temperature: reflux
+  - shows: which OH leaves, in an unsymmetrical diol
+    substrate: 2-methyl-1,1-diphenylpropane-1,2-diol
+    product: 3,3-diphenylbutan-2-one
+    reagents:
+      - H₂SO₄
+    solvent: water or acetic acid
+    notes: >
+      The OH on the diphenyl carbon leaves, because that cation is
+      stabilized by both rings. A methyl then moves from the other carbon,
+      which becomes the C=O.
+competes_with:
+  - E1 loss of a proton from the carbocation, giving a diene (2,3-dimethylbuta-1,3-diene from pinacol) or an allylic alcohol.
+fails_when:
+  - Neither carbon can form a reasonably stable carbocation, as in primary diols.
+evidence:
+  - Unsymmetrical diols ionize at the carbon that gives the more stable carbocation, matching the products.
+  - Crossover experiments find no exchange of migrating groups between molecules, so the shift is intramolecular.
+related:
+  - id: carbocation-1-2-shift
+    relation: variant
+    note: the general 1,2-shift, without the C=O reward
+  - id: e1-alcohol-dehydration
+    relation: contrast
+    note: the same cation losing a proton instead
+  - id: baeyer-villiger-oxidation
+    relation: contrast
+    note: a 1,2-shift to oxygen instead of carbon
+provenance:
+  origin: original table, section 11, "Pinacol rearrangement"
+  changes:
+    - Added the final deprotonation of the protonated ketone (Gemini 4 Carbon).
+    - Said that the oxygen lone pair forms the C=O as the group migrates, and that a free carbocation isn't always needed (GPT-6.2 Astra).
+    - Said that pinacol is a special case and linked the ordinary carbocation shift (Fable 5.2).
+    - Added an unsymmetrical diol to show regiochemistry.
+  checked: false

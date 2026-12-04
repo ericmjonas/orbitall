@@ -1,0 +1,67 @@
+id: weinreb-ketone-synthesis
+name: Weinreb ketone synthesis
+area: acyl-derivatives
+weeks:
+  taught: S2-W10
+  order: 9
+priority: recommended
+summary: >
+  A Grignard or organolithium reagent adds once to an N-methoxy-N-methylamide
+  (Weinreb amide). The metal is held between the alkoxide oxygen and the
+  methoxy oxygen in a five-membered chelate, which keeps the tetrahedral
+  intermediate from collapsing. The ketone forms only in the acidic workup,
+  after the organometallic is gone, so no tertiary alcohol forms. LiAlH₄ or
+  DIBAL-H give aldehydes the same way.
+outcome:
+  regiochemistry: Not applicable. The new C–C bond forms at the amide carbon.
+  stereochemistry: >
+    An α-stereocenter, as in amino acid Weinreb amides, is usually kept.
+steps:
+  - primitives: [nucleophilic-addition]
+    text: >
+      The carbon of the Grignard reagent adds to the amide C=O carbon.
+      Magnesium binds to both the new alkoxide and the N-methoxy oxygen.
+    via: {kind: intermediate, name: five-membered chelated tetrahedral intermediate (stable until workup)}
+  - primitives: [proton-transfer]
+    text: In the acid workup, the alkoxide is protonated and the chelate breaks up.
+    via: {kind: intermediate, name: hemiaminal}
+  - primitives: [tetrahedral-collapse, proton-transfer]
+    text: >
+      The C=O reforms and N,O-dimethylhydroxylamine leaves, giving the ketone.
+      The amine is protonated by the acid.
+examples:
+  - shows: a single addition, even with excess Grignard reagent
+    substrate: N-methoxy-N-methylbenzamide
+    product: acetophenone
+    reagents: [CH₃MgBr (excess), then aqueous HCl]
+    solvent: THF
+    temperature: 0 °C
+    notes: >
+      The Weinreb amide is made from benzoyl chloride and
+      MeNH(OMe)·HCl with pyridine.
+competes_with:
+  - Collapse of the intermediate before workup at higher temperature, which lets some tertiary alcohol form.
+fails_when:
+  - The organometallic is very basic and hindered, and removes an α-proton or attacks the N-methoxy group instead.
+evidence:
+  - Even with excess organometallic, little or no tertiary alcohol forms, so the ketone isn't present until workup.
+related:
+  - id: grignard-ester-addition
+    relation: contrast
+    note: esters add twice
+  - id: nitrile-grignard-ketone
+    relation: contrast
+    note: the other way to stop at a ketone
+  - id: dibal-ester-reduction
+    relation: contrast
+    note: also relies on a tetrahedral intermediate that survives until workup
+  - id: acid-chloride-aminolysis
+    relation: uses
+    note: makes the Weinreb amide
+safety:
+  - Grignard reagents react violently with water.
+provenance:
+  origin: added from the reviews (Gemini 4 Carbon)
+  changes:
+    - New reaction, the Weinreb ketone synthesis (Gemini 4 Carbon).
+  checked: false

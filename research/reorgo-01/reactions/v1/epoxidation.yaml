@@ -1,0 +1,71 @@
+id: epoxidation
+name: Epoxidation of alkenes with peroxyacids
+also_known_as: [Prilezhaev reaction, mCPBA epoxidation]
+area: alkenes
+weeks:
+  taught: S1-W10
+  order: 5
+  revisited: [S2-W4]
+priority: core
+summary: >
+  A peroxyacid such as mCPBA transfers an oxygen atom to a C=C bond in one
+  concerted step, giving an epoxide and a carboxylic acid. Both new C–O bonds
+  form on the same face, so the alkene's geometry is kept in the epoxide.
+outcome:
+  regiochemistry: Not applicable for one alkene. In a molecule with two, the more electron-rich (more substituted) one reacts faster.
+  stereochemistry: >
+    Syn and stereospecific. A cis alkene gives a cis epoxide and a trans alkene
+    a trans epoxide. Oxygen adds to the less hindered face, and a chiral epoxide
+    from achiral materials forms as a racemate.
+steps:
+  - primitives: [concerted-addition]
+    text: >
+      The alkene's π electrons attack the outer O of the peroxyacid as the
+      weak O–O bond breaks. In the same step, the O–H proton moves to the
+      carbonyl oxygen and the old C=O becomes the new O–H. Both C–O bonds
+      form on one face.
+    via: {kind: transition-state, name: butterfly transition state}
+examples:
+  - shows: the basic reaction
+    substrate: cyclohexene
+    product: cyclohexene oxide (7-oxabicyclo[4.1.0]heptane)
+    reagents: [mCPBA]
+    solvent: CH₂Cl₂
+  - shows: alkene geometry is kept
+    substrate: (Z)-1,2-diphenylethene (cis-stilbene)
+    product: cis-2,3-diphenyloxirane (meso)
+    reagents: [mCPBA]
+    solvent: CH₂Cl₂
+    notes: (E)-Stilbene gives (±)-trans-2,3-diphenyloxirane.
+competes_with:
+  - The carboxylic acid by-product can open the epoxide. A buffer such as NaHCO₃ prevents it.
+  - Ketones in the molecule can undergo Baeyer–Villiger oxidation with the same reagent, though more slowly.
+fails_when:
+  - The alkene is electron-poor, as in an α,β-unsaturated ketone. Such alkenes react slowly; nucleophilic epoxidation is used instead.
+evidence:
+  - Cis and trans alkenes give cis and trans epoxides, so both C–O bonds form in one step.
+  - The rate is first order in alkene and first order in peroxyacid, and rises with alkyl substitution on the alkene, as an electrophilic oxygen transfer predicts.
+related:
+  - id: anti-dihydroxylation
+    relation: step-of
+    note: epoxidation is its first step
+  - id: sharpless-asymmetric-epoxidation
+    relation: variant
+    note: enantioselective, for allylic alcohols
+  - id: syn-dihydroxylation
+    relation: contrast
+    note: another syn oxidation of an alkene
+  - id: baeyer-villiger-oxidation
+    relation: contrast
+    note: the same peroxyacid, adding O to a ketone
+  - id: halohydrin-formation
+    relation: contrast
+    note: a halohydrin and base give the same epoxide
+safety:
+  - Pure mCPBA is shock-sensitive. The commercial material is diluted with water and 3-chlorobenzoic acid for that reason.
+provenance:
+  origin: original table, section 2, "Epoxidation"
+  changes:
+    - Added the stilbene example and stated that the alkene geometry is kept (GPT-6.2 Astra, Gemini 4 Carbon).
+    - Named the concerted syn butterfly transition state (Gemini 4 Carbon).
+  checked: false

@@ -1,0 +1,69 @@
+id: epoxide-opening-basic
+name: Ring opening of epoxides under basic conditions
+area: ethers-epoxides-sulfides
+weeks:
+  taught: S2-W4
+  order: 3
+priority: core
+summary: >
+  A strong nucleophile opens an epoxide by SN2 at the less hindered carbon.
+  Ring strain makes an alkoxide a good enough leaving group here, though it
+  isn't one in an open-chain ether. The result is a trans or anti
+  1,2-difunctional product.
+outcome:
+  regiochemistry: The nucleophile attacks the less substituted, less hindered carbon.
+  stereochemistry: >
+    Inversion at the attacked carbon; the other carbon keeps its configuration.
+    Cyclic epoxides give trans products.
+steps:
+  - primitives: [backside-substitution]
+    text: >
+      Methoxide attacks the less hindered epoxide carbon from the side opposite
+      the C–O bond. The ring opens, relieving its strain, and the oxygen leaves
+      as an alkoxide.
+    via: {kind: transition-state, name: SN2 transition state at the less hindered carbon}
+  - primitives: [proton-transfer]
+    text: >
+      The alkoxide takes a proton from methanol, regenerating methoxide. The
+      base is needed only in catalytic amount.
+examples:
+  - shows: attack at the less hindered CH₂; the stereocenter is untouched
+    substrate: (R)-2-methyloxirane ((R)-propylene oxide)
+    product: (R)-1-methoxypropan-2-ol
+    reagents:
+      - NaOCH₃
+    solvent: CH₃OH
+  - shows: anti opening, giving the trans product
+    substrate: cyclohexene oxide
+    product: (±)-trans-2-methoxycyclohexan-1-ol
+    reagents:
+      - NaOCH₃
+    solvent: CH₃OH
+    temperature: reflux
+competes_with:
+  - A small amount of attack at the more substituted carbon.
+  - With a very hindered epoxide, base-promoted rearrangement or elimination to an allylic alcohol.
+fails_when:
+  - The nucleophile is weak and neutral, such as water or methanol without acid or base.
+  - Both epoxide carbons are tertiary, so backside attack is blocked.
+evidence:
+  - Cyclic epoxides give only trans products, so the nucleophile attacks from the face opposite the C–O bond.
+  - Attack at the less hindered carbon, whatever the cation stability, is the steric pattern of SN2.
+related:
+  - id: epoxide-opening-acidic
+    relation: contrast
+    note: acid moves attack toward the more substituted carbon
+  - id: epoxide-opening-grignard
+    relation: variant
+    note: a carbon nucleophile, the same regiochemistry
+  - id: sn2
+    relation: uses
+  - id: epoxidation
+    relation: previous-step
+    note: makes the epoxide that this reaction opens
+provenance:
+  origin: original table, section 6, "Base-promoted epoxide opening"
+  changes:
+    - Made the substrate enantiopure to show that the stereocenter is untouched, and added cyclohexene oxide to show anti opening; none of the reviews asked for this, but the brief requires a stereodefined example.
+    - Added the proton transfer that regenerates methoxide.
+  checked: false

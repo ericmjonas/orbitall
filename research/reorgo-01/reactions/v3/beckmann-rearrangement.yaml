@@ -1,0 +1,112 @@
+id: beckmann-rearrangement
+name: Beckmann rearrangement
+area: rearrangements
+weeks:
+  taught: S2-W13
+  order: 5
+priority: recommended
+summary: >
+  Acid or a sulfonyl chloride turns a ketoxime's OH into a leaving group. The
+  group anti to it moves from carbon to nitrogen as it leaves, giving a
+  nitrilium ion that water turns into an amide. Cyclohexanone oxime gives
+  caprolactam, the monomer of nylon 6.
+outcome:
+  regiochemistry: >
+    The group anti to the oxime OH migrates to nitrogen and ends up on the
+    amide nitrogen. So, as long as the oxime does not isomerize before it
+    rearranges, the oxime's geometry, not the groups' migratory aptitudes,
+    decides the product. Oximes usually form with OH anti to the larger group.
+  stereochemistry: >
+    The migrating group keeps its configuration (retention at the migrating
+    carbon).
+steps:
+  - primitives: [proton-transfer]
+    text: >
+      The acid protonates the oxime OH, turning it into the leaving group
+      water. (With TsCl and a base, the OH becomes a tosylate instead, and
+      tosylate is the leaving group in the next step.)
+  - primitives: [1-2-shift]
+    text: >
+      The group anti to the leaving group moves from carbon to nitrogen with
+      its bonding pair as the N–O bond breaks and water leaves, in one step.
+    via: {kind: intermediate, name: nitrilium ion}
+  - primitives: [cation-capture]
+    text: >
+      Water adds to the nitrilium carbon. Under dry conditions, such as with
+      PCl₅, chloride adds instead to give an imidoyl chloride, and this step
+      and the next two happen when water is added in the workup.
+  - primitives: [proton-transfer]
+    text: Loss of a proton from oxygen gives the imidic acid, the enol-like tautomer of the amide.
+    via: {kind: intermediate, name: imidic acid}
+  - primitives: [proton-transfer, proton-transfer]
+    text: Two proton transfers (on N, then off O) convert the imidic acid to the amide.
+examples:
+  - shows: the anti group migrates
+    substrate: (E)-acetophenone oxime (OH anti to phenyl)
+    product: N-phenylacetamide (acetanilide)
+    reagents:
+      - PCl₅
+      - then H₂O
+    solvent: Et₂O
+    notes: >
+      If methyl migrated, the product would be N-methylbenzamide. Water in the
+      workup hydrolyzes the imidoyl chloride and supplies the amide oxygen.
+      Concentrated H₂SO₄, then water, also works.
+  - shows: ring expansion to a lactam
+    substrate: cyclohexanone oxime
+    product: azepan-2-one (caprolactam)
+    reagents:
+      - concentrated H₂SO₄ (industrially, oleum)
+      - then water and neutralization with aqueous NH₃
+    solvent: none
+    temperature: heat
+    notes: >
+      The two ring carbons next to the oxime carbon are equivalent, so the
+      oxime has no E/Z isomers and one lactam forms. The lactam stays
+      protonated in the acid until it is neutralized.
+    sources:
+      - url: https://en.wikipedia.org/wiki/Caprolactam
+        match: close
+        read: true
+        note: "Wikipedia, Caprolactam, on its production. Acid rearranges cyclohexanone oxime to the bisulfate salt of caprolactam, and ammonia then frees the lactam and gives ammonium sulfate. The page does not name the acid's concentration, oleum or a temperature."
+      - url: https://en.wikipedia.org/wiki/Beckmann_rearrangement
+        match: close
+        read: true
+        note: "Wikipedia, Beckmann rearrangement. It calls cyclohexanone to caprolactam through the oxime the archetypal case, and says sulfuric acid is the acid most used for commercial caprolactam production. No temperature or workup is given."
+competes_with:
+  - E/Z isomerization of an unsymmetrical oxime under strong acid before it rearranges, which can give a mixture of amides.
+  - Beckmann fragmentation to a nitrile and a carbocation, when the anti group forms a stable cation, such as a tertiary one.
+fails_when:
+  - The oxime isomerizes faster than it rearranges and a single amide is needed; milder activation (TsCl and pyridine) helps.
+  - The oxime is an aldoxime (RCH=NOH). These usually lose water to give a nitrile instead of rearranging to an amide.
+evidence:
+  - The two geometric isomers of an oxime give different amides, each from migration of the anti group.
+  - A stereocenter on the migrating group keeps its configuration.
+  - When the rearrangement is run with ¹⁸O-labeled water, the label appears in the amide's oxygen. So the oxime's oxygen leaves completely and the amide's oxygen comes from the medium.
+  - The nitrilium ion can be trapped by other nucleophiles, such as chloride, which gives an imidoyl chloride.
+related:
+  - id: hofmann-rearrangement
+    relation: contrast
+    note: a 1,2-shift to nitrogen giving an isocyanate
+  - id: curtius-rearrangement
+    relation: contrast
+    note: another 1,2-shift to nitrogen with retention, from an acyl azide to an isocyanate
+  - id: baeyer-villiger-oxidation
+    relation: contrast
+    note: a 1,2-shift to oxygen
+  - id: imine-formation
+    relation: previous-step
+    note: the ketone and hydroxylamine form the oxime by the same mechanism
+  - id: amide-hydrolysis
+    relation: contrast
+    note: the amide or lactam survives the concentrated acid, but long heating in aqueous acid hydrolyzes it
+safety:
+  - Concentrated H₂SO₄, oleum and PCl₅ are severely corrosive. Oleum and PCl₅ react violently with water.
+  - The rearrangement is strongly exothermic, and in concentrated acid it can run away.
+provenance:
+  origin: added from the reviews (Fable 5.2, GPT-6.2 Astra, Gemini 4 Carbon)
+  changes:
+    - Anti migration, as Gemini 4 Carbon described.
+    - "v2: revised from the GPT-6.2 Astra and Gemini 4 Carbon reviews, judged by Fable 5.2: separated the tosylate route from protonation in step 1; example 1 now uses PCl₅ alone with the water workup that supplies the amide oxygen; added workup and heat to the caprolactam example; the last step tagged as two proton transfers; limited the scope to ketoximes and added aldoxime dehydration to fails_when; qualified the geometry rule for oximes that isomerize; added ¹⁸O-labeling and trapping evidence and a safety section; imine-formation changed to previous-step; corrected the amide-hydrolysis note; added a link to curtius-rearrangement."
+    - "v3: sources added by Fable 5.2: 1 of 2 examples sourced (caprolactam), from two read Wikipedia pages; no source found for the acetophenone oxime example. No changes to the examples."
+  checked: false

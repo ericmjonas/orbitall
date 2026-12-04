@@ -1,0 +1,78 @@
+id: baeyer-villiger-oxidation
+name: Baeyer–Villiger oxidation
+area: rearrangements
+weeks:
+  taught: S2-W13
+  order: 4
+priority: recommended
+summary: >
+  A peracid turns a ketone into an ester, or a cyclic ketone into a lactone,
+  by inserting an oxygen next to the carbonyl. The peracid adds to the C=O,
+  and one group then moves from carbon to oxygen as a carboxylate leaves. The
+  group that migrates is the one best able to carry positive charge.
+outcome:
+  regiochemistry: >
+    The oxygen goes in on the side of the group with the higher migratory
+    aptitude: tertiary alkyl, then secondary alkyl and aryl, then primary
+    alkyl, then methyl. Hydrogen migrates readily, so aldehydes give
+    carboxylic acids.
+  stereochemistry: The migrating group keeps its configuration.
+steps:
+  - primitives: [proton-transfer, nucleophilic-addition]
+    text: >
+      The carbonyl oxygen is activated by the peracid's proton (or an acid
+      catalyst), and the peracid's OH oxygen adds to the carbonyl carbon.
+  - primitives: [proton-transfer]
+    text: Proton transfers give the neutral tetrahedral adduct.
+    via: {kind: intermediate, name: Criegee intermediate}
+  - primitives: [1-2-shift]
+    text: >
+      The group anti-periplanar to the O–O bond moves from carbon to oxygen
+      with its bonding pair as the carboxylate leaves, in one step. The OH
+      lone pair forms a C=O as it goes.
+    via: {kind: transition-state, name: concerted migration transition state}
+  - primitives: [proton-transfer]
+    text: The protonated ester loses its proton to the carboxylate.
+examples:
+  - shows: the more substituted carbon migrates
+    substrate: (±)-2-methylcyclohexan-1-one
+    product: (±)-7-methyloxepan-2-one (the lactone with O next to the CH(CH₃) carbon)
+    reagents:
+      - mCPBA
+    solvent: CH₂Cl₂
+  - shows: retention of configuration in the migrating group
+    substrate: (S)-3-phenylbutan-2-one
+    product: (S)-1-phenylethyl acetate
+    reagents:
+      - mCPBA
+    solvent: CH₂Cl₂
+    notes: The secondary benzylic group migrates rather than methyl, and keeps its configuration.
+competes_with:
+  - Epoxidation of an alkene elsewhere in the molecule, which is often faster.
+  - Migration of the other group, when the two have similar aptitudes.
+fails_when:
+  - The molecule has a more reactive site for peracid, such as an electron-rich alkene, sulfide or amine.
+evidence:
+  - ¹⁸O in the ketone's carbonyl ends up only in the ester's carbonyl, which fits the Criegee intermediate and rules out a symmetric dioxirane.
+  - A stereocenter on the migrating group keeps its configuration, so the group moves without becoming free.
+  - Electron-rich aryl groups migrate faster than electron-poor ones, as expected if the migrating group carries positive charge.
+related:
+  - id: epoxidation
+    relation: contrast
+    note: the same peracid, giving its oxygen to a C=C bond
+  - id: sulfide-oxidation
+    relation: contrast
+    note: the same peracid, giving its oxygen to sulfur
+  - id: pinacol-rearrangement
+    relation: contrast
+    note: a 1,2-shift to carbon
+  - id: beckmann-rearrangement
+    relation: contrast
+    note: a 1,2-shift to nitrogen, with the anti group moving
+safety:
+  - mCPBA is a peroxide; the pure solid is shock-sensitive.
+provenance:
+  origin: added from the reviews (Fable 5.2, GPT-6.2 Astra, Gemini 4 Carbon)
+  changes:
+    - Criegee intermediate, concerted migration with retention, and migratory aptitude, as Gemini 4 Carbon described.
+  checked: false

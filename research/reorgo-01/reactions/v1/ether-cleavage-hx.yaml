@@ -1,0 +1,81 @@
+id: ether-cleavage-hx
+name: Cleavage of ethers by HBr or HI
+area: ethers-epoxides-sulfides
+weeks:
+  taught: S2-W4
+  order: 2
+priority: core
+summary: >
+  Strong acid protonates the ether oxygen, which turns an alkoxide into a
+  neutral alcohol leaving group. Bromide or iodide then breaks one C–O bond, by
+  SN2 at the less hindered carbon or by SN1 at a tertiary or benzylic one.
+  Aryl–O bonds never break, so aryl alkyl ethers give phenols.
+outcome:
+  regiochemistry: >
+    SN2 at the less hindered carbon (methyl before primary before secondary)
+    when both are primary or secondary. SN1 at a tertiary, benzylic or allylic
+    carbon. Never at an aryl or vinyl carbon.
+  stereochemistry: >
+    The carbon that stays on oxygen keeps its configuration. In the SN2 path
+    the attacked carbon inverts; in the SN1 path it racemizes.
+steps:
+  - primitives: [proton-transfer]
+    text: HBr protonates the ether oxygen.
+    via: {kind: intermediate, name: dialkyloxonium ion}
+  - primitives: [backside-substitution]
+    text: >
+      For a methyl or primary group, bromide attacks that carbon from the back,
+      and the neutral alcohol or phenol leaves.
+  - primitives: [heterolysis, cation-capture]
+    text: >
+      For a tertiary or benzylic group, the C–O bond ionizes first to a
+      carbocation, which bromide then captures.
+    via: {kind: intermediate, name: carbocation}
+  - primitives: [proton-transfer, backside-substitution]
+    text: >
+      With excess HX and heat, an aliphatic alcohol product is protonated and
+      converted to a second alkyl halide. A phenol is not.
+examples:
+  - shows: attack at the methyl carbon; the aryl C–O bond survives
+    substrate: anisole (methoxybenzene)
+    product: phenol and bromomethane
+    reagents:
+      - 48% aqueous HBr
+    solvent: water, or acetic acid
+    temperature: reflux
+    notes: BBr₃ in CH₂Cl₂ is the usual milder reagent for demethylating aryl methyl ethers.
+  - shows: SN1 at the tertiary carbon
+    substrate: 2-ethoxy-2-methylpropane (tert-butyl ethyl ether)
+    product: 2-iodo-2-methylpropane and ethanol
+    reagents:
+      - HI
+    solvent: water
+    notes: Under these acidic conditions some 2-methylpropene forms by E1.
+competes_with:
+  - E1 elimination from a tertiary ether, giving an alkene.
+  - Further conversion of the alcohol product to an alkyl halide.
+fails_when:
+  - HCl is used; chloride is too weak a nucleophile to cleave most ethers.
+  - Only aryl–O bonds are present, as in diphenyl ether.
+evidence:
+  - Anisole gives phenol and a methyl halide, never a halobenzene and methanol, which fits SN2 and rules out attack at sp² carbon.
+  - HI and HBr cleave ethers but HCl barely does, following the nucleophilicity of the halide rather than the acidity.
+  - Tertiary ethers cleave much faster and also give alkenes, as expected for a carbocation path.
+related:
+  - id: williamson-ether-synthesis
+    relation: contrast
+    note: makes the C–O bond this reaction breaks
+  - id: sn2
+    relation: uses
+  - id: sn1
+    relation: uses
+  - id: epoxide-opening-acidic
+    relation: contrast
+    note: the same activation of an ether oxygen by protonation, on a strained ring
+safety:
+  - Concentrated HBr and HI are corrosive. Bromomethane is a toxic gas.
+provenance:
+  origin: added from the reviews (GPT-6.2 Astra, Gemini 4 Carbon)
+  changes:
+    - Example of anisole giving phenol by attack at methyl, as suggested by GPT-6.2 Astra.
+  checked: false

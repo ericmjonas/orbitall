@@ -1,0 +1,86 @@
+id: friedel-crafts-acylation
+name: Friedel–Crafts acylation
+area: aromatic-substitution
+weeks:
+  taught: S1-W14
+  order: 5
+priority: core
+summary: >
+  An acid chloride (or anhydride) and AlCl₃ give an acylium ion, which an
+  aromatic ring attacks, making an aryl ketone. The acylium ion is
+  resonance-stabilized and doesn't rearrange, and the ketone product is
+  deactivated, so it isn't acylated again. The ketone binds AlCl₃ strongly,
+  so slightly more than one equivalent is needed and an aqueous workup frees
+  the product.
+outcome:
+  regiochemistry: >
+    Not applicable for benzene. On a substituted ring the bulky electrophile
+    goes mainly para to an ortho/para director.
+  stereochemistry: Not applicable. The product is an achiral aryl ketone.
+steps:
+  - primitives: [nucleophilic-addition, heterolysis]
+    text: >
+      The chlorine of the acid chloride donates into the empty orbital on
+      aluminum, and the C–Cl bond breaks, giving the acylium ion and AlCl₄⁻.
+    via:
+      kind: intermediate
+      name: acylium ion (R–C≡O⁺)
+  - primitives: [electrophilic-addition]
+    text: The ring attacks the acylium carbon. This is the slow step.
+    via:
+      kind: intermediate
+      name: arenium ion (σ complex)
+  - primitives: [proton-transfer]
+    text: AlCl₄⁻ removes the proton from the sp³ carbon, giving the aryl ketone, HCl and AlCl₃.
+  - primitives: [nucleophilic-addition]
+    text: >
+      The ketone oxygen donates into AlCl₃ and holds it as a stable complex.
+      This removes the Lewis acid, which is why a full equivalent is used.
+    via:
+      kind: intermediate
+      name: ketone–AlCl₃ complex
+  - primitives: [proton-transfer]
+    text: Water or dilute acid on workup breaks up the complex and frees the ketone.
+examples:
+  - shows: the basic reaction, with the AlCl₃ needed and the workup
+    substrate: benzene
+    product: acetophenone (1-phenylethan-1-one)
+    reagents:
+      - CH₃COCl
+      - AlCl₃ (a little more than one equivalent)
+      - then ice and dilute HCl
+    solvent: CH₂Cl₂, or benzene in excess
+  - shows: regiochemistry on an activated ring, and a single acylation
+    substrate: toluene
+    product: 1-(4-methylphenyl)ethan-1-one (major)
+    reagents:
+      - CH₃COCl
+      - AlCl₃ (a little more than one equivalent)
+      - then ice and dilute HCl
+    solvent: CH₂Cl₂
+    notes: The ortho isomer is minor because the acyl electrophile with its AlCl₃ is bulky.
+competes_with:
+  - With anisole or phenol, the Lewis acid also binds the oxygen, and phenols can acylate on oxygen instead.
+fails_when:
+  - The ring is deactivated (NO₂, C=O, CN, NR₃⁺), or carries an NH₂ or NR₂ group that binds AlCl₃.
+  - Only a catalytic amount of AlCl₃ is used. The ketone product traps it.
+evidence:
+  - Acylium salts such as CH₃CO⁺ SbF₆⁻ have been isolated and characterized, and they acylate arenes without a Lewis acid.
+  - The acyl group never rearranges, even when the corresponding alkyl group would. This fits a resonance-stabilized acylium ion with no driving force to shift.
+related:
+  - id: friedel-crafts-alkylation
+    relation: contrast
+    note: alkylation rearranges and polyalkylates; acylation does neither
+  - id: wolff-kishner-reduction
+    relation: next-step
+    note: reducing the ketone gives the straight-chain alkylbenzene that alkylation can't make
+safety:
+  - AlCl₃ reacts violently with water and gives off HCl. Acetyl chloride is corrosive and fumes in air. Quench slowly onto ice.
+provenance:
+  origin: original table, section 5, "Friedel–Crafts acylation"
+  changes:
+    - AlCl₃ is now a little more than one equivalent, because the ketone binds it, and an aqueous workup frees the product (all three reviews).
+    - Added that the acyl group doesn't rearrange and the product isn't acylated again (Fable 5.2).
+    - Run in CH₂Cl₂ near room temperature as well as in benzene, since acetyl chloride boils at 51 °C (Gemini 4 Carbon).
+    - Added toluene to show para selectivity (not from a review).
+  checked: false

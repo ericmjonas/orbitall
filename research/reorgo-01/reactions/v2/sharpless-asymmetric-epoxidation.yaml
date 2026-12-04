@@ -1,0 +1,75 @@
+id: sharpless-asymmetric-epoxidation
+name: Sharpless asymmetric epoxidation
+area: alkenes
+weeks:
+  taught: S2-W14
+priority: optional
+summary: >
+  Epoxidizes an allylic alcohol enantioselectively. Ti(OiPr)₄, a diethyl
+  tartrate (DET) enantiomer and tert-butyl hydroperoxide form a chiral
+  titanium complex that binds both the allylic alcohol and the peroxide, and
+  delivers O to one face of the alkene. For an achiral allylic alcohol, the
+  face is set by which tartrate is used, and the other tartrate gives the
+  other enantiomer. An example of catalytic enantioselective synthesis.
+outcome:
+  regiochemistry: >
+    Chemoselective for the alkene next to the free OH (the allylic alkene).
+    Other, isolated alkenes in the molecule usually survive.
+  stereochemistry: >
+    Syn, stereospecific and enantioselective: the alkene's E or Z geometry
+    is kept in the epoxide, and one face is preferred. In Sharpless's
+    mnemonic, draw the alkene flat on the page with the C=C vertical, the
+    carbon that bears CH₂OH at the bottom, and the CH₂OH pointing to the
+    lower right. Then (−)-DET delivers O to the top face, toward the viewer,
+    and (+)-DET to the bottom face, from behind the page. One enantiomer of
+    the epoxy alcohol is major. With a chiral secondary allylic alcohol, one
+    enantiomer of the alcohol reacts much faster than the other, so a
+    racemate can be resolved (kinetic resolution).
+steps:
+  - primitives: [ligand-exchange, proton-transfer]
+    text: >
+      The tartrate replaces two isopropoxides on titanium, binding through
+      its two OH groups, each of which loses its proton. The allylic alcohol
+      and tert-butyl hydroperoxide each replace one more isopropoxide in the
+      same way. Isopropanol is released, giving the chiral loaded catalyst,
+      which is usually drawn as a dimer with two titaniums.
+    via: {kind: intermediate, name: titanium–tartrate complex with bound allylic alkoxide and tert-butylperoxide}
+  - primitives: [concerted-addition]
+    text: >
+      The alkene attacks the peroxide oxygen that is bonded to Ti. Both C–O
+      bonds of the epoxide form as the O–O bond breaks, so no carbocation
+      forms. O is delivered to one face, set by the tartrate, and
+      tert-butoxide is left on titanium.
+  - primitives: [ligand-exchange, proton-transfer]
+    text: >
+      The next allylic alcohol and hydroperoxide swap in on titanium,
+      releasing the epoxy alcohol and tert-butanol and turning the catalyst
+      over.
+examples:
+  - shows: enantioselectivity set by the tartrate
+    substrate: (E)-hex-2-en-1-ol
+    product: ((2S,3S)-3-propyloxiran-2-yl)methanol (major enantiomer)
+    reagents: [Ti(OiPr)₄ (catalytic), (+)-diethyl L-tartrate, tert-butyl hydroperoxide (anhydrous solution), 4 Å molecular sieves]
+    solvent: CH₂Cl₂
+    temperature: −20 °C
+    notes: (−)-DET gives the (2R,3R) enantiomer. The propyl and CH₂OH groups stay trans in both.
+fails_when:
+  - The alkene has no allylic OH, or the OH is protected. Such alkenes react poorly and without useful selectivity.
+  - Water is present. It hydrolyzes the titanium alkoxides and stops the catalyst turning over, which is why molecular sieves are added when Ti is catalytic.
+evidence:
+  - For a given achiral allylic alcohol, changing to the other enantiomer of the tartrate gives the other enantiomer of the epoxide, so the tartrate is part of the species that delivers O.
+  - Alkenes without a free allylic OH react much more slowly and without the selectivity, which fits the allylic alcohol being bound to titanium as its alkoxide.
+related:
+  - id: epoxidation
+    relation: variant
+    note: epoxidation by an achiral peroxyacid, which gives the racemic epoxide from this alkene
+  - id: epoxide-opening-basic
+    relation: next-step
+    note: nucleophiles open the epoxy alcohol, carrying the new stereocenters into the product
+safety:
+  - Concentrated tert-butyl hydroperoxide is a strong oxidant and can decompose violently. It is used as a solution.
+provenance:
+  origin: added from the reviews (Fable 5.2, Gemini 4 Carbon)
+  changes:
+    - "v2: revised from the GPT-6.2 Astra review, judged by Fable 5.2: kept the (2S,3S) product for (+)-DET, which the review wrongly wanted swapped, and rewrote the mnemonic so that the orientation of the C=C is fixed (vertical, CH₂OH at the lower right); limited 'set only by the tartrate' to achiral allylic alcohols and added kinetic resolution; said that the tartrate binds through two OH groups; tagged catalyst turnover as ligand exchange and named tert-butanol as the by-product; softened the claims about other alkenes and about water; said that the peroxyacid gives a racemic epoxide here, not that the reaction is 'racemic'; added a link to epoxide opening."
+  checked: false

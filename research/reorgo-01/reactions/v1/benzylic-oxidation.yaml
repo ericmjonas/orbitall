@@ -1,0 +1,72 @@
+id: benzylic-oxidation
+name: Side-chain oxidation of alkylbenzenes
+also_known_as: [benzylic oxidation]
+area: aromatic-substitution
+weeks:
+  taught: S1-W14
+  order: 10
+priority: recommended
+summary: >
+  Hot aqueous KMnO₄ (or chromic acid) oxidizes an alkyl group on a benzene ring
+  to COOH, whatever its length, as long as the carbon next to the ring has at
+  least one hydrogen. The ring itself survives. The first step is removal of a
+  benzylic hydrogen, which is easy because the benzylic radical is
+  resonance-stabilized.
+outcome:
+  regiochemistry: >
+    Only side chains with a benzylic C–H are oxidized. The whole chain is cut
+    back to a single COOH on the ring. A tert-butyl group is untouched.
+  stereochemistry: Not applicable. The benzylic carbon becomes a carboxyl carbon.
+steps:
+  - primitives: [atom-transfer]
+    text: >
+      An Mn=O oxygen of permanganate removes a benzylic hydrogen atom, giving a
+      benzylic radical stabilized by the ring.
+    via:
+      kind: intermediate
+      name: benzylic radical
+  - primitives: [radical-coupling]
+    text: >
+      The radical bonds to oxygen on manganese. Hydrolysis gives a benzylic
+      alcohol, which is oxidized further. The later steps, including the
+      C–C cleavage of longer chains, are not well defined.
+  - primitives: [proton-transfer]
+    text: The basic reaction mixture gives the carboxylate. Acidifying on workup gives the carboxylic acid.
+examples:
+  - shows: only the group with a benzylic C–H is oxidized
+    substrate: 1-tert-butyl-4-methylbenzene
+    product: 4-tert-butylbenzoic acid
+    reagents: [KMnO₄, then aqueous HCl]
+    solvent: water
+    temperature: reflux
+  - shows: a longer chain is cut back to one carbon
+    substrate: propylbenzene
+    product: benzoic acid
+    reagents: [KMnO₄, then aqueous HCl]
+    solvent: water
+    temperature: reflux
+competes_with:
+  - Incomplete oxidation, leaving some benzylic ketone with longer chains.
+fails_when:
+  - The carbon next to the ring has no hydrogen, as in tert-butylbenzene.
+  - The ring carries OH or NH₂ groups, which are oxidized and destroy the ring.
+  - Other oxidizable groups are present, such as alkenes (cleaved) or alcohols.
+evidence:
+  - tert-Butylbenzene, which has no benzylic hydrogen, is not oxidized under conditions that oxidize toluene, so breaking the benzylic C–H bond is part of the first step.
+related:
+  - id: allylic-bromination-nbs
+    relation: contrast
+    note: another reaction through a resonance-stabilized radical, used for benzylic bromination
+  - id: radical-halogenation
+    relation: contrast
+    note: benzylic C–H bonds are weak, which is the same selectivity
+  - id: jones-oxidation
+    relation: contrast
+    note: a chromium(VI) oxidation of an alcohol
+safety:
+  - KMnO₄ is a strong oxidizer. Keep it away from organic solvents and reducing agents.
+provenance:
+  origin: added from the reviews (Gemini 4 Carbon)
+  changes:
+    - Added benzylic oxidation with KMnO₄ (Gemini 4 Carbon; Fable 5.2 also suggests it).
+  checked: false

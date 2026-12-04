@@ -1,0 +1,37 @@
+# ChatGPT (gpt-6.2-astra): review of epoxide-opening-acidic
+
+*ChatGPT (gpt-6.2-astra)'s review of [`reactions/v1/epoxide-opening-acidic.yaml`](../../reactions/v1/epoxide-opening-acidic.yaml). Model `gpt-6.2-astra`, asked on 2026-12-04 with the prompt in `review_reactions.py`, no web search. It took 56 s (2374 input and 1691 output tokens). Everything below the line is the model's own text, unedited. We haven't checked it.*
+
+---
+
+**Verdict:** major
+
+## Errors
+
+1. `summary`, `outcome.stereochemistry`, `evidence[0]` — “The attack is still from the back, so the product is trans” confuses **anti opening** with a **trans product**. Neither example in the file has a cis/trans product designation. **Corrected text:** “Backside attack inverts the geometry at the attacked carbon and leaves the geometry at the other carbon unchanged. When the epoxide bridges two carbons of a ring that remains intact, the incoming nucleophile and the epoxide-derived OH end up trans on that ring.” This is the usual stereochemical evidence for backside opening, not an exceptionless experimental result. **Confidence: high.**
+
+2. `summary`, `outcome.regiochemistry`, `steps[1]`, `evidence[2]` — “Carries most of the positive charge,” “attacks the more substituted carbon,” and “only when one carbon is tertiary or benzylic” give the wrong decision rule. The protonated epoxide has formal positive charge on **oxygen**; the pertinent carbon has *developing carbocation character in the opening transition state*. Benzylic or allylic stabilization is not synonymous with greater substitution. Nor is there a threshold below which electronic effects switch off. **Corrected text:** “Site selectivity reflects both steric accessibility and stabilization of developing positive charge. In the main example, methanol preferentially attacks the tertiary carbon as its bond to oxygen breaks. Benzylic or allylic stabilization can also favor attack at a site. For simple unsymmetrical primary/secondary epoxides, do not infer a single product from substitution alone; the preference depends on substrate, nucleophile and conditions.” **Confidence: high.**
+
+3. `summary`, `evidence[1]` — “Carbocation rearrangement products are not seen, so there is no free carbocation” is neither a general observation nor a valid proof. Acid-activated epoxides *can* rearrange to carbonyl compounds, as `competes_with` itself notes. Even a cationic species can be trapped before it rearranges. **Corrected text:** “Stereospecific inversion in a direct opening argues against capture of a freely equilibrated planar carbocation. The usual mechanism is an asynchronous displacement and does not require a discrete carbocation. Rearrangement is a different possible fate of an activated epoxide.” **Confidence: high.**
+
+4. `competes_with[0]`, `fails_when[0]` — The file says less-substituted attack is a “large share” for primary/secondary epoxides and treats the absence of a tertiary, benzylic or allylic site as a failure condition. The fraction is not general, and a symmetric epoxide such as cyclohexene oxide has no constitutional regioisomer problem at all. **Corrected text:** “For an unsymmetrical epoxide, attack at the alternative carbon can give a competing regioisomer. The method is unsuitable if high regioselectivity is required and the particular substrate and conditions do not provide it.” **Confidence: high.**
+
+5. `related[1]` — If `anti-dihydroxylation` denotes the usual **alkene → trans/anti diol** sequence, it is not merely this reaction with a different nucleophile. **Corrected text:** `relation: step-of`; “Acidic opening with water is the hydrolysis step after alkene epoxidation.” If the linked file actually starts at the epoxide and covers only hydrolysis, `variant` is appropriate. **Confidence: high** for the chemical distinction; **medium** for the link assignment without the target file.
+
+6. `related[2].note` — “Protonated open-chain ethers need a strong nucleophile and heat” is too categorical. For example, acid cleavage of a tert-butyl ether can proceed by ionization without a strong attacking nucleophile. **Corrected text:** “Unlike strained epoxides, ordinary unstrained dialkyl ethers resist cleavage by dilute acid; HBr or HI is commonly used. The cleavage pathway and need for heating depend on substitution.” Keep `contrast`. **Confidence: high.**
+
+7. `related[3].note` — “The same regiochemistry” overextends the analogy, particularly given the file’s own qualification for primary/secondary epoxides. **Corrected text:** “Water opens a bromonium ion by backside attack and often favors the carbon with greater positive character. This is a mechanistic analogy, not a guarantee of identical site selectivity.” Keep `contrast`. **Confidence: high.**
+
+## Suggestions
+
+1. `examples[0]` — The substrate, both named products and the acidic methanol reagents are correct. **Add:** “The incoming OMe goes on the tertiary carbon; the original epoxide oxygen becomes the primary OH. The product is achiral because the tertiary carbon bears two identical methyl groups. The basic comparison uses methoxide in methanol, not methanol alone.” No special temperature or separate chemical workup is needed to explain formation of the neutral product. **Confidence: high.**
+
+2. `examples[1].product`, `examples[1].notes` — The **S** assignment for the benzylic inversion product is correct, but naming that product should not imply a demonstrated enantiopurity for the preparation. **Add:** “At the stereocenter the priorities in the substrate are epoxide O > ring CH₂ > phenyl > H. In the product they are methoxy O > CH₂OH > phenyl > H: the CH₂ carbon presents [O,H,H], which outranks the phenyl ipso carbon’s [C,C,C]. Thus backside attack on the R substrate gives the S inversion product. Inversion alone would not guarantee an R-to-S change if the priority order changed.” This specifies one enantiomer, not a racemate or a meso compound. **Confidence: high.**
+
+3. `steps[0–2]` — The order, primitives and `via` types are appropriate for direct methanolysis: protonated epoxide **intermediate**, backside-displacement **transition state**, then proton transfer. **Add to `steps[2]`:** “Immediately after attack, the incoming methanol oxygen is bonded to H, methyl and the attacked carbon and bears the positive charge; the original epoxide oxygen is already a neutral OH. Solvent removes the proton from the incoming oxygen, returning a proton to the acidic medium.” The “loose” transition-state description is particularly apt for the tertiary-site example, not a required degree of bond cleavage for every epoxide. **Confidence: high.**
+
+4. `competes_with[1]` — Lewis-acid-promoted rearrangement to an aldehyde or ketone is established. **Add:** “This is the Meinwald rearrangement; its importance depends on substrate and activation conditions. It need not be a significant coproduct in the listed methanolyses.” `related[0]` is correctly a `contrast`: methoxide ordinarily attacks the less hindered carbon by backside displacement. **Confidence: high.**
+
+## Claims I couldn't verify
+
+I cannot confirm an experimental regioisomer distribution for propylene oxide or an enantiomeric purity for the styrene oxide product under the listed methanol/sulfuric acid conditions. A mixture need not mean absence of a preferred site, and assigning the configuration of the inversion product is not a measurement of stereospecificity.

@@ -1,0 +1,89 @@
+id: balz-schiemann-reaction
+name: Balz–Schiemann reaction
+area: amines
+weeks:
+  taught: S2-W8
+  order: 12
+priority: optional
+summary: >
+  Diazotizing a primary arylamine in aqueous HBF₄ precipitates the
+  arenediazonium tetrafluoroborate, which is isolated as a dry solid and
+  heated. N₂ leaves, and the aryl cation takes fluoride from BF₄⁻, giving the
+  aryl fluoride and BF₃. It is the classic way to put fluorine on a ring,
+  since electrophilic fluorination is hard to control.
+outcome:
+  regiochemistry: Ipso. Fluorine takes the place of the diazonium group, which is where the NH₂ group was.
+  stereochemistry: Not applicable. The substitution is at an sp² ring carbon and makes no stereocenter.
+steps:
+  - primitives: [heterolysis]
+    text: >
+      On heating, the C–N bond breaks with both electrons going to N₂, giving
+      an aryl cation paired with BF₄⁻.
+    via: {kind: intermediate, name: aryl cation}
+  - primitives: [cation-capture]
+    text: >
+      The aryl cation takes a fluoride from the BF₄⁻ counterion next to it,
+      releasing BF₃.
+examples:
+  - shows: fluorine placed where NH₂ was
+    substrate: 4-methylaniline
+    product: 4-fluorotoluene
+    reagents: [NaNO₂ and aqueous HBF₄, then filter off and dry the ArN₂⁺ BF₄⁻ salt, then heat the dry salt]
+    solvent: H₂O for the diazotization; the dry salt is heated without solvent
+    temperature: 0–5 °C for the diazotization, then heat
+    notes: >
+      Diazotization gives 4-methylbenzenediazonium tetrafluoroborate. Heating
+      it replaces the diazonium group at the same carbon, so the fluorine ends
+      up para to the methyl group.
+    sources:
+      - url: https://en.wikipedia.org/wiki/Balz%E2%80%93Schiemann_reaction
+        match: close
+        read: true
+        note: "Wikipedia says 4-fluorotoluene 'is made in ~89% yield by Balz–Schiemann reaction on p-toluidine', and that traditionally the salt is made with NaNO2 and aqueous HBF4, isolated, and heated to as much as 200 °C. The 89% figure is cited to a continuous-flow procedure, which was not read, so the conditions for this substrate may differ from the classic ones in the example."
+      - doi: 10.15227/orgsyn.013.0052
+        match: analogous
+        read: false
+        note: "Title: p-FLUOROBENZOIC ACID. The compound is a para-substituted aryl fluoride; Wikipedia's Balz–Schiemann article cites this procedure for heating the isolated diazonium tetrafluoroborate. Chosen from the title; conditions not read."
+      - doi: 10.1021/acsomega.1c02825
+        match: analogous
+        read: true
+        note: "ACS Omega 2021, general procedure A, on other aryldiazonium tetrafluoroborates (2-fluoro-5-methyl-1,1'-biphenyl is one product): the isolated salt (0.5 mmol) in chlorobenzene or hexane, in a sealed tube, 'was heated at 60–90 °C until the solid fully disappeared'. It heats the salt in a solvent, not dry, and takes the salts from the literature. No 4-methylbenzenediazonium result was found in it."
+competes_with:
+  - Capture of the aryl cation by other nucleophiles. Water left in a badly dried salt gives the phenol, and a nucleophilic solvent gives its own product.
+fails_when:
+  - The diazonium tetrafluoroborate is too soluble to precipitate, so it can't be filtered off and dried for the classic procedure.
+evidence:
+  - Heating gives the aryl fluoride with fluorine at the carbon that held the diazonium group, along with N₂ and BF₃. No isomers with fluorine on a neighboring carbon form, which rules out a benzyne.
+  - >
+    In solution, arenediazonium tetrafluoroborates lose N₂ at a first-order
+    rate that hardly depends on which nucleophile is present or how much, as
+    expected if the C–N bond breaks before the nucleophile bonds. The
+    products alone don't show how long the aryl cation lives.
+related:
+  - id: diazonium-to-phenol
+    relation: variant
+    note: loss of N₂ in the same way, with water capturing the aryl cation
+  - id: diazotization
+    relation: uses
+    note: run in aqueous HBF₄, so the tetrafluoroborate salt precipitates
+  - id: sandmeyer-reaction
+    relation: contrast
+    note: Cl, Br and CN go in through an aryl radical
+  - id: diazonium-to-iodide
+    relation: contrast
+    note: iodide needs no copper and no isolated salt
+safety:
+  - >
+    Many arenediazonium tetrafluoroborates can be isolated and are more stable
+    than the chlorides, but the hazard depends on the particular salt, and dry
+    salts can decompose violently when heated. Treat the isolation and heating
+    as a description of the classic chemistry, not as a procedure to follow
+    without one that has been checked for that compound.
+  - BF₃ and HBF₄ are toxic and corrosive. BF₃ is a gas that fumes in moist air, so the heating is done in a hood with a trap.
+provenance:
+  origin: added from the reviews (Gemini 4 Carbon; also Fable 5.2)
+  changes:
+    - New reaction, the fluoride route through the tetrafluoroborate salt (Fable 5.2, Gemini 4 Carbon).
+    - "v2: revised from the GPT-6.2 Astra and Gemini 4 Carbon reviews, judged by Fable 5.2: started the summary from the arylamine; gave a reason for \"Not applicable\"; rewrote the evidence so that it doesn't claim the products prove a free aryl cation, and added first-order kinetics; named water as the main competing nucleophile; reworded the safety note so that \"more stable\" isn't read as \"safe\"; added the temperature field and a link to diazonium-to-iodide."
+    - "v3: added three sources to the one example (Fable 5.2). Two were read: Wikipedia, which names this substrate and product, and an ACS Omega paper on other aryldiazonium tetrafluoroborates. One is an Organic Syntheses procedure chosen from its title. The example was not changed."
+  checked: false

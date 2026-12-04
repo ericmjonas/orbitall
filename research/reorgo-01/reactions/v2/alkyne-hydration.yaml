@@ -1,0 +1,87 @@
+id: alkyne-hydration
+name: Mercury-catalyzed hydration of alkynes
+area: alkynes
+weeks:
+  taught: S1-W11
+  order: 5
+  revisited: [S2-W11]
+priority: core
+summary: >
+  Water adds to a C≡C bond with Hg²⁺ and aqueous acid, Markovnikov. The first
+  product is an enol, which tautomerizes to the ketone. A terminal alkyne
+  RC≡CH gives a methyl ketone. (Acetylene itself, HC≡CH, gives
+  acetaldehyde.) The partner to hydroboration–oxidation, which puts oxygen on
+  the other carbon of a terminal alkyne.
+outcome:
+  regiochemistry: >
+    Markovnikov. In a terminal alkyne RC≡CH, oxygen goes to the carbon that
+    bears R, giving a methyl ketone. In an internal alkyne both carbons are
+    equally substituted. A symmetrical one gives a single ketone, and an
+    unsymmetrical dialkyl alkyne gives a mixture of two ketones. If one
+    carbon holds positive charge much better, as in an aryl alkyl alkyne,
+    oxygen goes mainly to that carbon: 1-phenylprop-1-yne gives mainly
+    1-phenylpropan-1-one.
+  stereochemistry: Not applicable. The enol's geometry is lost when it tautomerizes.
+steps:
+  - primitives: [electrophilic-addition]
+    text: >
+      The alkyne's π bond binds Hg²⁺, giving a bridged cation. In a terminal
+      alkyne, more of the positive charge is on the substituted carbon.
+    via: {kind: intermediate, name: bridged vinyl mercurinium ion}
+  - primitives: [cation-capture]
+    text: Water attacks the carbon with more positive charge, opposite mercury.
+  - primitives: [proton-transfer]
+    text: Water removes a proton from the oxonium ion, giving a mercury-substituted enol, with OH on one alkene carbon and mercury on the other.
+    via: {kind: intermediate, name: mercurated enol}
+  - primitives: [proton-transfer]
+    text: The mercurated enol's C=C takes a proton from H₃O⁺ on the carbon that holds mercury, helped by the OH lone pair.
+    via: {kind: intermediate, name: protonated α-mercurio ketone}
+  - primitives: [heterolysis]
+    text: The C–Hg bond breaks, with its electrons reforming the C=C bond. Hg²⁺ leaves, giving the enol and freeing the catalyst.
+    via: {kind: intermediate, name: enol}
+  - primitives: [proton-transfer]
+    text: The enol's C=C takes a proton from H₃O⁺ on the carbon without OH, giving the protonated ketone.
+  - primitives: [proton-transfer]
+    text: Water removes the O–H proton, giving the ketone.
+examples:
+  - shows: Markovnikov regiochemistry
+    substrate: hex-1-yne
+    product: hexan-2-one
+    reagents: [HgSO₄ (catalytic), dilute aqueous H₂SO₄]
+    solvent: water
+    temperature: 60 °C
+  - shows: a symmetrical internal alkyne gives one ketone
+    substrate: hex-3-yne
+    product: hexan-3-one
+    reagents: [HgSO₄ (catalytic), dilute aqueous H₂SO₄]
+    solvent: water
+    temperature: 60 °C
+    notes: An unsymmetrical internal alkyne such as hex-2-yne gives both hexan-2-one and hexan-3-one.
+competes_with:
+  - A C=C bond in the same molecule can also react with Hg²⁺ or with the aqueous acid.
+  - Acid-sensitive groups, such as acetals, are cleaved by the warm aqueous acid.
+fails_when:
+  - The internal alkyne is unsymmetrical, neither carbon is clearly favored, and only one ketone is wanted.
+evidence:
+  - Hex-1-yne gives hexan-2-one, not hexanal, so the hydration is Markovnikov. This fits water attacking the carbon that better carries positive charge in the Hg²⁺-activated alkyne.
+  - Without Hg²⁺, simple alkynes hydrate only very slowly in dilute aqueous acid, so the mercury ion takes part and is not a bystander.
+  - Simple enols are much less stable than their ketones, and an enol made another way tautomerizes to the same ketone in aqueous acid, so the last steps are reasonable.
+related:
+  - id: alkyne-hydroboration-oxidation
+    relation: contrast
+    note: anti-Markovnikov, giving an aldehyde from a terminal alkyne
+  - id: oxymercuration-demercuration
+    relation: variant
+    note: the alkene version, which needs a full equivalent of Hg(II) and then NaBH₄ to remove it. Here acid removes the mercury, so it is catalytic
+  - id: keto-enol-tautomerization
+    relation: uses
+safety:
+  - Mercury salts are highly toxic. Gold catalysts are a less toxic alternative.
+provenance:
+  origin: original table, section 3, "Alkyne hydration"
+  changes:
+    - Added Hg²⁺ activation and Markovnikov attack of water before the enol (Fable 5.2, Gemini 4 Carbon).
+    - Added protonation that removes mercury from the enol, and the acid-catalyzed tautomerization (Gemini 4 Carbon).
+    - Made the HgSO₄ catalytic and used 60 °C, inside the original 50–80 °C range (not from the reviews).
+    - "v2: revised from the GPT-6.2 Astra and Gemini 4 Carbon reviews, judged by Fable 5.2: split the loss of mercury into C-protonation and then loss of Hg²⁺; noted that acetylene gives acetaldehyde; rewrote the regiochemistry for internal alkynes, with 1-phenylprop-1-yne as a selective case; described the charge in the mercurinium ion as partial; renamed the α-mercurio enol as the mercurated enol; added competes_with and the evidence that Hg²⁺ is needed; softened the claim about gold catalysts."
+  checked: false

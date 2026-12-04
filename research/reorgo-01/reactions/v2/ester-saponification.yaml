@@ -1,0 +1,92 @@
+id: ester-saponification
+name: Ester saponification
+also_known_as: [base-promoted ester hydrolysis]
+area: acyl-derivatives
+weeks:
+  taught: S2-W9
+  order: 7
+priority: core
+summary: >
+  Hydroxide adds to the ester C=O, and the tetrahedral intermediate expels
+  the alkoxide, giving the carboxylic acid. The alkoxide at once removes the
+  acid's proton, giving the carboxylate. This last proton transfer makes the
+  reaction irreversible and uses up a full equivalent of base for each ester
+  group. Acid workup is needed to isolate the free carboxylic acid.
+outcome:
+  regiochemistry: >
+    Not applicable. The acyl–oxygen bond breaks, so the alkoxy oxygen leaves
+    with the alcohol.
+  stereochemistry: >
+    Retention at the alcohol carbon, because its C–O bond is not broken.
+steps:
+  - primitives: [nucleophilic-addition]
+    text: Hydroxide adds to the C=O carbon.
+    via: {kind: intermediate, name: tetrahedral intermediate}
+  - primitives: [tetrahedral-collapse]
+    text: The C=O reforms and the alkoxide leaves, giving the carboxylic acid.
+  - primitives: [proton-transfer]
+    text: >
+      The alkoxide removes the acid's proton, giving the carboxylate and the
+      alcohol. (If hydroxide takes this proton instead, water forms, and the
+      alkoxide takes its proton from the solvent.) This step is strongly
+      downhill and makes the reaction irreversible.
+  - primitives: [proton-transfer]
+    text: In the workup, aqueous acid protonates the carboxylate, if the free acid is wanted.
+examples:
+  - shows: the transformation, with acid workup to give the free acid
+    substrate: ethyl benzoate
+    product: benzoic acid and ethanol
+    reagents: [NaOH (at least 1 equiv), then H₃O⁺]
+    solvent: H₂O/EtOH
+    temperature: reflux
+    notes: Before the acid workup the product is sodium benzoate, in solution. Acid then gives benzoic acid.
+  - shows: retention at the alcohol carbon
+    substrate: (R)-butan-2-yl acetate
+    product: (R)-butan-2-ol and sodium acetate
+    reagents: [NaOH (at least 1 equiv)]
+    solvent: H₂O/THF
+    notes: >
+      The priorities at C2 (O > ethyl > methyl > H) are the same in the ester
+      and the alcohol, so the descriptor stays R.
+competes_with:
+  - Epimerization at an α-stereocenter of the acid part, through the enolate, under harsh conditions.
+  - Hydrolysis of other base-sensitive groups in the molecule.
+fails_when:
+  - Only the ester should react, but the molecule has other base-sensitive groups. They are hydrolyzed or epimerized as well.
+  - The ester is very hindered, such as a tert-butyl ester. Hydroxide adds only slowly, and such esters are usually cleaved with acid instead.
+evidence:
+  - When the alkoxy oxygen is ¹⁸O-labeled, the label ends up in the alcohol, so the acyl–oxygen bond breaks.
+  - If the reaction is stopped partway, ester labeled with ¹⁸O at the C=O oxygen has lost some label. In the tetrahedral intermediate the labeled O⁻ and the new OH can swap a proton, and the intermediate can then go back to ester by losing labeled hydroxide. So a tetrahedral intermediate forms, and forms reversibly.
+  - The rate is first order in ester and in hydroxide.
+related:
+  - id: acid-catalyzed-ester-hydrolysis
+    relation: contrast
+    note: the reversible, acid-catalyzed route
+  - id: fischer-esterification
+    relation: previous-step
+    note: makes the ester
+  - id: transesterification
+    relation: variant
+    note: the same addition and collapse with an alkoxide; the product is another ester, so no carboxylate forms to drive it
+  - id: amide-hydrolysis
+    relation: contrast
+    note: amides need much harsher conditions
+  - id: malonic-ester-synthesis
+    relation: step-of
+    note: the esters are hydrolyzed before the decarboxylation
+  - id: acetoacetic-ester-synthesis
+    relation: step-of
+    note: the ester is hydrolyzed before the decarboxylation
+  - id: beta-keto-acid-decarboxylation
+    relation: next-step
+    note: a β-keto ester, once hydrolyzed and acidified, loses CO₂ on heating
+safety:
+  - Hot aqueous NaOH is corrosive and causes severe skin and eye burns.
+provenance:
+  origin: original table, section 9, "Ester saponification"
+  changes:
+    - Tetrahedral collapse gives the carboxylic acid first; added the final, irreversible proton transfer to the carboxylate (Fable 5.2, GPT-6.2 Astra, Gemini 4 Carbon).
+    - Said that ethanol is also a product and that acid workup gives the free acid (GPT-6.2 Astra, Gemini 4 Carbon).
+    - Changed the main example to ethyl benzoate, so the free acid is easy to isolate, and added a chiral alkyl ester to show retention at the alcohol carbon.
+    - "v2: revised from the GPT-6.2 Astra and Gemini 4 Carbon reviews, judged by Fable 5.2: the steps now say alkoxide, not ethoxide, and no longer say that hydroxide taking the acid's proton gives the alcohol; example 1's product is now benzoic acid, matching its acid workup; example 2 uses H₂O/THF, so methoxide can't compete; explained how the carbonyl ¹⁸O label is lost; added hindered esters such as tert-butyl esters as a limit; added links to the malonic and acetoacetic ester syntheses and to decarboxylation; added safety."
+  checked: false

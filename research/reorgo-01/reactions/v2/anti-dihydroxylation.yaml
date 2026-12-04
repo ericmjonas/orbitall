@@ -1,0 +1,100 @@
+id: anti-dihydroxylation
+name: Anti dihydroxylation of alkenes through an epoxide
+area: alkenes
+weeks:
+  taught: S1-W10
+  order: 6
+  revisited: [S2-W4]
+priority: core
+summary: >
+  A two-step route from an alkene to a 1,2-diol with the two OH groups anti.
+  A peroxyacid makes the epoxide, and aqueous acid opens it: water attacks the
+  protonated epoxide from the back. The opposite stereochemistry to OsO₄.
+outcome:
+  regiochemistry: >
+    Not applicable to the diol, since both atoms added are OH. Which carbon
+    water attacks in the opening only shows with an isotope label or in a
+    chiral epoxide. Water prefers a tertiary, benzylic or allylic carbon,
+    which carries positive charge best in the transition state; an epoxide
+    with only primary and secondary carbons is attacked at both.
+  stereochemistry: >
+    Anti overall. Epoxidation is syn, and the ring opening inverts the carbon
+    water attacks. A ring alkene gives the trans diol: cyclohexene gives
+    racemic trans-cyclohexane-1,2-diol, the (1R,2R) and (1S,2S) pair.
+    (Z)-But-2-ene gives (±)-butane-2,3-diol, (2R,3R) and (2S,3S), and
+    (E)-but-2-ene gives the meso diol, (2R,3S).
+steps:
+  - primitives: [concerted-addition]
+    text: >
+      A peroxyacid adds its end oxygen atom to one face of the alkene in one
+      step, giving the epoxide and a carboxylic acid.
+    via: {kind: intermediate, name: epoxide}
+  - primitives: [proton-transfer]
+    text: H₃O⁺ protonates the epoxide oxygen, making it a better leaving group.
+    via: {kind: intermediate, name: protonated epoxide}
+  - primitives: [backside-substitution]
+    text: >
+      Water attacks one ring carbon from the face opposite the C–O bond,
+      opening the ring with inversion at that carbon. There is no free
+      carbocation. The new oxygen is on the attacked carbon, and the epoxide
+      oxygen stays on the other.
+    via: {kind: intermediate, name: protonated diol (an oxonium ion)}
+  - primitives: [proton-transfer]
+    text: Water removes a proton from the protonated diol, giving the diol and returning H₃O⁺, so the acid is a catalyst.
+examples:
+  - shows: anti addition on a ring
+    substrate: cyclohexene
+    product: (±)-trans-cyclohexane-1,2-diol
+    reagents: [mCPBA, then dilute aqueous H₂SO₄]
+    solvent: CH₂Cl₂, then water
+    notes: >
+      A peroxyacid in its own carboxylic acid, such as peroxyacetic acid in
+      acetic acid or H₂O₂ in formic acid, does both steps in one pot, but the
+      carboxylic acid also opens the epoxide, giving the trans hydroxy ester.
+      That ester is then hydrolyzed with aqueous NaOH to give the trans diol.
+  - shows: stereospecificity, the opposite of OsO₄
+    substrate: (Z)-but-2-ene
+    product: (±)-butane-2,3-diol
+    reagents: [mCPBA, then dilute aqueous H₂SO₄]
+    solvent: CH₂Cl₂, then water
+    temperature: 0 °C or below for the epoxidation
+    notes: >
+      OsO₄ with the same alkene gives meso-butane-2,3-diol. The epoxidation
+      is run cold because (Z)-but-2-ene boils at about 4 °C.
+competes_with:
+  - In an alcohol solvent, the alcohol opens the epoxide instead of water, giving a hydroxy ether.
+  - In a carboxylic acid solvent, the acid opens the epoxide, giving a trans hydroxy ester.
+fails_when:
+  - The epoxide carbon can form a stabilized carbocation, as with an aryl-substituted epoxide. The opening can then go through the cation, which loses the clean anti result, or the epoxide can rearrange to an aldehyde or ketone.
+  - The molecule has groups that don't survive aqueous acid.
+evidence:
+  - Epoxidation keeps the alkene's geometry. Cyclohexene oxide gives only the trans diol, and the cis and trans epoxides of but-2-ene give the racemic and meso diols. So the ring opening is a backside attack with inversion.
+  - The epoxide can be isolated after the first step, and opening the isolated epoxide gives the same diol.
+  - Opening an epoxide in H₂¹⁸O puts one labeled oxygen in the diol, on the carbon that water attacked.
+related:
+  - id: epoxidation
+    relation: uses
+    note: the first step
+  - id: epoxide-opening-acidic
+    relation: uses
+    note: the second step, with water as the nucleophile
+  - id: syn-dihydroxylation
+    relation: contrast
+    note: syn instead of anti; with (Z)-but-2-ene it gives the meso diol instead of the racemic one
+  - id: alkene-bromination
+    relation: contrast
+    note: another anti addition across a C=C bond
+  - id: epoxide-opening-basic
+    relation: contrast
+    note: aqueous hydroxide also opens an epoxide to the trans diol, at the less hindered carbon
+safety:
+  - Peroxyacids such as mCPBA are strong oxidizers and can decompose violently when heated or concentrated. Destroy the excess, for example with aqueous sodium sulfite, before concentrating the solution.
+provenance:
+  origin: original table, section 2, "Anti dihydroxylation"
+  changes:
+    - Rewritten as alkene to epoxide to trans diol; the original row started from the epoxide (GPT-6.2 Astra, Gemini 4 Carbon; Fable 5.2 asked for a cross-reference to epoxide opening).
+    - Product labeled (±), and the final deprotonation added (Gemini 4 Carbon).
+    - Mentioned one-pot peroxyacetic acid (Gemini 4 Carbon).
+    - Added the (Z)-but-2-ene example to contrast with OsO₄ (not from the reviews).
+    - "v2: revised from the GPT-6.2 Astra and Gemini 4 Carbon reviews, judged by Fable 5.2: limited the regiochemistry rule to tertiary, benzylic and allylic carbons; said that the one-pot peroxyacid method gives a hydroxy ester that must be hydrolyzed; no longer said that every ring alkene gives a racemate; added the R/S descriptors; added fails_when, safety, an ¹⁸O evidence line and a link to basic epoxide opening; corrected the syn-dihydroxylation note."
+  checked: false

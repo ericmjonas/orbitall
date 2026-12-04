@@ -1,0 +1,70 @@
+id: anti-dihydroxylation
+name: Anti dihydroxylation of alkenes through an epoxide
+area: alkenes
+weeks:
+  taught: S1-W10
+  order: 6
+  revisited: [S2-W4]
+priority: core
+summary: >
+  A two-step route from an alkene to a 1,2-diol with the two OH groups anti.
+  A peroxyacid makes the epoxide, and aqueous acid opens it: water attacks the
+  protonated epoxide from the back. The opposite stereochemistry to OsO₄.
+outcome:
+  regiochemistry: Not applicable to the diol, since both atoms added are OH. With an unsymmetrical epoxide, water attacks the carbon that better carries positive charge.
+  stereochemistry: >
+    Anti overall. Epoxidation is syn, and the ring opening inverts the carbon
+    water attacks. Cyclic alkenes give the racemic trans diol, (Z)-but-2-ene
+    gives (±)-butane-2,3-diol and (E)-but-2-ene gives the meso diol.
+steps:
+  - primitives: [concerted-addition]
+    text: A peroxyacid adds an oxygen atom to one face of the alkene, giving the epoxide.
+    via: {kind: intermediate, name: epoxide}
+  - primitives: [proton-transfer]
+    text: H₃O⁺ protonates the epoxide oxygen, making it a better leaving group.
+    via: {kind: intermediate, name: protonated epoxide}
+  - primitives: [backside-substitution]
+    text: >
+      Water attacks one ring carbon from the face opposite the C–O bond,
+      opening the ring with inversion at that carbon. There is no free
+      carbocation.
+    via: {kind: intermediate, name: oxonium ion}
+  - primitives: [proton-transfer]
+    text: Water removes a proton from the oxonium ion, giving the diol.
+examples:
+  - shows: anti addition on a ring
+    substrate: cyclohexene
+    product: (±)-trans-cyclohexane-1,2-diol
+    reagents: [mCPBA in CH₂Cl₂, then dilute aqueous H₂SO₄]
+    solvent: CH₂Cl₂, then water
+    notes: Peroxyacetic acid in aqueous acetic acid does both steps in one pot.
+  - shows: stereospecificity, the opposite of OsO₄
+    substrate: (Z)-but-2-ene
+    product: (±)-butane-2,3-diol
+    reagents: [mCPBA in CH₂Cl₂, then dilute aqueous H₂SO₄]
+    solvent: CH₂Cl₂, then water
+    notes: OsO₄ with the same alkene gives meso-butane-2,3-diol.
+competes_with:
+  - In an alcohol solvent, the alcohol opens the epoxide instead of water, giving a hydroxy ether.
+evidence:
+  - Cyclic alkenes give only the trans diol, and (Z)- and (E)-alkenes give different diastereomers, so the ring opening is a backside attack.
+  - The epoxide can be isolated after the first step, and opening the isolated epoxide gives the same diol.
+related:
+  - id: epoxidation
+    relation: uses
+  - id: epoxide-opening-acidic
+    relation: uses
+  - id: syn-dihydroxylation
+    relation: contrast
+    note: syn, giving the other diastereomer
+  - id: alkene-bromination
+    relation: contrast
+    note: another anti addition across a C=C bond
+provenance:
+  origin: original table, section 2, "Anti dihydroxylation"
+  changes:
+    - Rewritten as alkene to epoxide to trans diol; the original row started from the epoxide (GPT-6.2 Astra, Gemini 4 Carbon; Fable 5.2 asked for a cross-reference to epoxide opening).
+    - Product labeled (±), and the final deprotonation added (Gemini 4 Carbon).
+    - Mentioned one-pot peroxyacetic acid (Gemini 4 Carbon).
+    - Added the (Z)-but-2-ene example to contrast with OsO₄ (not from the reviews).
+  checked: false

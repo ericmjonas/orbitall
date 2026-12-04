@@ -1,0 +1,68 @@
+id: alcohol-to-bromide-pbr3
+name: Alcohol to alkyl bromide with PBr₃
+also_known_as: [phosphorus tribromide bromination]
+area: alcohols
+weeks:
+  taught: S1-W11
+  order: 11
+priority: core
+summary: >
+  PBr₃ converts a primary or secondary alcohol into the alkyl bromide. The
+  oxygen bonds to phosphorus, making a good leaving group, and bromide
+  displaces it by SN2. There is no carbocation, so there is inversion and no
+  rearrangement, unlike HBr.
+outcome:
+  regiochemistry: Br replaces OH on the same carbon. No rearrangement.
+  stereochemistry: Inversion at the carbinol carbon (SN2).
+steps:
+  - primitives: [ligand-exchange]
+    text: The alcohol oxygen attacks phosphorus and displaces a bromide ion.
+    via: {kind: intermediate, name: protonated alkoxydibromophosphine}
+  - primitives: [proton-transfer]
+    text: Bromide or another base removes the proton from oxygen.
+    via: {kind: intermediate, name: alkyl dibromophosphite (ROPBr₂)}
+  - primitives: [backside-substitution]
+    text: >
+      Bromide attacks carbon from the back side and displaces ⁻OPBr₂. The
+      remaining P–Br bonds can react with two more alcohol molecules.
+examples:
+  - shows: inversion at a stereocenter
+    substrate: (S)-octan-2-ol
+    product: (R)-2-bromooctane
+    reagents: [PBr₃]
+    solvent: Et₂O
+    temperature: 0 °C
+  - shows: no rearrangement, unlike HBr
+    substrate: 2-methylpropan-1-ol
+    product: 1-bromo-2-methylpropane
+    reagents: [PBr₃]
+    solvent: Et₂O
+    notes: Heating this alcohol with HBr can give some tert-butyl bromide by a hydride shift; PBr₃ doesn't.
+competes_with:
+  - Elimination at hindered secondary carbons.
+  - Phosphite esters as side products if the substitution step is slow.
+fails_when:
+  - The alcohol is tertiary.
+  - The carbinol carbon is too hindered for backside attack, such as neopentyl.
+evidence:
+  - Optically active secondary alcohols give bromides of inverted configuration.
+  - Alcohols prone to carbocation rearrangement, such as 2-methylpropan-1-ol, give unrearranged bromides.
+related:
+  - id: alcohol-to-chloride-socl2
+    relation: variant
+    note: the chloride, also with inversion
+  - id: sn2
+    relation: uses
+  - id: sulfonate-ester-formation
+    relation: contrast
+    note: activates the OH with retention, then any nucleophile can displace it
+  - id: mitsunobu-reaction
+    relation: contrast
+    note: also activates O with phosphorus, then inverts
+safety:
+  - PBr₃ reacts violently with water and gives off HBr.
+provenance:
+  origin: added from the reviews (Gemini 4 Carbon, GPT-6.2 Astra as optional; Fable 5.2 also lists it)
+  changes:
+    - Added because the original table converts alcohols to halides only with SOCl₂ (Gemini 4 Carbon, GPT-6.2 Astra, Fable 5.2).
+  checked: false

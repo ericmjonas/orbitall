@@ -1,0 +1,92 @@
+id: carbonyl-hydration
+name: Hydration of aldehydes and ketones
+also_known_as: [gem-diol formation, hydrate formation]
+area: carbonyl-addition
+weeks:
+  taught: S1-W12
+  order: 1
+priority: recommended
+summary: >
+  Water adds reversibly to C=O to give a 1,1-diol (a hydrate). It is the
+  simplest nucleophilic addition to a carbonyl group, catalyzed by acid or
+  base. The catalyst speeds up both directions and doesn't change the
+  equilibrium. Where the equilibrium lies depends on how electrophilic and
+  how hindered the carbonyl carbon is, which makes it a good first lesson in
+  carbonyl reactivity.
+outcome:
+  regiochemistry: Not applicable. OH adds to the carbonyl carbon and H to the carbonyl oxygen; there is no other choice.
+  stereochemistry: Not applicable. The hydrate carbon carries two identical OH groups, so it is not a stereocenter.
+steps:
+  - primitives: [proton-transfer]
+    text: >
+      The steps follow the acid-catalyzed path. H₃O⁺ protonates the carbonyl
+      oxygen, which makes the carbonyl carbon much more electrophilic. (In
+      base there is no such step: hydroxide is a good enough nucleophile to
+      attack the C=O directly.)
+    via: {kind: intermediate, name: protonated carbonyl}
+  - primitives: [nucleophilic-addition]
+    text: >
+      Neutral water adds to the carbon of the protonated carbonyl. (In base,
+      hydroxide adds to the neutral C=O and gives a tetrahedral alkoxide.)
+    via:
+      kind: intermediate
+      name: tetrahedral oxonium ion (in base, a tetrahedral alkoxide)
+  - primitives: [proton-transfer]
+    text: >
+      Water removes a proton from the oxonium ion, giving the hydrate and
+      returning H₃O⁺. (In base, the alkoxide takes a proton from water and
+      returns hydroxide.) Every step is reversible. Going back, the leaving
+      group is water in acid, from a protonated OH, and hydroxide in base,
+      pushed out by the alkoxide. For most aldehydes and ketones the
+      equilibrium favors the carbonyl compound, so the hydrate can't be
+      isolated.
+examples:
+  - shows: an electron-poor aldehyde whose hydrate is stable
+    substrate: trichloroacetaldehyde (chloral)
+    product: 2,2,2-trichloroethane-1,1-diol (chloral hydrate)
+    reagents: [H₂O]
+    solvent: water
+    notes: >
+      The strongly electron-withdrawing CCl₃ group makes the aldehyde very
+      electrophilic and destabilizes it relative to its hydrate, so the
+      hydrate is favored and can be isolated as a solid. Chloral reacts with
+      water without any added acid or base. Formaldehyde is also almost
+      entirely hydrated in water, while acetone is hardly hydrated at all.
+  - shows: that the addition is reversible, even where the hydrate is a minor species
+    substrate: acetone
+    product: acetone enriched in ¹⁸O at the carbonyl oxygen
+    reagents: [H₂¹⁸O, a trace of acid or base]
+    solvent: the ¹⁸O-enriched water
+    notes: >
+      The label enters through the hydrate, which can lose either of its two
+      oxygens. No hydrate is isolated. How much label ends up in the acetone
+      depends on how enriched the water is.
+competes_with:
+  - In aldehydes and ketones with α-hydrogens, base also catalyzes aldol reactions.
+fails_when:
+  - "As a way to make a gem-diol: most ketones, and conjugated or aromatic aldehydes such as benzaldehyde. The equilibrium lies on the carbonyl side, so the hydrate can't be isolated, even though it still forms and reverts."
+evidence:
+  - Ketones and aldehydes exchange their carbonyl oxygen with H₂¹⁸O under acid or base catalysis, so a hydrate forms and breaks down even when too little of it is present to see.
+  - Hydrates of chloral and of other aldehydes with electron-withdrawing groups can be isolated and characterized.
+  - For simple aldehydes such as acetaldehyde in water, NMR shows the aldehyde and the hydrate side by side, and the carbonyl UV absorption is weaker than in a solvent that can't add, so the equilibrium can be measured without isolating anything.
+related:
+  - id: acetal-formation
+    relation: variant
+    note: an alcohol adds instead of water to give the hemiacetal, which can go on to the acetal
+  - id: jones-oxidation
+    relation: step-of
+    note: for a primary alcohol, the aldehyde hydrate is the species oxidized on to the acid
+  - id: pcc-oxidation
+    relation: contrast
+    note: no water, so no hydrate, so oxidation of a primary alcohol stops at the aldehyde
+  - id: cyanohydrin-formation
+    relation: contrast
+    note: another reversible addition, with a carbon nucleophile
+safety:
+  - Chloral is toxic and irritating, and chloral hydrate is a sedative drug that is a controlled substance in many countries.
+provenance:
+  origin: added from the reviews (GPT-6.2 Astra, Fable 5.2)
+  changes:
+    - Added as the simplest reversible addition, and to explain why aqueous oxidations go past the aldehyde (GPT-6.2 Astra, Fable 5.2).
+    - "v2: revised from the GPT-6.2 Astra and Gemini 4 Carbon reviews, judged by Fable 5.2: rewrote the steps as the three-step acid path, with the base path alongside, and removed the backward step tagged heterolysis; said that hydroxide, not water, is the leaving group in base; said that the catalyst doesn't change the equilibrium; reworded fails_when as an unfavorable equilibrium, not a failure to add; made the ¹⁸O example's solvent the labeled water; added spectroscopic evidence and a safety line."
+  checked: false

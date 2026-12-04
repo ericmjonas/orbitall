@@ -1,0 +1,27 @@
+# ChatGPT (gpt-6.2-astra): review of ozonolysis
+
+*ChatGPT (gpt-6.2-astra)'s review of [`reactions/v1/ozonolysis.yaml`](../../reactions/v1/ozonolysis.yaml). Model `gpt-6.2-astra`, asked on 2026-12-04 with the prompt in `review_reactions.py`, no web search. It took 42 s (2378 input and 1402 output tokens). Everything below the line is the model's own text, unedited. We haven't checked it.*
+
+---
+
+**Verdict:** major
+
+## Errors
+
+1. `outcome.stereochemistry` — “The alkene's stereocenters and geometry are lost” conflates double-bond geometry with stereochemistry elsewhere in the molecule. **Correction:** “Cleavage erases the E/Z geometry of the reacting C=C. Each former alkene carbon becomes a trigonal-planar carbonyl carbon. Stereocenters elsewhere are not necessarily affected.” **Confidence: high.**
+2. `outcome.regiochemistry` — “A cyclic alkene gives one chain with two carbonyl groups” is too broad. An exocyclic double bond can be cleaved without opening the ring, and opening one ring of a polycycle need not give an acyclic chain. **Correction:** “Cleavage of the endocyclic C=C of a simple monocyclic monoalkene opens the ring to give one molecule bearing two carbonyl groups.” **Confidence: high.**
+3. `summary` — “Three cycloaddition steps” describes the net direction incorrectly. The `cycloaddition` tag is correct for all three steps because the supplied primitive explicitly includes the reverse reaction. **Correction:** “In the classical ozonide-forming pathway, a [3+2] cycloaddition gives the primary ozonide, a cycloreversion gives a carbonyl compound and a carbonyl oxide, and a second [3+2] cycloaddition gives the secondary ozonide.” **Confidence: high.**
+4. `competes_with[1]`, `examples[0].solvent` — Methanol trapping is real, but “instead of forming the ozonide” presents competing pathways as mutually exclusive. The CH₂Cl₂/MeOH example is valid for the **product**, but it should not imply that all material passes through the secondary ozonide in `steps[2–3]`. **Correction:** “Methanol can intercept a carbonyl oxide to form an α-methoxy hydroperoxide, competing with secondary ozonide formation. Reductive workup can still give the stated carbonyl product.” Alternatively, use CH₂Cl₂ alone in the main example to illustrate the drawn pathway. **Confidence: high.**
+
+## Suggestions
+
+1. `examples[0]`, `examples[1]` — Both substrate–product assignments are correct. **Addition:** “In 1-methylcyclohexene the methyl-bearing alkene carbon has no H and becomes the ketone; the other bears H and becomes the aldehyde. Numbering from CHO gives OHC–(CH₂)₄–CO–CH₃, **6-oxoheptanal**. In (E)-but-2-ene the higher-priority group on each alkene carbon is methyl rather than H, and the methyl groups are opposite. Both this isomer and the Z isomer give two equivalents of ethanal.” Neither product needs an R/S, racemic, or meso designation. **Confidence: high.**
+2. `steps[2–3]` — The intermediates in `steps[0–2]` are correctly named and tagged. “The other way round” does not explain the connectivity, and `backside-substitution` describes the initial peroxide-opening event rather than the whole workup. **Addition:** “The O terminus of the carbonyl oxide bonds to the carbonyl carbon, and its C terminus bonds to the carbonyl oxygen, giving the 1,2,4-trioxolane. In the Me₂S workup, sulfur attacks a peroxide oxygen as the O–O bond breaks. The resulting ring-opened alkoxide/alkoxysulfonium intermediate fragments to the two C=O groups and Me₂SO.” For a cyclic substrate these are two carbonyl **groups**, not two separate carbonyl compounds. **Confidence: high.**
+3. `evidence[0–1]` — Both are established experimental observations. The crossover line reads as a prediction for *any* mixture or unsymmetrical alkene. **Correction:** “Crossed secondary ozonides **can** be observed when distinguishable carbonyl and carbonyl-oxide fragments recombine with partners other than their original partners.” Low-temperature NMR observation of primary ozonides in suitable systems is a distinct, valid line of evidence; it does not require that every primary ozonide be observable. **Confidence: high.**
+4. `competes_with[0]`, `examples[1].notes` — The H₂O₂ outcome is correct, but this is an **alternative workup**, not competition during the ozone addition. **Clarification:** “Choosing an oxidative rather than reductive workup converts the would-be ethanal product to ethanoic acid; ordinary ketone products are generally retained.” **Confidence: high.**
+5. `examples[*].temperature`, `safety` — The low-temperature ozonation and Me₂S workup are standard. “Then warm to rt” should be read together with the safety instructions, not as an instruction to warm an untreated peroxide mixture. **Clarification:** “After cold ozonation, purge excess ozone with the off-gas directed to an ozone destructor; add sufficient reductant while cold, then allow the reductive workup to finish. Do not concentrate a peroxide-containing mixture.” **Confidence: high.**
+6. `fails_when` — No such field is present. **Suggested addition:** “Do not assume selective cleavage of just one of several ozone-reactive C=C bonds, or survival of other readily oxidized groups such as sulfides.” Both `related` relations are appropriate as given: this reaction **uses** dipolar cycloaddition and **contrasts** with syn-dihydroxylation, which retains the carbon–carbon bond. **Confidence: high.**
+
+## Claims I couldn't verify
+
+None.

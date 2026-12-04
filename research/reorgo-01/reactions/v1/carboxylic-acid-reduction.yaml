@@ -1,0 +1,76 @@
+id: carboxylic-acid-reduction
+name: Reduction of carboxylic acids to primary alcohols
+area: acyl-derivatives
+weeks:
+  taught: S2-W10
+  order: 4
+priority: recommended
+summary: >
+  LiAlH₄ or BH₃·THF reduces a carboxylic acid to the primary alcohol. With
+  LiAlH₄ the first hydride only removes the acidic proton, giving H₂ and a
+  carboxylate, which is then reduced through the aldehyde. Borane works
+  differently: it is a Lewis acid, and it reduces acids faster than esters,
+  so it can reduce an acid in the presence of an ester. NaBH₄ doesn't reduce
+  acids.
+outcome:
+  regiochemistry: Not applicable. The carboxyl carbon becomes CH₂OH.
+  stereochemistry: >
+    No new stereocenter forms. An α-stereocenter is not touched.
+steps:
+  - primitives: [proton-transfer]
+    text: Hydride from LiAlH₄ removes the acidic O–H proton, giving H₂ and an aluminum carboxylate.
+  - primitives: [nucleophilic-addition]
+    text: Hydride adds to the carboxylate carbon, whose oxygen is bound to aluminum.
+    via: {kind: intermediate, name: tetrahedral intermediate}
+  - primitives: [tetrahedral-collapse]
+    text: The C=O reforms and an O–Al group leaves, giving the aldehyde.
+    via: {kind: intermediate, name: aldehyde}
+  - primitives: [nucleophilic-addition]
+    text: A further hydride adds to the aldehyde at once.
+    via: {kind: intermediate, name: aluminum alkoxide}
+  - primitives: [proton-transfer]
+    text: Aqueous acid workup protonates the alkoxide, giving the primary alcohol.
+examples:
+  - shows: the transformation with LiAlH₄
+    substrate: benzoic acid
+    product: benzyl alcohol
+    reagents: [LiAlH₄ (excess), then aqueous acid workup]
+    solvent: dry THF
+    temperature: reflux
+  - shows: borane reducing an acid in the presence of an ester
+    substrate: 4-(methoxycarbonyl)benzoic acid
+    product: methyl 4-(hydroxymethyl)benzoate
+    reagents: [BH₃·THF, then aqueous workup]
+    solvent: THF
+    temperature: 0 °C to rt
+    notes: >
+      Borane first reacts with the acid to give an acyloxyborane and H₂. Its
+      C=O is activated by boron, so it is reduced before the ester is.
+competes_with:
+  - Reduction of other carbonyl groups by LiAlH₄.
+fails_when:
+  - NaBH₄ is used; the carboxylate is too poor an electrophile.
+  - With BH₃, the molecule has alkenes, which are hydroborated.
+evidence:
+  - One equivalent of H₂ is given off before any reduction, from the acidic proton.
+  - Borane reduces acids faster than esters, the opposite of LiAlH₄'s order, which fits activation by boron bonded to the carboxyl oxygen.
+related:
+  - id: lialh4-ester-reduction
+    relation: variant
+  - id: nabh4-reduction
+    relation: contrast
+    note: doesn't reduce acids
+  - id: hydroboration-oxidation
+    relation: contrast
+    note: borane also adds to alkenes
+  - id: grignard-carboxylation
+    relation: previous-step
+    note: makes the acid
+safety:
+  - LiAlH₄ and BH₃·THF react violently with water and give H₂.
+provenance:
+  origin: added from the reviews (GPT-6.2 Astra)
+  changes:
+    - New reaction, carboxylic acid to primary alcohol (GPT-6.2 Astra).
+    - Added borane's chemoselectivity for acids over esters.
+  checked: false

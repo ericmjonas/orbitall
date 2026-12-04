@@ -1,0 +1,35 @@
+# ChatGPT (gpt-6.2-astra): review of epoxide-opening-grignard
+
+*ChatGPT (gpt-6.2-astra)'s review of [`reactions/v1/epoxide-opening-grignard.yaml`](../../reactions/v1/epoxide-opening-grignard.yaml). Model `gpt-6.2-astra`, asked on 2026-12-04 with the prompt in `review_reactions.py`, no web search. It took 57 s (2212 input and 1872 output tokens). Everything below the line is the model's own text, unedited. We haven't checked it.*
+
+---
+
+**Verdict:** major
+
+## Errors
+
+1. `outcome.regiochemistry` — “The carbon nucleophile attacks the less substituted carbon” makes substitution count an absolute rule. Backside accessibility is the relevant criterion; substitution count is a useful predictor for simple unsymmetrical epoxides, not a requirement. In `examples[1]` both carbons are secondary, and neither is preferred. **Corrected text:** “For ordinary SN2-like opening, attack is normally at the less hindered epoxide carbon, usually the less substituted one if the two differ. Attack at either of two enantiotopic carbons is equally likely under achiral conditions.” **Confidence: high.**
+
+2. `outcome.stereochemistry` and `evidence[0]` — “Cyclic epoxides give trans products” fails to specify *which ring* and *which groups*. Every epoxide is cyclic; opening an oxirane such as `examples[0].substrate` does not give a product describable as cis or trans. **Corrected text:** “Opening is anti: the incoming carbon group approaches opposite the C–O bond that breaks. In an epoxide such as cyclohexene oxide, where both epoxide carbons remain part of a ring after opening, the incoming group and the resulting OH are trans.” For `evidence[0]`: “The trans relationship between Me and OH in the cyclohexene oxide example is stereochemical evidence for backside opening.” **Confidence: high.**
+
+3. `steps[0].text` and `steps[0].via` — The only pathway given requires magnesium and produces a magnesium alkoxide. That describes `examples[0]`, but there is no magnesium in `examples[1]`. **Corrected text:** “With RMgX, epoxide oxygen can coordinate Mg; the carbon group attacks from the back as the attacked carbon’s C–O bond breaks, giving a magnesium alkoxide. With a Gilman reagent, an organic group is transferred with net backside displacement to give a ring-opened alkoxide.” Use `via: {kind: intermediate, name: ring-opened metal alkoxide}` for the common scheme. `[backside-substitution]` is suitable for the net ring-opening event; `[proton-transfer]` is correct for the subsequent workup. **Confidence: high.**
+
+4. `fails_when[0]` — An acidic proton does consume Grignard reagent, but its presence is presented as categorical substrate failure. Acid–base reaction consumes reagent equivalents; it need not destroy the epoxide or preclude all subsequent opening. **Corrected text:** “An unprotected acidic proton consumes Grignard reagent by proton transfer. Protect the protic group, or account for this extra reagent consumption if the resulting metalated substrate is compatible.” **Confidence: high.**
+
+## Suggestions
+
+1. `summary` and `related[1].note` — “An alcohol two carbons away” has no clear reference atom. The contrast with carbonyl addition is correct and gives a precise way to state the connectivity. **Suggested text:** “The incoming group bonds to one epoxide carbon; the original epoxide oxygen becomes OH on the adjacent carbon after workup. With ethylene oxide the product is R–CH₂–CH₂–OH. In carbonyl addition, the new C–C bond and OH are at the *same* substrate carbon.” The LiAlH₄ analogy is correct for the usual hydride opening, with workup likewise needed to obtain the alcohol. **Confidence: high.**
+
+2. `examples[0]` and `outcome.stereochemistry` — Both names and both **R** labels are correct. Retention of spatial arrangement at an unattacked carbon need not mean retention of its CIP label, so this example merits an explicit check. **Suggested addition:** “At C2 of the epoxide the order is O > ring CH₂ > CH₃ > H, since the ring CH₂ is attached to O,H,H rather than H,H,H. In the alcohol it is OH > CH₂Ph > CH₃ > H. Attack at CH₂ leaves the arrangement at C2 intact, and the priority order also remains the same, giving (R)-1-phenylpropan-2-ol from the specified single enantiomer.” **Confidence: high.**
+
+3. `examples[1]` — The methylcuprate, workup, product name, trans assignment and racemic designation are correct. Anti opening explains **trans**, but not by itself **racemic**. **Suggested addition:** “Cyclohexene oxide is meso. Attack at its two enantiotopic carbons gives the (1R,2R) and (1S,2S) alcohols in equal amounts. At C1 the priorities are OH > path through C2 > path through C6 > H; at C2 they are path through C1 > path through C3 > Me > H.” **Confidence: high.**
+
+4. `examples[*].solvent`, `examples[*].reagents` and `safety` — The listed ether solvents and aqueous NH₄Cl workups are suitable; the important missing condition is separation of the **dry reaction** from the **aqueous quench**. **Suggested addition:** “Use dry ether solvent and exclude air and moisture during organometallic addition. Quench residual reagent under cooling in a controlled workup; water is not a cosolvent for the opening.” There is no single required temperature for both examples. Ethylene oxide is also carcinogenic. **Confidence: high.**
+
+5. `competes_with`, `fails_when[1]` and `examples[1].notes` — Halide opening and Lewis acid-promoted carbonyl rearrangement are legitimate competing pathways, not inevitable outcomes of using a Grignard reagent. Likewise, steric hindrance is a reason for poor direct opening rather than a sharp failure threshold. **Suggested text:** “When both backside approaches are crowded, direct C–C bond formation can be slow. Magnesium halides can promote competing halide opening (halohydrin after workup) or rearrangement to a carbonyl compound, which can itself react with RMgX. A cuprate offers an alternative that avoids magnesium halides.” This rationale does not require an unverified claim about a particular MeMgBr experiment. **Confidence: high.**
+
+6. `evidence[1]` — Preferential attack at the less hindered site is an established pattern, and the alkoxide comparison is sound. **Suggested addition:** “The connectivity PhCH₂–CH(OH)–CH₃ in example 0 corresponds to attack at the terminal CH₂; attack at the substituted carbon would instead give HOCH₂–CH(Ph)–CH₃.” This distinguishes evidence for **site of attack** from the trans-product evidence for **direction of attack**. **Confidence: high.**
+
+## Claims I couldn't verify
+
+`examples[1].notes` — I do not recognize a specific experimental comparison establishing which MgBr₂-derived by-products were observed for **MeMgBr with cyclohexene oxide** under the intended conditions. The general side reactions are credible, but that does not independently establish this reagent–substrate claim. The four `related` relation types are appropriate on the supplied descriptions, including `previous-step` for preparation of the Grignard reagent; the linked file contents were not available for review.

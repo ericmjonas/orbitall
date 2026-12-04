@@ -1,0 +1,81 @@
+id: epoxide-opening-acidic
+name: Ring opening of epoxides under acidic conditions
+area: ethers-epoxides-sulfides
+weeks:
+  taught: S2-W4
+  order: 4
+priority: core
+summary: >
+  Acid protonates the epoxide oxygen, and a weak nucleophile such as methanol
+  or water opens the ring. When one carbon is tertiary or benzylic, attack
+  goes mainly there, because that carbon carries most of the positive charge.
+  The attack is still from the back, so the product is trans, and there is no
+  free carbocation.
+outcome:
+  regiochemistry: >
+    At a tertiary, benzylic or allylic carbon, the nucleophile attacks the more
+    substituted carbon. For a primary/secondary epoxide such as propylene
+    oxide, there is no reliable preference and a mixture forms.
+  stereochemistry: >
+    Inversion at the attacked carbon, even at a tertiary one. Cyclic epoxides
+    give trans products.
+steps:
+  - primitives: [proton-transfer]
+    text: The acid protonates the epoxide oxygen.
+    via: {kind: intermediate, name: protonated epoxide (oxonium ion)}
+  - primitives: [backside-substitution]
+    text: >
+      Methanol attacks the more substituted carbon from the back. The C–O bond
+      to that carbon is long in the transition state and the carbon carries
+      much positive charge, but bond breaking and bond making are still
+      concerted.
+    via: {kind: transition-state, name: "loose, SN1-like SN2 transition state"}
+  - primitives: [proton-transfer]
+    text: The oxonium ion on the new methoxy group loses a proton to the solvent, giving the neutral ether and regenerating the acid.
+examples:
+  - shows: attack at the tertiary carbon
+    substrate: 2,2-dimethyloxirane
+    product: 2-methoxy-2-methylpropan-1-ol
+    reagents:
+      - CH₃OH
+      - catalytic H₂SO₄
+    solvent: CH₃OH
+    notes: Basic methanolysis of the same epoxide gives 1-methoxy-2-methylpropan-2-ol instead.
+  - shows: attack at the benzylic carbon with inversion
+    substrate: (R)-2-phenyloxirane ((R)-styrene oxide)
+    product: (S)-2-methoxy-2-phenylethan-1-ol
+    reagents:
+      - CH₃OH
+      - catalytic H₂SO₄
+    solvent: CH₃OH
+    notes: The label changes from R to S because the geometry inverts; the priorities stay in the same order.
+competes_with:
+  - Attack at the less substituted carbon, which is a large share for primary/secondary epoxides.
+  - Rearrangement to an aldehyde or ketone with Lewis acids.
+fails_when:
+  - The epoxide has no tertiary, benzylic or allylic carbon and a single regioisomer is needed.
+evidence:
+  - Products have inverted configuration at the attacked carbon, and cyclic epoxides give trans products, so the nucleophile attacks from the back.
+  - Carbocation rearrangement products are not seen, so there is no free carbocation.
+  - Regiochemistry follows cation stability only when one carbon is tertiary or benzylic.
+related:
+  - id: epoxide-opening-basic
+    relation: contrast
+    note: attack at the less hindered carbon
+  - id: anti-dihydroxylation
+    relation: variant
+    note: the same reaction with water as the nucleophile
+  - id: ether-cleavage-hx
+    relation: contrast
+    note: protonated open-chain ethers need a strong nucleophile and heat
+  - id: halohydrin-formation
+    relation: contrast
+    note: the bromonium ion opens with the same regiochemistry
+provenance:
+  origin: original table, section 6, "Acid-promoted epoxide opening"
+  changes:
+    - Substrate changed from propylene oxide, which gives a mixture, to 2,2-dimethyloxirane and (R)-styrene oxide (all three reviews).
+    - Said that the attack is backside with inversion and no free carbocation (Fable 5.2, GPT-6.2 Astra).
+    - Added the final deprotonation (Gemini 4 Carbon).
+    - Did not give a ratio for propylene oxide; the reviews disagree on it (GPT-6.2 Astra advised against one).
+  checked: false

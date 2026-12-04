@@ -1,0 +1,81 @@
+id: alpha-halogenation
+name: Acid-catalyzed α-halogenation of ketones
+area: enols-enolates
+weeks:
+  taught: S2-W11
+  order: 5
+priority: core
+summary: >
+  In acid, a ketone reacts with Br₂ (or Cl₂, I₂) through its enol, putting one
+  halogen on the α carbon. The first halogen slows the next enolization, so
+  monohalogenation is easy to stop at. In base the opposite is true, and the
+  reaction runs on to the haloform reaction.
+outcome:
+  regiochemistry: >
+    The halogen goes to the α carbon of the more substituted enol, which is
+    usually the more substituted α carbon. Only one halogen is added when one
+    equivalent of halogen is used.
+  stereochemistry: >
+    A new α stereocenter forms as a racemate, because the enol is attacked
+    from either face.
+steps:
+  - primitives: [proton-transfer]
+    text: The carbonyl oxygen is protonated.
+    via: {kind: intermediate, name: protonated ketone}
+  - primitives: [proton-transfer]
+    text: >
+      The solvent removes an α-H, giving the enol. This is the slow step.
+    via: {kind: intermediate, name: enol}
+  - primitives: [electrophilic-addition]
+    text: >
+      The enol's C=C attacks Br₂. Bromide leaves, and the α carbon now carries
+      Br.
+    via: {kind: intermediate, name: protonated α-bromo ketone (oxocarbenium ion)}
+  - primitives: [proton-transfer]
+    text: The O–H proton is lost, giving the α-bromo ketone and HBr, which catalyzes further enolization.
+examples:
+  - shows: the basic reaction
+    substrate: cyclohexanone
+    product: (±)-2-bromocyclohexan-1-one
+    reagents: [Br₂ (1 equiv)]
+    solvent: AcOH
+  - shows: regiochemistry through the more substituted enol
+    substrate: (±)-2-methylcyclohexan-1-one
+    product: (±)-2-bromo-2-methylcyclohexan-1-one (major)
+    reagents: [Br₂ (1 equiv)]
+    solvent: AcOH
+    notes: Some 6-bromo-2-methylcyclohexan-1-one forms as a minor product.
+competes_with:
+  - Dibromination, if excess Br₂ is used.
+fails_when:
+  - The ketone has no α-H.
+  - The medium is basic; then every α-H on that carbon is replaced (see the haloform reaction).
+evidence:
+  - >
+    The rate is first order in ketone and in acid and zero order in halogen,
+    and it is the same for bromination, iodination, racemization and H/D
+    exchange, so enol formation is rate-determining.
+  - >
+    Replacing the α-H atoms by D slows the reaction, as expected when the α
+    C–H bond breaks in the slow step.
+related:
+  - id: keto-enol-tautomerization
+    relation: uses
+  - id: haloform-reaction
+    relation: contrast
+    note: in base, polyhalogenation then C–C cleavage
+  - id: hell-volhard-zelinsky
+    relation: variant
+    note: the same enol halogenation, for carboxylic acids via the acyl bromide
+  - id: eas-bromination
+    relation: contrast
+    note: another π nucleophile attacking Br₂
+safety:
+  - Br₂ is corrosive and toxic, and its vapor is hard to contain; handle it in a fume hood.
+provenance:
+  origin: original table, section 10, "α-Halogenation"
+  changes:
+    - Added the final deprotonation of the protonated α-bromo ketone (Gemini 4 Carbon).
+    - Labeled the product racemic and limited Br₂ to one equivalent for monobromination (GPT-6.2 Astra).
+    - Added an unsymmetrical ketone to show regiochemistry, and the contrast with base-promoted polyhalogenation (Fable 5.2).
+  checked: false

@@ -1,0 +1,71 @@
+id: alkyne-hydration
+name: Mercury-catalyzed hydration of alkynes
+area: alkynes
+weeks:
+  taught: S1-W11
+  order: 5
+  revisited: [S2-W11]
+priority: core
+summary: >
+  Water adds to a C≡C bond with Hg²⁺ and aqueous acid, Markovnikov. The first
+  product is an enol, which tautomerizes to the ketone. A terminal alkyne
+  gives a methyl ketone. The partner to hydroboration–oxidation, which puts
+  oxygen on the other carbon.
+outcome:
+  regiochemistry: >
+    Markovnikov. Oxygen goes to the more substituted carbon, so a terminal
+    alkyne gives a methyl ketone. An unsymmetrical internal alkyne gives a
+    mixture of two ketones.
+  stereochemistry: Not applicable. The enol's geometry is lost when it tautomerizes.
+steps:
+  - primitives: [electrophilic-addition]
+    text: The alkyne's π bond binds Hg²⁺, giving a bridged cation with positive charge on the more substituted carbon.
+    via: {kind: intermediate, name: bridged vinyl mercurinium ion}
+  - primitives: [cation-capture]
+    text: Water attacks the more substituted carbon, opposite mercury.
+  - primitives: [proton-transfer]
+    text: Water removes a proton from the oxonium ion, giving a mercury-substituted enol.
+    via: {kind: intermediate, name: α-mercurio enol}
+  - primitives: [electrophilic-addition, heterolysis]
+    text: H₃O⁺ protonates the carbon that holds mercury, and Hg²⁺ leaves, giving the enol and freeing the catalyst.
+    via: {kind: intermediate, name: enol}
+  - primitives: [proton-transfer]
+    text: The enol's C=C takes a proton from H₃O⁺ on carbon, giving the protonated ketone.
+  - primitives: [proton-transfer]
+    text: Water removes the O–H proton, giving the ketone.
+examples:
+  - shows: Markovnikov regiochemistry
+    substrate: hex-1-yne
+    product: hexan-2-one
+    reagents: [HgSO₄ (catalytic), dilute aqueous H₂SO₄]
+    solvent: water
+    temperature: 60 °C
+  - shows: a symmetrical internal alkyne gives one ketone
+    substrate: hex-3-yne
+    product: hexan-3-one
+    reagents: [HgSO₄ (catalytic), dilute aqueous H₂SO₄]
+    solvent: water
+    notes: An unsymmetrical internal alkyne such as hex-2-yne gives both hexan-2-one and hexan-3-one.
+fails_when:
+  - The internal alkyne is unsymmetrical and only one ketone is wanted.
+evidence:
+  - Terminal alkynes give methyl ketones, not aldehydes, so water attacks the carbon that better carries positive charge.
+  - Enols are much less stable than their ketones, and an enol made another way tautomerizes to the same ketone under the same conditions.
+related:
+  - id: alkyne-hydroboration-oxidation
+    relation: contrast
+    note: anti-Markovnikov, giving an aldehyde from a terminal alkyne
+  - id: oxymercuration-demercuration
+    relation: variant
+    note: the alkene version, with stoichiometric mercury
+  - id: keto-enol-tautomerization
+    relation: uses
+safety:
+  - Mercury salts are highly toxic. Gold catalysts now often replace them.
+provenance:
+  origin: original table, section 3, "Alkyne hydration"
+  changes:
+    - Added Hg²⁺ activation and Markovnikov attack of water before the enol (Fable 5.2, Gemini 4 Carbon).
+    - Added protonation that removes mercury from the enol, and the acid-catalyzed tautomerization (Gemini 4 Carbon).
+    - Made the HgSO₄ catalytic and used 60 °C, inside the original 50–80 °C range (not from the reviews).
+  checked: false

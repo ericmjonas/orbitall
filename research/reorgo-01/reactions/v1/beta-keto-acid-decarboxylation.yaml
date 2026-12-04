@@ -1,0 +1,78 @@
+id: beta-keto-acid-decarboxylation
+name: Decarboxylation of β-keto acids and malonic acids
+area: enols-enolates
+weeks:
+  taught: S2-W11
+  order: 8
+priority: core
+summary: >
+  A carboxylic acid with a carbonyl group at the β position loses CO₂ on
+  gentle heating, through a cyclic six-membered transition state that gives
+  an enol. The enol then tautomerizes. This is the last stage of the malonic
+  and acetoacetic ester syntheses, which is what makes it useful.
+outcome:
+  regiochemistry: >
+    The carboxyl carbon is lost as CO₂, and an H takes its place on the α
+    carbon. The other carbonyl group stays.
+  stereochemistry: >
+    The α carbon is planar in the enol, so if it becomes a stereocenter it
+    forms as a racemate (or as the more stable epimer, in a ring).
+steps:
+  - primitives: [nucleophilic-addition, tetrahedral-collapse]
+    text: >
+      Hydroxide adds to the ester carbonyl and the tetrahedral intermediate
+      expels ethoxide (saponification). Ethoxide and the acid exchange a
+      proton, giving the carboxylate and ethanol.
+  - primitives: [proton-transfer]
+    text: Acidifying gives the free β-keto acid.
+    via: {kind: intermediate, name: β-keto acid}
+  - primitives: [ene]
+    text: >
+      On heating, in one concerted step, the carboxyl O–H proton moves to the
+      ketone oxygen as the C–C bond to the carboxyl group breaks. CO₂ leaves,
+      and the electrons of the broken bond form the enol's C=C.
+    via: {kind: transition-state, name: cyclic six-membered transition state}
+  - primitives: [proton-transfer]
+    text: The enol is protonated on carbon by the acidic solvent.
+    via: {kind: intermediate, name: enol}
+  - primitives: [proton-transfer]
+    text: Loss of the O–H proton gives the ketone.
+examples:
+  - shows: the ketone-forming case (end of an acetoacetic ester synthesis)
+    substrate: (±)-ethyl 2-benzyl-3-oxobutanoate
+    product: 4-phenylbutan-2-one + CO₂ + EtOH
+    reagents: [NaOH (aq), then H₃O⁺ and heat]
+    solvent: H₂O
+  - shows: a malonic acid, which decarboxylates the same way to give an acid
+    substrate: 2-benzylpropanedioic acid
+    product: 3-phenylpropanoic acid + CO₂
+    reagents: [heat]
+    solvent: none (neat)
+    notes: Malonic acids need stronger heating than β-keto acids.
+fails_when:
+  - The carbonyl group is not β to the carboxyl group; ordinary carboxylic acids don't lose CO₂ this way.
+  - The enol would have its C=C at a bridgehead of a small bicyclic ring (Bredt's rule).
+evidence:
+  - >
+    A bicyclic β-keto acid whose enol would need a bridgehead C=C (ketopinic
+    acid) resists decarboxylation, so the enol is a required intermediate.
+  - >
+    The free acid loses CO₂ faster than its carboxylate, as expected if the
+    acid's own O–H proton is transferred in the transition state.
+related:
+  - id: ester-saponification
+    relation: uses
+  - id: keto-enol-tautomerization
+    relation: uses
+  - id: malonic-ester-synthesis
+    relation: step-of
+  - id: acetoacetic-ester-synthesis
+    relation: step-of
+provenance:
+  origin: original table, section 10, "β-Keto acid decarboxylation"
+  changes:
+    - Main example changed from ethyl acetoacetate to an alkylated acetoacetate, so the product is not just acetone (Gemini 4 Carbon).
+    - Added the enol as the first product of decarboxylation, then its tautomerization to the ketone (all three reviews).
+    - Said that hydrolysis gives the free acid before heating, and that ethanol is also a product (Fable 5.2, GPT-6.2 Astra).
+    - Added a malonic acid example.
+  checked: false

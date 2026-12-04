@@ -1,0 +1,72 @@
+id: grignard-ester-addition
+name: Grignard reagents with esters (tertiary alcohols)
+area: acyl-derivatives
+weeks:
+  taught: S2-W10
+  order: 7
+  revisited: [S1-W13]
+priority: core
+summary: >
+  A Grignard reagent adds to an ester, and the tetrahedral intermediate
+  expels the alkoxide, giving a ketone. The ketone is more reactive than the
+  ester, so it takes a second equivalent at once. After workup, the product
+  is a tertiary alcohol with two identical groups from the Grignard reagent.
+  It combines acyl substitution with carbonyl addition, and shows why esters
+  don't simply give ketones.
+outcome:
+  regiochemistry: >
+    Not applicable. Both new C–C bonds form at the ester carbon.
+  stereochemistry: >
+    The carbinol carbon carries two identical groups, so it is not a
+    stereocenter. Formate esters give secondary alcohols.
+steps:
+  - primitives: [nucleophilic-addition]
+    text: The carbon of the Grignard reagent adds to the ester C=O carbon; oxygen binds to magnesium.
+    via: {kind: intermediate, name: tetrahedral magnesium alkoxide}
+  - primitives: [tetrahedral-collapse]
+    text: The C=O reforms and methoxide leaves, giving a ketone.
+    via: {kind: intermediate, name: ketone (benzophenone)}
+  - primitives: [nucleophilic-addition]
+    text: A second Grignard reagent adds to the ketone, which is more electrophilic than the ester.
+    via: {kind: intermediate, name: magnesium alkoxide}
+  - primitives: [proton-transfer]
+    text: Aqueous workup (NH₄Cl or dilute acid) protonates the alkoxide.
+examples:
+  - shows: two equal groups added, giving a tertiary alcohol
+    substrate: methyl benzoate
+    product: triphenylmethanol
+    reagents: [PhMgBr (2 equiv or more), then aqueous NH₄Cl or dilute H₃O⁺]
+    solvent: dry Et₂O
+    temperature: reflux
+  - shows: a formate ester, giving a secondary alcohol
+    substrate: ethyl formate
+    product: pentan-3-ol
+    reagents: [EtMgBr (2 equiv or more), then aqueous NH₄Cl]
+    solvent: dry Et₂O
+competes_with:
+  - Enolization of the ester by the Grignard reagent acting as a base, for hindered cases.
+fails_when:
+  - A ketone is wanted. With one equivalent, a mixture of tertiary alcohol and unreacted ester forms. Use a Weinreb amide or a nitrile.
+  - The molecule has acidic O–H or N–H protons, which destroy the Grignard reagent.
+evidence:
+  - With one equivalent of Grignard reagent, the product is mostly tertiary alcohol and leftover ester, with little ketone, so the ketone reacts faster than the ester.
+related:
+  - id: grignard-addition
+    relation: variant
+    note: the second addition is the ordinary ketone addition
+  - id: lialh4-ester-reduction
+    relation: variant
+    note: the same two additions with hydride
+  - id: weinreb-ketone-synthesis
+    relation: contrast
+    note: stops at the ketone
+  - id: nitrile-grignard-ketone
+    relation: contrast
+    note: stops at the ketone
+safety:
+  - Et₂O is very flammable. Grignard reagents react violently with water.
+provenance:
+  origin: added from the reviews (Fable 5.2, GPT-6.2 Astra, Gemini 4 Carbon)
+  changes:
+    - New reaction, Grignard reagent with an ester (Fable 5.2, GPT-6.2 Astra, Gemini 4 Carbon).
+  checked: false

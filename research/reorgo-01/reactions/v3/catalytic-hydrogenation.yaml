@@ -1,0 +1,88 @@
+id: catalytic-hydrogenation
+name: Catalytic hydrogenation of alkenes
+area: alkenes
+weeks:
+  taught: S1-W9
+  order: 4
+priority: core
+summary: >
+  H₂ adds across a C=C bond on the surface of a metal catalyst (Pt, Pd or Ni),
+  giving an alkane. Both H atoms come from the metal surface, and the alkene
+  stays bound by one face, so they add to the same face of the alkene.
+outcome:
+  regiochemistry: Not applicable. Both atoms added are H.
+  stereochemistry: >
+    Syn addition, mostly. Both H atoms add to the face of the alkene bound to
+    the metal, usually its less hindered face. Pd can move the double bond
+    first. Syn addition to the moved alkene then gives a different
+    stereoisomer from the one expected for the starting alkene.
+steps:
+  - primitives: [surface-catalysis]
+    text: H₂ adsorbs on the metal and its H–H bond breaks, giving metal–H bonds on the surface.
+  - primitives: [surface-catalysis]
+    text: The alkene binds to the surface through its π bond, on one face. It can bind before or after H₂ does.
+  - primitives: [surface-catalysis]
+    text: >
+      One H moves from the metal to one alkene carbon. The other carbon is now
+      bonded to the metal. This step is reversible: the surface alkyl can
+      give a β-hydrogen back to the metal, which re-forms the alkene, sometimes
+      with the double bond in a new position.
+    via: {kind: intermediate, name: surface-bound alkyl (half-hydrogenated state)}
+  - primitives: [surface-catalysis]
+    text: A second H moves from the metal to the other carbon, from the same face, and the alkane leaves the surface.
+examples:
+  - shows: syn addition
+    substrate: 1,2-dimethylcyclohexene
+    product: cis-1,2-dimethylcyclohexane (major)
+    reagents: [H₂, PtO₂ (catalyst)]
+    solvent: acetic acid
+    notes: >
+      H₂ reduces PtO₂ (Adams' catalyst) to finely divided Pt, the real
+      catalyst. The cis product is meso. Pd catalysts give more of the trans
+      isomer, a racemate, because Pd also moves the double bond before adding
+      H₂.
+    sources:
+      - url: https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Organic_Chemistry_(OpenStax)/08:_Alkenes_-_Reactions_and_Synthesis/8.06:_Reduction_of_Alkenes_-_Hydrogenation
+        match: close
+        read: true
+        note: "LibreTexts (OpenStax Organic Chemistry), section 8.6, a secondary source. The scheme's text description reads '1,2-dimethyl-cyclohexene reacting with hydrogen, and platinum dioxide in ethanol solvent to form cis-1,2-dimethyl-cyclohexane (82 percent yield)'. Same substrate, catalyst and product; the solvent is given as ethanol, not acetic acid."
+      - doi: 10.15227/orgsyn.030.0029
+        match: analogous
+        read: false
+        note: "Title: DIETHYL cis-Δ4-TETRAHYDROPHTHALATE AND DIETHYL cis-HEXAHYDROPHTHALATE. Chosen from the title; conditions not read. The title pairs a cyclohexene diester with its saturated cyclohexane, so the second step should be the hydrogenation of a ring C=C; the catalyst is not known from the title."
+competes_with:
+  - Movement of the double bond along the chain (isomerization), through the reversible half-hydrogenated state, especially on Pd.
+  - Reduction of other groups in the molecule. Alkynes and nitro groups are reduced too, and Pd cleaves benzylic C–O bonds. Esters, carboxylic acids, amides and benzene rings survive mild conditions, and ketones usually do.
+fails_when:
+  - Both faces of the alkene are very hindered. Such alkenes, including some tetrasubstituted ones, react slowly under mild conditions.
+  - Sulfur compounds or some amines poison the catalyst.
+evidence:
+  - On Pt, 1,2-dimethylcyclohexene gives mainly the cis product, and D₂ adds both D atoms to the same face of an alkene, so the addition is syn.
+  - With D₂, recovered alkene contains D and has sometimes moved its double bond, so the first H transfer is reversible (the Horiuti–Polanyi mechanism).
+related:
+  - id: lindlar-hydrogenation
+    relation: variant
+    note: the same surface chemistry on a poisoned Pd catalyst, which stops an alkyne at the cis alkene
+  - id: dissolving-metal-alkyne-reduction
+    relation: contrast
+    note: a reduction by electrons and protons, not by H₂ on a surface
+  - id: nitroarene-reduction
+    relation: variant
+    note: H₂ on Pd/C also reduces a nitro group to an amine
+  - id: birch-reduction
+    relation: contrast
+    note: reduces a benzene ring, which mild hydrogenation leaves alone, to a 1,4-diene with electrons and protons
+  - id: nabh4-reduction
+    relation: contrast
+    note: reduces C=O and leaves an isolated C=C alone, the opposite selectivity
+safety:
+  - H₂ is flammable. Dry Pd/C and used catalysts can ignite solvent vapor in air.
+provenance:
+  origin: original table, section 2, "Catalytic hydrogenation"
+  changes:
+    - Main example changed from cyclohexene to 1,2-dimethylcyclohexene, to show syn addition (all three reviews).
+    - Wrote syn delivery on the surface as stepwise H transfer, with no free hydride or carbocation (GPT-6.2 Astra, Gemini 4 Carbon).
+    - Catalyst changed from Pd/C to PtO₂, because Pd isomerizes this alkene and gives more trans product (not from the reviews).
+    - "v2: revised from the GPT-6.2 Astra and Gemini 4 Carbon reviews, judged by Fable 5.2: replaced 'cyclic alkenes give cis products' with the 1,2-dimethylcyclohexene result on Pt; said that Pd's isomerization changes which alkene is reduced, not the syn delivery; explained the reversible step as β-hydrogen return; noted that PtO₂ is reduced to Pt and that the cis product is meso; added competing reductions of other groups; reworded the hindered-alkene limit; added links to nitroarene-reduction, birch-reduction and nabh4-reduction."
+    - "v3: looked for sources for the examples (Fable 5.2). 1 of 1 examples got sources: 1 LibreTexts page, read, and 1 Organic Syntheses procedure, chosen from its title. No example was changed. The read page gives the solvent as ethanol; see the sources log."
+  checked: false

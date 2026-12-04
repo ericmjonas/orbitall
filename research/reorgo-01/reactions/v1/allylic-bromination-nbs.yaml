@@ -1,0 +1,97 @@
+id: allylic-bromination-nbs
+name: Allylic bromination with NBS
+also_known_as: [Wohl–Ziegler bromination]
+area: radicals
+weeks:
+  taught: S2-W5
+  order: 5
+  revisited: [S2-W13]
+priority: core
+summary: >
+  A radical chain replaces an allylic C–H with C–Br. The allylic C–H is weak
+  because its radical is delocalized. NBS's job is to keep Br₂ at a very low,
+  steady concentration, which is enough to carry the chain but too little for
+  ionic addition of Br₂ to the C=C bond.
+outcome:
+  regiochemistry: >
+    Bromine goes to an allylic carbon. The allyl radical can bond at either
+    end, so an unsymmetrical alkene gives a mixture that includes the
+    transposed allylic bromide, with the C=C bond shifted.
+  stereochemistry: >
+    A new stereocenter forms as a racemate. A transposed product forms as a
+    mixture of (E) and (Z) alkenes.
+steps:
+  - primitives: [homolysis]
+    text: >
+      Initiation. Light or a radical initiator (AIBN, benzoyl peroxide)
+      produces radicals, which give Br• from traces of Br₂ or HBr.
+  - primitives: [atom-transfer]
+    text: >
+      Propagation. Br• abstracts an allylic hydrogen, giving HBr and an allyl
+      radical.
+    via: {kind: intermediate, name: resonance-stabilized allyl radical}
+  - primitives: [proton-transfer, backside-substitution]
+    text: >
+      HBr reacts with NBS by an ionic path: protonation, then attack of bromide
+      on bromine. This gives Br₂ and succinimide, so each HBr made is turned
+      into one Br₂.
+  - primitives: [atom-transfer]
+    text: >
+      Propagation. The allyl radical takes a Br atom from Br₂, giving the
+      allylic bromide and a new Br•.
+  - primitives: [radical-coupling]
+    text: Termination. Two radicals combine.
+examples:
+  - shows: substitution at the allylic carbon, not addition to C=C
+    substrate: cyclohexene
+    product: (±)-3-bromocyclohex-1-ene
+    reagents:
+      - NBS
+      - AIBN or benzoyl peroxide (catalytic)
+    solvent: CCl₄ (historical)
+    temperature: reflux
+    notes: >
+      The cyclohexenyl radical is symmetric, so both ends give the same
+      product. Trifluoromethylbenzene and acetonitrile are used instead of CCl₄
+      today, with their own conditions.
+  - shows: allylic transposition
+    substrate: oct-1-ene
+    product: a mixture of (±)-3-bromooct-1-ene and (E)- and (Z)-1-bromooct-2-ene
+    reagents:
+      - NBS
+      - AIBN (catalytic)
+    solvent: CCl₄ (historical)
+    temperature: reflux
+competes_with:
+  - Ionic addition of Br₂ to the alkene, if Br₂ builds up.
+  - Bromination at a benzylic position, which is also weak.
+fails_when:
+  - The alkene has no allylic C–H.
+  - Radical inhibitors such as O₂ or phenols are present.
+evidence:
+  - The reaction needs light or an initiator and is stopped by radical inhibitors, as a chain reaction should be.
+  - Unsymmetrical alkenes give transposed bromides, as expected for a delocalized allyl radical.
+  - Br₂ kept at a very low concentration gives the same allylic products as NBS, so Br₂ is the bromine donor.
+related:
+  - id: radical-halogenation
+    relation: variant
+    note: the same chain at an unactivated C–H
+  - id: alkene-bromination
+    relation: contrast
+    note: what Br₂ does to the C=C bond at high concentration
+  - id: radical-hbr-addition
+    relation: contrast
+    note: Br• adds to the C=C bond when HBr is plentiful
+  - id: diene-hbr-1-2-addition
+    relation: contrast
+    note: an allylic cation, also attacked at either end
+safety:
+  - CCl₄ is toxic and ozone-depleting, and is now restricted. Dry benzoyl peroxide can explode.
+provenance:
+  origin: original table, section 11, "Allylic bromination"
+  changes:
+    - Added the role of NBS, which keeps Br₂ low and steady, and made Br• the chain carrier (all three reviews).
+    - Added oct-1-ene to show allylic transposition (Fable 5.2).
+    - Marked CCl₄ as historical and named replacements, without carrying over its temperature (all three reviews).
+    - Added initiation and termination steps.
+  checked: false

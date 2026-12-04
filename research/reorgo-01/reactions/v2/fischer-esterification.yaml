@@ -1,0 +1,97 @@
+id: fischer-esterification
+name: Fischer esterification
+area: acyl-derivatives
+weeks:
+  taught: S2-W9
+  order: 5
+priority: core
+summary: >
+  A carboxylic acid and an alcohol give an ester and water with an acid
+  catalyst. Every step is reversible and the equilibrium is not strongly to
+  either side (the constant is about 4 for acetic acid and ethanol), so the
+  ester is made by using a large excess of the alcohol or by removing water.
+  The acid catalyst speeds both directions and doesn't change the
+  equilibrium; the reverse is acid hydrolysis.
+outcome:
+  regiochemistry: >
+    Not applicable. The alcohol oxygen becomes the ester's alkoxy oxygen.
+    The water that leaves takes one of the acid's two oxygens, and either one
+    can go, since both are OH groups in the tetrahedral intermediate.
+  stereochemistry: >
+    Retention at the alcohol carbon, because its C–O bond is not broken.
+steps:
+  - primitives: [proton-transfer]
+    text: The acid catalyst protonates the C=O oxygen of the carboxylic acid.
+    via: {kind: intermediate, name: protonated carboxylic acid}
+  - primitives: [nucleophilic-addition]
+    text: The alcohol oxygen adds to the protonated C=O carbon.
+    via: {kind: intermediate, name: protonated tetrahedral intermediate}
+  - primitives: [proton-transfer]
+    text: >
+      Another alcohol molecule removes the proton from the oxygen that just
+      added.
+    via: {kind: intermediate, name: neutral tetrahedral intermediate}
+  - primitives: [proton-transfer]
+    text: >
+      The acid protonates one of the two OH groups, turning it into a good
+      leaving group. The proton gets from one oxygen to the other in these two
+      steps through the solvent, not by a direct jump.
+  - primitives: [tetrahedral-collapse]
+    text: A lone pair on the other OH reforms the C=O, and water leaves.
+    via: {kind: intermediate, name: protonated ester}
+  - primitives: [proton-transfer]
+    text: Loss of a proton from the C=O oxygen gives the ester and regenerates the catalyst.
+examples:
+  - shows: the transformation, driven by excess alcohol
+    substrate: benzoic acid
+    product: ethyl benzoate
+    reagents: [EtOH (large excess), H₂SO₄ (catalytic)]
+    solvent: EtOH
+    temperature: reflux
+    notes: >
+      The other way to drive the reaction is to remove water with a
+      Dean–Stark trap. That needs a solvent that doesn't mix with water, such
+      as toluene; it doesn't work in ethanol, which mixes with water.
+  - shows: retention at a stereogenic alcohol carbon, driven by removing water
+    substrate: benzoic acid and (R)-octan-2-ol
+    product: (R)-octan-2-yl benzoate
+    reagents: [p-toluenesulfonic acid (catalytic)]
+    solvent: toluene
+    temperature: reflux, with a Dean–Stark trap
+    notes: >
+      The alcohol's C–O bond is never broken, so the arrangement at C2 is
+      kept. The label stays R because the priorities don't change: O, then
+      hexyl, then methyl, then H.
+competes_with:
+  - The reverse reaction, acid-catalyzed ester hydrolysis.
+  - Dehydration of the alcohol to an alkene, mainly for secondary and tertiary alcohols with strong acid and heat, and ether formation from primary alcohols.
+fails_when:
+  - The alcohol is tertiary. It forms a carbocation and mostly eliminates to the alkene, and a tertiary alkyl ester is itself cleaved by acid.
+  - The alcohol is a phenol. Phenols are poor nucleophiles and the equilibrium is unfavorable, so an acid chloride or anhydride is used instead.
+  - The acid is very hindered at the acyl carbon, as in 2,6-disubstituted benzoic acids, which blocks the addition step.
+  - The molecule has acid-sensitive groups.
+evidence:
+  - With ¹⁸O-labeled methanol, the label ends up in the ester's alkoxy oxygen and not in the water, so the acid's C–O bond breaks and not the alcohol's.
+  - 2,4,6-Trimethylbenzoic acid doesn't esterify under these conditions. Crowding around the acyl carbon stops the reaction, as expected if the alcohol has to add there to make a tetrahedral intermediate.
+  - In the reverse reaction, an ester labeled with ¹⁸O at the C=O loses some label to the water before it is hydrolyzed, which shows a tetrahedral intermediate with two exchangeable OH groups (Bender).
+related:
+  - id: acid-catalyzed-ester-hydrolysis
+    relation: reverse
+  - id: transesterification
+    relation: variant
+  - id: acid-chloride-alcoholysis
+    relation: contrast
+    note: irreversible, through a more reactive derivative
+  - id: acetal-formation
+    relation: contrast
+    note: also starts with an alcohol adding to a protonated C=O, but there loss of water gives an oxocarbenium ion that takes a second alcohol
+  - id: mitsunobu-reaction
+    relation: contrast
+    note: makes the ester with inversion at the alcohol carbon, because there the alcohol's C–O bond breaks
+provenance:
+  origin: original table, section 9, "Fischer esterification"
+  changes:
+    - Said that the reaction is an equilibrium driven by excess alcohol or removal of water (Fable 5.2, GPT-6.2 Astra, Gemini 4 Carbon).
+    - Added the final deprotonation that regenerates the catalyst (GPT-6.2 Astra).
+    - "v2: revised from the GPT-6.2 Astra and Gemini 4 Carbon reviews, judged by Fable 5.2: split the proton shuttle into two proton transfers through the neutral tetrahedral intermediate; wrote the steps for any alcohol instead of ethanol; corrected the Dean–Stark note, since a trap doesn't work in ethanol; said that either of the acid's oxygens can leave as water; added the (R)-octan-2-ol example to show retention; added phenols and hindered acids to fails_when; added the hindered-acid and Bender exchange evidence; added a link to the Mitsunobu reaction."
+  checked: false

@@ -1,0 +1,98 @@
+id: keto-enol-tautomerization
+name: Keto–enol tautomerization
+also_known_as: [enolization]
+area: enols-enolates
+weeks:
+  taught: S2-W11
+  order: 1
+priority: core
+summary: >
+  A carbonyl compound with an α-H interconverts with its enol by two proton
+  transfers, catalyzed by acid or by base. The keto form dominates at
+  equilibrium for simple aldehydes and ketones. The small amount of enol or
+  enolate is what makes the α carbon nucleophilic, and every reaction in this
+  area starts here.
+outcome:
+  regiochemistry: >
+    Only C–H bonds α to the carbonyl group take part. With an unsymmetrical
+    ketone, the more substituted enol is the major enol at equilibrium.
+  stereochemistry: >
+    The α carbon is planar in the enol and the enolate, so an α stereocenter
+    racemizes (or epimerizes, if the molecule has other stereocenters).
+    Reprotonation gives the more stable diastereomer at equilibrium.
+steps:
+  - primitives: [proton-transfer]
+    text: >
+      Acid path. The carbonyl oxygen is protonated, which makes the α C–H
+      much more acidic.
+    via: {kind: intermediate, name: protonated carbonyl (oxocarbenium ion)}
+  - primitives: [proton-transfer]
+    text: >
+      Water (or another base in the solvent) removes an α-H, giving the
+      neutral enol. Running both steps backwards gives the ketone again.
+    via: {kind: intermediate, name: enol}
+  - primitives: [proton-transfer]
+    text: >
+      Base path, for comparison. Hydroxide removes an α-H, giving the
+      resonance-stabilized enolate, with most of its negative charge on
+      oxygen.
+    via: {kind: intermediate, name: enolate}
+  - primitives: [proton-transfer]
+    text: >
+      Water protonates the enolate on oxygen to give the enol, or on carbon to
+      give the ketone back. Each step is a separate, intermolecular proton
+      transfer, not a 1,3-shift of H within the molecule.
+examples:
+  - shows: the position of the equilibrium
+    substrate: acetone
+    product: prop-1-en-2-ol (a very minor component at equilibrium)
+    reagents: [catalytic H₃O⁺]
+    solvent: H₂O
+    notes: The keto form dominates by many orders of magnitude.
+  - shows: loss of an α stereocenter
+    substrate: (R)-2-methylcyclohexan-1-one
+    product: (±)-2-methylcyclohexan-1-one
+    reagents: [catalytic NaOH]
+    solvent: H₂O/EtOH
+  - shows: that only the α positions exchange, by the base path
+    substrate: cyclohexanone
+    product: 2,2,6,6-tetradeuteriocyclohexan-1-one
+    reagents: [catalytic NaOD]
+    solvent: D₂O
+    notes: The C3, C4 and C5 hydrogens don't exchange.
+competes_with:
+  - Under base, the aldol reaction of the enolate with unreacted carbonyl compound.
+fails_when:
+  - There is no α-H, as in benzaldehyde or 2,2-dimethylpropanal.
+  - The α-H is at a bridgehead where the enol C=C would break Bredt's rule.
+evidence:
+  - >
+    For acid-catalyzed halogenation of a ketone, the rate is first order in
+    ketone and in acid, zero order in halogen, and the same for Cl₂, Br₂ and
+    I₂, so enol formation is the slow step.
+  - >
+    For a ketone with an α stereocenter, the rates of acid-catalyzed
+    racemization, deuterium exchange and halogenation are the same, so all
+    three go through the same enol.
+related:
+  - id: proton-transfer-equilibrium
+    relation: uses
+    note: two proton transfers, written in sequence
+  - id: kinetic-enolate-formation
+    relation: contrast
+    note: a full equivalent of strong base turns all the ketone into enolate
+  - id: alpha-halogenation
+    relation: step-of
+  - id: beta-keto-acid-decarboxylation
+    relation: step-of
+    note: the enol formed by decarboxylation tautomerizes
+  - id: alkyne-hydration
+    relation: step-of
+    note: the enol formed from the alkyne tautomerizes
+provenance:
+  origin: original table, section 10, "Keto–enol tautomerization"
+  changes:
+    - Added the base-catalyzed path through the enolate (all three reviews).
+    - Wrote the tautomerization as separate intermolecular proton transfers, not an internal 1,3-shift of H (GPT-6.2 Astra).
+    - Added examples for racemization at an α stereocenter and for H/D exchange at the α positions (GPT-6.2 Astra).
+  checked: false

@@ -1,0 +1,69 @@
+id: electrocyclic-photochemical
+name: Photochemical electrocyclic reactions
+area: pericyclic
+weeks:
+  taught: S2-W6
+  order: 3
+priority: core
+summary: >
+  Light promotes an electron from the HOMO to the LUMO, and the orbital that
+  now controls the reaction has the opposite terminal symmetry. So the
+  rotation rule flips: 4π systems react disrotatory and 6π systems
+  conrotatory. It is the other half of the Woodward–Hoffmann rules. The
+  photochemical ring opening of 7-dehydrocholesterol in skin, on the way to
+  vitamin D, is a 6π conrotatory example.
+outcome:
+  regiochemistry: Not applicable; the bond that forms or breaks is between the termini of the π system.
+  stereochemistry: >
+    4π photochemical: disrotatory. 6π photochemical: conrotatory. Each is the
+    opposite of the thermal reaction of the same system.
+steps:
+  - primitives: [electrocyclic]
+    text: >
+      Absorption of a photon puts one electron in the former LUMO (ψ3 of a
+      diene, ψ4 of a triene). That orbital's terminal lobes have the opposite
+      phase relationship from the ground-state HOMO, so the termini rotate the
+      other way to bond.
+    via: {kind: transition-state, name: excited-state electrocyclic transition state}
+examples:
+  - shows: 6π photochemical closure is conrotatory
+    substrate: (2E,4Z,6E)-octa-2,4,6-triene
+    product: (±)-trans-5,6-dimethylcyclohexa-1,3-diene
+    reagents:
+      - hν (UV light)
+    solvent: an inert hydrocarbon
+    notes: The same triene gives the cis product on heating.
+  - shows: 4π photochemical closure is disrotatory
+    substrate: (2E,4E)-hexa-2,4-diene
+    product: cis-3,4-dimethylcyclobut-1-ene (meso)
+    reagents:
+      - hν (UV light)
+    solvent: an inert hydrocarbon
+    notes: >
+      The thermal reaction runs the other way (ring opening). Light can close
+      the ring because the diene absorbs the UV light and the cyclobutene
+      does not.
+competes_with:
+  - E/Z isomerization of the double bonds, which also happens in the excited state.
+  - Other photochemical paths, such as sigmatropic shifts.
+fails_when:
+  - The product also absorbs at the wavelength used and reacts further.
+evidence:
+  - The same substrate gives the opposite diastereomer under light and under heat, as orbital symmetry predicts.
+related:
+  - id: electrocyclic-4pi-thermal
+    relation: contrast
+    note: thermal 4π, conrotatory
+  - id: electrocyclic-6pi-thermal
+    relation: contrast
+    note: thermal 6π, disrotatory
+  - id: photochemical-2-2-cycloaddition
+    relation: contrast
+    note: another reaction made possible by light
+safety:
+  - UV light damages eyes and skin; use shielded apparatus.
+provenance:
+  origin: added from the reviews (Fable 5.2, GPT-6.2 Astra, Gemini 4 Carbon)
+  changes:
+    - One 6π and one 4π example, as Gemini 4 Carbon suggested.
+  checked: false

@@ -1,0 +1,88 @@
+id: syn-dihydroxylation
+name: Syn dihydroxylation of alkenes with OsO₄
+also_known_as: [Upjohn dihydroxylation]
+area: alkenes
+weeks:
+  taught: S1-W10
+  order: 7
+priority: core
+summary: >
+  OsO₄ adds to a C=C bond in a concerted [3+2] cycloaddition, giving a cyclic
+  osmate ester, which water hydrolyzes to a 1,2-diol. Both OH groups are
+  added to the same face, so a cycloalkene gives the cis diol. NMO reoxidizes
+  the osmium, so only a catalytic amount of OsO₄ is needed.
+outcome:
+  regiochemistry: Not applicable. Both atoms added are OH.
+  stereochemistry: >
+    Syn and stereospecific. Both O atoms add to the same face. Cyclohexene gives
+    the meso cis diol. (Z)-But-2-ene gives meso-butane-2,3-diol, and
+    (E)-but-2-ene gives (±)-butane-2,3-diol. When the two faces of the alkene
+    differ, OsO₄ usually adds mainly to the less hindered one.
+steps:
+  - primitives: [cycloaddition]
+    text: >
+      Two O atoms of OsO₄ bond to the two alkene carbons at once, from the same
+      face, in a [3+2] cycloaddition. Osmium goes from Os(VIII) to Os(VI).
+    via: {kind: intermediate, name: cyclic osmate(VI) ester}
+  - primitives: [ligand-exchange]
+    text: >
+      Water hydrolyzes the two Os–O bonds of the osmate ester, releasing the
+      diol. Neither C–O bond breaks, so the syn arrangement is kept.
+      Separately, NMO gives its oxygen atom to osmium, which takes Os(VI)
+      back to Os(VIII) and leaves N-methylmorpholine. This reoxidation can
+      come before or after the diol is released.
+examples:
+  - shows: syn addition on a ring
+    substrate: cyclohexene
+    product: cis-cyclohexane-1,2-diol (meso)
+    reagents: [OsO₄ (catalytic), NMO]
+    solvent: acetone and water
+    sources:
+      - doi: 10.15227/orgsyn.058.0043
+        match: exact
+        read: false
+        note: "Title: CATALYTIC OSMIUM TETROXIDE OXIDATION OF OLEFINS: cis-1,2-CYCLOHEXANEDIOL. Chosen from the title; conditions not read."
+      - url: https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Organic_Chemistry_(OpenStax)/08:_Alkenes_-_Reactions_and_Synthesis/8.07:_Oxidation_of_Alkenes_-_Epoxidation_and_Hydroxylation
+        match: analogous
+        read: true
+        note: "OpenStax Organic Chemistry, section 8.7 (a textbook, so a secondary source). It shows 1-phenylcyclohexene with catalytic OsO₄ and NMO in acetone and water giving cis-1-phenyl-1,2-cyclohexanediol in 93% yield. 1-Phenylcyclohexene, not cyclohexene."
+  - shows: stereospecificity, the opposite of the epoxide route
+    substrate: (Z)-but-2-ene
+    product: meso-butane-2,3-diol
+    reagents: [OsO₄ (catalytic), NMO]
+    solvent: acetone and water
+    notes: >
+      The epoxide route with the same alkene (epoxidation, then opening of
+      the epoxide with aqueous acid) gives (±)-butane-2,3-diol.
+competes_with:
+  - Overoxidation and C–C cleavage of the diol, if a harsher oxidant such as warm or acidic KMnO₄ is used in place of OsO₄. It is not a problem under the OsO₄ and NMO conditions.
+fails_when:
+  - The alkene is very electron-poor or very hindered, when the reaction is slow.
+evidence:
+  - Cycloalkenes such as cyclohexene give only cis diols, so both O atoms add to one face.
+  - Osmate esters can be isolated, especially with pyridine bound to osmium.
+  - Kinetic isotope effects and calculations favor a concerted [3+2] cycloaddition over an earlier proposed path, a [2+2] addition followed by rearrangement.
+related:
+  - id: anti-dihydroxylation
+    relation: contrast
+    note: anti addition; cyclohexene gives the trans diol instead of the cis
+  - id: epoxidation
+    relation: contrast
+    note: another syn oxidation of an alkene
+  - id: ozonolysis
+    relation: contrast
+    note: also a cycloaddition, but it cleaves the C=C bond
+  - id: alkene-bromination
+    relation: contrast
+    note: an anti addition
+safety:
+  - OsO₄ is volatile and very toxic, and its vapor damages the eyes. It is used in small catalytic amounts, often as a solution. The non-volatile osmium(VI) salt K₂OsO₄·2H₂O is often used in its place; it is oxidized to OsO₄ in the flask, so the same care is needed.
+provenance:
+  origin: original table, section 2, "Syn dihydroxylation"
+  changes:
+    - Made the OsO₄ catalytic and the NMO stoichiometric, and stated that NMO reoxidizes Os(VI) (GPT-6.2 Astra, Gemini 4 Carbon).
+    - Wrote the first step as a concerted [3+2] cycloaddition, and labeled the product meso (Gemini 4 Carbon).
+    - Added the (Z)-but-2-ene example to contrast with the epoxide route (not from the reviews).
+    - "v2: revised from the GPT-6.2 Astra review, judged by Fable 5.2: said 'syn' for the addition and kept 'cis' for diols on a ring; separated the hydrolysis of the osmate ester from the reoxidation by NMO; made the less-hindered-face statement a usual preference; corrected the safety note, which treated K₂OsO₄ as a form of OsO₄; said that the epoxide route means epoxidation and then ring opening; added the (E)-but-2-ene outcome."
+    - "v3: looked for published sources for the examples (Fable 5.2). 1 of 2 examples got sources: an Organic Syntheses procedure chosen from its title, and a textbook page that was read. No example was changed."
+  checked: false

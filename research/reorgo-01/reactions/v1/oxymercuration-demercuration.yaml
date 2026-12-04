@@ -1,0 +1,81 @@
+id: oxymercuration-demercuration
+name: Oxymercuration–demercuration of alkenes
+area: alkenes
+weeks:
+  taught: S1-W10
+  order: 2
+priority: core
+summary: >
+  Adds H and OH across a C=C bond with Markovnikov regiochemistry, like acid
+  hydration, but through a bridged mercurinium ion instead of a free
+  carbocation, so nothing rearranges. NaBH₄ then replaces mercury by H.
+outcome:
+  regiochemistry: Markovnikov. Water opens the mercurinium ion at the more substituted carbon, which carries more positive charge.
+  stereochemistry: >
+    The oxymercuration step is anti. The demercuration step goes through a
+    radical and scrambles the configuration at that carbon, so the overall
+    reaction is not stereospecific. A new stereocenter forms as a racemate.
+steps:
+  - primitives: [electrophilic-addition]
+    text: The π bond attacks Hg(OAc)⁺, giving a three-membered mercurinium ion.
+    via: {kind: intermediate, name: mercurinium ion}
+  - primitives: [backside-substitution]
+    text: >
+      Water opens the mercurinium ion from the face opposite mercury, at the
+      more substituted carbon. The positive charge there is shared with
+      mercury, so the cation never becomes free and can't rearrange.
+  - primitives: [proton-transfer]
+    text: Water removes a proton from the oxonium ion, giving the alkylmercury alcohol.
+    via: {kind: intermediate, name: β-hydroxyalkylmercury acetate}
+  - primitives: [ligand-exchange, homolysis, atom-transfer]
+    text: >
+      NaBH₄ replaces acetate on mercury by hydride. The C–Hg bond breaks
+      homolytically, and the alkyl radical takes an H atom from mercury
+      hydride, giving the alcohol and Hg metal.
+    via: {kind: intermediate, name: alkyl radical}
+examples:
+  - shows: Markovnikov regiochemistry
+    substrate: hex-1-ene
+    product: (±)-hexan-2-ol
+    reagents: [Hg(OAc)₂ in water and THF, then NaBH₄ in aqueous NaOH]
+    solvent: water and THF
+  - shows: no rearrangement
+    substrate: 3,3-dimethylbut-1-ene
+    product: (±)-3,3-dimethylbutan-2-ol
+    reagents: [Hg(OAc)₂ in water and THF, then NaBH₄ in aqueous NaOH]
+    solvent: water and THF
+    notes: Acid-catalyzed hydration of the same alkene gives the rearranged 2,3-dimethylbutan-2-ol.
+competes_with:
+  - In an alcohol solvent, the alcohol opens the mercurinium ion and an ether forms (alkoxymercuration).
+fails_when:
+  - The molecule has groups that NaBH₄ reduces, such as aldehydes or ketones.
+evidence:
+  - Alkenes whose carbocations would rearrange, such as 3,3-dimethylbut-1-ene, give unrearranged alcohols, so no free carbocation forms.
+  - Cyclic alkenes give trans hydroxy-mercury compounds, which can be isolated, so the oxymercuration step is anti.
+  - Demercuration of a stereochemically pure organomercury compound with NaBD₄ puts D on carbon with the configuration scrambled, as a radical predicts.
+related:
+  - id: acid-catalyzed-hydration
+    relation: contrast
+    note: Markovnikov too, but can rearrange
+  - id: hydroboration-oxidation
+    relation: contrast
+    note: anti-Markovnikov and syn
+  - id: halohydrin-formation
+    relation: contrast
+    note: water opens a bridged bromonium ion the same way
+  - id: alkyne-hydration
+    relation: variant
+    note: Hg²⁺-catalyzed hydration of an alkyne
+  - id: carbocation-1-2-shift
+    relation: contrast
+    note: the bridged ion avoids it
+safety:
+  - Mercury salts are highly toxic, and the reaction leaves mercury waste. It is now rarely used in practice.
+provenance:
+  origin: original table, section 2, "Oxymercuration–demercuration"
+  changes:
+    - Demercuration reagent changed from NaBH₄ to NaBH₄ in aqueous NaOH (Gemini 4 Carbon).
+    - Added the anti opening by water, the deprotonation, and the radical demercuration (Fable 5.2, GPT-6.2 Astra, Gemini 4 Carbon).
+    - Said that the overall reaction is not stereospecific, and that hexan-2-ol forms as a racemate (Fable 5.2, GPT-6.2 Astra).
+    - Added an example showing that nothing rearranges (Fable 5.2, Gemini 4 Carbon).
+  checked: false

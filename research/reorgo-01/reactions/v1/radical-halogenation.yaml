@@ -1,0 +1,91 @@
+id: radical-halogenation
+name: Radical halogenation of alkanes
+area: radicals
+weeks:
+  taught: S2-W13
+  order: 2
+priority: core
+summary: >
+  Light splits Br₂ or Cl₂ into atoms, which start a chain: a halogen atom
+  takes a hydrogen from the alkane, and the alkyl radical takes a halogen atom
+  from X₂. Bromination is highly selective for the weakest C–H bond, usually
+  tertiary; chlorination is fast and much less selective. The difference is
+  the standard case of the Hammond postulate.
+outcome:
+  regiochemistry: >
+    The halogen replaces the hydrogen whose radical is most stable: tertiary
+    before secondary before primary. Bromine follows this order strongly;
+    chlorine only weakly, so the number of each kind of hydrogen matters
+    too.
+  stereochemistry: >
+    A stereocenter that becomes the radical carbon is lost: the radical is
+    planar (or inverts fast), so the product is racemic there.
+steps:
+  - primitives: [homolysis]
+    text: Initiation. Light breaks Br₂ into two Br• atoms.
+  - primitives: [atom-transfer]
+    text: >
+      Propagation. Br• takes a hydrogen from the alkane, giving HBr and an
+      alkyl radical. For bromine this step is endothermic, so its transition
+      state is late and radical-like, and radical stability strongly decides
+      which C–H reacts.
+    via: {kind: intermediate, name: tertiary alkyl radical}
+  - primitives: [atom-transfer]
+    text: Propagation. The alkyl radical takes a Br atom from Br₂, giving the alkyl bromide and a new Br•.
+  - primitives: [radical-coupling]
+    text: Termination. Two radicals combine, for example R• with Br• or R• with R•.
+examples:
+  - shows: bromine's selectivity for tertiary C–H
+    substrate: 2-methylpropane
+    product: 2-bromo-2-methylpropane (nearly the only product)
+    reagents:
+      - Br₂
+      - hν
+    solvent: none (excess alkane)
+  - shows: chlorine's low selectivity
+    substrate: 2-methylpropane
+    product: 1-chloro-2-methylpropane (major) and 2-chloro-2-methylpropane
+    reagents:
+      - Cl₂
+      - hν
+    solvent: none (excess alkane)
+    notes: >
+      Each tertiary hydrogen reacts faster than each primary one, but there
+      are nine primary hydrogens to one tertiary, so the primary chloride is
+      the larger share.
+  - shows: loss of configuration at the radical carbon
+    substrate: (S)-1-chloro-2-methylbutane
+    product: (±)-1,2-dichloro-2-methylbutane (among other products)
+    reagents:
+      - Cl₂
+      - hν
+    solvent: none
+competes_with:
+  - Polyhalogenation, kept down by using excess alkane.
+  - Halogenation at other positions, especially with chlorine.
+fails_when:
+  - O₂ or other radical inhibitors are present.
+evidence:
+  - Many molecules react for each photon absorbed (high quantum yield), so the reaction is a chain.
+  - A stereocenter that becomes the radical carbon is racemized, so the radical is planar or inverts fast.
+  - Bromination is far more selective than chlorination, as expected from a later, more product-like transition state.
+related:
+  - id: allylic-bromination-nbs
+    relation: variant
+    note: the same chain at a weak allylic C–H
+  - id: radical-hbr-addition
+    relation: contrast
+    note: Br• adding to a C=C bond instead of taking an H
+  - id: radical-cyclization-tin-hydride
+    relation: contrast
+    note: a tin radical chain that removes a halogen
+safety:
+  - Br₂ and Cl₂ are toxic and corrosive. Small alkanes are flammable gases.
+provenance:
+  origin: original table, section 11, "Radical halogenation"
+  changes:
+    - Substrate changed from cyclohexane, whose hydrogens are all equivalent, to 2-methylpropane with Br₂ and with Cl₂, to show selectivity (all three reviews).
+    - Initiation written as photolysis of Br₂, and termination added (Fable 5.2, GPT-6.2 Astra, Gemini 4 Carbon).
+    - Added the Hammond-postulate explanation (Fable 5.2, Gemini 4 Carbon). The selectivity ratios Gemini 4 Carbon gives are left out.
+    - Added a stereocenter example to show racemization.
+  checked: false

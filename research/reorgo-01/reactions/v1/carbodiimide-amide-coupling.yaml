@@ -1,0 +1,70 @@
+id: carbodiimide-amide-coupling
+name: Amide coupling with a carbodiimide (DCC or EDC)
+also_known_as: [peptide coupling, Steglich esterification (with an alcohol and DMAP)]
+area: acyl-derivatives
+weeks:
+  taught: S2-W9
+  order: 9
+priority: recommended
+summary: >
+  A carboxylic acid and an amine mixed together just form a salt. A
+  carbodiimide (DCC or EDC) activates the acid in the flask: the carboxylate
+  adds to it, giving an O-acylisourea, whose urea is a good leaving group.
+  An additive such as HOBt turns this into an active ester, which the amine
+  then attacks. This is how peptides and most amides in medicinal chemistry
+  are made, without an acid chloride.
+outcome:
+  regiochemistry: Not applicable. The amine nitrogen bonds to the acyl carbon.
+  stereochemistry: >
+    The α-stereocenter of an N-protected amino acid is usually kept. Overactivated acids can racemize through an oxazolone; HOBt reduces this.
+steps:
+  - primitives: [proton-transfer]
+    text: The carboxylic acid protonates a nitrogen of the carbodiimide.
+  - primitives: [nucleophilic-addition]
+    text: The carboxylate adds to the central carbon of the protonated carbodiimide.
+    via: {kind: intermediate, name: O-acylisourea}
+  - primitives: [nucleophilic-addition, tetrahedral-collapse]
+    text: >
+      HOBt adds to the acyl carbon, and the tetrahedral intermediate expels the
+      urea, giving the OBt active ester.
+    via: {kind: intermediate, name: HOBt active ester}
+  - primitives: [nucleophilic-addition]
+    text: The amine adds to the acyl carbon of the active ester.
+    via: {kind: intermediate, name: tetrahedral intermediate}
+  - primitives: [tetrahedral-collapse, proton-transfer]
+    text: The C=O reforms, HOBt leaves, and loss of the N–H proton gives the amide.
+examples:
+  - shows: peptide bond formation with the stereocenter kept
+    substrate: N-Boc-L-phenylalanine and glycine methyl ester hydrochloride
+    product: Boc-L-Phe-Gly-OMe
+    reagents: [EDC·HCl, HOBt, i-Pr₂NEt]
+    solvent: CH₂Cl₂ or DMF
+    temperature: 0 °C to rt
+    notes: >
+      EDC gives a water-soluble urea that washes out. DCC gives
+      dicyclohexylurea, which precipitates.
+competes_with:
+  - O-to-N acyl migration in the O-acylisourea, giving an unreactive N-acylurea.
+  - Racemization of an activated α-amino acid through the oxazolone.
+fails_when:
+  - The amine is very hindered or very weakly nucleophilic; stronger activating agents are then used.
+evidence:
+  - The N-acylurea by-product, formed by rearrangement of the O-acylisourea, is isolated when no amine or additive is present.
+  - HOBt active esters can be isolated, and they react with amines to give the same amides.
+related:
+  - id: acid-chloride-aminolysis
+    relation: contrast
+    note: the same product through an isolated acid chloride
+  - id: boc-protection
+    relation: contrast
+    note: protects the amino acid's nitrogen
+  - id: proton-transfer-equilibrium
+    relation: contrast
+    note: why an acid and an amine alone just give a salt
+safety:
+  - DCC is a strong skin sensitizer. HOBt is explosive when dry and is shipped wetted.
+provenance:
+  origin: added from the reviews (GPT-6.2 Astra, Gemini 4 Carbon; also Fable 5.2)
+  changes:
+    - New reaction, amide formation from the free acid with a coupling agent (Fable 5.2, GPT-6.2 Astra, Gemini 4 Carbon).
+  checked: false

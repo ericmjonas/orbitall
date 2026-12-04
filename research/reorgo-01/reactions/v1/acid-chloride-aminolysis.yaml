@@ -1,0 +1,67 @@
+id: acid-chloride-aminolysis
+name: Amides from acid chlorides and amines
+also_known_as: [Schotten–Baumann reaction (in water with NaOH)]
+area: acyl-derivatives
+weeks:
+  taught: S2-W9
+  order: 3
+priority: core
+summary: >
+  An amine adds to the C=O of an acid chloride, and the tetrahedral
+  intermediate expels chloride. A second base, either another equivalent of
+  the amine, Et₃N, or aqueous NaOH, takes up the HCl so that the amine isn't
+  all turned into its unreactive ammonium salt. The amine is the nucleophile;
+  the tertiary amine base is not. The product amide is at the bottom of the
+  reactivity ladder, so it doesn't react further.
+outcome:
+  regiochemistry: Not applicable. The amine nitrogen bonds to the acyl carbon.
+  stereochemistry: >
+    No bond to a stereocenter of the amine is broken, so its configuration is
+    kept.
+steps:
+  - primitives: [nucleophilic-addition]
+    text: The amine nitrogen adds to the C=O carbon.
+    via: {kind: intermediate, name: tetrahedral intermediate}
+  - primitives: [tetrahedral-collapse]
+    text: The C=O reforms and chloride leaves, giving the N-protonated amide.
+  - primitives: [proton-transfer]
+    text: Et₃N removes the N–H proton, giving the neutral amide and Et₃NH⁺Cl⁻.
+examples:
+  - shows: the transformation, with Et₃N as the acid scavenger
+    substrate: benzoyl chloride
+    product: N-methylbenzamide
+    reagents: [CH₃NH₂, Et₃N]
+    solvent: CH₂Cl₂
+    temperature: 0 °C to rt
+  - shows: configuration kept at the amine carbon, under Schotten–Baumann conditions
+    substrate: benzoyl chloride and (S)-1-phenylethan-1-amine
+    product: (S)-N-(1-phenylethyl)benzamide
+    reagents: [aqueous NaOH]
+    solvent: H₂O/CH₂Cl₂ (two phases)
+    temperature: 0 °C to rt
+    notes: The amine reacts with the acid chloride faster than water or hydroxide does.
+competes_with:
+  - Hydrolysis of the acid chloride by water or hydroxide.
+fails_when:
+  - No base is present and only one equivalent of amine is used; half of the amine is lost as its HCl salt.
+evidence:
+  - The same tetrahedral addition–elimination as other acyl substitutions; the rate follows leaving-group ability, so acid chlorides react far faster than esters with the same amine.
+related:
+  - id: acid-chloride-alcoholysis
+    relation: variant
+    note: the same reaction with an alcohol
+  - id: acid-chloride-formation
+    relation: previous-step
+    note: makes the acid chloride
+  - id: carbodiimide-amide-coupling
+    relation: contrast
+    note: makes amides from the acid without an acid chloride
+  - id: weinreb-ketone-synthesis
+    relation: next-step
+    note: Weinreb amides are made this way
+provenance:
+  origin: original table, section 9, "Acyl chloride aminolysis"
+  changes:
+    - Said that methylamine is the nucleophile and Et₃N only takes up HCl (GPT-6.2 Astra).
+    - Added a Schotten–Baumann example with a chiral amine, to show that its configuration is kept.
+  checked: false

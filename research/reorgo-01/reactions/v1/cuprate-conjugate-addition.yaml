@@ -1,0 +1,86 @@
+id: cuprate-conjugate-addition
+name: Conjugate addition of organocuprates
+also_known_as: ["Gilman reagent 1,4-addition"]
+area: enols-enolates
+weeks:
+  taught: S2-W5
+  order: 1
+  revisited: [S2-W12]
+priority: core
+summary: >
+  A lithium dialkylcuprate (Gilman reagent) adds its alkyl group to the β
+  carbon of an α,β-unsaturated ketone, where a Grignard or organolithium
+  reagent would add to the carbonyl carbon. The direct product is a lithium
+  enolate, which gives the ketone at workup or can be trapped by an
+  electrophile at the α carbon.
+outcome:
+  regiochemistry: >
+    1,4-Addition: the alkyl group goes to the β carbon. Even a β carbon that
+    already carries a substituent reacts, making a quaternary carbon.
+  stereochemistry: >
+    A new β stereocenter forms as a racemate from an achiral enone. In a ring
+    with an existing substituent, the alkyl group adds mainly trans to it.
+steps:
+  - primitives: [oxidative-addition]
+    text: >
+      The cuprate's copper(I) donates into the C=C–C=O π* orbital and bonds to
+      the β carbon, becoming copper(III). Lithium holds the carbonyl oxygen,
+      which now carries the enolate charge.
+    via: {kind: intermediate, name: β-cuprio(III) lithium enolate}
+  - primitives: [reductive-elimination]
+    text: >
+      One alkyl group on copper bonds to the β carbon and leaves copper as
+      copper(I) (RCu), giving the lithium enolate.
+    via: {kind: intermediate, name: lithium enolate}
+  - primitives: [proton-transfer]
+    text: Aqueous NH₄Cl at workup protonates the enolate on carbon (directly or through the enol), giving the ketone.
+examples:
+  - shows: 1,4-regiochemistry and a racemic new stereocenter
+    substrate: cyclohex-2-en-1-one
+    product: (±)-3-methylcyclohexan-1-one
+    reagents: [Me₂CuLi (from 2 MeLi + CuI), then NH₄Cl (aq)]
+    solvent: Et₂O
+    temperature: −78 °C to 0 °C
+  - shows: addition trans to an existing ring substituent
+    substrate: (±)-5-methylcyclohex-2-en-1-one
+    product: (±)-trans-3,5-dimethylcyclohexan-1-one (major)
+    reagents: [Me₂CuLi, then NH₄Cl (aq)]
+    solvent: Et₂O
+    temperature: −78 °C to 0 °C
+    notes: The cis isomer, which is meso, is the minor product.
+competes_with:
+  - 1,2-Addition to the carbonyl group, which is minor with cuprates.
+fails_when:
+  - The cuprate is made from an organolithium that would be protonated by the substrate (for example, one with an OH or NH).
+  - Only one of the two alkyl groups of R₂CuLi is transferred, so a valuable R group is half wasted.
+evidence:
+  - >
+    Adding Me₃SiCl or an alkyl halide before workup traps the product as the
+    silyl enol ether or the α-alkylated ketone, with the C=C or new group on
+    the former α carbon, so the enolate is the direct product.
+  - >
+    The same enone gives the 1,2-adduct with MeMgBr or MeLi but the 1,4-adduct
+    with Me₂CuLi, so copper changes the site of attack.
+related:
+  - id: grignard-enone-1-2-addition
+    relation: contrast
+    note: hard organometallic, attacks the carbonyl carbon
+  - id: michael-addition
+    relation: variant
+    note: a stabilized enolate as the nucleophile
+  - id: enolate-alkylation
+    relation: contrast
+    note: the cuprate's product enolate can be alkylated in the same pot
+  - id: suzuki-coupling
+    relation: contrast
+    note: also oxidative addition then reductive elimination at a metal
+safety:
+  - MeLi is pyrophoric; cuprates are air- and moisture-sensitive.
+provenance:
+  origin: original table, section 7, "Conjugate 1,4-addition"
+  changes:
+    - Added the lithium enolate as the product before workup, and that it can be trapped at the α carbon (all three reviews).
+    - Added copper(III) oxidative addition and reductive elimination as the steps (Gemini 4 Carbon).
+    - Named the substrate cyclohex-2-en-1-one and labeled the product racemic (GPT-6.2 Astra).
+    - Added a second example to show addition trans to a ring substituent.
+  checked: false

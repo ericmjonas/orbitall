@@ -1,0 +1,86 @@
+id: diels-alder
+name: Diels–Alder reaction
+also_known_as: ["[4+2] cycloaddition"]
+area: pericyclic
+weeks:
+  taught: S2-W7
+  order: 1
+priority: core
+summary: >
+  A conjugated diene in its s-cis conformation and an alkene (the dienophile)
+  form a cyclohexene in one concerted step, making two C–C bonds. Six π
+  electrons take part, so the reaction is thermally allowed with both
+  components reacting on one face (suprafacial). It is fastest with an
+  electron-rich diene and an electron-poor dienophile.
+outcome:
+  regiochemistry: >
+    With unsymmetrical partners, the "ortho" (1,2) and "para" (1,4) products
+    are favored: a 1-substituted diene gives the 1,2-product and a
+    2-substituted diene gives the 1,4-product.
+  stereochemistry: >
+    Stereospecific: the dienophile's cis or trans geometry, and the diene's
+    terminal substituents, keep their relationship in the product. Endo
+    addition is usually the kinetic preference, giving the endo product
+    (the dienophile's substituent under the diene); exo can be the more stable
+    one.
+steps:
+  - primitives: [cycloaddition]
+    text: >
+      The diene's HOMO overlaps the dienophile's LUMO at both ends at once,
+      and both new σ bonds form in one step, though not always to the same
+      extent. In the endo transition state, the dienophile's π-acceptor group
+      sits under the diene; this is usually explained by secondary orbital
+      overlap.
+    via: {kind: transition-state, name: six-membered cyclic transition state (endo)}
+examples:
+  - shows: endo selectivity, with the cis geometry of the dienophile kept
+    substrate: cyclopenta-1,3-diene and maleic anhydride
+    product: endo-norborn-5-ene-2,3-dicarboxylic anhydride (meso)
+    reagents:
+      - cyclopentadiene freshly cracked from its dimer
+    solvent: ethyl acetate and hexane
+    notes: Cyclopentadiene dimerizes by Diels–Alder at room temperature; heating the dimer reverses this (retro-Diels–Alder).
+  - shows: stereospecificity in the dienophile
+    substrate: buta-1,3-diene and dimethyl fumarate
+    product: (±)-dimethyl trans-cyclohex-4-ene-1,2-dicarboxylate
+    reagents:
+      - heat
+    solvent: toluene
+    notes: Dimethyl maleate gives the cis (meso) diester instead.
+  - shows: regiochemistry (the "para" rule)
+    substrate: 2-methylbuta-1,3-diene (isoprene) and methyl acrylate
+    product: methyl 4-methylcyclohex-3-ene-1-carboxylate (major) and methyl 3-methylcyclohex-3-ene-1-carboxylate (minor)
+    reagents:
+      - heat
+    solvent: none
+    notes: A Lewis acid such as AlCl₃ speeds the reaction and raises the "para" selectivity.
+competes_with:
+  - The exo adduct, especially at high temperature or when the reaction is reversible.
+  - Dimerization of the diene, as with cyclopentadiene.
+fails_when:
+  - The diene can't reach the s-cis conformation, for example when it is locked s-trans in a ring or a (Z)-substituent clashes in s-cis.
+  - The dienophile has no electron-withdrawing group and the diene is not electron-rich; such pairs react only slowly, at high temperature.
+evidence:
+  - cis and trans dienophiles give cis and trans products respectively, with no crossover, so both bonds form in one step on one face.
+  - The rate is first order in each partner, and no intermediates have been trapped.
+related:
+  - id: electrocyclic-6pi-thermal
+    relation: contrast
+    note: another thermally allowed six-electron reaction
+  - id: photochemical-2-2-cycloaddition
+    relation: contrast
+    note: the [2+2] needs light
+  - id: dipolar-3-2-cycloaddition
+    relation: variant
+    note: the same six-electron count, with a three-atom component
+safety:
+  - Maleic anhydride is a sensitizer and irritant. Cyclopentadiene should be cracked and used fresh, kept cold.
+provenance:
+  origin: original table, section 7, "Diels–Alder [4+2]"
+  changes:
+    - Said cyclopentadiene must be freshly cracked from its dimer (Fable 5.2).
+    - Said endo is the kinetic product and is a separate matter from the stereospecific retention of dienophile geometry (Fable 5.2, GPT-6.2 Astra).
+    - Added the s-cis requirement and the secondary orbital explanation of endo (Gemini 4 Carbon, GPT-6.2 Astra).
+    - Added dienophile stereospecificity and regiochemistry examples (Fable 5.2, GPT-6.2 Astra).
+    - Moved after the electrocyclic reactions, to follow the syllabus (all three reviews).
+  checked: false

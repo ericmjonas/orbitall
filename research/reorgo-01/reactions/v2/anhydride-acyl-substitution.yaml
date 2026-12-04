@@ -1,0 +1,102 @@
+id: anhydride-acyl-substitution
+name: Acyl substitution of acid anhydrides
+also_known_as: [acetylation with acetic anhydride]
+area: acyl-derivatives
+weeks:
+  taught: S2-W9
+  order: 4
+priority: core
+summary: >
+  An alcohol or amine adds to one C=O of an anhydride, and the tetrahedral
+  intermediate expels a carboxylate, or a carboxylic acid when the reaction is
+  acid-catalyzed. Anhydrides sit just below acid chlorides on the reactivity
+  ladder: they acylate free amines readily, and alcohols with an acid catalyst
+  or with DMAP and a base such as Et₃N or pyridine. They are also easier to
+  handle. Only one of the two acyl groups is transferred. From an acyclic
+  anhydride the other leaves as the carboxylic acid; from a cyclic anhydride
+  it stays in the product as a CO₂H group.
+outcome:
+  regiochemistry: >
+    Chemoselective. A free amine is acylated faster than an alcohol. With an
+    unsymmetrical anhydride either acyl group can be transferred. Attack at
+    the less hindered and more electrophilic C=O is favored, and mixtures
+    form when those two factors disagree.
+  stereochemistry: >
+    No bond to a stereocenter of the alcohol or amine is broken, so its
+    configuration is kept.
+steps:
+  - primitives: [proton-transfer]
+    text: >
+      Shown for the acid-catalyzed acylation of an alcohol or phenol. The
+      acid catalyst protonates a C=O oxygen of the anhydride, making it more
+      electrophilic. An amine needs no catalyst: it adds directly to the
+      neutral anhydride, the intermediate expels a carboxylate, and the
+      nitrogen then loses a proton.
+  - primitives: [nucleophilic-addition]
+    text: The alcohol or phenol oxygen adds to that acyl carbon.
+    via: {kind: intermediate, name: tetrahedral intermediate}
+  - primitives: [proton-transfer, proton-transfer]
+    text: Proton transfers take the proton off the added oxygen and put a proton on the oxygen that bridges the two acyl groups.
+  - primitives: [tetrahedral-collapse]
+    text: The C=O reforms and the carboxylic acid (acetic acid from acetic anhydride) leaves, giving the ester protonated on its C=O oxygen.
+    via: {kind: intermediate, name: protonated ester}
+  - primitives: [proton-transfer]
+    text: Loss of a proton gives the neutral ester and returns the acid catalyst.
+examples:
+  - shows: acylation of a phenol, chemoselective over the carboxylic acid
+    substrate: salicylic acid (2-hydroxybenzoic acid)
+    product: acetylsalicylic acid (aspirin)
+    reagents: [acetic anhydride, H₃PO₄ or H₂SO₄ (catalytic), then H₂O]
+    solvent: none (excess acetic anhydride)
+    temperature: about 80 °C
+    notes: Water added at the end destroys the excess anhydride, and the aspirin crystallizes on cooling.
+  - shows: acylation of an amine, with no catalyst
+    substrate: aniline
+    product: N-phenylacetamide (acetanilide)
+    reagents: [acetic anhydride, sodium acetate]
+    solvent: H₂O
+    notes: >
+      Sodium acetate is a base here, not a catalyst: it keeps the aniline as
+      the free amine. Acetylation makes the nitrogen group less strongly
+      activating for electrophilic substitution, though still ortho/para
+      directing. Heating with aqueous acid and then adding base removes the
+      acetyl group again.
+competes_with:
+  - Hydrolysis of the anhydride by water, which is slower than for acid chlorides.
+  - With a strong acid catalyst and heat, a tertiary alcohol loses water (E1) instead of being acylated.
+fails_when:
+  - The alcohol is hindered and no catalyst is used. The reaction is then too slow to be useful under mild conditions.
+  - An amine is to be acylated in strong acid. The amine is protonated and is no longer a nucleophile.
+evidence:
+  - DMAP speeds up acylations by anhydrides greatly, and the N-acylpyridinium ion it forms can be observed.
+  - For the same acyl group and nucleophile, the usual order of reactivity is acid chloride, then anhydride, then ester. The weaker the leaving group is as a base (chloride, then carboxylate, then alkoxide), the more reactive the derivative.
+  - A single enantiomer of a secondary alcohol is acetylated with its configuration kept, so the new bond forms at the acyl carbon and the alcohol's C–O bond is not broken.
+related:
+  - id: acid-chloride-alcoholysis
+    relation: variant
+    note: the same reaction with a more reactive acylating agent
+  - id: acid-chloride-aminolysis
+    relation: variant
+  - id: boc-protection
+    relation: variant
+    note: Boc₂O is an anhydride of a carbonic acid half-ester, and acylates amines the same way
+  - id: fischer-esterification
+    relation: contrast
+    note: the reversible acid-catalyzed route from the acid, which works poorly for phenols
+  - id: amide-hydrolysis
+    relation: contrast
+    note: removes the acetyl group from acetanilide
+  - id: friedel-crafts-acylation
+    relation: contrast
+    note: anhydrides also acylate arenes with AlCl₃
+  - id: eas-ortho-para-activator
+    relation: next-step
+    note: acetanilide is substituted ortho and para without the overreaction of aniline
+safety:
+  - Acetic anhydride is corrosive and a lachrymator. Its reaction with water is exothermic and can start after a delay.
+provenance:
+  origin: added from the reviews (Fable 5.2, GPT-6.2 Astra, Gemini 4 Carbon)
+  changes:
+    - New reaction, an anhydride acyl substitution (Fable 5.2, GPT-6.2 Astra, Gemini 4 Carbon).
+    - "v2: revised from the GPT-6.2 Astra and Gemini 4 Carbon reviews, judged by Fable 5.2: said that the steps are the acid-catalyzed alcohol pathway and that amines add directly to the neutral anhydride; made step 3 two proton transfers that end on the bridging oxygen; reconciled the summary's leaving group (carboxylate or carboxylic acid) with the steps; softened the rule for unsymmetrical anhydrides; explained sodium acetate's role; reworded the leaving-group evidence; added failure in strong acid, E1 of tertiary alcohols, cyclic anhydrides, a safety line, and links to Boc protection, Fischer esterification and ortho/para-directed substitution."
+  checked: false

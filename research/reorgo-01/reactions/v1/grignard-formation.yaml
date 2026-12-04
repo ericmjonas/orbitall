@@ -1,0 +1,72 @@
+id: grignard-formation
+name: Grignard reagent formation
+area: carbonyl-addition
+weeks:
+  taught: S1-W13
+  order: 2
+priority: core
+summary: >
+  An alkyl, aryl or vinyl halide reacts with magnesium metal in dry ether or
+  THF to give RMgX. This inverts the polarity of the carbon: δ+ in the halide,
+  δ− in the Grignard reagent. The insertion happens on the metal surface, by
+  electron transfer and radicals. The reagent is a strong base as well as a
+  nucleophile, so it is destroyed by water, alcohols and other acidic O–H,
+  N–H and C–H bonds.
+outcome:
+  regiochemistry: Not applicable. Magnesium goes where the halogen was.
+  stereochemistry: >
+    A stereocenter at the carbon bearing the halogen is mostly lost, because
+    the carbon passes through a radical.
+steps:
+  - primitives: [electron-transfer]
+    text: >
+      An electron moves from the magnesium surface into the C–X σ* orbital.
+      The C–X bond breaks to give halide and a carbon radical held near the
+      surface.
+    via:
+      kind: intermediate
+      name: surface-bound alkyl or aryl radical
+  - primitives: [radical-coupling]
+    text: >
+      The radical combines with the magnesium(I) species on the surface,
+      giving RMgX. Ether or THF molecules coordinate to magnesium and hold
+      the reagent in solution.
+examples:
+  - shows: making an aryl Grignard reagent
+    substrate: bromobenzene
+    product: phenylmagnesium bromide
+    reagents: [Mg turnings, a crystal of I₂ to start the reaction]
+    solvent: dry diethyl ether or THF
+  - shows: the reagent is a strong base, destroyed by any proton source
+    substrate: phenylmagnesium bromide
+    product: benzene-d (C₆H₅D)
+    reagents: [D₂O]
+    solvent: diethyl ether
+    notes: Water gives benzene in the same way. This is why the glassware and solvent must be dry.
+competes_with:
+  - Coupling of the radical with another molecule of halide gives R–R, such as biphenyl from bromobenzene (Wurtz-type coupling).
+fails_when:
+  - Water, alcohols, carboxylic acids, amines with N–H or terminal alkynes are present, in the solvent or the same molecule.
+  - The same molecule has a carbonyl, ester, nitrile or epoxide, which the Grignard reagent attacks.
+evidence:
+  - A 5-hexenyl halide gives some cyclized (cyclopentylmethyl) products, and an optically active cyclopropyl halide gives a mostly racemized Grignard reagent. Both show that free radicals form on the way.
+  - Biphenyl, from coupling of two phenyl radicals, is a common by-product.
+related:
+  - id: grignard-addition
+    relation: step-of
+  - id: grignard-carboxylation
+    relation: step-of
+  - id: grignard-ester-addition
+    relation: step-of
+  - id: epoxide-opening-grignard
+    relation: step-of
+  - id: proton-transfer-equilibrium
+    relation: contrast
+    note: why water, alcohols and terminal alkynes destroy the reagent
+safety:
+  - Diethyl ether is extremely flammable. The start of the reaction can be sudden and strongly exothermic.
+provenance:
+  origin: added from the reviews (Fable 5.2, GPT-6.2 Astra, Gemini 4 Carbon)
+  changes:
+    - Added Grignard formation and the destruction of the reagent by proton sources (Fable 5.2, GPT-6.2 Astra).
+  checked: false

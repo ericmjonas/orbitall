@@ -1,0 +1,72 @@
+id: radical-hbr-addition
+name: Radical (anti-Markovnikov) addition of HBr to alkenes
+also_known_as: [Peroxide effect, Kharasch addition]
+area: alkenes
+weeks:
+  taught: S1-W10
+  order: 9
+  revisited: [S2-W13]
+priority: core
+summary: >
+  With peroxides or another radical initiator, HBr adds to an alkene by a
+  radical chain. Br• adds first, to the end of the alkene that gives the more
+  stable radical, so Br ends up on the less substituted carbon. It works for
+  HBr only.
+outcome:
+  regiochemistry: Anti-Markovnikov. Br• adds to the less substituted carbon, leaving the more stable (more substituted) radical, which then takes H from HBr.
+  stereochemistry: Not stereospecific. The carbon radical is nearly planar and takes H from either face, so cyclic alkenes give cis and trans products.
+steps:
+  - primitives: [homolysis]
+    text: Initiation. The weak O–O bond of the peroxide breaks on heating or with light, giving two alkoxy radicals.
+  - primitives: [atom-transfer]
+    text: Initiation. An alkoxy radical takes H from HBr, giving Br•.
+  - primitives: [radical-addition]
+    text: Propagation. Br• adds to the less substituted alkene carbon.
+    via: {kind: intermediate, name: secondary carbon radical}
+  - primitives: [atom-transfer]
+    text: Propagation. The carbon radical takes H from HBr, giving the product and a new Br•, which continues the chain.
+  - primitives: [radical-coupling]
+    text: Termination. Two radicals combine, for example two Br• giving Br₂.
+examples:
+  - shows: anti-Markovnikov regiochemistry
+    substrate: hex-1-ene
+    product: 1-bromohexane
+    reagents: [HBr, benzoyl peroxide]
+    solvent: hexane
+    notes: Without the initiator, and with radical inhibitors present, the ionic reaction gives (±)-2-bromohexane.
+  - shows: regiochemistry, and no stereospecificity, on a ring
+    substrate: 1-methylcyclohexene
+    product: 1-bromo-2-methylcyclohexane (cis and trans)
+    reagents: [HBr, benzoyl peroxide]
+    solvent: hexane
+    notes: Ionic HBr addition to the same alkene gives 1-bromo-1-methylcyclohexane.
+competes_with:
+  - The ionic Markovnikov addition, which runs alongside if the chain is slow or inhibited.
+fails_when:
+  - The acid is HCl or HI. For HCl, taking H from H–Cl is too slow to carry the chain; for HI, adding I• to the alkene is uphill.
+evidence:
+  - Peroxides reverse the regiochemistry of HBr addition, and radical inhibitors restore the Markovnikov product (Kharasch and Mayo).
+  - The reaction starts with light or initiators and stops with radical inhibitors, as a chain reaction does.
+related:
+  - id: alkene-hydrohalogenation
+    relation: contrast
+    note: the ionic, Markovnikov addition
+  - id: hydroboration-oxidation
+    relation: contrast
+    note: another anti-Markovnikov addition
+  - id: radical-halogenation
+    relation: contrast
+    note: another radical chain with the same initiation and termination steps
+  - id: allylic-bromination-nbs
+    relation: contrast
+    note: Br• abstracts an allylic H instead of adding
+safety:
+  - Benzoyl peroxide is shock- and heat-sensitive when dry.
+provenance:
+  origin: original table, section 2, "Radical hydrohalogenation"
+  changes:
+    - Wrote out the chain (initiation, propagation, termination) and why the regiochemistry reverses (all three reviews).
+    - Said the peroxide effect works only for HBr, with the reason (Fable 5.2, GPT-6.2 Astra).
+    - Dropped the 40–60 °C range, since the temperature depends on the initiator (GPT-6.2 Astra).
+    - Added the 1-methylcyclohexene example to contrast with the ionic product (not from the reviews).
+  checked: false

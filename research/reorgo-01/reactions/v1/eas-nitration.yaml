@@ -1,0 +1,72 @@
+id: eas-nitration
+name: Nitration of arenes
+area: aromatic-substitution
+weeks:
+  taught: S1-W14
+  order: 1
+priority: core
+summary: >
+  Concentrated sulfuric acid turns nitric acid into the nitronium ion, NO₂⁺,
+  which the aromatic ring attacks. The resulting arenium ion loses a proton
+  and the ring is aromatic again. It is the model for every electrophilic
+  aromatic substitution: make the electrophile, add it to the ring (the slow
+  step), then lose H⁺.
+outcome:
+  regiochemistry: Not applicable for benzene, whose six positions are equivalent. For substituted rings, see the directing-effect reactions.
+  stereochemistry: Not applicable. The product is a planar aromatic ring.
+steps:
+  - primitives: [proton-transfer]
+    text: Sulfuric acid protonates the OH of nitric acid.
+  - primitives: [heterolysis]
+    text: Water leaves, giving the nitronium ion, O=N⁺=O.
+    via:
+      kind: intermediate
+      name: nitronium ion
+  - primitives: [electrophilic-addition]
+    text: >
+      The π electrons of the ring attack the nitrogen of NO₂⁺. This breaks the
+      aromaticity and is the slow step. The positive charge in the arenium ion
+      is spread over the two ortho carbons and the para carbon.
+    via:
+      kind: intermediate
+      name: arenium ion (σ complex)
+  - primitives: [proton-transfer]
+    text: >
+      A weak base (HSO₄⁻ or water) removes the proton from the sp³ carbon,
+      and the ring becomes aromatic again.
+examples:
+  - shows: the basic reaction
+    substrate: benzene
+    product: nitrobenzene
+    reagents: [concentrated HNO₃, concentrated H₂SO₄]
+    solvent: none (the acid mixture)
+    temperature: about 50 °C
+    notes: Hotter conditions give some 1,3-dinitrobenzene. The nitro group deactivates the ring, so the second nitration is much slower.
+competes_with:
+  - A second nitration at higher temperature, giving mainly the meta-dinitro product.
+fails_when:
+  - The ring carries an amino group. In strong acid it is protonated to the meta-directing ammonium ion, and nitric acid also oxidizes anilines.
+evidence:
+  - The nitronium ion is seen by Raman spectroscopy in nitric–sulfuric acid mixtures, and isolated nitronium salts such as NO₂⁺ BF₄⁻ nitrate arenes.
+  - C₆H₆ and C₆D₆ nitrate at the same rate (no primary kinetic isotope effect), so the C–H bond breaks after the slow step.
+related:
+  - id: eas-bromination
+    relation: variant
+    note: a different electrophile, the same three stages
+  - id: eas-meta-director
+    relation: variant
+    note: nitration of a deactivated ring
+  - id: eas-halogen-director
+    relation: variant
+    note: nitration of a halobenzene
+  - id: nitroarene-reduction
+    relation: next-step
+    note: the usual next step, which turns the deactivating NO₂ into an activating NH₂
+safety:
+  - The nitrating mixture is strongly corrosive and the reaction is exothermic. Nitrobenzene is toxic and absorbed through the skin.
+provenance:
+  origin: original table, section 5, "Nitration"
+  changes:
+    - Named the arenium ion as the intermediate, separate from the electrophile (Fable 5.2, GPT-6.2 Astra).
+    - Gave a single temperature inside the original 40–60 °C range (not from a review).
+  checked: false

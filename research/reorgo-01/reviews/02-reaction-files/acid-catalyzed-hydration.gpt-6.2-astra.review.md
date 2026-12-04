@@ -1,0 +1,26 @@
+# ChatGPT (gpt-6.2-astra): review of acid-catalyzed-hydration
+
+*ChatGPT (gpt-6.2-astra)'s review of [`reactions/v1/acid-catalyzed-hydration.yaml`](../../reactions/v1/acid-catalyzed-hydration.yaml). Model `gpt-6.2-astra`, asked on 2026-12-04 with the prompt in `review_reactions.py`, no web search. It took 34 s (2298 input and 1116 output tokens). Everything below the line is the model's own text, unedited. We haven't checked it.*
+
+---
+
+**Verdict:** major
+
+## Errors
+
+1. `outcome.regiochemistry`, `summary` — “OH ends up on the more substituted carbon” and “give[s] the Markovnikov alcohol” describe the unrearranged case, not a rule for locating OH in every product. Carbocation stability, including resonance stabilization, governs the preferred protonation direction; a subsequent shift can move the positive charge off the original double bond. **Corrected text:** “Protonation favors the more stable carbocation. For an ordinary alkyl-substituted alkene, direct capture by water gives the Markovnikov alcohol, with OH on the more substituted alkene carbon. If the cation rearranges first, OH appears at the new cationic center.” **Confidence: high.**
+2. `outcome.stereochemistry` — “A new stereocenter forms as a racemate” does not follow from planarity alone. Capture need not create a stereocenter, and the two faces of a planar cation in an already chiral molecule can be diastereotopic. **Corrected text:** “Hydration is not stereospecific. If attack on opposite faces gives enantiomers, they form as a racemate under achiral conditions. If another stereocenter is present, attack can give diastereomers in unequal amounts.” **Confidence: high.**
+3. `steps[0].via` — “Tertiary carbocation” is correct for both examples but not for the general mechanism this step describes. **Corrected text:** “Carbocation (tertiary in both examples).” **Confidence: high.**
+4. `fails_when[0]` — The entry treats formation of a simple secondary carbocation as a failure condition and infers an unfavorable equilibrium from carbocation stability. Propene, for example, can be hydrated to propan-2-ol. The barrier to protonation and the equilibrium between alkene plus water and alcohol are different quantities. **Corrected text:** “Alkenes that are difficult to protonate may hydrate too slowly under mild aqueous acid conditions. Formation of a secondary carbocation does not rule out hydration or establish the position of equilibrium.” **Confidence: high.**
+5. `related[4].relation` — A 1,2-shift is listed as a `contrast`, but the note describes an optional step *within* hydration, not a comparison with a different reaction. **Corrected text:** `relation: uses`; `note: in the rearranged pathway, a 1,2-shift precedes water capture`. **Confidence: high.**
+
+## Suggestions
+
+1. `examples[0].product`, `examples[1].product` — Both product names and regiochemical assignments are correct. Make the stereochemical check explicit so students do not mistake either product for a racemate. **Addition:** “In 1-methylcyclohexan-1-ol the two ring paths from C1 are equivalent; in 2-methylpropan-2-ol the OH-bearing carbon has three identical methyl groups. Both products are achiral: neither takes an R/S descriptor, and neither is meso. Neither substrate needs an E/Z label here.” **Confidence: high.**
+2. `steps[0]`, `steps[1]`, `competes_with[1]` — Protonation, water capture, and deprotonation are correctly ordered and tagged for direct hydration. The shift mentioned under `competes_with` competes with *direct capture*, not with alcohol formation itself. **Addition after `steps[0]`:** “Optional branch for a rearrangeable cation (`1-2-shift`): a neighboring hydride or alkyl group migrates with its bonding pair; water then captures the rearranged cation in step 1.” **Confidence: high.**
+3. `examples[0].solvent`, `examples[0].notes` — Water/THF is presented as the medium. A water-miscible cosolvent can improve contact with the hydrophobic substrate, but THF is not a required reagent. **Clarification:** “Use dilute aqueous acid with water in excess. A compatible cosolvent can aid substrate solubility; retaining a water-rich medium favors hydration.” Catalytic acid suffices for the stated mechanism, and no separate chemical workup is needed to turn the oxonium ion into the neutral alcohol. **Confidence: high.**
+4. `evidence[0]`, `evidence[1]` — Rearranged alcohols and the faster acid-catalyzed hydration of comparable alkenes that form more stabilized cations are established qualitative observations. The first line makes rearrangement sound inevitable; the second is evidence consistent with the proposed slow step, not a standalone demonstration of it. **Corrected text:** “Rearrangeable substrates can give skeletal rearrangement products, supporting a cationic pathway. Acid dependence and substituent effects on rate support positive-charge development during rate-limiting protonation.” **Confidence: high.**
+
+## Claims I couldn't verify
+
+I do not recognize the specific water/THF–dilute sulfuric acid combination for `examples[0]` as a documented preparation of 1-methylcyclohexan-1-ol. The cosolvent rationale is plausible, but I cannot confirm that particular protocol from the file.

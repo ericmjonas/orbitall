@@ -1,0 +1,76 @@
+id: nabh4-reduction
+name: Sodium borohydride reduction of aldehydes and ketones
+area: carbonyl-addition
+weeks:
+  taught: S1-W13
+  order: 1
+priority: core
+summary: >
+  NaBH₄ transfers hydride from a B–H bond to the carbonyl carbon of an aldehyde
+  or ketone, and the alkoxide is protonated by the solvent or on workup.
+  Aldehydes give primary alcohols and ketones give secondary alcohols. It is
+  mild and chemoselective: esters, amides, acids, nitriles and nitro groups
+  survive, which is the main contrast with LiAlH₄.
+outcome:
+  regiochemistry: >
+    Not applicable for a simple carbonyl. Aldehydes and ketones are reduced
+    and esters are not. With an enone, NaBH₄ gives mainly the 1,2-adduct but
+    also some 1,4-reduction.
+  stereochemistry: >
+    A new stereocenter from an achiral ketone forms as a racemate. In
+    cyclohexanones, the small hydride donor attacks mainly from the axial
+    direction, giving the equatorial alcohol as the major diastereomer.
+steps:
+  - primitives: [nucleophilic-addition]
+    text: >
+      A B–H bond of borohydride delivers hydride to the carbonyl carbon. No
+      free H⁻ forms. The protic solvent hydrogen bonds to the carbonyl oxygen
+      and helps.
+    via:
+      kind: intermediate
+      name: alkoxyborate
+  - primitives: [proton-transfer]
+    text: >
+      The alkoxide is protonated by the methanol solvent or on aqueous workup,
+      giving the alcohol. Each borohydride can deliver up to four hydrides.
+examples:
+  - shows: chemoselectivity (ketone over ester) and a racemic stereocenter
+    substrate: methyl 4-acetylbenzoate
+    product: (±)-methyl 4-(1-hydroxyethyl)benzoate
+    reagents: [NaBH₄]
+    solvent: methanol
+    temperature: 0 °C
+  - shows: diastereoselectivity from axial attack
+    substrate: 4-tert-butylcyclohexan-1-one
+    product: trans-4-tert-butylcyclohexan-1-ol (major), with the cis isomer minor
+    reagents: [NaBH₄]
+    solvent: ethanol
+    notes: In the trans product the OH is equatorial. Bulky hydrides such as L-Selectride reverse this, attacking equatorially.
+competes_with:
+  - NaBH₄ slowly reacts with the methanol solvent, giving H₂, so a small excess is used.
+fails_when:
+  - The target is an ester, amide, acid or nitrile. These need LiAlH₄ or another stronger reductant.
+evidence:
+  - NaBD₄ in CH₃OH puts deuterium on the carbinol carbon, while NaBH₄ in CH₃OD puts it only on oxygen. So the C–H hydrogen comes from boron and the O–H hydrogen from the solvent.
+  - The diastereomer ratio from substituted cyclohexanones depends on the size of the hydride donor, as expected for direct delivery from the reagent to one face of the C=O.
+related:
+  - id: lialh4-ester-reduction
+    relation: contrast
+    note: LiAlH₄ also reduces esters and acids
+  - id: grignard-addition
+    relation: contrast
+    note: a carbon nucleophile instead of hydride
+  - id: reductive-amination
+    relation: contrast
+    note: a milder borohydride reduces the iminium ion, not the ketone
+  - id: grignard-enone-1-2-addition
+    relation: contrast
+    note: Luche conditions (NaBH₄ with CeCl₃) make hydride addition to an enone cleanly 1,2
+safety:
+  - NaBH₄ gives H₂ with acids and, slowly, with water and methanol.
+provenance:
+  origin: original table, section 4, "Hydride addition"
+  changes:
+    - Wrote the hydride as coming from a B–H bond, not free H⁻ (GPT-6.2 Astra).
+    - Replaced benzaldehyde, which shows neither stereochemistry nor chemoselectivity, with methyl 4-acetylbenzoate and 4-tert-butylcyclohexanone (not from a review; Fable 5.2 asks for the NaBH₄ versus LiAlH₄ comparison).
+  checked: false

@@ -1,0 +1,63 @@
+id: halohydrin-formation
+name: Halohydrin formation from alkenes
+also_known_as: [Bromohydrin formation]
+area: alkenes
+weeks:
+  taught: S1-W10
+  order: 4
+priority: core
+summary: >
+  Br₂ (or NBS) and water add Br and OH across a C=C bond. The bromonium ion is
+  opened by water, which is present in large excess, instead of by bromide.
+  The opening is anti, and water attacks the more substituted carbon.
+outcome:
+  regiochemistry: >
+    Markovnikov. OH goes to the more substituted carbon, which carries more of
+    the positive charge in the bromonium ion, and Br to the less substituted
+    one.
+  stereochemistry: Anti addition, stereospecific. Cyclic alkenes give the racemic trans halohydrin.
+steps:
+  - primitives: [electrophilic-addition]
+    text: The π bond attacks Br₂ or NBS, giving a bridged bromonium ion.
+    via: {kind: intermediate, name: bromonium ion}
+  - primitives: [backside-substitution]
+    text: >
+      Water opens the bromonium ion from the face opposite Br, at the more
+      substituted carbon.
+    via: {kind: intermediate, name: oxonium ion}
+  - primitives: [proton-transfer]
+    text: Water removes a proton from the oxonium ion, giving the bromohydrin.
+examples:
+  - shows: anti addition
+    substrate: cyclohexene
+    product: (±)-trans-2-bromocyclohexan-1-ol
+    reagents: [Br₂, H₂O]
+    solvent: water and THF
+  - shows: Markovnikov regiochemistry
+    substrate: styrene
+    product: (±)-2-bromo-1-phenylethan-1-ol
+    reagents: [NBS, H₂O]
+    solvent: DMSO and water
+    notes: NBS keeps the bromide concentration low, so little dibromide forms.
+competes_with:
+  - Bromide opens the bromonium ion and the vicinal dibromide forms, more so as bromide builds up.
+evidence:
+  - Cyclic alkenes give only the trans bromohydrin, so water attacks from the back of a bridged ion.
+  - OH ends up on the more substituted carbon, the one that would better carry a positive charge.
+related:
+  - id: alkene-bromination
+    relation: variant
+    note: bromide opens the bromonium ion instead of water
+  - id: oxymercuration-demercuration
+    relation: contrast
+    note: water opens a bridged mercurinium ion the same way
+  - id: epoxidation
+    relation: contrast
+    note: base closes a halohydrin to an epoxide, another route to the same product
+provenance:
+  origin: original table, section 2, "Bromohydrin formation"
+  changes:
+    - Product labeled (±)-trans (Gemini 4 Carbon).
+    - Added styrene with NBS in aqueous DMSO, to show Markovnikov regiochemistry (Gemini 4 Carbon; GPT-6.2 Astra noted the regiochemistry).
+    - Added the final deprotonation to the steps (GPT-6.2 Astra, Gemini 4 Carbon).
+  checked: false

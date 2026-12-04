@@ -1,0 +1,74 @@
+id: alkyne-hydroboration-oxidation
+name: Hydroboration–oxidation of alkynes
+area: alkynes
+weeks:
+  taught: S1-W11
+  order: 6
+  revisited: [S2-W11]
+priority: core
+summary: >
+  A bulky dialkylborane adds once to a C≡C bond, syn and with boron on the
+  less substituted carbon. Oxidation replaces boron by OH, giving an enol,
+  which tautomerizes. A terminal alkyne gives an aldehyde, the complement to
+  Hg²⁺-catalyzed hydration, which gives the methyl ketone.
+outcome:
+  regiochemistry: Anti-Markovnikov. Boron, and then oxygen, goes to the less substituted carbon, so a terminal alkyne gives an aldehyde.
+  stereochemistry: >
+    The hydroboration is syn, giving an (E)-alkenylborane from a terminal
+    alkyne, but the enol's geometry is lost when it tautomerizes, so the
+    product has none.
+steps:
+  - primitives: [concerted-addition]
+    text: >
+      The B–H bond adds across one π bond in a four-center step, boron to the
+      terminal carbon and H to the other, from the same face. The bulky groups
+      on boron stop a second addition.
+    via: {kind: intermediate, name: (E)-alkenylborane}
+  - primitives: [nucleophilic-addition]
+    text: The hydroperoxide anion adds to the empty p orbital on boron.
+    via: {kind: intermediate, name: tetracoordinate borate}
+  - primitives: [1-2-shift]
+    text: The alkenyl group moves from boron to oxygen as hydroxide leaves, keeping its geometry.
+  - primitives: [ligand-exchange]
+    text: Hydroxide cleaves the B–O bond, releasing the enolate or enol.
+    via: {kind: intermediate, name: enol}
+  - primitives: [proton-transfer]
+    text: The enol (or enolate) is protonated on carbon by water, giving the aldehyde.
+examples:
+  - shows: anti-Markovnikov regiochemistry on a terminal alkyne
+    substrate: hex-1-yne
+    product: hexanal
+    reagents: [disiamylborane (Sia₂BH), then H₂O₂ and aqueous NaOH]
+    solvent: THF
+    temperature: 0 °C to rt
+    notes: Dicyclohexylborane works too. With BH₃ or 9-BBN, a terminal alkyne can add two boranes unless it is in excess.
+  - shows: a symmetrical internal alkyne gives one ketone
+    substrate: hex-3-yne
+    product: hexan-3-one
+    reagents: [disiamylborane (Sia₂BH), then H₂O₂ and aqueous NaOH]
+    solvent: THF
+competes_with:
+  - A second hydroboration of the alkenylborane, if the borane is not bulky.
+fails_when:
+  - The molecule has groups that borane reduces, such as a carboxylic acid or an aldehyde.
+evidence:
+  - Protonating the alkenylborane with acetic acid instead of oxidizing it gives the (Z) alkene from an internal alkyne, so the B–H addition is syn.
+  - Terminal alkynes give aldehydes, not methyl ketones, so boron, and then oxygen, went to the terminal carbon.
+related:
+  - id: hydroboration-oxidation
+    relation: variant
+    note: the alkene version
+  - id: alkyne-hydration
+    relation: contrast
+    note: Markovnikov, giving the methyl ketone
+  - id: keto-enol-tautomerization
+    relation: uses
+safety:
+  - Boranes are flammable and give H₂ with water.
+provenance:
+  origin: original table, section 3, "Alkyne hydroboration–oxidation"
+  changes:
+    - Reagent changed from 9-BBN to disiamylborane, because 9-BBN tends to add twice to a terminal alkyne (Fable 5.2).
+    - Wrote out the mechanism, with syn hydroboration on the terminal carbon, the B-to-O shift and the tautomerization (Fable 5.2, GPT-6.2 Astra, Gemini 4 Carbon).
+    - Added the hex-3-yne example (not from the reviews).
+  checked: false

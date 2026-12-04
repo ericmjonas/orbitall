@@ -1,0 +1,72 @@
+id: birch-reduction
+name: Birch reduction
+area: aromatic-substitution
+weeks:
+  taught: S2-W13
+priority: optional
+summary: >
+  An alkali metal in liquid ammonia, with an alcohol as the proton source,
+  reduces a benzene ring to an unconjugated cyclohexa-1,4-diene. Electrons
+  are added one at a time and protons in between, as in the dissolving-metal
+  reduction of alkynes. Electron-donating groups end up on a C=C;
+  electron-withdrawing groups end up on an sp³ carbon.
+outcome:
+  regiochemistry: >
+    Always the 1,4-diene, not the more stable conjugated 1,3-diene. An
+    electron-donating group (OMe, alkyl) stays on a C=C; an
+    electron-withdrawing group (CO₂H) ends up on a CH carbon.
+  stereochemistry: Not applicable for these examples. The new CH₂ groups aren't stereocenters.
+steps:
+  - primitives: [electron-transfer]
+    text: An electron from the metal (as a solvated electron) enters the ring's π* orbital.
+    via:
+      kind: intermediate
+      name: arene radical anion
+  - primitives: [proton-transfer]
+    text: The alcohol protonates a ring carbon of the radical anion.
+    via:
+      kind: intermediate
+      name: cyclohexadienyl radical
+  - primitives: [electron-transfer]
+    text: A second electron gives a cyclohexadienyl (pentadienyl) anion.
+    via:
+      kind: intermediate
+      name: cyclohexadienyl anion
+  - primitives: [proton-transfer]
+    text: >
+      The alcohol protonates the central carbon of the pentadienyl anion,
+      where the negative charge is largest. This gives the 1,4-diene under
+      kinetic control.
+examples:
+  - shows: an electron-donating group stays on the C=C
+    substrate: anisole (methoxybenzene)
+    product: 1-methoxycyclohexa-1,4-diene
+    reagents: [Li or Na, EtOH or t-BuOH]
+    solvent: liquid NH₃
+    temperature: −33 °C
+    notes: Mild aqueous acid hydrolyzes this enol ether to cyclohex-3-en-1-one, and stronger acid gives the conjugated cyclohex-2-en-1-one.
+  - shows: an electron-withdrawing group ends up on an sp³ carbon
+    substrate: benzoic acid
+    product: cyclohexa-2,5-diene-1-carboxylic acid
+    reagents: [Na, EtOH]
+    solvent: liquid NH₃
+    temperature: −33 °C
+fails_when:
+  - Water or acid is present in excess. The metal reacts with it instead.
+evidence:
+  - The product is the unconjugated 1,4-diene even though the 1,3-diene is more stable, so the last protonation is under kinetic control at the center of the pentadienyl anion.
+  - Arene radical anions, such as the naphthalene radical anion from sodium, are long-lived enough to be seen by EPR spectroscopy.
+related:
+  - id: dissolving-metal-alkyne-reduction
+    relation: variant
+    note: the same electron–proton–electron–proton sequence on an alkyne
+  - id: catalytic-hydrogenation
+    relation: contrast
+    note: hydrogenation of an arene goes all the way to the cyclohexane
+safety:
+  - Lithium and sodium react violently with water. Liquid ammonia is toxic and boils at −33 °C.
+provenance:
+  origin: added from the reviews (Fable 5.2, Gemini 4 Carbon)
+  changes:
+    - Added, with the contrasting regiochemistry of donating and withdrawing groups (Gemini 4 Carbon; Fable 5.2 lists it as optional).
+  checked: false

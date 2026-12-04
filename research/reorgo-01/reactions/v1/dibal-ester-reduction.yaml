@@ -1,0 +1,77 @@
+id: dibal-ester-reduction
+name: Partial reduction of esters to aldehydes with DIBAL-H
+area: acyl-derivatives
+weeks:
+  taught: S2-W10
+  order: 3
+priority: core
+summary: >
+  One equivalent of DIBAL-H at −78 °C adds one hydride to an ester. The
+  tetrahedral aluminum hemiacetal that forms is stable at that temperature
+  and doesn't collapse, so no aldehyde is present while hydride remains.
+  Only on aqueous workup, after the hydride is destroyed, does the
+  hemiacetal fall apart to the aldehyde. This, not low temperature alone, is
+  why the reaction stops at the aldehyde.
+outcome:
+  regiochemistry: Not applicable. The ester carbon becomes the aldehyde carbon.
+  stereochemistry: >
+    The tetrahedral intermediate is a new stereocenter, but it is lost when
+    the aldehyde forms. Other stereocenters are not touched.
+steps:
+  - primitives: [nucleophilic-addition]
+    text: The ester C=O oxygen gives a lone pair to the empty orbital on aluminum.
+    via: {kind: intermediate, name: Lewis acid–base complex}
+  - primitives: [nucleophilic-addition]
+    text: Hydride moves from aluminum to the C=O carbon.
+    via: {kind: intermediate, name: tetrahedral aluminum hemiacetal (stable at −78 °C)}
+  - primitives: [proton-transfer]
+    text: >
+      In the workup, water (or MeOH, then aqueous Rochelle salt) destroys the
+      leftover hydride and cleaves the O–Al bond, giving the hemiacetal.
+    via: {kind: intermediate, name: hemiacetal}
+  - primitives: [proton-transfer, tetrahedral-collapse]
+    text: The hemiacetal loses methanol, giving the aldehyde.
+examples:
+  - shows: an aliphatic ester stopping at the aldehyde
+    substrate: methyl dodecanoate
+    product: dodecanal
+    reagents: [DIBAL-H (1.0 equiv), then MeOH, then aqueous Rochelle salt]
+    solvent: toluene or CH₂Cl₂
+    temperature: −78 °C
+  - shows: a lactone stopping at the hemiacetal (lactol), the tetrahedral stage
+    substrate: δ-valerolactone (oxan-2-one)
+    product: (±)-oxan-2-ol (the lactol)
+    reagents: [DIBAL-H (1.0 equiv), then aqueous workup]
+    solvent: CH₂Cl₂
+    temperature: −78 °C
+    notes: The cyclic hemiacetal is stable, so here the product is the tetrahedral intermediate itself.
+competes_with:
+  - Over-reduction to the primary alcohol, if the mixture warms before workup or excess DIBAL-H is used.
+fails_when:
+  - The temperature or the amount of DIBAL-H isn't controlled. The reaction is less reliable than textbooks suggest, and mixtures of aldehyde, alcohol and ester are common.
+evidence:
+  - The outcome depends on temperature and on the amount of DIBAL-H; at higher temperature or with excess reagent the alcohol forms, as expected if the intermediate collapses before workup.
+  - Lactones give lactols, stable cyclic hemiacetals, showing that the reaction stops at the tetrahedral stage.
+related:
+  - id: lialh4-ester-reduction
+    relation: contrast
+    note: goes on to the alcohol
+  - id: weinreb-ketone-synthesis
+    relation: contrast
+    note: the same idea, a tetrahedral intermediate that survives until workup
+  - id: nitrile-reduction
+    relation: variant
+    note: DIBAL-H also takes nitriles to aldehydes
+  - id: acetal-hydrolysis
+    relation: contrast
+    note: the hemiacetal collapse in the workup
+safety:
+  - DIBAL-H is pyrophoric as a neat liquid and reacts violently with water.
+provenance:
+  origin: original table, section 9, "Partial ester reduction"
+  changes:
+    - "Fixed the mechanism: the aldehyde doesn't form at −78 °C. A tetrahedral aluminum hemiacetal is stable until workup, which releases the aldehyde (Fable 5.2, GPT-6.2 Astra, Gemini 4 Carbon)."
+    - Added Lewis-acid coordination of aluminum to the C=O oxygen, and one equivalent of DIBAL-H (Fable 5.2, Gemini 4 Carbon).
+    - Main example changed from methyl benzoate to an aliphatic ester, the more usual case (Fable 5.2).
+    - Added a warning that over-reduction is common (Fable 5.2), and a lactone-to-lactol example.
+  checked: false

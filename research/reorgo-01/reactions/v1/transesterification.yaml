@@ -1,0 +1,58 @@
+id: transesterification
+name: Transesterification
+area: acyl-derivatives
+weeks:
+  taught: S2-W9
+  order: 6
+priority: optional
+summary: >
+  An ester exchanges its alkoxy group with an alcohol, by base-catalyzed or
+  acid-catalyzed acyl substitution. The two esters have about the same
+  energy, so the alcohol used in excess, usually as the solvent, decides the
+  product. It is also why an ester's enolate chemistry uses the alkoxide that
+  matches the ester.
+outcome:
+  regiochemistry: Not applicable. Only the alkoxy group changes.
+  stereochemistry: >
+    Retention at both alcohol carbons, because neither C–O bond to an alkyl
+    carbon is broken.
+steps:
+  - primitives: [nucleophilic-addition]
+    text: Ethoxide adds to the C=O carbon of the methyl ester.
+    via: {kind: intermediate, name: tetrahedral intermediate}
+  - primitives: [tetrahedral-collapse]
+    text: The C=O reforms and methoxide leaves.
+  - primitives: [proton-transfer]
+    text: >
+      Methoxide takes a proton from the ethanol solvent, regenerating
+      ethoxide. No base is used up, so a catalytic amount is enough.
+examples:
+  - shows: the solvent alcohol decides the product
+    substrate: methyl benzoate
+    product: ethyl benzoate
+    reagents: [NaOEt (catalytic)]
+    solvent: EtOH (large excess)
+    temperature: reflux
+    notes: An acid catalyst such as H₂SO₄ also works, by the Fischer mechanism.
+competes_with:
+  - Saponification if water is present, which uses up the base.
+  - Claisen condensation, if the ester has α-hydrogens and a full equivalent of base is used.
+fails_when:
+  - The alcohol to be added is not in large excess and the displaced alcohol isn't removed.
+evidence:
+  - The reaction is reversible and reaches the same mixture from either ester, so its result is set by the equilibrium.
+related:
+  - id: fischer-esterification
+    relation: variant
+    note: the acid-catalyzed version uses the same steps
+  - id: ester-saponification
+    relation: contrast
+    note: the hydroxide version is not reversible
+  - id: claisen-condensation
+    relation: contrast
+    note: why the alkoxide base matches the ester
+provenance:
+  origin: added from the reviews (GPT-6.2 Astra; also Fable 5.2)
+  changes:
+    - New reaction, transesterification (Fable 5.2, GPT-6.2 Astra).
+  checked: false

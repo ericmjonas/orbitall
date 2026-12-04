@@ -1,0 +1,63 @@
+id: alkyne-double-elimination
+name: Alkyne synthesis by double dehydrohalogenation
+area: alkynes
+weeks:
+  taught: S1-W11
+  order: 2
+priority: optional
+summary: >
+  Two E2 eliminations remove two HX from a vicinal or geminal dihalide, giving
+  an alkyne. The first gives a vinyl halide. The second is harder and needs a
+  strong base or heat. With alkene bromination first, it turns an alkene into
+  an alkyne.
+outcome:
+  regiochemistry: >
+    With NaNH₂, a terminal alkyne is kept: a third equivalent of base
+    deprotonates it, and the acetylide doesn't isomerize. With KOH at high
+    temperature, a terminal alkyne can move to an internal position.
+  stereochemistry: Not applicable to the alkyne product. Each E2 step needs an anti-periplanar H and halide.
+steps:
+  - primitives: [concerted-elimination]
+    text: The base removes an H anti-periplanar to one halide, which leaves in the same step.
+    via: {kind: intermediate, name: vinyl halide}
+  - primitives: [concerted-elimination]
+    text: >
+      A second E2 removes H and halide from the vinyl halide. This step is
+      slower, because the C–H is on an sp² carbon and the C–X bond is
+      stronger.
+  - primitives: [proton-transfer]
+    text: With a terminal alkyne, a third equivalent of NaNH₂ deprotonates it to the acetylide, which drives the reaction.
+  - primitives: [proton-transfer]
+    text: Water in the workup protonates the acetylide, giving the terminal alkyne.
+examples:
+  - shows: a terminal alkyne, protected as its acetylide
+    substrate: 1,2-dibromohexane
+    product: hex-1-yne
+    reagents: [NaNH₂ (3 equivalents), then H₂O]
+    solvent: liquid NH₃
+    temperature: −33 °C
+  - shows: an internal alkyne from a vicinal dibromide
+    substrate: meso-1,2-dibromo-1,2-diphenylethane
+    product: diphenylethyne (diphenylacetylene)
+    reagents: [KOH]
+    solvent: ethylene glycol
+    temperature: reflux
+competes_with:
+  - Movement of the triple bond along the chain, when a terminal alkyne is made with KOH at high temperature.
+  - Stopping at the vinyl halide, when the base is too weak or the temperature too low.
+evidence:
+  - The vinyl halide can be isolated under milder conditions, and treating it with stronger base gives the alkyne, so the two eliminations happen one after the other.
+related:
+  - id: e2
+    relation: uses
+  - id: alkene-bromination
+    relation: previous-step
+    note: makes the vicinal dibromide from an alkene
+  - id: acetylide-alkylation
+    relation: contrast
+    note: another way to make an alkyne
+safety:
+  - NaNH₂ reacts violently with water.
+provenance:
+  origin: added from the reviews (GPT-6.2 Astra, as optional; Fable 5.2 also listed it for week 11)
+  checked: false

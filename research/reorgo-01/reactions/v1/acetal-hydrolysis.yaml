@@ -1,0 +1,76 @@
+id: acetal-hydrolysis
+name: Acetal hydrolysis
+also_known_as: [acetal deprotection]
+area: carbonyl-addition
+weeks:
+  taught: S1-W12
+  order: 4
+  revisited: [S2-W10]
+priority: core
+summary: >
+  Aqueous acid turns an acetal back into the aldehyde or ketone and the
+  alcohol. It is the reverse of acetal formation, step by step, driven the
+  other way by a large excess of water. It is how an acetal protecting group
+  is removed at the end of a synthesis.
+outcome:
+  regiochemistry: Not applicable. The acetal carbon becomes the carbonyl carbon again.
+  stereochemistry: >
+    Not applicable at the acetal carbon. The C–O bonds that break are those to
+    the acetal carbon, so any stereocenter in the released alcohol keeps its
+    configuration.
+steps:
+  - primitives: [proton-transfer]
+    text: The acid protonates one of the acetal oxygens.
+  - primitives: [heterolysis]
+    text: >
+      The protonated alkoxy group leaves as an alcohol, pushed out by the lone
+      pair on the other oxygen. This is the slow step. With a cyclic acetal,
+      the alcohol stays tethered.
+    via:
+      kind: intermediate
+      name: oxocarbenium ion
+  - primitives: [cation-capture]
+    text: Water adds to the oxocarbenium ion.
+  - primitives: [proton-transfer]
+    text: The added water loses a proton, giving the hemiacetal.
+    via:
+      kind: intermediate
+      name: hemiacetal
+  - primitives: [proton-transfer, heterolysis]
+    text: >
+      The remaining OR oxygen is protonated and leaves as an alcohol, pushed
+      out by the OH lone pair. This gives the protonated carbonyl.
+  - primitives: [proton-transfer]
+    text: Loss of a proton gives the aldehyde or ketone and returns the catalyst.
+examples:
+  - shows: removing a ketone protecting group after a reduction it was put on to survive
+    substrate: (1,4-dioxaspiro[4.5]decan-8-yl)methanol
+    product: 4-(hydroxymethyl)cyclohexan-1-one
+    reagents: [dilute aqueous HCl]
+    solvent: THF and water
+    notes: >
+      The substrate comes from ethyl 4-oxocyclohexane-1-carboxylate, by
+      protecting the ketone as its ethylene acetal and then reducing the ester
+      with LiAlH₄. Unprotected, the ketone would be reduced too.
+competes_with:
+  - Other acid-sensitive groups in the molecule, such as silyl ethers or tert-butyl esters, can be cleaved at the same time.
+fails_when:
+  - The conditions are basic or neutral. With no acid there is no leaving group, so acetals survive base, hydride and Grignard reagents.
+evidence:
+  - The rate is proportional to the acid concentration, and electron-donating groups that stabilize the oxocarbenium ion speed it up a great deal (a large negative Hammett ρ for benzaldehyde acetals). Both fit a slow step that makes a cation.
+  - Acetals made from an optically active alcohol release it with its configuration unchanged, so the C–O bond that breaks is the one to the acetal carbon.
+related:
+  - id: acetal-formation
+    relation: reverse
+  - id: tbs-deprotection
+    relation: contrast
+    note: another deprotection, by fluoride rather than aqueous acid
+  - id: lialh4-ester-reduction
+    relation: contrast
+    note: the reaction the acetal was put on to survive in the example
+provenance:
+  origin: added from the reviews (GPT-6.2 Astra, Gemini 4 Carbon)
+  changes:
+    - Added as the reverse of acetal formation, needed when acetals are used as protecting groups (GPT-6.2 Astra, Gemini 4 Carbon, Fable 5.2).
+    - Used a protect–reduce–deprotect sequence for the example (GPT-6.2 Astra).
+  checked: false

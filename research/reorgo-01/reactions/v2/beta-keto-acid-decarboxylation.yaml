@@ -1,0 +1,108 @@
+id: beta-keto-acid-decarboxylation
+name: Decarboxylation of β-keto acids and malonic acids
+area: enols-enolates
+weeks:
+  taught: S2-W11
+  order: 8
+priority: core
+summary: >
+  A carboxylic acid with a carbonyl group at the β position loses CO₂ on
+  heating (gentle for a β-keto acid, stronger for a malonic acid), through a
+  cyclic six-membered transition state that gives an enol. The enol then
+  tautomerizes. This is the last stage of the malonic and acetoacetic ester
+  syntheses, which is what makes it useful.
+outcome:
+  regiochemistry: >
+    The carboxyl carbon is lost as CO₂, and an H takes its place on the α
+    carbon. The other carbonyl group stays.
+  stereochemistry: >
+    The α carbon is planar in the enol, so any configuration it had is lost.
+    If it becomes the only stereocenter in the product, it forms as a
+    racemate. If the molecule has another stereocenter, the two faces of the
+    enol differ and a mixture of diastereomers forms, not usually 1:1. A
+    ketone product can then equilibrate through its enol to the more stable
+    epimer.
+steps:
+  - primitives: [nucleophilic-addition, tetrahedral-collapse, proton-transfer]
+    text: >
+      Only when starting from the ester: hydroxide adds to the ester carbonyl
+      and the tetrahedral intermediate expels ethoxide (saponification).
+      Ethoxide and the acid exchange a proton, giving the carboxylate and
+      ethanol.
+  - primitives: [proton-transfer]
+    text: Acidifying the carboxylate gives the free β-keto acid (or malonic acid).
+    via: {kind: intermediate, name: β-keto acid}
+  - primitives: [ene]
+    text: >
+      On heating, in one concerted step, the carboxyl O–H proton moves to the
+      oxygen of the other carbonyl group as the C–C bond to the carboxyl
+      group breaks. The O–H bonding pair becomes the new C=O π bond of CO₂,
+      and the electrons of the broken C–C bond form the enol's C=C. CO₂
+      leaves. A β-keto acid gives the enol of a ketone. A malonic acid gives
+      the enol of a carboxylic acid, with two OH groups on one alkene carbon.
+    via: {kind: transition-state, name: cyclic six-membered transition state}
+  - primitives: [proton-transfer]
+    text: The enol is protonated on carbon, by the acidic solution or by another molecule of acid.
+    via: {kind: intermediate, name: protonated carbonyl}
+  - primitives: [proton-transfer]
+    text: Loss of an O–H proton gives the ketone (or, from a malonic acid, the carboxylic acid).
+examples:
+  - shows: the ketone-forming case (end of an acetoacetic ester synthesis)
+    substrate: (±)-ethyl 2-benzyl-3-oxobutanoate
+    product: 4-phenylbutan-2-one + CO₂ + EtOH
+    reagents: [NaOH (aq), then H₃O⁺ and heat]
+    solvent: H₂O
+  - shows: a malonic acid, which decarboxylates the same way to give an acid
+    substrate: 2-benzylpropanedioic acid
+    product: 3-phenylpropanoic acid + CO₂
+    reagents: [heat]
+    solvent: none (neat)
+    notes: Malonic acids need stronger heating than β-keto acids.
+competes_with:
+  - If a β-keto ester is heated with concentrated hydroxide, hydroxide can add to the ketone carbonyl and cleave the C–C bond between it and the α carbon (a retro-Claisen reaction), giving two carboxylates and no ketone. Dilute base, or hydrolysis in aqueous acid, avoids this.
+fails_when:
+  - The carbonyl group is not β to the carboxyl group; ordinary carboxylic acids don't lose CO₂ this way.
+  - The enol would have its C=C at a bridgehead of a small bicyclic ring (Bredt's rule).
+evidence:
+  - >
+    A bicyclic β-keto acid whose enol would need a bridgehead C=C (ketopinic
+    acid) resists decarboxylation. This supports a transition state that
+    leads to the enol.
+  - >
+    Acetoacetic acid loses CO₂ faster than its carboxylate does, as expected
+    if the acid's own O–H proton is transferred in the transition state.
+  - >
+    When a β-keto acid loses CO₂ in the presence of bromine or iodine, the
+    α-halo ketone forms, at a rate that is the rate of CO₂ loss and does not
+    depend on the halogen concentration. So the enol forms in the slow step
+    and is then trapped.
+  - >
+    The rate changes little between water and much less polar solvents, as
+    expected for a cyclic transition state with little charge separation.
+related:
+  - id: ester-saponification
+    relation: uses
+    note: only when starting from the ester
+  - id: keto-enol-tautomerization
+    relation: uses
+  - id: malonic-ester-synthesis
+    relation: step-of
+  - id: acetoacetic-ester-synthesis
+    relation: step-of
+  - id: claisen-condensation
+    relation: previous-step
+    note: makes β-keto esters, which are hydrolyzed and decarboxylated to ketones
+  - id: dieckmann-condensation
+    relation: previous-step
+    note: makes cyclic β-keto esters, which give cyclic ketones this way
+safety:
+  - The reaction gives off a full equivalent of CO₂ gas. Never heat it in a closed vessel.
+provenance:
+  origin: original table, section 10, "β-Keto acid decarboxylation"
+  changes:
+    - Main example changed from ethyl acetoacetate to an alkylated acetoacetate, so the product is not just acetone (Gemini 4 Carbon).
+    - Added the enol as the first product of decarboxylation, then its tautomerization to the ketone (all three reviews).
+    - Said that hydrolysis gives the free acid before heating, and that ethanol is also a product (Fable 5.2, GPT-6.2 Astra).
+    - Added a malonic acid example.
+    - "v2: revised from the GPT-6.2 Astra and Gemini 4 Carbon reviews, judged by Fable 5.2: corrected the stereochemistry (racemate only if the α carbon is the sole stereocenter; diastereomers otherwise, whether or not there is a ring); marked the saponification step as only for esters and tagged its proton transfer; made the steps cover malonic acids, whose first product has two OH groups on one alkene carbon; moved the misplaced enol label; softened the ketopinic acid inference; added the retro-Claisen side reaction, the halogen-trapping and solvent evidence, links to the Claisen and Dieckmann condensations, and a CO₂ pressure warning."
+  checked: false

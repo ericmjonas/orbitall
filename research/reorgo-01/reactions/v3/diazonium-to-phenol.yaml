@@ -1,0 +1,89 @@
+id: diazonium-to-phenol
+name: Hydrolysis of arenediazonium salts to phenols
+also_known_as: [Verkochung]
+area: amines
+weeks:
+  taught: S2-W8
+  order: 9
+priority: recommended
+summary: >
+  Warming an aqueous arenediazonium salt drives off N₂ and gives the phenol.
+  N₂ leaves first, giving a very reactive aryl cation that water traps. This
+  is an SN1-like reaction at an aromatic carbon, possible only because N₂ is
+  such a good leaving group.
+outcome:
+  regiochemistry: Ipso. OH takes the place of the diazonium group.
+  stereochemistry: Not applicable. The substitution is at an sp² ring carbon, and no stereocenter forms.
+steps:
+  - primitives: [heterolysis]
+    text: >
+      The C–N bond breaks with both electrons going to N₂, leaving an aryl
+      cation with an empty sp² orbital in the plane of the ring. The
+      aromatic π electrons are not involved. This step is rate-determining.
+    via: {kind: intermediate, name: aryl cation}
+  - primitives: [cation-capture]
+    text: Water attacks the aryl cation.
+    via: {kind: intermediate, name: aryloxonium ion}
+  - primitives: [proton-transfer]
+    text: Water removes a proton from the aryloxonium ion, giving the phenol.
+examples:
+  - shows: replacement of NH₂ by OH at the same ring position
+    substrate: 4-methylaniline (p-toluidine)
+    product: 4-methylphenol (p-cresol)
+    reagents:
+      - NaNO₂ and aqueous H₂SO₄ at 0–5 °C
+      - then heat
+    solvent: H₂O
+    notes: >
+      The first stage makes 4-methylbenzenediazonium hydrogen sulfate, which
+      stays in solution and is hydrolyzed on heating. Sulfuric acid is used
+      instead of HCl, because chloride would compete with water for the aryl
+      cation and give some 4-chlorotoluene.
+    sources:
+      - url: "https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Organic_Chemistry_(OpenStax)/24:_Amines_and_Heterocycles/24.08:_Reactions_of_Arylamines"
+        match: close
+        read: true
+        note: "OpenStax Organic Chemistry, section 24.8 (secondary source). Its figure shows p-methylaniline with nitrous acid and sulfuric acid, then copper(I) oxide, copper(II) nitrate and water, giving p-cresol in 93% yield. Same substrate and product, but the second stage uses copper salts, not heating in aqueous acid as here."
+competes_with:
+  - Capture of the aryl cation by any other nucleophile present, such as chloride. This lowers the yield of phenol.
+  - >
+    Azo coupling of the phenol product with unreacted diazonium ion. Adding
+    the diazonium solution slowly to hot acid keeps this small: little
+    diazonium ion is left beside the phenol, and in acid the phenol is not
+    ionized to the more reactive phenoxide.
+fails_when:
+  - The solution contains a lot of another good nucleophile, which gives a mixture of products.
+  - The molecule has groups that don't survive hot aqueous acid.
+evidence:
+  - The rate is first order in the diazonium ion. Adding other nucleophiles, such as chloride, changes the products but hardly changes the rate, as for SN1.
+  - The aryl cation is not very selective among nucleophiles, as expected for a very reactive cation.
+  - OH appears only on the carbon that carried N₂⁺, so the reaction does not go through a benzyne.
+related:
+  - id: diazotization
+    relation: previous-step
+    note: makes the diazonium ion, cold, before it is warmed
+  - id: sn1
+    relation: variant
+    note: the same ionization, at an aromatic carbon; the empty orbital lies in the ring plane and gets no help from the π system
+  - id: balz-schiemann-reaction
+    relation: variant
+    note: the same loss of N₂ on heating, with fluoride coming from BF₄⁻
+  - id: sandmeyer-reaction
+    relation: contrast
+    note: an aryl radical, not a cation
+  - id: azo-coupling
+    relation: contrast
+    note: the side reaction between the phenol and unreacted diazonium ion
+  - id: snar
+    relation: contrast
+    note: substitution on a ring by addition and then elimination, with no aryl cation
+safety:
+  - Dry arenediazonium salts can explode. Keep the salt cold and in solution, and don't isolate it.
+  - Heating gives off N₂ quickly, so the vessel must be open or vented.
+provenance:
+  origin: added from the reviews (Gemini 4 Carbon; also Fable 5.2)
+  changes:
+    - New reaction, diazonium to phenol with water and heat (Fable 5.2, Gemini 4 Carbon).
+    - "v2: revised from the GPT-6.2 Astra and Gemini 4 Carbon reviews, judged by Fable 5.2: made the example's substrate 4-methylaniline, with the diazonium salt as the in-situ intermediate and the two stages as separate reagents; relabeled the diazotization link as previous-step; said other nucleophiles compete and lower the yield, not that the reaction fails; reworded the kinetic and selectivity evidence and added the ipso-only evidence against a benzyne; named the aryloxonium ion and the base in the last step; added safety notes on dry diazonium salts and N₂; added links to azo-coupling and snar."
+    - "v3: 1 of 1 example got a source (OpenStax on LibreTexts, read; it uses a copper-mediated second stage). No changes to the example."
+  checked: false

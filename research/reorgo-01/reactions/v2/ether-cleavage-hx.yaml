@@ -1,0 +1,112 @@
+id: ether-cleavage-hx
+name: Cleavage of ethers by HBr or HI
+area: ethers-epoxides-sulfides
+weeks:
+  taught: S2-W4
+  order: 2
+priority: core
+summary: >
+  Strong acid protonates the ether oxygen, so that the leaving group is a
+  neutral alcohol and not an alkoxide. Bromide or iodide then breaks one C–O
+  bond, by SN2 at the less hindered carbon or by SN1 at a carbon that gives a
+  stabilized carbocation, such as a tertiary one. Halide doesn't displace
+  oxygen from an aryl carbon, so aryl alkyl ethers give phenols.
+outcome:
+  regiochemistry: >
+    When neither group can give a stabilized carbocation, SN2 at the less
+    hindered sp³ carbon (methyl before primary before secondary). A tertiary
+    carbon reacts instead by SN1, and that C–O bond is the one that breaks.
+    Benzylic and allylic C–O bonds also break easily, by SN1 or, when the
+    carbon is primary, by a fast SN2. Halide never substitutes at an aryl or
+    vinyl carbon. Vinyl ethers (enol ethers) do react with aqueous acid, but
+    by a different path: they are hydrolyzed to a carbonyl compound and an
+    alcohol.
+  stereochemistry: >
+    The carbon that stays on oxygen keeps its configuration. In the SN2 path
+    the attacked carbon inverts. In the SN1 path a stereocenter at the
+    attacked carbon is largely racemized, because halide can add to either
+    face of the carbocation.
+steps:
+  - primitives: [proton-transfer]
+    text: HX (HBr or HI) protonates the ether oxygen.
+    via: {kind: intermediate, name: protonated ether (oxonium ion)}
+  - primitives: [backside-substitution]
+    text: >
+      One of two paths follows. For a methyl or primary group, and usually a
+      secondary one, the halide ion attacks that carbon from the back, and
+      the neutral alcohol or phenol leaves.
+  - primitives: [heterolysis, cation-capture]
+    text: >
+      The other path, for a tertiary group and for benzylic or allylic groups
+      that give a stabilized cation. The C–O bond ionizes first to a
+      carbocation, which the halide ion then captures.
+    via: {kind: intermediate, name: carbocation}
+  - primitives: [proton-transfer, backside-substitution]
+    text: >
+      With excess HX and heat, the alcohol product reacts again. Methanol or
+      a primary alcohol is protonated and converted by SN2 to a second alkyl
+      halide. A tertiary alcohol reacts by SN1 instead, and a secondary one
+      by either path. A phenol does not react.
+examples:
+  - shows: attack at the methyl carbon; the aryl C–O bond survives
+    substrate: anisole (methoxybenzene)
+    product: phenol and bromomethane
+    reagents:
+      - 48% aqueous HBr
+    solvent: water, sometimes with acetic acid as a cosolvent
+    temperature: reflux
+    notes: BBr₃ in CH₂Cl₂, followed by water, is the usual milder reagent for demethylating aryl methyl ethers.
+  - shows: SN1 at the tertiary carbon
+    substrate: 2-ethoxy-2-methylpropane (tert-butyl ethyl ether)
+    product: 2-iodo-2-methylpropane and ethanol
+    reagents:
+      - aqueous HI (1 equiv)
+    solvent: water
+    notes: >
+      Under these acidic conditions some 2-methylpropene forms by E1. With
+      excess HI and heat the ethanol would go on to iodoethane.
+  - shows: SN2 at methyl, with the configuration kept at the carbon that stays on oxygen
+    substrate: (R)-2-methoxybutane
+    product: (R)-butan-2-ol and iodomethane
+    reagents:
+      - aqueous HI (1 equiv)
+    solvent: water
+    notes: >
+      The C2–O bond is never broken, so C2 stays R. With excess HI and heat
+      the alcohol would go on to 2-iodobutane, and the stereocenter would no
+      longer be safe.
+competes_with:
+  - E1 elimination from a tertiary ether, giving an alkene.
+  - Further conversion of the alcohol product to an alkyl halide, when excess HX is used.
+fails_when:
+  - HCl is used on an ether that must cleave by SN2. Chloride in water is too weak a nucleophile. Tertiary ethers, which cleave by SN1, are the exception.
+  - Only aryl–O bonds are present, as in diphenyl ether.
+evidence:
+  - Anisole gives phenol and a methyl halide, never a halobenzene and methanol. So the methyl–O bond breaks, and since a methyl cation is not plausible, the path is SN2. Halide doesn't attack the sp² carbon.
+  - HI and HBr cleave ordinary dialkyl ethers but aqueous HCl barely does, which fits iodide and bromide being the better nucleophiles in water. Alone this doesn't separate nucleophilicity from acid strength, since HI and HBr are also the stronger acids.
+  - Tertiary ethers cleave under much milder conditions, even with acids whose anion is a poor nucleophile, such as CF₃CO₂H, and they also give alkenes. Both are expected for a carbocation path.
+related:
+  - id: williamson-ether-synthesis
+    relation: contrast
+    note: makes the C–O bond this reaction breaks
+  - id: sn2
+    relation: uses
+  - id: sn1
+    relation: uses
+  - id: epoxide-opening-acidic
+    relation: contrast
+    note: the same activation of an ether oxygen by protonation, on a strained ring
+  - id: acetal-hydrolysis
+    relation: contrast
+    note: acetals cleave in dilute aqueous acid, through an oxocarbenium ion; ordinary ethers need concentrated HBr or HI
+  - id: tbs-deprotection
+    relation: contrast
+    note: silyl ethers come off with fluoride, which leaves alkyl and aryl ethers alone
+safety:
+  - Concentrated HBr and HI are corrosive. Bromomethane is a toxic gas, and iodomethane is a volatile, toxic methylating agent.
+provenance:
+  origin: added from the reviews (GPT-6.2 Astra, Gemini 4 Carbon)
+  changes:
+    - Example of anisole giving phenol by attack at methyl, as suggested by GPT-6.2 Astra.
+    - "v2: revised from the GPT-6.2 Astra and Gemini 4 Carbon reviews, judged by Fable 5.2: rewrote the regiochemistry rule, which contradicted itself and left out methyl and aryl ethers; said that primary benzylic and allylic carbons can react by SN2, and that vinyl ethers are hydrolyzed by a different path; renamed the intermediate to protonated ether; limited the SN2 second substitution to methanol and primary alcohols; qualified the HCl statements and the HX evidence, since tertiary ethers cleave without a good nucleophile; marked the two paths as alternatives; added a chiral example, (R)-2-methoxybutane; added one equivalent of HI to the tertiary example; added links to acetal hydrolysis and TBS deprotection."
+  checked: false

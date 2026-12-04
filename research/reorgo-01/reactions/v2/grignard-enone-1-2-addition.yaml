@@ -1,0 +1,106 @@
+id: grignard-enone-1-2-addition
+name: 1,2-Addition of Grignard reagents to enones
+area: carbonyl-addition
+weeks:
+  taught: S2-W5
+  order: 2
+priority: core
+summary: >
+  A Grignard or organolithium reagent adds to an α,β-unsaturated ketone mainly
+  at the carbonyl carbon (1,2-addition), giving an allylic alcohol. The
+  addition is fast and irreversible, so the product reflects which site reacts
+  faster. It is the contrast to the cuprate, which adds at the β-carbon
+  (1,4-addition).
+outcome:
+  regiochemistry: >
+    Mainly 1,2-addition at the carbonyl carbon. Some 1,4-addition can
+    compete, more so with hindered carbonyls or traces of copper.
+    Organolithium reagents prefer 1,2-addition more strongly than Grignard
+    reagents do.
+  stereochemistry: >
+    If the former carbonyl carbon becomes a stereocenter, it forms as a
+    racemate from an achiral enone. A chiral enone gives diastereomers in
+    unequal amounts. The geometry of the C=C bond is unchanged.
+steps:
+  - primitives: [nucleophilic-addition]
+    text: >
+      Magnesium coordinates the carbonyl oxygen, and the carbon nucleophile
+      adds directly to the carbonyl carbon, the site with the most positive
+      charge. This gives a magnesium alkoxide with the C=C intact. An
+      organolithium reagent gives the lithium alkoxide in the same way.
+    via:
+      kind: intermediate
+      name: allylic magnesium alkoxide
+  - primitives: [proton-transfer]
+    text: Aqueous NH₄Cl protonates the alkoxide on workup, giving the tertiary allylic alcohol.
+examples:
+  - shows: 1,2-selectivity and a racemic product
+    substrate: cyclohex-2-en-1-one
+    product: (±)-1-methylcyclohex-2-en-1-ol (major)
+    reagents: [CH₃MgBr, then aqueous NH₄Cl]
+    solvent: dry diethyl ether
+    notes: >
+      3-Methylcyclohexan-1-one, from 1,4-addition, is minor. A mild NH₄Cl
+      workup is used because acid makes the tertiary allylic alcohol lose
+      water or rearrange.
+  - shows: "for comparison, a hydride delivered to the same site (Luche reduction)"
+    substrate: cyclohex-2-en-1-one
+    product: (±)-cyclohex-2-en-1-ol
+    reagents: [NaBH₄, CeCl₃·7H₂O]
+    solvent: methanol
+    notes: >
+      This is not a Grignard reaction: hydride, not carbon, adds at C1, and
+      the product is a secondary allylic alcohol. NaBH₄ alone also gives some
+      1,4-reduction. The cyclohexanone that forms is reduced further, so the
+      by-product is cyclohexanol. The cerium salt makes the 1,2-reduction
+      clean.
+  - shows: an organolithium adds 1,2 where the Grignard reagent adds 1,4
+    substrate: (E)-1,3-diphenylprop-2-en-1-one (chalcone)
+    product: (E)-1,1,3-triphenylprop-2-en-1-ol (major)
+    reagents: [PhLi, then aqueous NH₄Cl]
+    solvent: dry diethyl ether
+    notes: >
+      With PhMgBr this enone, whose carbonyl group is hindered and conjugated
+      to a phenyl ring, gives mainly the 1,4-adduct,
+      1,3,3-triphenylpropan-1-one. The product has no stereocenter, because
+      C1 carries two phenyl groups.
+competes_with:
+  - 1,4-addition, which gives a magnesium enolate and then the β-substituted ketone after workup.
+  - Enolization of the enone by the basic reagent.
+fails_when:
+  - Copper salts are present. Even catalytic amounts can switch the Grignard reagent to mostly 1,4-addition.
+  - The carbonyl group is hindered, as in aryl or tert-butyl enones such as chalcone, or the Grignard reagent is bulky. 1,4-Addition can then dominate; an organolithium reagent restores 1,2-addition.
+  - The substrate has an acidic group such as OH, NH or CO₂H, or water is present. It protonates the reagent.
+evidence:
+  - The 1,2-adduct is the less stable product, since it gives up a C=O bond where the 1,4-adduct gives up a weaker C=C π bond. It forms anyway and doesn't go on to the 1,4-adduct, because the addition is irreversible. So the ratio is set by the relative rates of attack, not by product stability.
+  - Adding a catalytic copper(I) salt to the same Grignard reagent and the same enone switches the major product to 1,4-addition (Kharasch). So the site of attack depends on the organometallic species that reacts, as well as on the structure of the enone.
+related:
+  - id: cuprate-conjugate-addition
+    relation: contrast
+    note: organocuprates add 1,4
+  - id: grignard-addition
+    relation: variant
+    note: the same addition to a simple ketone
+  - id: michael-addition
+    relation: contrast
+    note: soft, stabilized nucleophiles add 1,4
+  - id: nabh4-reduction
+    relation: contrast
+    note: hydride as the nucleophile; with an enone it needs CeCl₃ (Luche conditions) to give clean 1,2-reduction
+  - id: diene-hbr-1-2-addition
+    relation: contrast
+    note: kinetic 1,2-addition to a conjugated diene, through an allylic cation
+  - id: aldol-condensation
+    relation: previous-step
+    note: makes the α,β-unsaturated ketone
+safety:
+  - Grignard and organolithium reagents react violently with water, and organolithium solutions can ignite in air. Use dry glassware under nitrogen or argon.
+  - Diethyl ether is extremely flammable and forms explosive peroxides on storage.
+provenance:
+  origin: original table, section 7, "1,2-addition to enone"
+  changes:
+    - Named the substrate cyclohex-2-en-1-one, labeled the product racemic, and said 1,2-addition is favored, not exclusive (GPT-6.2 Astra).
+    - Moved from the conjugated-systems section to carbonyl addition (all three reviews, on placement).
+    - Added a Luche reduction as a hydride example of 1,2-selectivity (not from a review).
+    - "v2: revised from the GPT-6.2 Astra and Gemini 4 Carbon reviews, judged by Fable 5.2: removed the false claim that the site of attack doesn't depend on the enone; corrected the Luche note, since NaBH₄ alone gives cyclohexanol, not cyclohexanone, as the by-product, and marked that example as a comparison; added a chalcone example with PhLi against PhMgBr; made the racemate statement conditional; relabeled nabh4-reduction as contrast; added hindered enones and acidic groups to fails_when, a safety section, and links to diene-hbr-1-2-addition and aldol-condensation."
+  checked: false

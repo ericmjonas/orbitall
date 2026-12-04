@@ -1,0 +1,86 @@
+id: imine-formation
+name: Imine formation
+also_known_as: [Schiff base formation]
+area: carbonyl-addition
+weeks:
+  taught: S1-W12
+  order: 5
+priority: core
+summary: >
+  A primary amine adds to an aldehyde or ketone, and the carbinolamine that
+  forms loses water to give an imine (C=N). It goes through an iminium ion,
+  which loses its N–H proton. Mild acid catalysis is needed, but too much acid
+  turns the amine into its unreactive ammonium salt, so the rate is highest
+  near pH 4–5. Hydroxylamine and hydrazines react the same way to give oximes
+  and hydrazones.
+outcome:
+  regiochemistry: Not applicable. Nitrogen bonds to the carbonyl carbon, which becomes the C=N carbon.
+  stereochemistry: >
+    The C=N bond can be E or Z. Imines interconvert fairly easily, and the
+    isomer with the larger groups trans, usually E for aldimines, is the major
+    one.
+steps:
+  - primitives: [nucleophilic-addition]
+    text: The amine nitrogen adds to the carbonyl carbon.
+    via:
+      kind: intermediate
+      name: zwitterionic tetrahedral adduct
+  - primitives: [proton-transfer]
+    text: Proton transfers from N to O give the neutral carbinolamine (hemiaminal).
+    via:
+      kind: intermediate
+      name: carbinolamine
+  - primitives: [proton-transfer]
+    text: The acid catalyst protonates the OH, making water the leaving group.
+  - primitives: [heterolysis]
+    text: >
+      Water leaves, pushed out by the nitrogen lone pair, to give an iminium
+      ion. Near neutral pH this dehydration is the slow step.
+    via:
+      kind: intermediate
+      name: iminium ion
+  - primitives: [proton-transfer]
+    text: The iminium ion loses its N–H proton, giving the neutral imine.
+examples:
+  - shows: an aldimine and its E geometry
+    substrate: benzaldehyde and aniline
+    product: (E)-N-benzylideneaniline
+    reagents: [aniline, acetic acid (catalytic)]
+    solvent: ethanol
+  - shows: a ketone, where water must be removed
+    substrate: cyclohexanone and benzylamine
+    product: N-benzylcyclohexanimine
+    reagents: [benzylamine, 4 Å molecular sieves]
+    solvent: toluene or CH₂Cl₂
+    notes: The equilibrium is less favorable for ketones than for aldehydes, so water is taken up by sieves or a Dean–Stark trap.
+competes_with:
+  - Hydrolysis back to the carbonyl compound and amine, since every step is reversible.
+  - With an aldehyde that has α-hydrogens, the imine can tautomerize to an enamine or take part in aldol-type reactions.
+fails_when:
+  - The solution is strongly acidic. The amine is then almost all ammonium ion and can't add.
+  - The solution is neutral or basic. The carbinolamine OH then isn't protonated, and dehydration is slow.
+evidence:
+  - The rate goes through a maximum near pH 4–5. On the basic side, the slow step is acid-catalyzed loss of water; on the acidic side, it is attack by the shrinking amount of free amine. The change of slow step was shown by Jencks.
+  - Carbinolamine intermediates build up and can be seen by spectroscopy in some of these reactions before the imine forms.
+related:
+  - id: enamine-formation
+    relation: contrast
+    note: a secondary amine, whose iminium ion has no N–H and loses a C–H proton instead
+  - id: reductive-amination
+    relation: step-of
+  - id: wolff-kishner-reduction
+    relation: step-of
+    note: as the hydrazone
+  - id: mannich-reaction
+    relation: step-of
+    note: as the iminium ion
+  - id: acetal-formation
+    relation: contrast
+    note: the same addition then loss of water, with an alcohol
+provenance:
+  origin: original table, section 4, "Imine formation"
+  changes:
+    - Added the iminium ion and the step that loses water, and the pH optimum near 4–5 (Gemini 4 Carbon, GPT-6.2 Astra).
+    - Named the product (E)-N-benzylideneaniline (Gemini 4 Carbon).
+    - Added a ketone example with water removal (GPT-6.2 Astra, on water activity).
+  checked: false

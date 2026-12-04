@@ -1,0 +1,62 @@
+id: eas-bromination
+name: Bromination of arenes
+area: aromatic-substitution
+weeks:
+  taught: S1-W14
+  order: 2
+priority: core
+summary: >
+  Benzene doesn't react with Br₂ alone. A Lewis acid such as FeBr₃ binds Br₂
+  and polarizes it, and the ring attacks the outer bromine. The arenium ion
+  then loses a proton, giving bromobenzene and HBr. Chlorination with Cl₂ and
+  FeCl₃ or AlCl₃ works the same way.
+outcome:
+  regiochemistry: Not applicable for benzene. For substituted rings, see the directing-effect reactions.
+  stereochemistry: Not applicable. The product is a planar aromatic ring.
+steps:
+  - primitives: [electrophilic-addition]
+    text: >
+      Br₂ bound to FeBr₃ is the electrophile; no free Br⁺ forms. The ring
+      attacks the outer bromine, the Br–Br bond breaks, and FeBr₄⁻ leaves.
+      This is the slow step.
+    via:
+      kind: intermediate
+      name: arenium ion (σ complex)
+  - primitives: [proton-transfer]
+    text: >
+      FeBr₄⁻ removes the proton from the sp³ carbon. The ring becomes aromatic
+      again, and HBr and FeBr₃ are released, so FeBr₃ is a catalyst.
+examples:
+  - shows: the basic reaction
+    substrate: benzene
+    product: bromobenzene
+    reagents:
+      - Br₂
+      - FeBr₃ (catalytic), or iron filings that form it
+    solvent: none (benzene in excess), or CH₂Cl₂
+competes_with:
+  - A second bromination, giving mainly 1,4-dibromobenzene, if Br₂ is in excess.
+fails_when:
+  - The Lewis acid is left out, for benzene or a deactivated ring. Strongly activated rings such as anisole and phenol need no catalyst.
+evidence:
+  - Benzene doesn't react with Br₂ unless a Lewis acid is added, unlike an alkene. And the product is a substitution product, not an addition product, so aromaticity is restored rather than lost.
+  - Arenium ions have been seen directly by NMR in superacid solutions, and some, such as the heptamethylbenzenium ion, are stable enough to isolate as salts.
+related:
+  - id: eas-nitration
+    relation: variant
+  - id: eas-ortho-para-activator
+    relation: variant
+    note: bromination of anisole, with no Lewis acid
+  - id: alkene-bromination
+    relation: contrast
+    note: an alkene adds Br₂; an arene substitutes
+  - id: allylic-bromination-nbs
+    relation: contrast
+    note: with NBS and light, an alkylbenzene is brominated on the side chain instead
+safety:
+  - Br₂ is very toxic and corrosive. HBr gas is given off.
+provenance:
+  origin: original table, section 5, "Bromination"
+  changes:
+    - Drew the electrophile as Br₂ polarized by FeBr₃, not free Br⁺, and named the arenium ion (GPT-6.2 Astra, Fable 5.2).
+  checked: false

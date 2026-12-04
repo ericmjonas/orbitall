@@ -1,0 +1,97 @@
+id: epoxide-opening-basic
+name: Ring opening of epoxides under basic conditions
+area: ethers-epoxides-sulfides
+weeks:
+  taught: S2-W4
+  order: 3
+priority: core
+summary: >
+  A strong nucleophile opens an epoxide by SN2 at the less hindered carbon.
+  Ring strain makes an alkoxide a good enough leaving group here, though it
+  isn't one in an open-chain ether. The nucleophile and the oxygen end up
+  anti, on neighboring carbons, so an epoxide fused to a ring gives the trans
+  product.
+outcome:
+  regiochemistry: >
+    The nucleophile attacks the less hindered carbon, which is usually the
+    less substituted one.
+  stereochemistry: >
+    Inversion at the attacked carbon; the other carbon keeps its configuration.
+    An epoxide fused to a ring, such as cyclohexene oxide, gives the trans
+    product.
+steps:
+  - primitives: [backside-substitution]
+    text: >
+      The nucleophile (methoxide in the examples; also hydroxide, a thiolate,
+      cyanide or azide) attacks the less hindered epoxide carbon from the side
+      opposite the C–O bond. That C–O bond breaks as the new bond forms, which
+      relieves the ring strain. The oxygen stays on the other carbon, as an
+      alkoxide.
+    via: {kind: transition-state, name: SN2 transition state at the less hindered carbon}
+  - primitives: [proton-transfer]
+    text: >
+      The alkoxide takes a proton from the protic solvent, or from water in
+      the workup if the solvent is aprotic. With methoxide in methanol this
+      regenerates methoxide, so the base is not used up. A nucleophile that
+      is not the solvent's conjugate base, such as cyanide, is used up and
+      one equivalent is needed.
+examples:
+  - shows: attack at the less hindered CH₂; the stereocenter is untouched
+    substrate: (R)-2-methyloxirane ((R)-propylene oxide)
+    product: (R)-1-methoxypropan-2-ol
+    reagents:
+      - NaOCH₃
+    solvent: CH₃OH
+  - shows: anti opening, giving the trans product
+    substrate: cyclohexene oxide
+    product: (±)-trans-2-methoxycyclohexan-1-ol
+    reagents:
+      - NaOCH₃
+    solvent: CH₃OH
+    temperature: reflux
+    notes: >
+      Cyclohexene oxide is meso. Attack at one epoxide carbon gives the (1R,2R)
+      product and attack at the other gives (1S,2S), equally, so the trans
+      product is racemic.
+  - shows: a nucleophile that is used up, making a C–C bond
+    substrate: (R)-2-methyloxirane ((R)-propylene oxide)
+    product: (R)-3-hydroxybutanenitrile
+    reagents:
+      - NaCN (1 equiv or more)
+    solvent: ethanol–water
+    notes: Cyanide attacks the CH₂, and the stereocenter is untouched.
+competes_with:
+  - A small amount of attack at the more substituted carbon, in an unsymmetrical epoxide.
+  - The product alkoxide opening a second epoxide, which leads to oligomers, when the epoxide is concentrated and little proton source is present.
+  - With a strong, hindered base such as a lithium amide in place of a nucleophile, removal of a β-hydrogen, which opens the epoxide to an allylic alcohol.
+fails_when:
+  - The nucleophile is weak and neutral, such as water or methanol without acid or base. Opening is then very slow.
+  - Both epoxide carbons are tertiary, so backside attack is very slow.
+evidence:
+  - Cyclohexene oxide and other ring-fused epoxides give only trans products, so the nucleophile attacks from the side opposite the C–O bond.
+  - Attack at the less hindered carbon, even when the other carbon is tertiary and would give the more stable cation, is the steric pattern of SN2.
+  - The rate is first order in the epoxide and first order in the nucleophile.
+related:
+  - id: epoxide-opening-acidic
+    relation: contrast
+    note: acid moves attack toward the more substituted carbon
+  - id: epoxide-opening-grignard
+    relation: variant
+    note: a carbon nucleophile, the same regiochemistry
+  - id: sn2
+    relation: uses
+  - id: epoxidation
+    relation: previous-step
+    note: makes the epoxide that this reaction opens
+  - id: williamson-ether-synthesis
+    relation: contrast
+    note: an alkoxide displacing a halide instead of opening a strained ring
+safety:
+  - Small epoxides such as propylene oxide are volatile, very flammable alkylating agents and suspected carcinogens; handle them in a fume hood.
+provenance:
+  origin: original table, section 6, "Base-promoted epoxide opening"
+  changes:
+    - Made the substrate enantiopure to show that the stereocenter is untouched, and added cyclohexene oxide to show anti opening; none of the reviews asked for this, but the brief requires a stereodefined example.
+    - Added the proton transfer that regenerates methoxide.
+    - "v2: revised from the GPT-6.2 Astra and Gemini 4 Carbon reviews, judged by Fable 5.2: made the steps general for anionic nucleophiles and limited 'the base is not used up' to methoxide in methanol; said that the trans outcome applies to ring-fused epoxides and that the opening itself is anti; explained why the cyclohexene oxide product is racemic; qualified the regiochemistry evidence; moved the allylic alcohol pathway to strong amide bases; added a cyanide example, oligomerization, second-order kinetics, a link to williamson-ether-synthesis and a safety note."
+  checked: false

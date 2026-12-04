@@ -1,0 +1,111 @@
+id: benzyne-substitution
+name: Nucleophilic substitution through benzyne
+also_known_as: [elimination–addition aromatic substitution, aryne mechanism]
+area: aromatic-substitution
+weeks:
+  taught: S2-W13
+priority: recommended
+summary: >
+  An unactivated aryl halide and a very strong base such as NaNH₂ give
+  substitution by elimination and then addition. The base removes the proton
+  next to the halogen, halide leaves, and the result is benzyne, a strained
+  ring with a very reactive "triple bond". A nucleophile then adds to either
+  end. So the new group can end up on the carbon that held the halogen or on
+  the one next to it.
+outcome:
+  regiochemistry: >
+    The nucleophile can add to either end of the benzyne. Adding to the
+    carbon that held the halogen is ipso substitution, and adding to the one
+    next to it is cine substitution. A substituent that doesn't favor either
+    end, such as a methyl group, gives a mixture of the two. A substituent
+    next to the triple bond that withdraws electrons through the σ bonds,
+    such as OMe, directs the nucleophile to the far end, so that the aryl
+    anion forms on the carbon next to the substituent. If the halide has two
+    different ortho hydrogens, two different benzynes can form.
+  stereochemistry: Not applicable. The product is a planar aromatic ring.
+steps:
+  - primitives: [proton-transfer]
+    text: Amide ion removes the proton ortho to the halogen, giving an aryl anion.
+    via:
+      kind: intermediate
+      name: ortho-haloaryl anion
+  - primitives: [heterolysis]
+    text: >
+      The halide ion leaves, giving benzyne. The new π bond is made from two
+      sp² orbitals in the ring plane, so it is weak. With the better leaving
+      groups, bromide and iodide, loss of the halide follows the
+      deprotonation so quickly that the two steps are close to concerted.
+    via:
+      kind: intermediate
+      name: benzyne
+  - primitives: [nucleophilic-addition]
+    text: Amide ion adds to one end of the benzyne triple bond, giving a new aryl anion.
+    via:
+      kind: intermediate
+      name: ortho-aminoaryl anion
+  - primitives: [proton-transfer]
+    text: >
+      NH₃ protonates the aryl anion, giving the aniline and regenerating
+      NH₂⁻. The aniline is a stronger acid than NH₃, so excess NaNH₂
+      deprotonates it on nitrogen, and the workup protonates it again.
+examples:
+  - shows: ipso and cine substitution compete, giving a mixture of positions
+    substrate: 4-chlorotoluene
+    product: 4-methylaniline and 3-methylaniline, as a mixture
+    reagents: [NaNH₂ (excess), then NH₄Cl]
+    solvent: liquid NH₃
+    temperature: −33 °C
+    notes: 4-Methylaniline is the ipso product and 3-methylaniline is the cine product. Both come from the same benzyne, 4-methylbenzyne.
+    sources:
+      - url: https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Supplemental_Modules_(Organic_Chemistry)/Arenes/Reactivity_of_Arenes/Benzene/Nucleophilic_Reactions_of_Benzene_Derivatives
+        match: analogous
+        read: true
+        note: "LibreTexts, Nucleophilic Reactions of Benzene Derivatives: para-chlorotoluene with NaOH solution above 350 °C gives an equimolar mixture of meta- and para-cresols, and chloro- and bromobenzene with NaNH₂ in liquid ammonia at −33 °C give aniline. The same substrate and benzyne as this example, but with hydroxide; the amide conditions are shown on the unsubstituted halides."
+  - shows: an inductive substituent controls where the nucleophile adds
+    substrate: 2-bromoanisole (1-bromo-2-methoxybenzene)
+    product: 3-methoxyaniline
+    reagents: [NaNH₂ (excess), then NH₄Cl]
+    solvent: liquid NH₃
+    temperature: −33 °C
+    notes: >
+      Only one ortho hydrogen is available, so only 3-methoxybenzyne forms.
+      The amide adds to the benzyne carbon meta to OMe, so the aryl anion
+      forms next to the electronegative oxygen of the OMe group. The product
+      is all cine substitution. OMe acts here through the σ bonds: the
+      anion's lone pair lies in the ring plane, where the π system can't
+      reach it.
+    sources:
+      - url: https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Supplemental_Modules_(Organic_Chemistry)/Arenes/Reactivity_of_Arenes/Benzene/Nucleophilic_Reactions_of_Benzene_Derivatives
+        match: analogous
+        read: true
+        note: "LibreTexts, Nucleophilic Reactions of Benzene Derivatives: ortho-chloroanisole with NaNH₂ in liquid ammonia at −33 °C gives only meta-methoxyaniline. The chloride, not this example's bromide; it gives the same 3-methoxybenzyne."
+competes_with:
+  - Mixtures of position isomers when the benzyne is unsymmetrical and neither end is clearly favored.
+  - The product's anilide ion, ArNH⁻, can add to benzyne too, giving some diarylamine.
+fails_when:
+  - An unactivated halide has no hydrogen ortho to the halogen. No benzyne can form by this route.
+  - The halide is a fluoride, with NaNH₂ in NH₃. The ortho proton comes off easily, but fluoride is too poor a leaving group to leave from the anion.
+  - The molecule has acidic protons (OH, NH, CO₂H) or electrophilic groups (C=O, C≡N) that react with NaNH₂ first.
+evidence:
+  - Chlorobenzene labeled with ¹⁴C at C1 gives aniline with the label split about equally between C1, the carbon bearing NH₂, and C2, the carbon next to it. That is expected from a symmetrical intermediate (Roberts).
+  - Unactivated aryl halides with substituents on both ortho positions, such as 2-bromo-1,3-dimethylbenzene, don't react with NaNH₂ in liquid NH₃.
+  - Benzyne can be trapped as a Diels–Alder adduct, for example with furan.
+related:
+  - id: snar
+    relation: contrast
+    note: an activated ring, and ipso substitution only
+  - id: e2
+    relation: contrast
+    note: the elimination step, here usually drawn stepwise through an anion
+  - id: diels-alder
+    relation: contrast
+    note: benzyne is a reactive dienophile and can be trapped this way
+safety:
+  - NaNH₂ reacts violently with water, and old samples can form explosive peroxides. Liquid ammonia boils at −33 °C and is toxic.
+provenance:
+  origin: added from the reviews (Fable 5.2, GPT-6.2 Astra, Gemini 4 Carbon)
+  changes:
+    - Added benzyne as the contrast to SNAr (all three reviews).
+    - "v2: revised from the GPT-6.2 Astra and Gemini 4 Carbon reviews, judged by Fable 5.2: corrected the meaning of cine substitution (the position next to the old halogen, not 'a mixture'), with ipso and cine products named in example 1; corrected the claim that every unsymmetrical benzyne gives a mixture; generalized 'chloride leaves' to any halide and noted that the elimination can be close to concerted; limited the ortho-hydrogen rule to unactivated halides; made NaNH₂ excess with an NH₄Cl workup and explained why; added the diarylamine side reaction, aryl fluorides and base-sensitive groups."
+    - "v3: looked for sources for the examples (Fable 5.2). Both examples got one source, a LibreTexts page that was read; both are analogous. No Organic Syntheses title fitted. No example was changed."
+  checked: false

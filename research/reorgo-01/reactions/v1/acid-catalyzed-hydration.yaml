@@ -1,0 +1,71 @@
+id: acid-catalyzed-hydration
+name: Acid-catalyzed hydration of alkenes
+area: alkenes
+weeks:
+  taught: S1-W9
+  order: 3
+priority: core
+summary: >
+  Water adds across a C=C bond in aqueous acid, through a carbocation, to give
+  the Markovnikov alcohol. It is the microscopic reverse of E1 dehydration of
+  an alcohol: plenty of water and mild temperatures favor the alcohol, and
+  heat with little water favors the alkene.
+outcome:
+  regiochemistry: Markovnikov. OH ends up on the more substituted carbon, the one that carried the carbocation.
+  stereochemistry: Not stereospecific. Water adds to either face of the planar carbocation, so a new stereocenter forms as a racemate.
+steps:
+  - primitives: [electrophilic-addition]
+    text: >
+      The π bond takes a proton from H₃O⁺, giving the more stable carbocation.
+      This step is rate-determining.
+    via: {kind: intermediate, name: tertiary carbocation}
+  - primitives: [cation-capture]
+    text: Water bonds to the carbocation.
+    via: {kind: intermediate, name: oxonium ion}
+  - primitives: [proton-transfer]
+    text: Water removes a proton from the oxonium ion, giving the alcohol and regenerating H₃O⁺.
+examples:
+  - shows: Markovnikov regiochemistry
+    substrate: 1-methylcyclohexene
+    product: 1-methylcyclohexan-1-ol
+    reagents: [dilute aqueous H₂SO₄]
+    solvent: water and THF
+    notes: THF dissolves the alkene in the aqueous acid.
+  - shows: Markovnikov regiochemistry on a simple acyclic alkene
+    substrate: 2-methylpropene
+    product: 2-methylpropan-2-ol (tert-butanol)
+    reagents: [dilute aqueous H₂SO₄]
+    solvent: water
+competes_with:
+  - The reverse reaction, E1 dehydration, which wins at high temperature and low water concentration.
+  - A 1,2-hydride or alkyl shift of the carbocation, giving a rearranged alcohol.
+  - Capture of the carbocation by another alkene, giving dimers, when water is scarce.
+fails_when:
+  - The alkene would give only a primary or simple secondary carbocation. These react slowly, and the equilibrium is not far on the alcohol side.
+  - The molecule has acid-sensitive groups such as acetals.
+evidence:
+  - Alkenes whose carbocations can rearrange give rearranged alcohols, so a carbocation is an intermediate.
+  - The rate rises with the stability of the carbocation formed, and the reaction is acid-catalyzed, as rate-determining protonation of the alkene predicts.
+related:
+  - id: e1-alcohol-dehydration
+    relation: reverse
+  - id: alkene-hydrohalogenation
+    relation: variant
+    note: halide captures the carbocation instead of water
+  - id: oxymercuration-demercuration
+    relation: contrast
+    note: Markovnikov too, but without rearrangement
+  - id: hydroboration-oxidation
+    relation: contrast
+    note: anti-Markovnikov and syn
+  - id: carbocation-1-2-shift
+    relation: contrast
+    note: the carbocation can rearrange before water captures it
+provenance:
+  origin: original table, section 2, "Acid-catalyzed hydration"
+  changes:
+    - Main example changed from cyclohexene to 1-methylcyclohexene, with 2-methylpropene as a second example, so Markovnikov selectivity shows (all three reviews).
+    - Added THF as a cosolvent (Gemini 4 Carbon).
+    - Added the alkene protonation and final oxonium deprotonation to the steps (GPT-6.2 Astra, Gemini 4 Carbon).
+    - Described it as the reverse of E1 dehydration, controlled by temperature and water concentration (Fable 5.2).
+  checked: false

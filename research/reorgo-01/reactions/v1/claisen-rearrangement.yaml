@@ -1,0 +1,76 @@
+id: claisen-rearrangement
+name: Claisen rearrangement
+also_known_as: ["[3,3]-sigmatropic rearrangement of allyl vinyl and allyl aryl ethers"]
+area: pericyclic
+weeks:
+  taught: S2-W7
+  order: 5
+priority: core
+summary: >
+  The oxygen version of the Cope rearrangement. An allyl vinyl ether gives a
+  γ,δ-unsaturated carbonyl compound, driven by forming a C=O bond. An allyl
+  aryl ether first gives a nonaromatic cyclohexadienone, which tautomerizes
+  to an ortho-allylphenol. Not to be confused with the Claisen condensation.
+outcome:
+  regiochemistry: >
+    The allyl group is inverted: its far carbon (C3) bonds to the ring or
+    vinyl carbon. Aryl ethers rearrange to the ortho position; if both ortho
+    positions are blocked, a second [3,3] shift (a Cope) moves the allyl
+    group on to the para position.
+  stereochemistry: >
+    Through a chair transition state the reaction is stereospecific: (E) and
+    (Z) ethers give different diastereomers when two new stereocenters form.
+    A single new stereocenter, as in the crotyl example, forms as a racemate.
+steps:
+  - primitives: [sigmatropic]
+    text: >
+      The C–O bond to the allyl group breaks as the allyl terminus bonds to
+      the ortho carbon, in one chair-like six-membered transition state.
+    via: {kind: intermediate, name: "6-allylcyclohexa-2,4-dien-1-one"}
+  - primitives: [proton-transfer]
+    text: The ortho C–H proton of the dienone is removed (by solvent or another molecule).
+  - primitives: [proton-transfer]
+    text: The resulting phenoxide oxygen is protonated, completing the tautomerization and restoring the aromatic ring.
+examples:
+  - shows: the aromatic Claisen
+    substrate: allyl phenyl ether
+    product: 2-allylphenol
+    reagents:
+      - heat
+    solvent: none, or a high-boiling solvent such as N,N-diethylaniline
+    temperature: about 200 °C
+  - shows: inversion of the allyl group
+    substrate: (E)-but-2-en-1-yl phenyl ether
+    product: (±)-2-(but-3-en-2-yl)phenol
+    reagents:
+      - heat
+    solvent: none
+  - shows: the aliphatic Claisen, driven by C=O formation
+    substrate: allyl vinyl ether
+    product: pent-4-enal
+    reagents:
+      - heat
+    solvent: none
+competes_with:
+  - Para rearrangement, when both ortho positions are substituted.
+fails_when:
+  - The allyl group can't reach the ortho carbon in a six-membered array.
+evidence:
+  - With ¹⁴C at the terminal carbon of the allyl group, the label ends up on the carbon bonded to the ring, so the allyl group is inverted and doesn't dissociate.
+  - The reaction is first order and intramolecular; crossover experiments show no exchange of allyl groups between molecules.
+related:
+  - id: cope-rearrangement
+    relation: variant
+    note: the all-carbon version
+  - id: keto-enol-tautomerization
+    relation: uses
+    note: the dienone tautomerizes to the phenol
+  - id: claisen-condensation
+    relation: contrast
+    note: the same name, an unrelated enolate reaction
+provenance:
+  origin: original table, section 7, "Claisen [3,3] rearrangement"
+  changes:
+    - Named the cyclohexadienone intermediate and the chair transition state, and added the tautomerization that restores aromaticity (all three reviews).
+    - Added the crotyl example for allyl inversion and the aliphatic Claisen.
+  checked: false

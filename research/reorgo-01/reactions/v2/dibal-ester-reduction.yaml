@@ -1,0 +1,106 @@
+id: dibal-ester-reduction
+name: Partial reduction of esters to aldehydes with DIBAL-H
+area: acyl-derivatives
+weeks:
+  taught: S2-W10
+  order: 3
+priority: core
+summary: >
+  One equivalent of DIBAL-H at −78 °C adds one hydride to an ester. The
+  tetrahedral aluminum hemiacetal that forms lasts long enough at that
+  temperature that little aldehyde is released while hydride remains. The
+  quench destroys the leftover hydride, and only then does the workup let
+  the hemiacetal fall apart to the aldehyde. This, not low temperature
+  alone, is why the reaction can stop at the aldehyde. If the intermediate
+  breaks down early, the aldehyde is reduced on to the alcohol.
+outcome:
+  regiochemistry: Not applicable. The ester C=O carbon becomes the aldehyde carbon.
+  stereochemistry: >
+    The C=O carbon becomes a stereocenter in the tetrahedral intermediate,
+    but that is lost when an acyclic ester gives the planar aldehyde. In a
+    lactol from a lactone the carbon stays tetrahedral, and both
+    configurations form. Stereocenters elsewhere are not touched by the
+    reduction, though one α to the new aldehyde can epimerize if the workup
+    is not mild.
+steps:
+  - primitives: [nucleophilic-addition]
+    text: The ester C=O oxygen gives a lone pair to the empty orbital on aluminum.
+    via: {kind: intermediate, name: Lewis acid–base complex}
+  - primitives: [nucleophilic-addition]
+    text: Hydride moves from aluminum to the C=O carbon.
+    via: {kind: intermediate, name: tetrahedral aluminum hemiacetal (persists at −78 °C)}
+  - primitives: [proton-transfer]
+    text: >
+      In the quench and workup, MeOH or water destroys the leftover Al–H,
+      giving H₂. Water then cleaves the O–Al bond and protonates the oxygen,
+      giving the hemiacetal.
+    via: {kind: intermediate, name: hemiacetal}
+  - primitives: [proton-transfer, tetrahedral-collapse, proton-transfer]
+    text: >
+      The hemiacetal RCH(OH)OR′ from an acyclic ester breaks down to the
+      aldehyde and the alcohol R′OH, which is methanol from a methyl ester.
+      In base the OH loses its proton, the C=O forms as the alkoxide leaves,
+      and the alkoxide picks up a proton. In acid the OR′ oxygen is
+      protonated first. The cyclic hemiacetal from a lactone mostly stays
+      closed.
+examples:
+  - shows: an aliphatic ester stopping at the aldehyde
+    substrate: methyl dodecanoate
+    product: dodecanal
+    reagents: [DIBAL-H (1.0 equiv), then MeOH, then aqueous Rochelle salt]
+    solvent: toluene or CH₂Cl₂
+    temperature: −78 °C for the reduction and the MeOH quench, then rt for the aqueous workup
+    notes: >
+      MeOH destroys the leftover hydride while the mixture is still cold.
+      Rochelle salt (sodium potassium tartrate) binds the aluminum, so the
+      aluminum salts don't form a gel.
+  - shows: a lactone stopping at the cyclic hemiacetal (lactol)
+    substrate: δ-valerolactone (oxan-2-one)
+    product: (±)-oxan-2-ol (the lactol)
+    reagents: [DIBAL-H (1.0 equiv), then aqueous workup]
+    solvent: CH₂Cl₂
+    temperature: −78 °C, then rt for the workup
+    notes: >
+      The six-membered lactol is in equilibrium with open-chain
+      5-hydroxypentanal, and the ring form is favored, so the lactol is what
+      is isolated.
+competes_with:
+  - Over-reduction to the primary alcohol, if the mixture warms before the quench or excess DIBAL-H is used.
+  - Reduction of other groups. Aldehydes and ketones are reduced faster than esters, and nitriles are reduced too.
+fails_when:
+  - The temperature or the amount of DIBAL-H isn't controlled. The reaction is less reliable than textbooks suggest, and mixtures of aldehyde, alcohol and ester are common. The dependable alternative is to reduce the ester fully to the alcohol and oxidize that to the aldehyde.
+  - The ester is α,β-unsaturated. These usually go on to the allylic alcohol.
+evidence:
+  - Aldehydes are reduced by DIBAL-H faster than esters are. Yet one equivalent, quenched cold, can give mostly aldehyde and not a mixture of alcohol and unreacted ester. So little free aldehyde can be present while hydride remains.
+  - The outcome depends on temperature and on the amount of DIBAL-H. If the mixture warms before the quench, or excess reagent is used, the alcohol forms, as expected if the intermediate then breaks down while hydride is still present.
+  - The aluminum-bound intermediate can be trapped before any water is added. Acetic anhydride, pyridine and DMAP at −78 °C turn it into an α-acetoxy ether (Rychnovsky's reductive acetylation).
+related:
+  - id: lialh4-ester-reduction
+    relation: contrast
+    note: goes on to the alcohol
+  - id: nabh4-reduction
+    relation: contrast
+    note: NaBH₄ normally leaves esters alone
+  - id: weinreb-ketone-synthesis
+    relation: contrast
+    note: the same idea, a tetrahedral intermediate that survives until workup
+  - id: nitrile-reduction
+    relation: variant
+    note: DIBAL-H also takes nitriles to aldehydes, through an aluminum-bound imine
+  - id: acetal-hydrolysis
+    relation: contrast
+    note: its last steps are the same hemiacetal breakdown, but a full acetal needs acid and a hemiacetal doesn't
+  - id: swern-oxidation
+    relation: contrast
+    note: full reduction to the alcohol and then oxidation is the more reliable route to the aldehyde
+safety:
+  - DIBAL-H is pyrophoric as a neat liquid and reacts violently with water. The quench is exothermic and gives off H₂.
+provenance:
+  origin: original table, section 9, "Partial ester reduction"
+  changes:
+    - "Fixed the mechanism: the aldehyde doesn't form at −78 °C. A tetrahedral aluminum hemiacetal is stable until workup, which releases the aldehyde (Fable 5.2, GPT-6.2 Astra, Gemini 4 Carbon)."
+    - Added Lewis-acid coordination of aluminum to the C=O oxygen, and one equivalent of DIBAL-H (Fable 5.2, Gemini 4 Carbon).
+    - Main example changed from methyl benzoate to an aliphatic ester, the more usual case (Fable 5.2).
+    - Added a warning that over-reduction is common (Fable 5.2), and a lactone-to-lactol example.
+    - "v2: revised from the GPT-6.2 Astra and Gemini 4 Carbon reviews, judged by Fable 5.2: no longer says that the isolated lactol is the tetrahedral intermediate or that it proves when collapse happens, and replaced that evidence with the aldehyde-reactivity argument and the trapping experiment; balanced the hemiacetal breakdown with a second proton transfer and generalized it beyond methyl esters; corrected the stereochemistry line for lactols; softened 'stable' to a kinetic statement; added workup temperatures, the roles of MeOH and Rochelle salt, chemoselectivity limits, α,β-unsaturated esters and the reduce-then-oxidize alternative."
+  checked: false

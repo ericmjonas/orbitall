@@ -1,0 +1,54 @@
+id: grignard-carboxylation
+name: Carboxylation of Grignard reagents
+area: carbonyl-addition
+weeks:
+  taught: S1-W13
+  order: 4
+priority: recommended
+summary: >
+  A Grignard reagent adds to carbon dioxide, usually as crushed dry ice, to
+  give a magnesium carboxylate. Acid workup gives the carboxylic acid. It turns
+  R–X into R–COOH with one more carbon.
+outcome:
+  regiochemistry: Not applicable. The new carboxyl carbon goes where the halogen was.
+  stereochemistry: Not applicable for the examples here. A stereocenter at the carbon that bore the halogen is mostly lost when the Grignard reagent forms.
+steps:
+  - primitives: [nucleophilic-addition]
+    text: >
+      The C–Mg carbon adds to the carbon of CO₂, giving a magnesium
+      carboxylate. The carboxylate is a poor electrophile, so it doesn't react
+      further when CO₂ is in excess.
+    via:
+      kind: intermediate
+      name: magnesium carboxylate
+  - primitives: [proton-transfer]
+    text: Aqueous acid protonates the carboxylate on workup, giving the carboxylic acid.
+examples:
+  - shows: aryl halide to aryl carboxylic acid, with one more carbon
+    substrate: phenylmagnesium bromide (from bromobenzene and Mg)
+    product: benzoic acid
+    reagents: [crushed dry ice (CO₂) in excess, then aqueous HCl]
+    solvent: dry diethyl ether
+competes_with:
+  - If CO₂ runs short, the Grignard reagent can attack the carboxylate, giving some ketone and tertiary alcohol.
+  - Water that condenses on the dry ice protonates some of the reagent, giving the arene or alkane (here benzene).
+fails_when:
+  - The halide has groups that are incompatible with forming the Grignard reagent, such as O–H, N–H or C=O.
+evidence:
+  - With ¹³CO₂ or ¹⁴CO₂, the label ends up only in the carboxyl carbon, so the new carbon comes from CO₂. This is a standard way to make carboxyl-labeled acids.
+related:
+  - id: grignard-formation
+    relation: uses
+  - id: grignard-addition
+    relation: variant
+    note: an aldehyde or ketone as the electrophile
+  - id: nitrile-hydrolysis
+    relation: contrast
+    note: the other one-carbon route from R–X to R–COOH, through the nitrile
+safety:
+  - Dry ice causes cold burns. Add the Grignard solution to the dry ice in an open, vented vessel, since CO₂ gas is released.
+provenance:
+  origin: added from the reviews (GPT-6.2 Astra, Fable 5.2)
+  changes:
+    - Added as a one-carbon extension from a halide to an acid (GPT-6.2 Astra, Fable 5.2).
+  checked: false

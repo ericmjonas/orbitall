@@ -1,0 +1,71 @@
+id: cope-rearrangement
+name: Cope rearrangement
+also_known_as: ["[3,3]-sigmatropic rearrangement of 1,5-dienes"]
+area: pericyclic
+weeks:
+  taught: S2-W7
+  order: 4
+priority: core
+summary: >
+  A hexa-1,5-diene rearranges on heating to an isomeric 1,5-diene: the C3–C4
+  σ bond breaks, a new C1–C6 bond forms and the π bonds shift, all in one
+  step. The reaction is reversible and goes toward the more stable diene,
+  usually the one with more substituted double bonds. It prefers a chair-like
+  transition state, which sets the alkene geometry.
+outcome:
+  regiochemistry: >
+    The new σ bond joins the two terminal carbons (C1 and C6); the old C3–C4
+    bond breaks. Number the six atoms of the 1,5-diene, not the parent chain.
+  stereochemistry: >
+    Through the chair transition state, a substituent at C3 or C4 prefers an
+    equatorial-like position, which gives an (E) double bond. The reaction is
+    stereospecific: diastereomeric starting materials give different alkene
+    geometries.
+steps:
+  - primitives: [sigmatropic]
+    text: >
+      Six electrons (two π bonds and one σ bond) reorganize in a cyclic,
+      chair-like array. The C3–C4 bond breaks as the C1–C6 bond forms.
+    via: {kind: transition-state, name: chair-like six-membered transition state}
+examples:
+  - shows: regiochemistry and the (E) alkene from an equatorial methyl
+    substrate: 3-methylhexa-1,5-diene
+    product: (E)-hepta-1,5-diene (major)
+    reagents:
+      - heat
+    solvent: none
+    temperature: about 300 °C
+    notes: >
+      The methyl group on C3 of the old diene ends up at the end of the new
+      seven-carbon chain. The equilibrium lies on the side of the
+      disubstituted internal alkene.
+  - shows: the chair transition state, from stereospecificity
+    substrate: meso-3,4-dimethylhexa-1,5-diene
+    product: (2E,6Z)-octa-2,6-diene (major)
+    reagents:
+      - heat
+    solvent: none
+    notes: The (±) diastereomer gives mainly (2E,6E)-octa-2,6-diene instead.
+competes_with:
+  - The reverse reaction; the product ratio is set by the equilibrium.
+  - A boat-like transition state, when the chair is blocked.
+fails_when:
+  - The product is not more stable than the starting material. Variants with a built-in driving force (the anionic oxy-Cope, which gives an enolate) solve this.
+evidence:
+  - meso and (±)-3,4-dimethylhexa-1,5-diene give different octadiene isomers, each as predicted for a chair transition state.
+  - Deuterium labeling shows that hexa-1,5-diene itself rearranges to itself (a degenerate Cope).
+related:
+  - id: claisen-rearrangement
+    relation: variant
+    note: the same [3,3] shift with oxygen at position 3
+  - id: sigmatropic-1-5-hydrogen-shift
+    relation: contrast
+    note: another sigmatropic shift, of a hydrogen
+provenance:
+  origin: original table, section 7, "Cope [3,3] rearrangement"
+  changes:
+    - Product specified as (E)-hepta-1,5-diene, with the chair transition state and equatorial methyl (Fable 5.2, Gemini 4 Carbon).
+    - Said that the reaction is reversible and favors the more substituted alkene (Fable 5.2, GPT-6.2 Astra).
+    - Explained the change in parent-chain length (GPT-6.2 Astra).
+    - Added the meso-3,4-dimethylhexa-1,5-diene example to show stereospecificity.
+  checked: false

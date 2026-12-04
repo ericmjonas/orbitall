@@ -1,0 +1,80 @@
+id: friedel-crafts-alkylation
+name: Friedel–Crafts alkylation
+area: aromatic-substitution
+weeks:
+  taught: S1-W14
+  order: 4
+priority: core
+summary: >
+  An alkyl halide and a Lewis acid such as AlCl₃ give a carbocation, or a
+  strongly polarized complex, which an aromatic ring attacks. It makes an
+  aryl–alkyl C–C bond. It has three classic limits: the cation can rearrange,
+  the product is more reactive than the starting arene so it alkylates again,
+  and deactivated rings don't react at all.
+outcome:
+  regiochemistry: >
+    The alkyl group bonds to the ring through the carbon that best carries
+    positive charge. A primary halide often gives the rearranged, more
+    branched alkylbenzene.
+  stereochemistry: Not applicable. A stereocenter in the alkyl halide would be lost through the carbocation.
+steps:
+  - primitives: [nucleophilic-addition, heterolysis]
+    text: >
+      A chlorine lone pair donates into the empty orbital on aluminum, and the
+      C–Cl bond breaks, giving a carbocation and AlCl₄⁻. A tertiary halide
+      gives an essentially free tert-butyl cation. A primary halide gives a
+      polarized RCl–AlCl₃ complex that can rearrange by a 1,2-hydride shift.
+    via:
+      kind: intermediate
+      name: carbocation (or RCl–AlCl₃ complex)
+  - primitives: [electrophilic-addition]
+    text: The ring attacks the electrophilic carbon. This is the slow step.
+    via:
+      kind: intermediate
+      name: arenium ion (σ complex)
+  - primitives: [proton-transfer]
+    text: >
+      AlCl₄⁻ removes the proton from the sp³ carbon. The ring becomes aromatic
+      again, and HCl and AlCl₃ are released, so AlCl₃ is a catalyst here.
+examples:
+  - shows: alkylation through a tertiary cation
+    substrate: benzene
+    product: tert-butylbenzene
+    reagents: [tert-butyl chloride, AlCl₃ (catalytic)]
+    solvent: none (benzene in large excess)
+    notes: Excess benzene keeps polyalkylation down. The electrophile is already tertiary, so this example can't show rearrangement.
+  - shows: rearrangement of a primary electrophile
+    substrate: benzene
+    product: isopropylbenzene (major), with propylbenzene minor
+    reagents: [1-chloropropane, AlCl₃]
+    solvent: none (benzene in large excess)
+    notes: To make propylbenzene cleanly, acylate with propanoyl chloride and then reduce the ketone.
+competes_with:
+  - Polyalkylation, because the alkyl group activates the ring.
+  - Rearrangement of the carbocation by 1,2-hydride or alkyl shifts.
+fails_when:
+  - The ring is deactivated (NO₂, C=O, CN, SO₃H, NR₃⁺). Nitrobenzene is inert enough to be used as a solvent for these reactions.
+  - The ring carries NH₂, NHR or NR₂. The nitrogen binds AlCl₃ and turns into a strongly deactivating group.
+  - The halide is a vinyl or aryl halide, which doesn't form a cation.
+evidence:
+  - Primary alkyl halides give mainly rearranged, branched products, as expected if the electrophile has carbocation character and undergoes 1,2-shifts first.
+  - Alkenes with acid, and alcohols with acid, give the same alkylbenzenes as the corresponding halides, because all three lead to the same carbocation.
+related:
+  - id: friedel-crafts-acylation
+    relation: contrast
+    note: no rearrangement and no second substitution
+  - id: carbocation-1-2-shift
+    relation: uses
+    note: in the 1-chloropropane example
+  - id: wolff-kishner-reduction
+    relation: contrast
+    note: acylation then Wolff–Kishner makes the straight-chain alkylbenzene
+safety:
+  - AlCl₃ reacts violently with water and gives off HCl. Benzene is a carcinogen.
+provenance:
+  origin: original table, section 5, "Friedel–Crafts alkylation"
+  changes:
+    - Added the three limits of the reaction, which are polyalkylation, rearrangement and failure on deactivated rings (Fable 5.2, GPT-6.2 Astra).
+    - Said that tert-butyl chloride gives an essentially free carbocation, and that AlCl₃ is catalytic here, unlike in acylation (Gemini 4 Carbon).
+    - Added a 1-chloropropane example to show rearrangement (GPT-6.2 Astra, who notes the tertiary example can't show it).
+  checked: false

@@ -1,0 +1,74 @@
+id: haloform-reaction
+name: Haloform reaction
+also_known_as: [iodoform test]
+area: enols-enolates
+weeks:
+  taught: S2-W11
+  order: 6
+priority: optional
+summary: >
+  A methyl ketone with halogen and hydroxide is halogenated three times on the
+  methyl group, and then hydroxide cleaves off CX₃⁻. The products are a
+  carboxylate with one carbon fewer and haloform, CHX₃. It is the base-promoted
+  contrast to acid-catalyzed monohalogenation.
+outcome:
+  regiochemistry: >
+    Only the methyl group of the ketone is replaced. Each halogen makes the
+    remaining α-H on that carbon more acidic, so halogenation stays on the
+    same carbon until it is CX₃.
+  stereochemistry: Not applicable. The halogenated carbon leaves as CHX₃, and no new stereocenter forms.
+steps:
+  - primitives: [proton-transfer]
+    text: Hydroxide removes an α-H from the methyl group, giving the enolate.
+    via: {kind: intermediate, name: enolate}
+  - primitives: [electrophilic-addition]
+    text: >
+      The enolate attacks X₂, and halide leaves. Steps 1 and 2 repeat twice
+      more, each time faster than the last, giving the trihalomethyl ketone.
+    via: {kind: intermediate, name: trihalomethyl ketone}
+  - primitives: [nucleophilic-addition]
+    text: Hydroxide adds to the carbonyl carbon.
+    via: {kind: intermediate, name: tetrahedral intermediate}
+  - primitives: [tetrahedral-collapse]
+    text: >
+      The C=O reforms and expels CX₃⁻, which the three halogens stabilize
+      enough to act as a leaving group.
+  - primitives: [proton-transfer]
+    text: >
+      CX₃⁻ takes the proton from the carboxylic acid, giving the carboxylate
+      and CHX₃. This step is irreversible.
+  - primitives: [proton-transfer]
+    text: Acid workup protonates the carboxylate.
+examples:
+  - shows: that only the methyl side reacts
+    substrate: butan-2-one
+    product: propanoic acid + CHI₃ (iodoform)
+    reagents: [I₂, NaOH (aq), then H₃O⁺ workup]
+    solvent: H₂O
+    notes: CHI₃ is a yellow solid, which is the basis of the iodoform test for methyl ketones.
+  - shows: a preparative use
+    substrate: acetophenone
+    product: benzoic acid + CHCl₃
+    reagents: [NaOCl (aq), NaOH, then H₃O⁺ workup]
+    solvent: H₂O
+competes_with:
+  - Alcohols of the type CH₃CH(OH)R are oxidized to methyl ketones by the halogen in base, so they also give the haloform.
+fails_when:
+  - The ketone has no methyl group next to the carbonyl.
+evidence:
+  - >
+    Monohalo and dihalo ketones don't accumulate in base, because each
+    halogenation is faster than the one before; CHX₃ is isolated as a
+    product.
+related:
+  - id: alpha-halogenation
+    relation: contrast
+    note: in acid, the first halogen slows further reaction
+  - id: keto-enol-tautomerization
+    relation: uses
+safety:
+  - Bleach (NaOCl) releases Cl₂ if acidified; add the acid for workup only after excess hypochlorite is destroyed.
+  - Chloroform and bromoform are toxic.
+provenance:
+  origin: added from the reviews (Fable 5.2, Gemini 4 Carbon)
+  checked: false

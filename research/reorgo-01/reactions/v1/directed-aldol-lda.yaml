@@ -1,0 +1,71 @@
+id: directed-aldol-lda
+name: Directed aldol reaction with a lithium enolate
+also_known_as: [crossed aldol with a preformed enolate]
+area: enols-enolates
+weeks:
+  taught: S2-W12
+  order: 4
+priority: recommended
+summary: >
+  One partner is turned completely into its lithium enolate with LDA at
+  −78 °C, and only then is the second carbonyl compound added. The first
+  partner alone can act as the nucleophile, so the crossed aldol gives one
+  main product even when both partners have α-H.
+outcome:
+  regiochemistry: >
+    The enolate is the nucleophile and the added carbonyl compound the
+    electrophile. With an unsymmetrical ketone, the kinetic (less substituted)
+    enolate reacts.
+  stereochemistry: >
+    New stereocenters form as racemates. The reaction goes through a
+    Zimmerman–Traxler chair, but with lithium the syn/anti selectivity is
+    often modest; boron enolates give much higher selectivity.
+steps:
+  - primitives: [proton-transfer]
+    text: LDA removes the less hindered α-H completely and irreversibly.
+    via: {kind: intermediate, name: kinetic lithium enolate}
+  - primitives: [nucleophilic-addition]
+    text: >
+      The added aldehyde coordinates to lithium, and the enolate carbon adds
+      to the aldehyde carbonyl carbon through a six-membered chair transition
+      state.
+    via: {kind: transition-state, name: Zimmerman–Traxler chair transition state}
+  - primitives: [proton-transfer]
+    text: Aqueous NH₄Cl at workup protonates the lithium alkoxide, giving the β-hydroxy ketone.
+examples:
+  - shows: regiochemistry, and a crossed aldol with an enolizable aldehyde
+    substrate: butan-2-one + propanal
+    product: (±)-5-hydroxyheptan-3-one
+    reagents: [LDA, then propanal, then NH₄Cl (aq)]
+    solvent: THF
+    temperature: −78 °C
+    notes: >
+      The enolate forms at the methyl group of butan-2-one. Propanal, though
+      enolizable, is added after the enolate is complete and acts only as the
+      electrophile.
+competes_with:
+  - Equilibration through retro-aldol and proton exchange if the lithium aldolate is warmed before workup.
+fails_when:
+  - The enolate is not formed completely before the electrophile is added.
+evidence:
+  - >
+    The aldol's regiochemistry matches that of the silyl enol ether obtained
+    by trapping the same enolate solution with Me₃SiCl, so the preformed
+    enolate is the nucleophile.
+related:
+  - id: kinetic-enolate-formation
+    relation: uses
+  - id: aldol-addition
+    relation: variant
+    note: catalytic base, so both partners can act as nucleophile
+  - id: boron-aldol-zimmerman-traxler
+    relation: variant
+    note: boron enolates for syn/anti control
+  - id: enolate-alkylation
+    relation: contrast
+    note: the same lithium enolate, with an alkyl halide as electrophile
+safety:
+  - n-BuLi, used to make LDA, is pyrophoric.
+provenance:
+  origin: added from the reviews (GPT-6.2 Astra; also Fable 5.2)
+  checked: false

@@ -1,0 +1,84 @@
+id: eas-halogen-director
+name: Electrophilic substitution of a halobenzene (deactivating ortho/para director)
+area: aromatic-substitution
+weeks:
+  taught: S1-W14
+  order: 8
+priority: core
+summary: >
+  Halogens are the exception to "activators direct ortho/para and
+  deactivators direct meta". Their strong inductive withdrawal makes every
+  position of the ring react more slowly than benzene. But their lone pairs
+  can still share the positive charge of the ortho and para arenium ions, so
+  ortho and para attack are slowed less than meta attack, and the
+  substitution goes ortho and para. The overall rate is governed mainly by
+  the withdrawal, and the choice of position by the lone-pair donation.
+outcome:
+  regiochemistry: >
+    Ortho and para, with very little meta. In the nitration of chlorobenzene
+    para is major and ortho is minor. If the ring also carries an activating
+    group, even a weak one such as CH₃, the activator decides the position.
+  stereochemistry: Not applicable. The product is a planar aromatic ring.
+steps:
+  - primitives: [proton-transfer]
+    text: Sulfuric acid protonates the OH oxygen of nitric acid.
+    via:
+      kind: intermediate
+      name: protonated nitric acid
+  - primitives: [heterolysis]
+    text: Water leaves, giving the nitronium ion.
+    via:
+      kind: intermediate
+      name: nitronium ion
+  - primitives: [electrophilic-addition]
+    text: >
+      The ring attacks NO₂⁺ para (or ortho) to Cl. This is the slow step. One
+      resonance form of this arenium ion puts the charge on the carbon
+      bearing Cl, where a chlorine lone pair can share it (C=Cl⁺). After meta
+      attack no resonance form puts the charge on that carbon, so chlorine
+      can't help. The overall rate is slower than for benzene, because Cl
+      withdraws electrons through the σ bond.
+    via:
+      kind: intermediate
+      name: arenium ion stabilized by a chlorine lone pair
+  - primitives: [proton-transfer]
+    text: HSO₄⁻ or water removes the proton from the sp³ carbon, and the ring becomes aromatic again.
+examples:
+  - shows: deactivated but ortho/para directed
+    substrate: chlorobenzene
+    product: 1-chloro-4-nitrobenzene (major), with 1-chloro-2-nitrobenzene minor
+    reagents: [concentrated HNO₃, concentrated H₂SO₄]
+    solvent: none (the acid mixture)
+    notes: Only a little 1-chloro-3-nitrobenzene forms. Chlorobenzene nitrates more slowly than benzene.
+competes_with:
+  - The ortho isomer, as a minor product.
+  - A second nitration, to 1-chloro-2,4-dinitrobenzene, under more forcing conditions.
+fails_when:
+  - The ring also carries a strong deactivator such as NO₂. Further nitration or halogenation then needs much harsher conditions, and Friedel–Crafts reactions fail.
+evidence:
+  - Halobenzenes react more slowly than benzene yet give almost no meta product. So the halogen slows attack at every position, but slows ortho and para attack less than meta attack.
+  - "The substituent constants of Cl are all positive, so Cl withdraws electrons at every position. But its para σ⁺ constant is smaller than its meta σ constant: Cl deactivates the para position less than the meta position when positive charge builds up next to the ring, as the lone-pair argument predicts."
+related:
+  - id: eas-ortho-para-activator
+    relation: contrast
+    note: ortho/para and faster than benzene
+  - id: eas-meta-director
+    relation: contrast
+    note: deactivating and meta
+  - id: eas-nitration
+    relation: variant
+    note: the same reaction on benzene
+  - id: eas-bromination
+    relation: variant
+    note: halobenzenes are brominated ortho and para too, and still need the Lewis acid
+  - id: snar
+    relation: next-step
+    note: a nitro group ortho or para to Cl lets nucleophiles displace the chloride
+safety:
+  - The nitrating mixture is strongly corrosive and oxidizing, and the reaction is exothermic.
+provenance:
+  origin: added from the reviews (GPT-6.2 Astra)
+  changes:
+    - Added a deactivating ortho/para director, using nitration of chlorobenzene (GPT-6.2 Astra; Fable 5.2 asks for a halobenzene example).
+    - "v2: revised from the GPT-6.2 Astra and Gemini 4 Carbon reviews, judged by Fable 5.2: reworded the rate-versus-position argument so that withdrawal slows every position and donation slows ortho and para less; said why meta attack gets no help from the lone pair and that arenium ion formation is the slow step; split nitronium formation into two steps; limited 'para major' to the example; added that an activating group on the ring decides the position; added dinitration; said that the σ constants are all positive; added links to bromination and SNAr."
+  checked: false

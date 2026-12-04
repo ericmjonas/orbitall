@@ -1,0 +1,82 @@
+id: nitrile-hydrolysis
+name: Nitrile hydrolysis
+area: acyl-derivatives
+weeks:
+  taught: S2-W10
+  order: 1
+priority: core
+summary: >
+  Water adds twice to a C≡N group, with acid or base, giving first an amide
+  and then the carboxylic acid. In base, hydroxide adds to the nitrile
+  carbon, and the imidic acid tautomerizes to the amide, which is then
+  hydrolyzed. The carboxylate is protonated in an acid workup. With SN2 by
+  cyanide, this adds one carbon to an alkyl halide.
+outcome:
+  regiochemistry: Not applicable. The nitrile carbon becomes the carboxyl carbon.
+  stereochemistry: Not applicable. The nitrile carbon is sp before and sp² after.
+steps:
+  - primitives: [nucleophilic-addition]
+    text: Hydroxide adds to the nitrile carbon.
+    via: {kind: intermediate, name: imidate anion}
+  - primitives: [proton-transfer]
+    text: Water protonates nitrogen, giving the imidic acid.
+    via: {kind: intermediate, name: imidic acid (R–C(OH)=NH)}
+  - primitives: [proton-transfer]
+    text: >
+      Two proton transfers (O–H off, N–H on) tautomerize the imidic acid to
+      the amide.
+    via: {kind: intermediate, name: primary amide}
+  - primitives: [nucleophilic-addition]
+    text: Hydroxide adds to the amide C=O.
+    via: {kind: intermediate, name: tetrahedral intermediate}
+  - primitives: [tetrahedral-collapse, proton-transfer]
+    text: >
+      The C=O reforms and nitrogen leaves, taking a proton from water as it
+      goes, so NH₃ is released.
+  - primitives: [proton-transfer]
+    text: The acid is deprotonated to the carboxylate.
+  - primitives: [proton-transfer]
+    text: In the workup, aqueous acid protonates the carboxylate to give benzoic acid.
+examples:
+  - shows: basic hydrolysis, then acid workup
+    substrate: benzonitrile
+    product: benzoic acid
+    reagents: [aqueous NaOH, then H₃O⁺]
+    solvent: H₂O/EtOH
+    temperature: reflux
+  - shows: acidic hydrolysis, after a cyanide SN2 that added one carbon
+    substrate: phenylacetonitrile (from benzyl chloride and NaCN)
+    product: phenylacetic acid
+    reagents: [aqueous H₂SO₄]
+    solvent: H₂O
+    temperature: reflux
+competes_with:
+  - Stopping at the amide under mild conditions.
+fails_when:
+  - The molecule can't survive strong acid or base at reflux.
+evidence:
+  - The amide can be isolated when the hydrolysis is stopped early or run under milder conditions, and it goes on to the acid under the full conditions.
+related:
+  - id: amide-hydrolysis
+    relation: uses
+    note: the second half of the reaction
+  - id: nitrile-reduction
+    relation: contrast
+    note: hydride instead of water, giving an amine
+  - id: nitrile-grignard-ketone
+    relation: contrast
+    note: a carbon nucleophile adds once, giving a ketone
+  - id: sandmeyer-reaction
+    relation: contrast
+    note: CuCN makes aryl nitriles
+  - id: grignard-carboxylation
+    relation: contrast
+    note: the other way to add one carbon as CO₂H
+provenance:
+  origin: original table, section 9, "Nitrile hydrolysis"
+  changes:
+    - Added the imidate, imidic acid and amide intermediates (GPT-6.2 Astra).
+    - Added the protonation of benzoate in the acid workup (GPT-6.2 Astra, Gemini 4 Carbon).
+    - Wrote "reflux" instead of 80–100 °C, since the boiling point depends on the solvent mix (GPT-6.2 Astra).
+    - Added an acidic hydrolysis example after a cyanide SN2.
+  checked: false

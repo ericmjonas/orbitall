@@ -1,0 +1,97 @@
+id: directed-aldol-lda
+name: Directed aldol reaction with a lithium enolate
+also_known_as: [crossed aldol with a preformed enolate]
+area: enols-enolates
+weeks:
+  taught: S2-W12
+  order: 4
+priority: recommended
+summary: >
+  A ketone (or an ester or amide) is turned completely into its lithium
+  enolate with LDA at −78 °C, and only then is the second carbonyl compound,
+  usually an aldehyde, added. The preformed enolate is the nucleophile and the
+  added compound the electrophile, so the crossed aldol gives one main product
+  even when both partners have α-H.
+outcome:
+  regiochemistry: >
+    The enolate is the nucleophile and the added carbonyl compound the
+    electrophile. With an unsymmetrical ketone, the new C–C bond forms at the
+    α carbon that LDA deprotonates, which under these kinetic conditions is
+    mainly the less hindered, less substituted one.
+  stereochemistry: >
+    From achiral partners, each product forms as a racemate. When both the α
+    carbon and the carbinol carbon become stereocenters, syn and anti
+    diastereomers can form. The reaction is modeled by a Zimmerman–Traxler
+    chair, but with lithium the syn/anti selectivity is often modest; boron
+    enolates usually give much higher selectivity.
+steps:
+  - primitives: [proton-transfer]
+    text: >
+      LDA removes an α-H completely and irreversibly. Under these kinetic
+      conditions it takes mainly the less hindered α-H.
+    via: {kind: intermediate, name: kinetic lithium enolate}
+  - primitives: [nucleophilic-addition]
+    text: >
+      The added aldehyde coordinates to lithium, and the enolate carbon adds
+      to the aldehyde carbonyl carbon, giving a lithium alkoxide (the
+      aldolate). The transition state is usually drawn as a six-membered
+      chair.
+    via: {kind: transition-state, name: Zimmerman–Traxler chair transition state}
+  - primitives: [proton-transfer]
+    text: Aqueous NH₄Cl at workup protonates the lithium alkoxide, giving the β-hydroxy ketone.
+examples:
+  - shows: regiochemistry, and a crossed aldol with an enolizable aldehyde
+    substrate: butan-2-one + propanal
+    product: (±)-5-hydroxyheptan-3-one (major)
+    reagents: [LDA, then propanal, then NH₄Cl (aq)]
+    solvent: THF
+    temperature: −78 °C
+    notes: >
+      Butan-2-one is added to one equivalent of LDA, and the enolate forms
+      mainly at the methyl group. Propanal, though enolizable, is added after
+      the enolate is complete and acts as the electrophile. The mixture is
+      quenched cold. Some enolate forms at the CH₂ group as well, and gives
+      4-hydroxy-3-methylhexan-2-one as a minor product.
+competes_with:
+  - Equilibration through retro-aldol and proton exchange if the lithium aldolate is warmed before workup.
+  - Reaction through the other enolate. A ketone whose two α positions differ little, such as butan-2-one, gives some of the more substituted enolate too.
+  - Proton transfer from an enolizable electrophile to the enolate, which matters most when the electrophile is a hindered ketone.
+fails_when:
+  - The enolate is not formed completely before the electrophile is added. Leftover ketone or LDA lets the partners exchange protons and react with themselves.
+  - An enolizable aldehyde is the partner treated with LDA. Aldehydes are so electrophilic that the first enolate formed adds to aldehyde that hasn't yet been deprotonated, giving the self-aldol product.
+  - Water, an alcohol or an acidic group such as OH, NH or CO₂H is present. It protonates LDA and the enolate.
+evidence:
+  - >
+    Trapping the same enolate solution with Me₃SiCl gives a silyl enol ether
+    with the C=C on the same side of the carbonyl as the new C–C bond of the
+    aldol, so the preformed enolate is the nucleophile.
+  - >
+    Ketones that give only the (Z)-lithium enolate, such as ethyl tert-butyl
+    ketone (2,2-dimethylpentan-3-one), give mainly the syn aldol with
+    aldehydes, as the chair transition state predicts.
+related:
+  - id: kinetic-enolate-formation
+    relation: uses
+  - id: aldol-addition
+    relation: variant
+    note: catalytic base, so either partner can act as nucleophile if both have α-H
+  - id: boron-aldol-zimmerman-traxler
+    relation: variant
+    note: boron enolates for syn/anti control
+  - id: enolate-alkylation
+    relation: contrast
+    note: the same lithium enolate, with an alkyl halide as electrophile
+  - id: aldol-condensation
+    relation: contrast
+    note: catalytic base with dehydration, which can't cleanly cross two enolizable partners
+  - id: e1cb-dehydration
+    relation: next-step
+    note: dehydrates the β-hydroxy ketone to the enone
+safety:
+  - n-BuLi, used to make LDA, is pyrophoric.
+  - LDA is a strong, corrosive base that reacts violently with water. Use it dry, under nitrogen or argon.
+provenance:
+  origin: added from the reviews (GPT-6.2 Astra; also Fable 5.2)
+  changes:
+    - "v2: revised from the GPT-6.2 Astra and Gemini 4 Carbon reviews, judged by Fable 5.2: said the enolate partner is a ketone, ester or amide, not an enolizable aldehyde; separated complete deprotonation from its regioselectivity, and noted the minor regioisomer from butan-2-one; reworded the racemate and syn/anti statement; called the Zimmerman–Traxler chair a model and named the aldolate; added failure modes, competing proton transfer, the (Z)-enolate-to-syn evidence, an LDA safety note, and links to aldol-condensation and e1cb-dehydration."
+  checked: false

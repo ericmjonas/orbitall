@@ -1,0 +1,75 @@
+id: horner-wadsworth-emmons
+name: Horner–Wadsworth–Emmons reaction
+also_known_as: [HWE olefination]
+area: carbonyl-addition
+weeks:
+  taught: S1-W13
+  order: 6
+priority: recommended
+summary: >
+  A phosphonate carbanion, made from a phosphonate ester with a base, adds to
+  an aldehyde or ketone and gives an alkene, usually an E-α,β-unsaturated
+  ester. It is the E-selective partner of the Wittig reaction. The carbanion is
+  more nucleophilic than a stabilized ylide, so it also reacts with ketones,
+  and the phosphate by-product washes out with water.
+outcome:
+  regiochemistry: The new C=C forms exactly where the C=O was.
+  stereochemistry: >
+    Mainly E with aldehydes, because the first addition is reversible and the
+    pathway to the E-alkene is the lower-energy one.
+steps:
+  - primitives: [proton-transfer]
+    text: >
+      The base removes the acidic proton between the phosphonate and the
+      ester carbonyl, giving a stabilized phosphonate carbanion (an enolate).
+    via:
+      kind: intermediate
+      name: phosphonate carbanion
+  - primitives: [nucleophilic-addition]
+    text: >
+      The carbanion adds to the carbonyl carbon, giving an alkoxide. This step
+      is reversible, which lets the two diastereomeric adducts equilibrate.
+    via:
+      kind: intermediate
+      name: β-alkoxy phosphonate
+  - primitives: [nucleophilic-addition]
+    text: The alkoxide oxygen adds to phosphorus, closing a four-membered ring.
+    via:
+      kind: intermediate
+      name: oxaphosphetane
+  - primitives: [cycloaddition]
+    text: >
+      The oxaphosphetane breaks apart in a syn cycloreversion, giving the
+      alkene and the diethyl phosphate anion.
+examples:
+  - shows: E selectivity with an aldehyde
+    substrate: benzaldehyde
+    product: ethyl (E)-3-phenylprop-2-enoate (ethyl cinnamate) (major)
+    reagents: [(EtO)₂P(O)CH₂CO₂Et, NaH]
+    solvent: dry THF
+  - shows: it works with a ketone, where a stabilized Wittig ylide is sluggish
+    substrate: cyclohexanone
+    product: ethyl 2-cyclohexylideneacetate
+    reagents: [(EtO)₂P(O)CH₂CO₂Et, NaH]
+    solvent: dry THF
+competes_with:
+  - The Z-alkene, as a minor product.
+fails_when:
+  - The phosphonate has no anion-stabilizing group. The adduct then doesn't eliminate easily.
+  - The carbonyl compound has groups that NaH or the carbanion attack, such as an acidic O–H.
+evidence:
+  - Making the phosphonate more electron-poor, as with bis(trifluoroethyl) phosphonates (Still–Gennari), speeds the elimination and gives the Z-alkene instead. So the usual E selectivity comes from the adducts equilibrating before they eliminate.
+related:
+  - id: wittig-reaction
+    relation: variant
+    note: phosphonium ylide; Z-selective when unstabilized
+  - id: aldol-condensation
+    relation: contrast
+    note: another route to an α,β-unsaturated carbonyl compound
+safety:
+  - NaH (usually a dispersion in oil) gives H₂ with water and with the phosphonate.
+provenance:
+  origin: added from the reviews (Fable 5.2, Gemini 4 Carbon)
+  changes:
+    - Added as the E-selective partner of the Wittig reaction (Fable 5.2, Gemini 4 Carbon).
+  checked: false

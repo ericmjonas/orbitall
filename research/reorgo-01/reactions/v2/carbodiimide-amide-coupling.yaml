@@ -1,0 +1,95 @@
+id: carbodiimide-amide-coupling
+name: Amide coupling with a carbodiimide (DCC or EDC)
+also_known_as: [DCC coupling, EDC coupling, carbodiimide peptide coupling]
+area: acyl-derivatives
+weeks:
+  taught: S2-W9
+  order: 9
+priority: recommended
+summary: >
+  A carboxylic acid and an amine mixed together just form a salt. A
+  carbodiimide (DCC or EDC) activates the acid in the flask: the carboxylate
+  adds to it, giving an O-acylisourea, an acyl group carrying a good leaving
+  group that departs as a urea. The amine can attack the O-acylisourea
+  directly. More often an additive such as HOBt first turns it into an active
+  ester, which the amine then attacks. This is a standard way to make peptide
+  bonds and other amides without an acid chloride. With an alcohol and
+  catalytic DMAP in place of the amine, the same activation gives an ester
+  (the Steglich esterification).
+outcome:
+  regiochemistry: Not applicable. The amine nitrogen bonds to the acyl carbon.
+  stereochemistry: >
+    The α-stereocenter of an amino acid whose nitrogen carries a carbamate
+    group (Boc, Cbz or Fmoc) is usually kept. An activated acid can racemize
+    through an oxazolone, most easily when its nitrogen carries an ordinary
+    acyl group such as another peptide bond; HOBt reduces this but doesn't
+    remove it. No bond to a stereocenter of the amine is broken, so its
+    configuration is kept.
+steps:
+  - primitives: [proton-transfer]
+    text: The carboxylic acid protonates a nitrogen of the carbodiimide.
+  - primitives: [nucleophilic-addition]
+    text: The carboxylate adds to the central carbon of the protonated carbodiimide.
+    via: {kind: intermediate, name: O-acylisourea}
+  - primitives: [proton-transfer, nucleophilic-addition]
+    text: >
+      HOBt gives its O–H proton to the C=N nitrogen of the O-acylisourea, and
+      the oxygen of HOBt adds to the acyl carbon.
+    via: {kind: intermediate, name: tetrahedral intermediate}
+  - primitives: [tetrahedral-collapse]
+    text: >
+      The C=O reforms and the bond from the acyl carbon to the isourea oxygen
+      breaks. The leaving group departs as the neutral urea, and the acyl
+      group is now the OBt active ester.
+    via: {kind: intermediate, name: HOBt active ester}
+  - primitives: [nucleophilic-addition]
+    text: The amine adds to the acyl carbon of the active ester, giving an intermediate with O⁻ and N⁺.
+    via: {kind: intermediate, name: tetrahedral intermediate}
+  - primitives: [tetrahedral-collapse]
+    text: The C=O reforms and the anion of HOBt leaves, giving the N-protonated amide.
+  - primitives: [proton-transfer]
+    text: The HOBt anion or the added amine base removes the N–H proton, giving the amide. HOBt is returned, so it acts as a catalyst.
+examples:
+  - shows: peptide bond formation with the stereocenter kept
+    substrate: N-Boc-L-phenylalanine and glycine methyl ester hydrochloride
+    product: Boc-L-Phe-Gly-OMe
+    reagents: [HOBt, i-Pr₂NEt, EDC·HCl]
+    solvent: CH₂Cl₂ or DMF
+    temperature: 0 °C to rt
+    notes: >
+      The amino ester is stored as its HCl salt; i-Pr₂NEt frees the amine in
+      the flask. The Boc group and the methyl ester leave only one free acid
+      and one free amine, so only one amide can form. The phenylalanine
+      stereocenter is S before and after. EDC gives a water-soluble urea that
+      washes out. DCC gives dicyclohexylurea, most of which precipitates and
+      is filtered off.
+competes_with:
+  - O-to-N acyl migration in the O-acylisourea, giving an unreactive N-acylurea.
+  - Racemization of an activated α-amino acid through the oxazolone.
+fails_when:
+  - The amine is very hindered or very weakly nucleophilic. Its attack is then slow enough that the side reactions win, and stronger activating agents are used.
+  - Either partner has a second free amine or acid, as in two unprotected amino acids. Mixtures of amides and oligomers form unless the extra groups are protected.
+evidence:
+  - N-Acylureas, formed by rearrangement of the O-acylisourea, have been isolated from carbodiimide couplings, most easily when nothing traps the O-acylisourea quickly.
+  - Some HOBt active esters have been isolated, and they react with amines to give the same amides.
+related:
+  - id: acid-chloride-aminolysis
+    relation: contrast
+    note: the same product through an acid chloride
+  - id: boc-protection
+    relation: previous-step
+    note: protects the amino acid's nitrogen before the coupling
+  - id: boc-deprotection
+    relation: next-step
+    note: frees the nitrogen for the next coupling of a peptide synthesis
+  - id: proton-transfer-equilibrium
+    relation: contrast
+    note: why an acid and an amine alone just give a salt
+safety:
+  - DCC is a strong skin sensitizer. HOBt is explosive when dry and is shipped wetted.
+provenance:
+  origin: added from the reviews (GPT-6.2 Astra, Gemini 4 Carbon; also Fable 5.2)
+  changes:
+    - New reaction, amide formation from the free acid with a coupling agent (Fable 5.2, GPT-6.2 Astra, Gemini 4 Carbon).
+    - "v2: revised from the GPT-6.2 Astra and Gemini 4 Carbon reviews, judged by Fable 5.2: removed Steglich esterification from the other names and described it in the summary; added the proton transfer from HOBt that lets the urea leave as a neutral molecule, and split the HOBt and amine stages into single steps; said that the HOBt anion, not HOBt, leaves in the last collapse; said the amine can also attack the O-acylisourea directly; softened the claim about most medicinal-chemistry amides; said that carbamate protecting groups suppress the oxazolone; relabeled Boc protection as previous-step and added Boc deprotection; added the need for protecting groups and the role of i-Pr₂NEt."
+  checked: false

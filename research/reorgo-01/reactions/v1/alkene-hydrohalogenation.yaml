@@ -1,0 +1,66 @@
+id: alkene-hydrohalogenation
+name: Electrophilic addition of HX to alkenes
+also_known_as: [Hydrohalogenation, Ionic HBr addition]
+area: alkenes
+weeks:
+  taught: S1-W9
+  order: 1
+  revisited: [S2-W13]
+priority: core
+summary: >
+  HCl, HBr or HI adds across a C=C bond. The alkene is protonated to give the
+  more stable carbocation, and halide captures it. This is the reaction that
+  defines Markovnikov's rule, and the first place students meet a carbocation
+  that can rearrange.
+outcome:
+  regiochemistry: Markovnikov. H goes to the less substituted carbon and X to the carbon that carries the more stable carbocation.
+  stereochemistry: Not stereospecific. The carbocation is planar, so halide adds to either face, and a new stereocenter forms as a racemate.
+steps:
+  - primitives: [electrophilic-addition]
+    text: >
+      The π bond takes the proton from HX. The proton goes to the less
+      substituted carbon, so the positive charge ends up on the more
+      substituted carbon. This step is rate-determining.
+    via: {kind: intermediate, name: secondary or tertiary carbocation}
+  - primitives: [cation-capture]
+    text: Halide bonds to the carbocation, from either face.
+examples:
+  - shows: Markovnikov regiochemistry
+    substrate: propene
+    product: 2-bromopropane
+    reagents: [HBr]
+    solvent: CH₂Cl₂
+    notes: 1-Bromopropane forms only if peroxides start the radical chain.
+  - shows: a new stereocenter forms as a racemate
+    substrate: but-1-ene
+    product: (±)-2-bromobutane
+    reagents: [HBr]
+    solvent: CH₂Cl₂
+competes_with:
+  - A 1,2-hydride or alkyl shift, when the first carbocation can become a more stable one.
+  - Radical anti-Markovnikov addition of HBr, if peroxides or other initiators are present.
+fails_when:
+  - The only carbocation available is primary, as with ethene, where the reaction is very slow.
+evidence:
+  - Alkenes such as 3,3-dimethylbut-1-ene give products with a rearranged carbon skeleton, so a carbocation forms.
+  - More substituted alkenes, which give more stable carbocations, react faster.
+related:
+  - id: carbocation-1-2-shift
+    relation: contrast
+    note: the carbocation can rearrange before halide captures it
+  - id: radical-hbr-addition
+    relation: contrast
+    note: anti-Markovnikov, through a radical chain
+  - id: acid-catalyzed-hydration
+    relation: variant
+    note: water captures the carbocation instead of halide
+  - id: diene-hbr-1-2-addition
+    relation: variant
+    note: the same addition on a conjugated diene, through an allylic cation
+provenance:
+  origin: original table, section 2, "Electrophilic hydrohalogenation"
+  changes:
+    - Added a second example, but-1-ene to (±)-2-bromobutane, to show that the new stereocenter forms as a racemate (not from the reviews; the reviews asked for (±) labels on other rows).
+    - Added rearrangement as a competing path and linked the new carbocation-shift file (all three reviews).
+    - Said that protonation gives the secondary, not the primary, carbocation (GPT-6.2 Astra).
+  checked: false

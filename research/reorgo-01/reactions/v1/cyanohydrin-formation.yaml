@@ -1,0 +1,70 @@
+id: cyanohydrin-formation
+name: Cyanohydrin formation
+area: carbonyl-addition
+weeks:
+  taught: S1-W12
+  order: 2
+priority: core
+summary: >
+  Cyanide adds reversibly to the C=O of an aldehyde or unhindered ketone, and
+  the alkoxide is protonated to give a cyanohydrin (an α-hydroxy nitrile). It
+  needs both free cyanide (the nucleophile) and a proton source, so it is run
+  with a cyanide salt and less than one equivalent of acid. It makes a new C–C
+  bond.
+outcome:
+  regiochemistry: Not applicable. Cyanide adds only at the carbonyl carbon.
+  stereochemistry: >
+    An aldehyde or an unsymmetrical ketone gives a new stereocenter. Cyanide
+    adds to either face of the planar carbonyl at the same rate, so the
+    product is racemic.
+steps:
+  - primitives: [nucleophilic-addition]
+    text: >
+      Cyanide ion adds to the carbonyl carbon through its carbon lone pair.
+      This step is reversible.
+    via:
+      kind: intermediate
+      name: tetrahedral alkoxide
+  - primitives: [proton-transfer]
+    text: >
+      HCN (or water) protonates the alkoxide, which gives the cyanohydrin and
+      regenerates cyanide. So cyanide is a catalyst in the addition of HCN.
+examples:
+  - shows: the new stereocenter forms as a racemate
+    substrate: benzaldehyde
+    product: (±)-2-hydroxy-2-phenylacetonitrile (mandelonitrile)
+    reagents:
+      - NaCN
+      - H₂SO₄ or HCl, added slowly and less than one equivalent, so some cyanide stays free
+    solvent: water
+  - shows: a ketone, where the equilibrium still favors the cyanohydrin
+    substrate: acetone
+    product: 2-hydroxy-2-methylpropanenitrile (acetone cyanohydrin)
+    reagents: [KCN, acetic acid]
+    solvent: water
+    notes: A paper example. Acetone cyanohydrin gives back HCN easily, especially with base.
+competes_with:
+  - With aromatic aldehydes and cyanide but no acid, cyanide also catalyzes the benzoin condensation.
+fails_when:
+  - The ketone is hindered. The equilibrium then lies on the ketone side.
+  - The solution is too acidic. Almost all the cyanide is HCN, which on its own adds very slowly.
+  - The cyanohydrin is put in base, which reverses the reaction.
+evidence:
+  - The reaction is slow with HCN alone and fast once a little base or cyanide salt is added, so CN⁻, not HCN, is the nucleophile. This was the first carbonyl addition whose mechanism was worked out this way (Lapworth).
+  - Cyanohydrins give back the carbonyl compound and cyanide in base, so the addition is reversible.
+related:
+  - id: carbonyl-hydration
+    relation: contrast
+    note: another reversible addition, with an oxygen nucleophile
+  - id: grignard-addition
+    relation: contrast
+    note: a carbon nucleophile that adds irreversibly
+safety:
+  - HCN and cyanide salts are acutely toxic. Acid releases HCN gas from cyanide. Treat this as a paper example, not a student preparation.
+provenance:
+  origin: original table, section 4, "Cyanohydrin formation"
+  changes:
+    - Changed the reagents from HCN to a cyanide salt with less than one equivalent of acid, and said why both are needed (Fable 5.2, Gemini 4 Carbon).
+    - Said that the addition is reversible, that HCN regenerates cyanide, and that HCN is acutely toxic (Fable 5.2, GPT-6.2 Astra).
+    - Added benzaldehyde as the main example, to show the racemic stereocenter; acetone is kept as the second example (not from a review).
+  checked: false

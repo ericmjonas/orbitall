@@ -1,0 +1,60 @@
+id: diazonium-to-phenol
+name: Hydrolysis of arenediazonium salts to phenols
+also_known_as: [Verkochung]
+area: amines
+weeks:
+  taught: S2-W8
+  order: 9
+priority: recommended
+summary: >
+  Warming an aqueous arenediazonium salt drives off N₂ and gives the phenol.
+  N₂ leaves first, giving a very reactive aryl cation that water traps. This
+  is an SN1-like reaction at an aromatic carbon, possible only because N₂ is
+  such a good leaving group.
+outcome:
+  regiochemistry: Ipso. OH takes the place of the diazonium group.
+  stereochemistry: Not applicable.
+steps:
+  - primitives: [heterolysis]
+    text: >
+      The C–N bond breaks with both electrons going to N₂, leaving an aryl
+      cation with an empty sp² orbital in the plane of the ring.
+    via: {kind: intermediate, name: aryl cation}
+  - primitives: [cation-capture]
+    text: Water attacks the aryl cation.
+  - primitives: [proton-transfer]
+    text: Loss of a proton from the oxonium ion gives the phenol.
+examples:
+  - shows: replacement of NH₂ by OH at the same ring position
+    substrate: 4-methylaniline (as 4-methylbenzenediazonium hydrogen sulfate)
+    product: 4-methylphenol (p-cresol)
+    reagents: [NaNO₂ and H₂SO₄ at 0–5 °C, then heat]
+    solvent: H₂O
+    notes: >
+      Sulfuric acid is used instead of HCl, because chloride would also trap
+      the aryl cation.
+competes_with:
+  - Capture of the aryl cation by any other nucleophile present, such as chloride.
+  - Azo coupling of the phenol product with unreacted diazonium ion. Adding the diazonium solution slowly to hot acid keeps this small.
+fails_when:
+  - The solution contains good nucleophiles other than water.
+evidence:
+  - The rate is first order in the diazonium ion and doesn't depend on the concentration of the nucleophile, as for SN1.
+  - Added nucleophiles all compete for the intermediate with little selectivity, as expected for a very reactive cation.
+related:
+  - id: diazotization
+    relation: uses
+  - id: sn1
+    relation: variant
+    note: the same ionization, at an aromatic carbon
+  - id: balz-schiemann-reaction
+    relation: variant
+    note: the same aryl cation, trapped by fluoride
+  - id: sandmeyer-reaction
+    relation: contrast
+    note: an aryl radical, not a cation
+provenance:
+  origin: added from the reviews (Gemini 4 Carbon; also Fable 5.2)
+  changes:
+    - New reaction, diazonium to phenol with water and heat (Fable 5.2, Gemini 4 Carbon).
+  checked: false

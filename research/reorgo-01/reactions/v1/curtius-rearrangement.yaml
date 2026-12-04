@@ -1,0 +1,65 @@
+id: curtius-rearrangement
+name: Curtius rearrangement
+area: rearrangements
+weeks:
+  taught: S2-W13
+  order: 7
+priority: recommended
+summary: >
+  An acyl azide, made from an acid chloride or directly from a carboxylic
+  acid, loses N₂ on heating while the R group moves from carbon to nitrogen.
+  The isocyanate can be trapped by water (giving an amine with one carbon
+  fewer), an alcohol (a carbamate) or an amine (a urea).
+outcome:
+  regiochemistry: The R group of the acyl azide ends up on nitrogen; the carbonyl carbon becomes the isocyanate carbon.
+  stereochemistry: The migrating group keeps its configuration.
+steps:
+  - primitives: [nucleophilic-addition, tetrahedral-collapse]
+    text: Azide ion adds to the acid chloride's carbonyl, and chloride leaves.
+    via: {kind: intermediate, name: acyl azide}
+  - primitives: [1-2-shift]
+    text: >
+      On heating, the R group moves from carbon to nitrogen as N₂ leaves, in
+      one step. No free nitrene forms in the thermal reaction.
+    via: {kind: intermediate, name: isocyanate}
+  - primitives: [nucleophilic-addition, proton-transfer]
+    text: An alcohol adds to the isocyanate carbon, and a proton transfer gives the carbamate. With water instead, the carbamic acid forms and loses CO₂ to give the amine.
+examples:
+  - shows: trapping the isocyanate as a carbamate
+    substrate: benzoyl chloride
+    product: ethyl N-phenylcarbamate
+    reagents:
+      - NaN₃
+      - then heat in ethanol
+    solvent: acetone and water, then ethanol
+  - shows: retention of configuration
+    substrate: (S)-2-phenylpropanoic acid
+    product: (S)-1-phenylethan-1-amine
+    reagents:
+      - diphenylphosphoryl azide (DPPA) and Et₃N, with heat
+      - then aqueous acid
+    solvent: toluene
+competes_with:
+  - Reaction of the amine product with remaining isocyanate, giving a urea.
+fails_when:
+  - The molecule has groups that react with the isocyanate before the trap is added, such as free OH or NH.
+evidence:
+  - A stereocenter on the migrating group keeps its configuration.
+  - The thermal reaction gives no C–H insertion products, which a free nitrene would form; photolysis does give them.
+related:
+  - id: hofmann-rearrangement
+    relation: variant
+    note: the same isocyanate, from an amide with Br₂ and base
+  - id: acid-chloride-formation
+    relation: uses
+    note: makes the acid chloride that azide attacks
+  - id: azide-reduction-amine-synthesis
+    relation: contrast
+    note: another use of azide to make amines, without losing a carbon
+safety:
+  - Sodium azide is very toxic, and acyl azides can explode. Sodium azide with acid gives toxic, explosive HN₃, and with CH₂Cl₂ can form explosive diazidomethane.
+provenance:
+  origin: added from the reviews (Fable 5.2, Gemini 4 Carbon)
+  changes:
+    - Concerted migration with retention, as Gemini 4 Carbon described.
+  checked: false

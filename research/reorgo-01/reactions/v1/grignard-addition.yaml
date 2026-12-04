@@ -1,0 +1,82 @@
+id: grignard-addition
+name: Grignard addition to aldehydes and ketones
+area: carbonyl-addition
+weeks:
+  taught: S1-W13
+  order: 3
+priority: core
+summary: >
+  The carbon of a Grignard reagent adds to the C=O of an aldehyde or ketone,
+  making a new C–C bond and a magnesium alkoxide. A separate aqueous workup
+  then protonates the alkoxide. Formaldehyde gives primary alcohols, other
+  aldehydes secondary alcohols and ketones tertiary alcohols. The addition is
+  irreversible.
+outcome:
+  regiochemistry: Not applicable. The carbon nucleophile bonds to the carbonyl carbon.
+  stereochemistry: >
+    A new stereocenter forms as a racemate when the carbonyl compound and the
+    reagent are achiral, because both faces of the C=O are attacked equally.
+steps:
+  - primitives: [nucleophilic-addition]
+    text: >
+      Magnesium coordinates the carbonyl oxygen, and the C–Mg carbon adds to
+      the carbonyl carbon, probably through a cyclic transition state. This
+      gives a magnesium alkoxide, which is stable in the dry solution.
+    via:
+      kind: intermediate
+      name: magnesium alkoxide
+  - primitives: [proton-transfer]
+    text: >
+      In a separate step, aqueous NH₄Cl or dilute acid protonates the
+      alkoxide, giving the alcohol and magnesium salts.
+examples:
+  - shows: a secondary alcohol from an aldehyde, formed as a racemate
+    substrate: benzaldehyde
+    product: (±)-1-phenylethan-1-ol
+    reagents: [CH₃MgBr, then aqueous NH₄Cl or dilute HCl]
+    solvent: dry THF or diethyl ether
+  - shows: a tertiary alcohol from a ketone
+    substrate: cyclohexanone
+    product: 1-ethylcyclohexan-1-ol
+    reagents: [CH₃CH₂MgBr, then aqueous NH₄Cl]
+    solvent: dry diethyl ether
+    notes: A mild NH₄Cl workup avoids acid-catalyzed dehydration of the tertiary alcohol.
+competes_with:
+  - With hindered ketones, the reagent acts as a base and enolizes the ketone, which returns unchanged on workup.
+  - With hindered ketones and a reagent that has β-hydrogens, such as isopropylmagnesium bromide, hydride transfer from the β-carbon reduces the ketone to the alcohol.
+fails_when:
+  - The molecule has acidic O–H or N–H groups, which protonate the reagent first.
+  - The carbonyl compound is an ester; the reagent adds twice.
+evidence:
+  - With aldehydes and unhindered ketones, substrates and reagents built to reveal radicals (radical clocks) give unrearranged products, which fits a polar two-electron addition. With some hindered aryl ketones, ketyl radicals have been detected, so electron transfer can take over at the extreme.
+  - The magnesium alkoxide is the product before workup. Quenching it with D₂O puts D on oxygen, not carbon.
+related:
+  - id: grignard-formation
+    relation: uses
+  - id: grignard-ester-addition
+    relation: variant
+    note: esters add two equivalents
+  - id: grignard-carboxylation
+    relation: variant
+    note: CO₂ as the electrophile
+  - id: grignard-enone-1-2-addition
+    relation: variant
+  - id: epoxide-opening-grignard
+    relation: variant
+  - id: nitrile-grignard-ketone
+    relation: variant
+  - id: nabh4-reduction
+    relation: contrast
+    note: hydride instead of carbon
+  - id: cyanohydrin-formation
+    relation: contrast
+    note: a carbon nucleophile that adds reversibly
+safety:
+  - Grignard reagents react violently with water. Ether solvents are very flammable.
+provenance:
+  origin: original table, section 4, "Grignard addition"
+  changes:
+    - Labeled the product racemic, (±)-1-phenylethan-1-ol (GPT-6.2 Astra, Gemini 4 Carbon).
+    - Made the aqueous workup a separate step after the dry addition, and added the protonation of the alkoxide (GPT-6.2 Astra, Gemini 4 Carbon).
+    - Added a ketone example (not from a review).
+  checked: false

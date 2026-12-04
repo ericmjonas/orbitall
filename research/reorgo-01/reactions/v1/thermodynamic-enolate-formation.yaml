@@ -1,0 +1,84 @@
+id: thermodynamic-enolate-formation
+name: Thermodynamic enolate formation
+area: enols-enolates
+weeks:
+  taught: S2-W11
+  order: 3
+priority: core
+summary: >
+  Under reversible conditions the enolates of an unsymmetrical ketone
+  interconvert, and the more substituted enolate, with the more substituted
+  C=C, is the major one. To make it as a reagent, deprotonation must be
+  reversible but the enolate must still be trapped, for example as its silyl
+  enol ether. Alkoxide in alcohol equilibrates the enolates but gives only a
+  trace of them.
+outcome:
+  regiochemistry: >
+    The more substituted enolate is favored, but only moderately; the less
+    substituted one is a minor component.
+  stereochemistry: >
+    The carbon that is deprotonated becomes planar, so an α stereocenter there
+    is lost. For 2-methylcyclohexanone the more substituted enolate is
+    achiral.
+steps:
+  - primitives: [proton-transfer]
+    text: >
+      A base removes an α-H from either side of the ketone, reversibly. With
+      ethoxide in ethanol the equilibrium lies far toward ketone (pKa about
+      19–20 versus about 16 for ethanol), so only a trace of enolate exists at
+      any time.
+    via: {kind: intermediate, name: less and more substituted enolates}
+  - primitives: [proton-transfer]
+    text: >
+      An enolate takes a proton back from the alcohol or from another ketone
+      molecule. Repeated deprotonation and reprotonation lets the enolates
+      reach their equilibrium ratio, which favors the more substituted C=C.
+  - primitives: [ligand-exchange]
+    text: >
+      For preparative use, the equilibrating enol or enolate is trapped on
+      oxygen. Oxygen attacks silicon of Me₃SiCl and chloride leaves, giving
+      the silyl enol ether, which can be stored and later turned back into
+      the enolate regiospecifically.
+examples:
+  - shows: regiochemistry, as an isolable silyl enol ether
+    substrate: (±)-2-methylcyclohexan-1-one
+    product: 2-methyl-1-(trimethylsilyloxy)cyclohex-1-ene (major) + (±)-6-methyl-1-(trimethylsilyloxy)cyclohex-1-ene (minor)
+    reagents: [Me₃SiCl, Et₃N]
+    solvent: DMF
+    temperature: reflux
+    notes: Et₃N is too weak to make much enolate, so the conditions stay reversible.
+  - shows: equilibration without a useful amount of enolate
+    substrate: (±)-2-methylcyclohexan-1-one
+    product: a trace of enolates, more substituted favored; the ketone is recovered
+    reagents: [catalytic NaOEt]
+    solvent: EtOH
+    temperature: rt
+    notes: >
+      Enough enolate for H/D exchange or a Michael addition, but not for a
+      stoichiometric alkylation; MeI would mostly react with the ethoxide.
+competes_with:
+  - Self-aldol reaction of the ketone, through the small amount of enolate, especially when warmed.
+fails_when:
+  - A stoichiometric enolate is needed and only alkoxide in alcohol is used.
+evidence:
+  - >
+    The ratio of silyl enol ethers (or of deuterium in a D₂O quench) from
+    equilibrating conditions is the reverse of the ratio from LDA at −78 °C.
+related:
+  - id: kinetic-enolate-formation
+    relation: contrast
+    note: irreversible deprotonation gives the less substituted enolate
+  - id: keto-enol-tautomerization
+    relation: variant
+    note: the more substituted enol is also favored at equilibrium
+  - id: alpha-halogenation
+    relation: contrast
+    note: acid-catalyzed bromination goes through the more substituted enol
+provenance:
+  origin: original table, section 10, "Thermodynamic enolate equilibration"
+  changes:
+    - Said that NaOEt in EtOH gives only a trace of enolate at equilibrium, not a preparative enolate (all three reviews).
+    - Made the main example a silyl enol ether, trapped with Me₃SiCl and Et₃N in DMF (Fable 5.2, Gemini 4 Carbon).
+    - Said that the preference for the more substituted enolate is moderate (Fable 5.2).
+    - Lowered the NaOEt example to room temperature, since equilibration needs no heat and heat promotes self-aldol (Gemini 4 Carbon).
+  checked: false

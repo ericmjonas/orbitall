@@ -1,0 +1,77 @@
+id: grignard-carboxylation
+name: Carboxylation of Grignard reagents
+area: carbonyl-addition
+weeks:
+  taught: S1-W13
+  order: 4
+priority: recommended
+summary: >
+  A Grignard reagent adds to carbon dioxide, usually as crushed dry ice, to
+  give a magnesium carboxylate. Acid workup gives the carboxylic acid. With
+  Grignard formation before it, it turns R–X into R–COOH with one more
+  carbon.
+outcome:
+  regiochemistry: >
+    Not applicable. The carbon that bore the halogen, and then Mg, bonds to
+    the carbon of CO₂, which becomes the carboxyl carbon.
+  stereochemistry: >
+    No new stereocenter forms, since the CO₂ carbon becomes a CO₂H group.
+    The configuration of an sp³ carbon that bore the halogen is mostly lost
+    earlier, when the Grignard reagent forms. An alkenyl Grignard reagent
+    keeps its (E) or (Z) geometry when it adds to CO₂.
+steps:
+  - primitives: [nucleophilic-addition]
+    text: >
+      The C–Mg carbon adds to the carbon of CO₂, giving a magnesium
+      carboxylate. The carboxylate is a poor electrophile, so it doesn't react
+      further when CO₂ is in excess.
+    via:
+      kind: intermediate
+      name: magnesium carboxylate
+  - primitives: [proton-transfer]
+    text: >
+      Aqueous acid protonates the carboxylate on workup, giving the carboxylic
+      acid. A strong acid is needed: the carboxylate is a much weaker base
+      than an alkoxide, and water alone leaves it as the salt.
+examples:
+  - shows: aryl Grignard reagent to aryl carboxylic acid, with one more carbon
+    substrate: phenylmagnesium bromide (from bromobenzene and Mg)
+    product: benzoic acid
+    reagents: [crushed dry ice (CO₂) in excess, then aqueous HCl]
+    solvent: dry diethyl ether
+    notes: >
+      The cyanide route to this acid is closed, because bromobenzene does not
+      undergo SN2 displacement.
+competes_with:
+  - Where the Grignard reagent is in local excess over CO₂, it can attack the carboxylate, giving some ketone and tertiary alcohol. Adding the reagent to a large excess of dry ice prevents this.
+  - Water that condenses on the dry ice protonates some of the reagent, giving the arene or alkane (here benzene).
+fails_when:
+  - The halide has groups that are incompatible with forming the Grignard reagent. These are acidic O–H, N–H and terminal alkyne C–H, and electrophiles such as C=O, C≡N and NO₂.
+evidence:
+  - With ¹³CO₂ or ¹⁴CO₂, the label ends up only in the carboxyl carbon, so the new carbon comes from CO₂. This is a standard way to make carboxyl-labeled acids.
+  - Before the acid is added, the product is a salt that dissolves in water, not in ether. The free acid appears only on acidification.
+related:
+  - id: grignard-formation
+    relation: previous-step
+    note: makes the Grignard reagent from R–X and Mg
+  - id: grignard-addition
+    relation: variant
+    note: an aldehyde or ketone as the electrophile
+  - id: grignard-ester-addition
+    relation: contrast
+    note: an ester takes two equivalents of RMgX and gives a tertiary alcohol; the carboxylate here stops after one addition
+  - id: nitrile-hydrolysis
+    relation: contrast
+    note: the other one-carbon route from R–X to R–COOH, through SN2 with cyanide; it fails for aryl, vinyl and tertiary halides, where this route works
+  - id: carboxylic-acid-reduction
+    relation: next-step
+    note: reduces the acid to the primary alcohol with one more carbon than R–X
+safety:
+  - Dry ice causes cold burns. Add the Grignard solution to the dry ice in an open, vented vessel, since CO₂ gas is released.
+  - Diethyl ether is extremely flammable. Add the aqueous acid slowly, since leftover Grignard reagent and magnesium react with it and give off heat and H₂.
+provenance:
+  origin: added from the reviews (GPT-6.2 Astra, Fable 5.2)
+  changes:
+    - Added as a one-carbon extension from a halide to an acid (GPT-6.2 Astra, Fable 5.2).
+    - "v2: revised from the GPT-6.2 Astra and Gemini 4 Carbon reviews, judged by Fable 5.2: the example now says it starts from the Grignard reagent, not the halide; outcome.stereochemistry rewritten for the reaction as a whole; grignard-formation changed from uses to previous-step; said why strong acid is needed in the workup; reworded the over-addition warning; broadened fails_when; added links to grignard-ester-addition and carboxylic-acid-reduction, and the scope contrast with the nitrile route; added ether flammability to safety."
+  checked: false

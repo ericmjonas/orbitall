@@ -1,0 +1,77 @@
+id: lialh4-amide-reduction
+name: Reduction of amides to amines with LiAlH₄
+area: acyl-derivatives
+weeks:
+  taught: S2-W10
+  order: 5
+priority: core
+summary: >
+  LiAlH₄ reduces an amide C=O all the way to CH₂, giving an amine. After the
+  first hydride adds, the tetrahedral intermediate expels oxygen (bound to
+  aluminum) and not nitrogen. The nitrogen lone pair pushes the oxygen out,
+  forming an iminium ion, which takes a second hydride. That is why amides
+  give amines while esters give alcohols.
+outcome:
+  regiochemistry: Not applicable. The C=O becomes CH₂ and the C–N bond stays.
+  stereochemistry: >
+    No new stereocenter forms at the former C=O carbon, which gets two H.
+    Stereocenters on nitrogen's substituents are not touched.
+steps:
+  - primitives: [nucleophilic-addition]
+    text: Hydride adds to the amide C=O carbon; the oxygen binds to aluminum.
+    via: {kind: intermediate, name: tetrahedral intermediate (O–Al)}
+  - primitives: [tetrahedral-collapse]
+    text: >
+      The nitrogen lone pair forms a C=N⁺ bond and the O–Al group leaves,
+      giving an iminium ion.
+    via: {kind: intermediate, name: iminium ion}
+  - primitives: [nucleophilic-addition]
+    text: A second hydride adds to the iminium carbon, giving the tertiary amine.
+  - primitives: [proton-transfer]
+    text: Aqueous workup (water, then aqueous NaOH) destroys the aluminum salts and frees the amine.
+examples:
+  - shows: the iminium path, with a tertiary amide
+    substrate: N,N-dimethylbenzamide
+    product: N,N-dimethylbenzylamine
+    reagents: [LiAlH₄, then H₂O and aqueous NaOH (Fieser workup)]
+    solvent: dry THF
+    temperature: reflux
+  - shows: a primary amide, which is deprotonated first
+    substrate: benzamide
+    product: benzylamine
+    reagents: [LiAlH₄ (excess), then H₂O and aqueous NaOH]
+    solvent: dry THF
+    temperature: reflux
+    notes: >
+      LiAlH₄ first removes the N–H protons, giving H₂. The intermediate then
+      loses O–Al to give an imine-like N–Al species, which is reduced.
+      Primary amides are the least clean case.
+competes_with:
+  - Partial reduction to the aldehyde after workup, with less reactive hydride donors or too little LiAlH₄.
+fails_when:
+  - The molecule has other groups that LiAlH₄ reduces, such as esters, ketones or nitriles.
+evidence:
+  - Primary and secondary amides give off H₂ before they are reduced, but tertiary amides don't, as the N–H deprotonation step requires.
+  - Milder hydride donors, such as lithium triethoxyaluminum hydride at low temperature, convert tertiary amides to aldehydes after hydrolysis, showing the tetrahedral intermediate before oxygen is lost.
+related:
+  - id: lialh4-ester-reduction
+    relation: contrast
+    note: the alkoxy group leaves instead, giving an alcohol
+  - id: reductive-amination
+    relation: contrast
+    note: hydride also reduces an iminium ion there
+  - id: nitrile-reduction
+    relation: contrast
+    note: another route to amines by LiAlH₄
+  - id: acid-chloride-aminolysis
+    relation: previous-step
+    note: makes the amide; together they make amines without overalkylation
+safety:
+  - LiAlH₄ reacts violently with water and can ignite. Quench slowly at 0 °C.
+provenance:
+  origin: original table, section 9, "Amide reduction"
+  changes:
+    - Main example changed to N,N-dimethylbenzamide, which shows the iminium ion directly; benzamide kept as a second example (Fable 5.2).
+    - Replaced "C–O bond removal" with the step that matters, loss of O–Al to give the iminium ion (Fable 5.2, GPT-6.2 Astra, Gemini 4 Carbon).
+    - Added the aqueous workup and the N–H deprotonation of primary amides (GPT-6.2 Astra, Gemini 4 Carbon).
+  checked: false

@@ -1,0 +1,266 @@
+# JSON Schema for one reaction file, reactions/<id>.yaml.
+#
+# check_reactions.py validates every reaction file against it. The allowed
+# weeks, areas, primitives, priorities, relations and via kinds live in
+# vocabulary.yaml: the checker fills them in as the `enum` of the matching
+# definition below, so they're listed in one place only.
+#
+# Checks a schema can't make, because they look across files, are in
+# check_reactions.py: the id matches the file name, every related id has a
+# file, and no reaction links to itself.
+
+$schema: https://json-schema.org/draft/2020-12/schema
+$id: reaction.schema.yaml
+title: Reaction
+description: One organic reaction, as taught in the course in syllabus.md.
+type: object
+additionalProperties: false
+required:
+  - id
+  - name
+  - area
+  - weeks
+  - priority
+  - summary
+  - outcome
+  - steps
+  - examples
+  - evidence
+  - provenance
+properties:
+  id:
+    description: The reaction's id, which is also its file name without `.yaml`. Lowercase words joined by hyphens.
+    type: string
+    pattern: "^[a-z0-9]+(-[a-z0-9]+)*$"
+  name:
+    description: Display name, such as "Hydroboration–oxidation of alkenes".
+    $ref: "#/$defs/text"
+  also_known_as:
+    description: Other names for the reaction.
+    $ref: "#/$defs/text-list"
+  area:
+    description: The reaction's home area, which sets where it appears on the by-area page.
+    $ref: "#/$defs/area"
+  weeks:
+    description: Where the reaction sits in the syllabus.
+    type: object
+    additionalProperties: false
+    required: [taught]
+    properties:
+      taught:
+        description: The week the reaction is first taught.
+        $ref: "#/$defs/week"
+      order:
+        description: Sorts reactions within their taught week, lowest first. Reactions without one come last, by name.
+        type: integer
+      revisited:
+        description: Later weeks where the reaction comes back.
+        type: array
+        minItems: 1
+        uniqueItems: true
+        items:
+          $ref: "#/$defs/week"
+  priority:
+    description: How important the reaction is for the course.
+    $ref: "#/$defs/priority"
+  summary:
+    description: One to three sentences on what the reaction does and why it's taught.
+    $ref: "#/$defs/text"
+  outcome:
+    description: The selectivity students are examined on. Write "Not applicable." and a short reason when there is none.
+    type: object
+    additionalProperties: false
+    required: [regiochemistry, stereochemistry]
+    properties:
+      regiochemistry:
+        description: Where the new bonds form, such as Markovnikov or anti-Markovnikov.
+        $ref: "#/$defs/text"
+      stereochemistry:
+        description: The stereochemical result, such as syn or anti, inversion or retention, endo or exo, (E) or (Z), racemic.
+        $ref: "#/$defs/text"
+  steps:
+    description: The mechanism, in order, as arrow-pushing steps.
+    type: array
+    minItems: 1
+    items:
+      $ref: "#/$defs/step"
+  examples:
+    description: Worked examples. The first is the main one, shown on the compiled pages. Choose each to show something the reaction is about.
+    type: array
+    minItems: 1
+    items:
+      $ref: "#/$defs/example"
+  competes_with:
+    description: Pathways that compete under similar conditions, and when each wins.
+    $ref: "#/$defs/text-list"
+  fails_when:
+    description: Substrates or conditions where the reaction doesn't work.
+    $ref: "#/$defs/text-list"
+  evidence:
+    description: How the mechanism is known, such as kinetics, stereochemistry, labeling or trapped intermediates.
+    $ref: "#/$defs/text-list"
+  related:
+    description: Links to other reactions.
+    type: array
+    minItems: 1
+    items:
+      $ref: "#/$defs/link"
+  safety:
+    description: Hazards that matter for teaching. Only where they matter.
+    $ref: "#/$defs/text-list"
+  provenance:
+    description: Where the file's content came from, and whether a person has checked it.
+    type: object
+    additionalProperties: false
+    required: [origin, checked]
+    properties:
+      origin:
+        description: >-
+          The row of the original table, as `original table, section N, "<row>"`,
+          or the reviews that asked for the reaction.
+        $ref: "#/$defs/text"
+      changes:
+        description: Each change from the origin, naming the review it came from, or saying it's our own.
+        $ref: "#/$defs/text-list"
+      checked:
+        description: True only once a person has checked the file against a textbook.
+        type: boolean
+
+$defs:
+  text:
+    type: string
+    pattern: "\\S"
+  text-list:
+    type: array
+    minItems: 1
+    items:
+      $ref: "#/$defs/text"
+
+  # The checker sets each of these enums from vocabulary.yaml.
+  week:
+    description: A syllabus week, such as S1-W10. Allowed values are the keys of `weeks` in vocabulary.yaml.
+    type: string
+  area:
+    description: Allowed values are the keys of `areas` in vocabulary.yaml.
+    type: string
+  primitive:
+    description: An elementary mechanistic event. Allowed values are the keys of `primitives` in vocabulary.yaml.
+    type: string
+  priority:
+    description: Allowed values are the keys of `priorities` in vocabulary.yaml.
+    type: string
+  relation:
+    description: How a linked reaction relates to this one. Allowed values are the keys of `relations` in vocabulary.yaml.
+    type: string
+  via-kind:
+    description: Allowed values are listed under `via-kinds` in vocabulary.yaml.
+    type: string
+  source-match:
+    description: How closely a source matches its example. Allowed values are the keys of `source-matches` in vocabulary.yaml.
+    type: string
+
+  step:
+    type: object
+    additionalProperties: false
+    required: [primitives, text]
+    properties:
+      primitives:
+        description: The elementary events in this step, in order.
+        type: array
+        minItems: 1
+        items:
+          $ref: "#/$defs/primitive"
+      text:
+        description: What happens in this step.
+        $ref: "#/$defs/text"
+      via:
+        description: The intermediate or transition state this step goes through or ends at.
+        type: object
+        additionalProperties: false
+        required: [kind, name]
+        properties:
+          kind:
+            $ref: "#/$defs/via-kind"
+          name:
+            description: Quote it if it contains a comma.
+            $ref: "#/$defs/text"
+
+  example:
+    type: object
+    additionalProperties: false
+    required: [shows, substrate, product, reagents, solvent]
+    properties:
+      shows:
+        description: What this example shows about the reaction.
+        $ref: "#/$defs/text"
+      substrate:
+        description: Starting material or materials, by name. Use (±) and (E)/(Z) where they apply.
+        $ref: "#/$defs/text"
+      product:
+        description: Product or products, by name, with major and minor where it matters.
+        $ref: "#/$defs/text"
+      reagents:
+        description: Reagents in the order they're added, such as ["BH₃·THF", "then H₂O₂ and aqueous NaOH"].
+        $ref: "#/$defs/text-list"
+      solvent:
+        $ref: "#/$defs/text"
+      temperature:
+        description: Only when it matters to the outcome or is a standard condition, such as −78 °C or reflux.
+        $ref: "#/$defs/text"
+      notes:
+        $ref: "#/$defs/text"
+      sources:
+        description: >-
+          Published procedures or open texts that run this example, or one like
+          it. check_sources.py checks each DOI against Crossref.
+        type: array
+        minItems: 1
+        items:
+          $ref: "#/$defs/source"
+
+  source:
+    type: object
+    additionalProperties: false
+    required: [match, read, note]
+    anyOf:
+      - required: [doi]
+      - required: [url]
+      - required: [citation]
+    properties:
+      doi:
+        description: The DOI, such as 10.15227/orgsyn.063.0066, without https://doi.org/.
+        type: string
+        pattern: "^10\\.[0-9]{4,9}/\\S+$"
+      url:
+        description: For an open web source with no DOI, such as a LibreTexts page.
+        type: string
+        pattern: "^https://\\S+$"
+      citation:
+        description: For a source with neither, such as a textbook page.
+        $ref: "#/$defs/text"
+      match:
+        $ref: "#/$defs/source-match"
+      read:
+        description: >-
+          True only if someone read the source's text and compared its
+          conditions with this example's. False if it was chosen from its
+          title alone, as for Organic Syntheses procedures found through
+          Crossref.
+        type: boolean
+      note:
+        description: Which step or part of the source, and how this example differs from it.
+        $ref: "#/$defs/text"
+
+  link:
+    type: object
+    additionalProperties: false
+    required: [id, relation]
+    properties:
+      id:
+        description: The linked reaction's id. It must have a file.
+        type: string
+      relation:
+        $ref: "#/$defs/relation"
+      note:
+        description: One phrase on why the link matters.
+        $ref: "#/$defs/text"

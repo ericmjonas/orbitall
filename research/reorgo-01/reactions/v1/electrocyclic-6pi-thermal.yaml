@@ -1,0 +1,60 @@
+id: electrocyclic-6pi-thermal
+name: Thermal 6π electrocyclic ring closure of hexatrienes
+area: pericyclic
+weeks:
+  taught: S2-W6
+  order: 2
+priority: core
+summary: >
+  On heating, a (Z)-hexa-1,3,5-triene closes to a cyclohexa-1,3-diene in one
+  concerted step. With six π electrons, the termini turn in opposite
+  directions (disrotatory), so the geometry of the outer double bonds sets the
+  relative configuration of the new sp³ carbons.
+outcome:
+  regiochemistry: Not applicable; the new σ bond joins the two ends of the triene.
+  stereochemistry: >
+    Disrotatory. (E,Z,E)-trienes give cis-5,6-disubstituted cyclohexadienes;
+    (E,Z,Z)-trienes give trans ones. The central double bond must be (Z).
+steps:
+  - primitives: [electrocyclic]
+    text: >
+      The termini rotate in opposite directions and bond. The triene's HOMO
+      (ψ3) has terminal lobes of the same phase on the same face, so
+      disrotation gives bonding overlap.
+    via: {kind: transition-state, name: disrotatory transition state}
+examples:
+  - shows: disrotation giving the cis product
+    substrate: (2E,4Z,6E)-octa-2,4,6-triene
+    product: cis-5,6-dimethylcyclohexa-1,3-diene (meso)
+    reagents:
+      - heat
+    solvent: an inert hydrocarbon
+    temperature: about 150 °C
+  - shows: disrotation giving the trans product
+    substrate: (2E,4Z,6Z)-octa-2,4,6-triene
+    product: (±)-trans-5,6-dimethylcyclohexa-1,3-diene
+    reagents:
+      - heat
+    solvent: an inert hydrocarbon
+competes_with:
+  - The reverse ring opening, which is usually slower because the cyclohexadiene is more stable.
+fails_when:
+  - The central double bond is (E), so the ends can't reach each other.
+evidence:
+  - Each triene isomer gives a single diastereomer of the product, the one disrotation predicts.
+related:
+  - id: electrocyclic-4pi-thermal
+    relation: contrast
+    note: four electrons, conrotatory
+  - id: electrocyclic-photochemical
+    relation: contrast
+    note: light reverses the rotation rule
+  - id: diels-alder
+    relation: contrast
+    note: another thermally allowed six-electron pericyclic reaction
+provenance:
+  origin: original table, section 7, "Thermal 6π electrocyclic closure"
+  changes:
+    - Product named in full as cis-5,6-dimethylcyclohexa-1,3-diene (all three reviews), and marked meso.
+    - Added the (E,Z,Z) isomer, which gives the trans product.
+  checked: false

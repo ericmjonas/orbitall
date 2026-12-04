@@ -1,0 +1,74 @@
+id: alcohol-to-chloride-socl2
+name: Alcohol to alkyl chloride with SOCl₂
+also_known_as: [thionyl chloride chlorination]
+area: alcohols
+weeks:
+  taught: S1-W11
+  order: 10
+priority: core
+summary: >
+  Thionyl chloride turns the OH of a primary or secondary alcohol into a
+  chlorosulfite, a good leaving group, and chloride then displaces it. With
+  pyridine the displacement is SN2, so a stereocenter is inverted. The
+  by-products SO₂ and HCl are gases (HCl is taken up by pyridine).
+outcome:
+  regiochemistry: Cl replaces OH on the same carbon, without rearrangement at primary and secondary carbons.
+  stereochemistry: >
+    With pyridine, inversion at the carbinol carbon (SN2). Without a base,
+    secondary chlorosulfites can give the chloride with retention by an
+    ion-pair path (SNi). The outcome depends on conditions, so the base
+    should always be stated.
+steps:
+  - primitives: [ligand-exchange]
+    text: The alcohol oxygen attacks sulfur and displaces one chloride.
+    via: {kind: intermediate, name: protonated alkyl chlorosulfite}
+  - primitives: [proton-transfer]
+    text: Pyridine removes the proton from oxygen.
+    via: {kind: intermediate, name: alkyl chlorosulfite (ROS(O)Cl)}
+  - primitives: [backside-substitution]
+    text: >
+      Chloride attacks the carbon from the back side and displaces the
+      chlorosulfite group, which falls apart into SO₂ and Cl⁻. The C–O bond
+      breaks here, so this is where inversion happens.
+examples:
+  - shows: inversion at a stereocenter with pyridine
+    substrate: (S)-octan-2-ol
+    product: (R)-2-chlorooctane
+    reagents: [SOCl₂, pyridine]
+    solvent: CH₂Cl₂
+    temperature: 0 °C to rt
+  - shows: a simple primary alcohol, without rearrangement
+    substrate: butan-1-ol
+    product: 1-chlorobutane
+    reagents: [SOCl₂, pyridine]
+    solvent: CH₂Cl₂
+competes_with:
+  - Elimination, at secondary and especially tertiary carbons.
+  - Retention by the SNi path when no base is present.
+fails_when:
+  - The alcohol is tertiary; elimination and SN1 dominate.
+  - The carbinol carbon is too hindered for backside attack, such as neopentyl.
+  - The molecule has groups that react with SOCl₂ or HCl, such as carboxylic acids (which become acid chlorides) or acid-sensitive protecting groups.
+evidence:
+  - Alkyl chlorosulfites can be made and isolated, and they give the alkyl chloride and SO₂ when they decompose.
+  - Optically active secondary alcohols give inverted chlorides with pyridine and largely retained chlorides without it (Hughes, Ingold and coworkers), which is why two paths are drawn.
+related:
+  - id: alcohol-to-bromide-pbr3
+    relation: variant
+    note: the bromide, also with inversion
+  - id: sulfonate-ester-formation
+    relation: contrast
+    note: makes the leaving group without breaking the C–O bond
+  - id: sn2
+    relation: uses
+  - id: acid-chloride-formation
+    relation: variant
+    note: the same reagent on a carboxylic acid
+safety:
+  - SOCl₂ reacts violently with water and gives off SO₂ and HCl. Use a fume hood.
+provenance:
+  origin: original table, section 3, "Alcohol substitution"
+  changes:
+    - Added (S)-octan-2-ol as a stereodefined example, since butan-1-ol can't show inversion (Fable 5.2, Gemini 4 Carbon).
+    - Stated inversion with pyridine and the SNi retention path without it, worded so that it isn't a blanket rule (Fable 5.2, GPT-6.2 Astra).
+  checked: false

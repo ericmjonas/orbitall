@@ -1,0 +1,62 @@
+id: boc-protection
+name: Boc protection of amines
+also_known_as: [tert-butoxycarbonylation]
+area: amines
+weeks:
+  taught: S2-W10
+  order: 22
+priority: recommended
+summary: >
+  An amine attacks di-tert-butyl dicarbonate (Boc₂O) at one C=O, and the
+  tetrahedral intermediate expels tert-butyl carbonate, which falls apart to
+  CO₂ and tert-butoxide. The product is a carbamate. The nitrogen lone pair
+  is now shared with the C=O, so the nitrogen is no longer basic or
+  nucleophilic. The Boc group survives base, nucleophiles and hydrogenation,
+  and comes off with acid.
+outcome:
+  regiochemistry: >
+    Chemoselective for nitrogen. Amines react much faster than alcohols, so an
+    amino alcohol is protected on nitrogen.
+  stereochemistry: >
+    No bond to a stereocenter is made or broken, so configuration is kept.
+steps:
+  - primitives: [nucleophilic-addition]
+    text: The amine nitrogen adds to one C=O of Boc₂O.
+    via: {kind: intermediate, name: tetrahedral intermediate}
+  - primitives: [tetrahedral-collapse]
+    text: The C=O reforms and tert-butyl carbonate leaves.
+  - primitives: [heterolysis]
+    text: tert-Butyl carbonate falls apart into CO₂ and tert-butoxide.
+  - primitives: [proton-transfer]
+    text: tert-Butoxide or the added base removes the N–H proton, giving the neutral carbamate.
+examples:
+  - shows: configuration kept at the α-carbon of an amino acid ester
+    substrate: L-phenylalanine methyl ester hydrochloride ((S))
+    product: N-Boc-L-phenylalanine methyl ester ((S))
+    reagents: [Boc₂O, Et₃N]
+    solvent: CH₂Cl₂
+    temperature: rt
+  - shows: nitrogen protected in the presence of an alcohol
+    substrate: 2-aminoethan-1-ol
+    product: tert-butyl N-(2-hydroxyethyl)carbamate
+    reagents: [Boc₂O]
+    solvent: CH₂Cl₂ or aqueous dioxane
+    notes: Alcohols need DMAP as a catalyst to react with Boc₂O at a useful rate.
+fails_when:
+  - The amine is very weakly nucleophilic, such as an electron-poor aniline; DMAP or heating may be needed.
+evidence:
+  - CO₂ is given off as the reaction runs, from the breakdown of tert-butyl carbonate.
+related:
+  - id: boc-deprotection
+    relation: reverse
+  - id: acid-chloride-aminolysis
+    relation: variant
+    note: the same addition–elimination at a C=O, with a different leaving group
+  - id: tbs-protection
+    relation: contrast
+    note: the usual protecting group for alcohols
+provenance:
+  origin: added from the reviews (Gemini 4 Carbon; also Fable 5.2)
+  changes:
+    - New reaction, an amine protecting group (Fable 5.2, Gemini 4 Carbon).
+  checked: false

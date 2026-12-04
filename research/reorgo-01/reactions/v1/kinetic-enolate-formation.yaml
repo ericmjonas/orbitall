@@ -1,0 +1,72 @@
+id: kinetic-enolate-formation
+name: Kinetic enolate formation with LDA
+area: enols-enolates
+weeks:
+  taught: S2-W11
+  order: 2
+priority: core
+summary: >
+  A strong, bulky, non-nucleophilic base at −78 °C removes the most
+  accessible α-H fast and irreversibly, turning all of the ketone into one
+  lithium enolate. With an unsymmetrical ketone this is the less substituted
+  enolate, which then reacts with an electrophile at that side.
+outcome:
+  regiochemistry: >
+    Deprotonation at the less substituted, less hindered α carbon. The
+    enolate forms faster there; it is not the more stable enolate.
+  stereochemistry: >
+    The deprotonated α carbon becomes planar. Other stereocenters, such as
+    the methyl-bearing carbon of 2-methylcyclohexanone, are untouched. With
+    acyclic ketones in THF, LDA gives mainly the (E)-enolate (O–Li taken as
+    the higher-priority group); adding HMPA shifts it toward the (Z)-enolate.
+steps:
+  - primitives: [proton-transfer]
+    text: >
+      Lithium coordinates to the carbonyl oxygen, and the amide nitrogen
+      removes the α-H through a cyclic transition state. Diisopropylamine
+      (pKa about 36) is a far weaker acid than the ketone (pKa about 19–20),
+      so the step is irreversible. The ketone is added to excess LDA, so no
+      neutral ketone is left to reprotonate the enolate and let it
+      equilibrate.
+    via: {kind: transition-state, name: cyclic six-membered (Ireland) deprotonation transition state}
+examples:
+  - shows: regiochemistry, by trapping the enolate on oxygen
+    substrate: (±)-2-methylcyclohexan-1-one
+    product: (±)-6-methyl-1-(trimethylsilyloxy)cyclohex-1-ene (via lithium 6-methylcyclohex-1-en-1-olate)
+    reagents: [LDA (slight excess), then Me₃SiCl]
+    solvent: THF
+    temperature: −78 °C
+    notes: The more substituted silyl enol ether is the minor product. LDA is made from i-Pr₂NH and n-BuLi.
+competes_with:
+  - Proton exchange between enolate and leftover ketone, which equilibrates toward the more substituted enolate if the ketone is in excess or the mixture is warmed.
+fails_when:
+  - The solvent is protic, or the base is not strong enough to deprotonate the ketone completely.
+  - The substrate is an aldehyde; aldehyde enolates condense with unreacted aldehyde too fast to be made cleanly this way.
+evidence:
+  - >
+    Trapping the enolate solution with Me₃SiCl, or quenching it with D₂O,
+    shows mainly the less substituted isomer under these conditions and
+    mainly the more substituted one under equilibrating conditions.
+related:
+  - id: thermodynamic-enolate-formation
+    relation: contrast
+    note: reversible conditions give the more substituted enolate
+  - id: keto-enol-tautomerization
+    relation: contrast
+    note: catalytic base gives only a trace of enolate
+  - id: enolate-alkylation
+    relation: step-of
+  - id: directed-aldol-lda
+    relation: step-of
+  - id: proton-transfer-equilibrium
+    relation: uses
+    note: the pKa gap makes it irreversible
+safety:
+  - n-BuLi, used to make LDA, is pyrophoric.
+provenance:
+  origin: original table, section 10, "Kinetic enolate formation"
+  changes:
+    - Numbered the ketone so the deprotonated carbon is C6, and named the product as a lithium enolate, not an enol (GPT-6.2 Astra).
+    - Added trapping with Me₃SiCl so the example ends in an isolable product that shows the regiochemistry (Fable 5.2, GPT-6.2 Astra).
+    - Labeled the substrate and product racemic.
+  checked: false

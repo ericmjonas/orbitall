@@ -1,0 +1,104 @@
+id: gabriel-synthesis
+name: Gabriel synthesis of primary amines
+area: amines
+weeks:
+  taught: S2-W8
+  order: 2
+priority: recommended
+summary: >
+  Phthalimide's anion is alkylated once by SN2 and then cut off with
+  hydrazine, giving a primary amine. The imide nitrogen's lone pair is shared
+  with two C=O groups, and the N-alkylphthalimide has no N–H left to lose, so
+  it is not nucleophilic and can't be alkylated again. This solves the
+  overalkylation problem of direct amine alkylation.
+outcome:
+  regiochemistry: Not applicable. Nitrogen ends up where the halide was.
+  stereochemistry: >
+    Inversion at the carbon that bore the halide (SN2). The hydrazine step
+    breaks only the bonds from nitrogen to the carbonyl carbons, so it leaves
+    that carbon untouched. In practice the reaction works well only with
+    methyl and unhindered primary halides, where there is usually no
+    stereocenter to invert.
+steps:
+  - primitives: [proton-transfer]
+    text: >
+      Base removes the N–H proton of phthalimide (pKa about 8), which is acidic
+      because the anion is delocalized onto both carbonyl oxygens. Potassium
+      phthalimide is usually bought or made beforehand.
+    via: {kind: intermediate, name: phthalimide anion}
+  - primitives: [backside-substitution]
+    text: >
+      The phthalimide nitrogen attacks the alkyl halide, and the halide
+      leaves, giving the neutral N-alkylphthalimide.
+    via: {kind: transition-state, name: SN2 transition state}
+  - primitives: [nucleophilic-addition, proton-transfer, tetrahedral-collapse]
+    text: >
+      Hydrazine adds to one imide C=O. The nitrogen that added loses a proton,
+      and the tetrahedral intermediate collapses, breaking one C–N bond of the
+      imide and opening the ring. The alkylated nitrogen takes the electron
+      pair but stays attached to the other carbonyl, as an amide anion.
+    via: {kind: intermediate, name: tetrahedral intermediate}
+  - primitives: [proton-transfer]
+    text: >
+      The amide nitrogen is protonated. The ring-opened molecule now has an
+      acyl hydrazide, C(=O)NHNH₂, next to a secondary amide, C(=O)NHR, on the
+      benzene ring.
+  - primitives: [nucleophilic-addition, proton-transfer, tetrahedral-collapse]
+    text: >
+      The free NH₂ of the hydrazide attacks the amide C=O intramolecularly,
+      giving a cyclic tetrahedral intermediate. A proton moves from the
+      attacking nitrogen to the amide nitrogen, and collapse then expels the
+      neutral primary amine, RNH₂. Phthalhydrazide forms as a cyclic
+      by-product, which precipitates.
+    via: {kind: intermediate, name: cyclic tetrahedral intermediate}
+examples:
+  - shows: a primary amine with no secondary or tertiary amine
+    substrate: 1-bromobutane
+    product: butan-1-amine
+    reagents: [potassium phthalimide, then N₂H₄ (hydrazine) in EtOH at reflux]
+    solvent: DMF for the alkylation
+    notes: >
+      The hydrazine step is the Ing–Manske procedure. Hydrolysis with strong
+      acid or base also frees the amine, but slowly and under harsh
+      conditions. In the workup, acid keeps the amine in solution as its
+      ammonium salt while the phthalhydrazide is filtered off; base then
+      frees the amine.
+competes_with:
+  - E2 elimination with secondary halides.
+fails_when:
+  - >
+    The halide is secondary and hindered, tertiary, or primary with a fully
+    branched neighboring carbon (neopentyl). SN2 is then very slow or doesn't
+    happen. If the halide has a β-H, elimination can take over.
+  - The halide is aryl or vinyl (no SN2).
+  - A secondary or tertiary amine is wanted; the method only makes primary amines.
+  - The molecule has an aldehyde or ketone, which reacts with hydrazine to give a hydrazone, or an ester, which hydrazine can also attack.
+evidence:
+  - The N-alkylphthalimide is a stable compound that can be isolated before the hydrazine step, and under the alkylation conditions it does not react with more alkyl halide.
+  - The by-product isolated from the hydrazine step is the cyclic phthalhydrazide, so hydrazine has attacked both carbonyl groups.
+related:
+  - id: amine-alkylation
+    relation: contrast
+    note: direct alkylation overalkylates
+  - id: azide-reduction-amine-synthesis
+    relation: contrast
+    note: the other common route to primary amines from alkyl halides
+  - id: reductive-amination
+    relation: contrast
+    note: makes amines from carbonyl compounds, also without overalkylation
+  - id: mitsunobu-reaction
+    relation: contrast
+    note: makes the N-alkylphthalimide from an alcohol instead of a halide, with inversion
+  - id: sn2
+    relation: uses
+  - id: amide-hydrolysis
+    relation: contrast
+    note: the older, harsher way to free the amine
+safety:
+  - Hydrazine is toxic, corrosive and a probable human carcinogen. Anhydrous hydrazine can explode; use the hydrate.
+provenance:
+  origin: added from the reviews (GPT-6.2 Astra, Gemini 4 Carbon; also Fable 5.2)
+  changes:
+    - New reaction, the standard answer to overalkylation (Fable 5.2, GPT-6.2 Astra, Gemini 4 Carbon).
+    - "v2: revised from the GPT-6.2 Astra and Gemini 4 Carbon reviews, judged by Fable 5.2: put a proton transfer before each tetrahedral collapse in the hydrazine steps, so that the amine leaves as neutral RNH₂, not RNH⁻; said that the first collapse opens the ring without releasing anything; added neopentyl halides and hydrazine-sensitive groups to the failures, and no longer says that failed SN2 always means E2; added the phthalhydrazide evidence, the workup, and links to reductive-amination and mitsunobu-reaction."
+  checked: false

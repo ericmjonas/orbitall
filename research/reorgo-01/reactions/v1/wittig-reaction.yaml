@@ -1,0 +1,100 @@
+id: wittig-reaction
+name: Wittig reaction
+also_known_as: [Wittig olefination]
+area: carbonyl-addition
+weeks:
+  taught: S1-W13
+  order: 5
+priority: core
+summary: >
+  A phosphorus ylide turns the C=O of an aldehyde or ketone into a C=C bond,
+  exactly where the C=O was. The ylide is made in place from a phosphonium
+  salt and a base. It reacts with the carbonyl compound to give a
+  four-membered oxaphosphetane, which falls apart to the alkene and Ph₃P=O. The
+  very strong P=O bond drives the reaction.
+outcome:
+  regiochemistry: >
+    The new C=C forms exactly where the C=O was, with no positional isomers.
+    This is the main advantage over making the alkene by dehydrating an
+    alcohol.
+  stereochemistry: >
+    Unstabilized ylides (R = alkyl) give mainly the Z-alkene with aldehydes,
+    best under lithium-free conditions. Stabilized ylides (R = CO₂R, COR) give
+    mainly the E-alkene. Semistabilized ylides (R = aryl) often give mixtures.
+steps:
+  - primitives: [backside-substitution]
+    text: Ph₃P displaces bromide from an alkyl halide by SN2, giving a phosphonium salt.
+    via:
+      kind: intermediate
+      name: alkyltriphenylphosphonium salt
+  - primitives: [proton-transfer]
+    text: >
+      A strong base (n-BuLi, NaHMDS or KOt-Bu) removes a proton from the
+      carbon next to phosphorus, giving the ylide. A stabilized ylide needs
+      only a weak base, or can be bought.
+    via:
+      kind: intermediate
+      name: phosphorus ylide
+  - primitives: [cycloaddition]
+    text: >
+      The ylide carbon bonds to the carbonyl carbon and the carbonyl oxygen
+      to phosphorus, giving an oxaphosphetane. For unstabilized ylides this is
+      best drawn as an asynchronous [2+2] cycloaddition; a separate betaine
+      intermediate isn't needed. The geometry of this step sets the E/Z ratio.
+    via:
+      kind: intermediate
+      name: oxaphosphetane
+  - primitives: [cycloaddition]
+    text: >
+      The oxaphosphetane breaks apart in a syn cycloreversion, giving the
+      alkene and triphenylphosphine oxide. A cis-oxaphosphetane gives the
+      Z-alkene.
+examples:
+  - shows: the C=C forms exactly where the C=O was
+    substrate: cyclohexanone
+    product: methylenecyclohexane
+    reagents: [Ph₃P⁺CH₃ Br⁻, n-BuLi, then cyclohexanone]
+    solvent: dry THF
+    notes: >
+      Adding CH₃MgBr and then dehydrating the alcohol would give mainly
+      1-methylcyclohex-1-ene instead.
+  - shows: Z selectivity of an unstabilized ylide
+    substrate: benzaldehyde
+    product: (Z)-prop-1-en-1-ylbenzene (major), with the E isomer minor
+    reagents: [Ph₃P⁺CH₂CH₃ Br⁻, NaHMDS, then benzaldehyde]
+    solvent: dry THF
+    temperature: −78 °C to rt
+  - shows: E selectivity of a stabilized ylide
+    substrate: benzaldehyde
+    product: ethyl (E)-3-phenylprop-2-enoate (ethyl cinnamate) (major)
+    reagents: [Ph₃P=CHCO₂Et]
+    solvent: CH₂Cl₂ or toluene
+competes_with:
+  - The minor alkene stereoisomer.
+  - Lithium salts lower the Z selectivity of unstabilized ylides.
+fails_when:
+  - Stabilized ylides react slowly or not at all with ketones, especially hindered ones. The Horner–Wadsworth–Emmons reaction is used instead.
+  - The molecule has acidic protons that the base or the unstabilized ylide removes first.
+evidence:
+  - Oxaphosphetanes have been seen directly by low-temperature ³¹P NMR (Vedejs) and decompose to the alkene and Ph₃P=O on warming.
+  - The E/Z ratio of the alkene matches the cis/trans ratio of the oxaphosphetane, so the cycloreversion is stereospecific and syn.
+related:
+  - id: horner-wadsworth-emmons
+    relation: variant
+    note: phosphonate carbanion, E-selective, water-soluble by-product
+  - id: sn2
+    relation: uses
+    note: making the phosphonium salt
+  - id: e1-alcohol-dehydration
+    relation: contrast
+    note: Grignard addition then dehydration puts the C=C in the more substituted position
+safety:
+  - n-BuLi is pyrophoric. NaHMDS and the unstabilized ylide react with water and air.
+provenance:
+  origin: original table, section 4, "Wittig olefination"
+  changes:
+    - Added the oxaphosphetane and its syn cycloreversion, and said a betaine isn't needed (all three reviews; GPT-6.2 Astra on the betaine).
+    - Made the ylide in place from the phosphonium salt and a base, rather than as a bottle reagent (Fable 5.2, Gemini 4 Carbon).
+    - Added examples that make 1,2-disubstituted alkenes, to show Z selectivity for unstabilized and E for stabilized ylides (Fable 5.2, Gemini 4 Carbon).
+    - Replaced benzaldehyde → styrene with cyclohexanone → methylenecyclohexane as the regiochemistry example (not from a review).
+  checked: false

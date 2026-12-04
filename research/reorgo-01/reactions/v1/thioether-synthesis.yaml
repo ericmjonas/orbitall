@@ -1,0 +1,66 @@
+id: thioether-synthesis
+name: Thioether (sulfide) synthesis by S-alkylation
+area: ethers-epoxides-sulfides
+weeks:
+  taught: S2-W4
+  order: 6
+priority: core
+summary: >
+  A thiolate displaces a halide by SN2, giving a sulfide. It is the sulfur
+  version of the Williamson synthesis, but works better: thiols are more
+  acidic than alcohols, and thiolates are more nucleophilic and less basic than
+  alkoxides, so even secondary halides give mostly substitution.
+outcome:
+  regiochemistry: The new C–S bond forms at the carbon that carried the leaving group.
+  stereochemistry: Inversion at a stereogenic alkyl carbon.
+steps:
+  - primitives: [proton-transfer]
+    text: >
+      A mild base such as NaOH or K₂CO₃ deprotonates the thiol (pKa about 10
+      for an alkanethiol, lower for thiophenol). This step is skipped if the
+      sodium thiolate is used directly.
+    via: {kind: intermediate, name: thiolate ion}
+  - primitives: [backside-substitution]
+    text: The thiolate sulfur attacks the alkyl carbon from the back, and bromide leaves.
+examples:
+  - shows: S-alkylation at the ethyl carbon
+    substrate: sodium thiophenolate (PhSNa)
+    product: ethyl phenyl sulfide
+    reagents:
+      - bromoethane
+    solvent: DMF
+  - shows: inversion at a secondary carbon, with little E2
+    substrate: (R)-2-bromooctane
+    product: (S)-2-(phenylsulfanyl)octane
+    reagents:
+      - PhSNa
+    solvent: DMF
+    notes: The label changes from R to S because SPh takes the priority of Br and the geometry inverts.
+competes_with:
+  - E2 with hindered halides, though much less than with alkoxides.
+  - Oxidation of thiolate to the disulfide (RS–SR) in air.
+  - Further alkylation of the sulfide to a sulfonium salt with excess of a reactive alkyl halide.
+fails_when:
+  - The halide is tertiary or on an sp² carbon.
+evidence:
+  - Second-order kinetics and inversion at a stereogenic carbon show an SN2 mechanism.
+related:
+  - id: williamson-ether-synthesis
+    relation: variant
+    note: the oxygen version
+  - id: sn2
+    relation: uses
+  - id: sulfonium-salt-formation
+    relation: contrast
+    note: the sulfide product can itself be alkylated
+  - id: sulfide-oxidation
+    relation: next-step
+    note: what is usually done with the sulfide next
+safety:
+  - Thiols have a strong stench; work in a hood and quench with bleach.
+provenance:
+  origin: original table, section 6, "Thioether synthesis"
+  changes:
+    - Called it S-alkylation by SN2, with the thiolate as the nucleophile (GPT-6.2 Astra).
+    - Added a secondary-halide example to show inversion, as the brief asks for a stereodefined example.
+  checked: false

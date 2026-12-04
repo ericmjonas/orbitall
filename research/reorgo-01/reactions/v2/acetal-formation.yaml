@@ -1,0 +1,109 @@
+id: acetal-formation
+name: Acetal formation
+also_known_as: [ketal formation, acetal protection of a carbonyl group]
+area: carbonyl-addition
+weeks:
+  taught: S1-W12
+  order: 3
+  revisited: [S2-W10]
+priority: core
+summary: >
+  An aldehyde or ketone and two equivalents of an alcohol (or one of a 1,2-diol)
+  give an acetal and water, with an acid catalyst. Every step is reversible, so
+  the reaction is driven by removing or trapping the water, or by using a
+  large excess of the alcohol. The key intermediate is an oxocarbenium ion.
+  Acetals are stable to base, hydride and organometallic reagents, so they
+  are the standard protecting group for aldehydes and ketones.
+outcome:
+  regiochemistry: >
+    Not applicable for a single carbonyl group. Aldehydes form acetals faster
+    and more favorably than ketones. Esters and amides don't form acetals
+    under these conditions, so a ketone can be protected next to an ester. A
+    carboxylic acid doesn't form an acetal either, but it does react: acid
+    and an alcohol turn it into an ester (Fischer esterification).
+  stereochemistry: >
+    Not applicable to the examples here. An acetal from one alcohol or from
+    ethylene glycol has no new stereocenter. With an unsymmetrical diol and an
+    aldehyde or unsymmetrical ketone, the acetal carbon becomes a
+    stereocenter, and a chiral diol then gives diastereomers.
+steps:
+  - primitives: [proton-transfer]
+    text: The acid catalyst protonates the carbonyl oxygen.
+    via:
+      kind: intermediate
+      name: O-protonated carbonyl, R₂C=O⁺H
+  - primitives: [nucleophilic-addition]
+    text: The alcohol adds to the carbonyl carbon.
+  - primitives: [proton-transfer]
+    text: The added oxygen loses its proton, giving the neutral hemiacetal.
+    via:
+      kind: intermediate
+      name: hemiacetal
+  - primitives: [proton-transfer]
+    text: The acid protonates the OH of the hemiacetal, making water the leaving group.
+  - primitives: [heterolysis]
+    text: >
+      Water leaves, pushed out by a lone pair on the OR oxygen. This gives an
+      oxocarbenium ion, with C=O⁺R. Unlike the protonated carbonyl of step
+      1, it has no proton on oxygen to lose.
+    via:
+      kind: intermediate
+      name: oxocarbenium ion
+  - primitives: [cation-capture]
+    text: A second alcohol (or the second OH of the diol) adds to the oxocarbenium ion.
+  - primitives: [proton-transfer]
+    text: Loss of a proton gives the acetal and returns the acid catalyst.
+examples:
+  - shows: a dimethyl acetal, with water removed by a drying agent
+    substrate: benzaldehyde
+    product: (dimethoxymethyl)benzene (benzaldehyde dimethyl acetal)
+    reagents:
+      - MeOH
+      - p-TsOH (catalytic)
+      - HC(OMe)₃ or 3 Å molecular sieves, to remove water
+    solvent: methanol
+    notes: >
+      Methanol boils below water and forms no azeotrope with it, so a
+      Dean–Stark trap doesn't work here. Trimethyl orthoformate reacts with
+      the water instead, giving methyl formate and methanol. Molecular sieves
+      adsorb the water. The acid is neutralized, for example with NaHCO₃ or
+      Et₃N, before workup, so that it doesn't hydrolyze the acetal.
+  - shows: chemoselective protection of a ketone next to an ester, as a cyclic acetal
+    substrate: ethyl 4-oxocyclohexane-1-carboxylate
+    product: ethyl 1,4-dioxaspiro[4.5]decane-8-carboxylate
+    reagents: [ethylene glycol, p-TsOH (catalytic)]
+    solvent: toluene
+    temperature: reflux, with a Dean–Stark trap
+    notes: The ester is untouched. The cyclic acetal forms more easily than a dimethyl acetal, because the second addition is intramolecular.
+competes_with:
+  - An oxocarbenium ion with an α-hydrogen can lose that proton to give an enol ether. In acid this is reversible, so the enol ether is usually only a minor product.
+fails_when:
+  - Water is left in the mixture. With ketones especially, the equilibrium then lies on the carbonyl side. Aldehydes in a large excess of dry alcohol can still give mostly acetal.
+  - The molecule has groups that don't survive acid, such as a tert-butyl ester or a silyl ether that is easily cleaved.
+evidence:
+  - Hemiacetals of simple aldehydes are seen directly by NMR in alcohol solution, and they don't go on to the acetal at a useful rate without acid.
+  - Acetals form and hydrolyze with acid catalysis, and are stable to base. That fits a mechanism in which OH or OR is protonated before the C–O bond breaks, so that neutral water or alcohol leaves, not hydroxide or alkoxide.
+  - Hydrolysis of an acetal made from an optically active alcohol gives back the alcohol with its configuration unchanged. The bond that breaks is the one from oxygen to the acetal carbon, not the one from oxygen to the alcohol's carbon.
+related:
+  - id: acetal-hydrolysis
+    relation: reverse
+  - id: carbonyl-hydration
+    relation: contrast
+    note: water instead of alcohol. It stops at the 1,1-diol, which corresponds to the hemiacetal
+  - id: imine-formation
+    relation: contrast
+    note: the same addition then loss of water, with an amine
+  - id: fischer-esterification
+    relation: contrast
+    note: the same acid-catalyzed addition of an alcohol and loss of water, at a carboxylic acid
+  - id: tbs-protection
+    relation: contrast
+    note: the usual protecting group for an alcohol
+provenance:
+  origin: original table, section 4, "Acetal formation"
+  changes:
+    - Replaced "water removal" from methanol, which a Dean–Stark trap can't do, with trimethyl orthoformate or molecular sieves (Gemini 4 Carbon).
+    - Renamed the "oxocarbenium-like intermediate" an oxocarbenium ion, and wrote out all the proton transfers (Fable 5.2, Gemini 4 Carbon).
+    - Added a cyclic acetal from ethylene glycol with a Dean–Stark trap, as a chemoselective protecting group (Fable 5.2, Gemini 4 Carbon, GPT-6.2 Astra).
+    - "v2: revised from the GPT-6.2 Astra and Gemini 4 Carbon reviews, judged by Fable 5.2: said that removing water drives the equilibrium and isn't an absolute requirement; noted that carboxylic acids are esterified under these conditions; noted when the acetal carbon becomes a stereocenter; renamed the step 1 intermediate an O-protonated carbonyl, so only the C=O⁺R ion is called an oxocarbenium ion; reworded the acid-catalysis evidence and added the retention-of-configuration evidence; relabeled carbonyl-hydration as a contrast and linked fischer-esterification; added neutralizing the acid before workup."
+  checked: false

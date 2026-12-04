@@ -1,0 +1,74 @@
+id: nitroarene-reduction
+name: Reduction of nitroarenes to anilines
+area: amines
+weeks:
+  taught: S2-W8
+  order: 5
+  revisited: [S1-W14]
+priority: recommended
+summary: >
+  A nitro group on a benzene ring is reduced to NH₂ by a metal in acid (Fe,
+  Sn or Zn with HCl, or SnCl₂) or by hydrogen over a catalyst. With nitration
+  it is the usual way to put NH₂ on a ring, and it leads to diazonium
+  chemistry. It turns a strongly deactivating meta-director into a strongly
+  activating ortho/para-director.
+outcome:
+  regiochemistry: Not applicable. NH₂ ends up where NO₂ was.
+  stereochemistry: Not applicable. No stereocenter is made or changed.
+steps:
+  - primitives: [electron-transfer, proton-transfer]
+    text: >
+      The metal gives electrons to the nitro group, and acid protonates it, two
+      electrons and two protons in all.
+  - primitives: [heterolysis]
+    text: Water is lost, giving the nitroso compound.
+    via: {kind: intermediate, name: nitrosoarene (Ar–N=O)}
+  - primitives: [electron-transfer, proton-transfer]
+    text: Two more electrons and two protons give the N-arylhydroxylamine.
+    via: {kind: intermediate, name: N-arylhydroxylamine (Ar–NHOH)}
+  - primitives: [electron-transfer, proton-transfer, heterolysis]
+    text: >
+      The last two electrons and two protons cleave the N–O bond, giving the
+      anilinium ion and water. Six electrons are used in all.
+    via: {kind: intermediate, name: anilinium ion}
+  - primitives: [proton-transfer]
+    text: Aqueous base in the workup frees the aniline from its salt.
+examples:
+  - shows: metal–acid reduction, with NH₂ where NO₂ was
+    substrate: 4-nitrotoluene
+    product: 4-methylaniline (p-toluidine)
+    reagents: [Fe, HCl, then aqueous NaOH]
+    solvent: H₂O/EtOH
+    temperature: reflux
+  - shows: catalytic hydrogenation leaving an ester untouched, after a meta nitration
+    substrate: methyl 3-nitrobenzoate
+    product: methyl 3-aminobenzoate
+    reagents: [H₂, Pd/C]
+    solvent: MeOH
+    notes: >
+      H₂ with Pd/C also reduces C=C bonds and can remove aryl bromides and
+      iodides; Fe or SnCl₂ in acid leaves them alone.
+competes_with:
+  - Under neutral or basic conditions, partly reduced products such as azoxy and azo compounds, or the hydroxylamine.
+fails_when:
+  - The molecule has groups that the chosen reductant also reduces, such as alkenes or aryl halides under H₂ and Pd/C.
+evidence:
+  - The nitroso and N-arylhydroxylamine intermediates can be isolated under milder conditions; for example, Zn with aqueous NH₄Cl stops at N-phenylhydroxylamine.
+related:
+  - id: eas-nitration
+    relation: previous-step
+    note: makes the nitroarene; together they put NH₂ on a ring
+  - id: diazotization
+    relation: next-step
+    note: the usual next step for the aniline
+  - id: eas-meta-director
+    relation: contrast
+    note: NO₂ directs meta, NH₂ directs ortho/para
+  - id: catalytic-hydrogenation
+    relation: variant
+    note: the H₂/Pd version uses the same kind of catalyst
+provenance:
+  origin: added from the reviews (GPT-6.2 Astra, Gemini 4 Carbon; also Fable 5.2)
+  changes:
+    - New reaction, the link from nitration to diazonium chemistry (Fable 5.2, GPT-6.2 Astra, Gemini 4 Carbon).
+  checked: false

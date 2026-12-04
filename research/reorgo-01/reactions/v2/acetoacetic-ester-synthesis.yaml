@@ -1,0 +1,104 @@
+id: acetoacetic-ester-synthesis
+name: Acetoacetic ester synthesis
+area: enols-enolates
+weeks:
+  taught: S2-W11
+  order: 10
+priority: core
+summary: >
+  Ethyl acetoacetate is deprotonated by ethoxide, alkylated by SN2 at the
+  carbon between its two carbonyl groups, then hydrolyzed and decarboxylated.
+  The net result is a methyl ketone, CH₃COCH₂R, as if acetone had been
+  alkylated on one side only.
+outcome:
+  regiochemistry: >
+    Alkylation at C2, the carbon between the two carbonyl groups, which is the
+    one ethoxide deprotonates. The final ketone carries the new group on the
+    carbon next to C=O, away from the original methyl.
+  stereochemistry: >
+    One alkylation leaves a CH₂ at the α carbon of the ketone, so there is no
+    stereocenter there. After two alkylations with different groups, the α
+    carbon is a stereocenter. It is set when the flat enol tautomerizes, so it
+    forms as a racemate. A stereocenter at the halide's carbon is inverted by
+    the SN2 step.
+steps:
+  - primitives: [proton-transfer]
+    text: >
+      Ethoxide removes the C2 proton (pKa about 11), giving the stabilized
+      enolate almost completely. One equivalent of base is used for each
+      alkylation.
+    via: {kind: intermediate, name: acetoacetate enolate}
+  - primitives: [backside-substitution]
+    text: >
+      The enolate carbon attacks the alkyl halide by SN2. Steps 1 and 2 can be
+      repeated with a second halide.
+    via: {kind: intermediate, name: alkylated β-keto ester}
+  - primitives: [nucleophilic-addition, tetrahedral-collapse, proton-transfer]
+    text: >
+      Dilute aqueous base hydrolyzes the ester. Hydroxide adds to the ester
+      C=O, the tetrahedral intermediate expels ethoxide, and the carboxylic
+      acid at once loses its proton to base, giving the β-keto carboxylate.
+    via: {kind: intermediate, name: β-keto carboxylate}
+  - primitives: [proton-transfer]
+    text: Acidifying protonates the carboxylate, giving the β-keto acid.
+    via: {kind: intermediate, name: β-keto acid}
+  - primitives: [ene]
+    text: >
+      On warming, CO₂ leaves through a cyclic six-membered transition state,
+      giving the enol of the ketone.
+    via: {kind: intermediate, name: enol}
+  - primitives: [proton-transfer, proton-transfer]
+    text: The enol tautomerizes to the methyl ketone by protonation on carbon, then loss of the O–H proton.
+examples:
+  - shows: the basic sequence
+    substrate: ethyl acetoacetate + benzyl bromide
+    product: 4-phenylbutan-2-one
+    reagents: [NaOEt, then benzyl bromide, then dilute NaOH (aq), then H₃O⁺ and heat]
+    solvent: EtOH, then H₂O
+  - shows: two alkylations and a racemic stereocenter
+    substrate: ethyl acetoacetate
+    product: (±)-3-methylpentan-2-one
+    reagents: [NaOEt then MeI, then NaOEt then EtI, then dilute NaOH (aq), then H₃O⁺ and heat]
+    solvent: EtOH, then H₂O
+competes_with:
+  - Dialkylation when only monoalkylation is wanted.
+  - O-alkylation of the enolate, usually minor.
+  - E2 elimination of the halide, which becomes important with secondary halides.
+  - With concentrated hydroxide, cleavage of the β-keto ester at the ketone (a reverse Claisen). For a monoalkylated ester this gives acetate and RCH₂CO₂⁻, which become acetic acid and RCH₂CO₂H on acidifying, instead of the ketone.
+  - Exchange of the ester's alkoxy group if the alkoxide base doesn't match the ester, which is why NaOEt in EtOH is used with the ethyl ester.
+fails_when:
+  - The halide is tertiary, aryl or vinyl. Methyl, primary, allylic and benzylic halides work best. Secondary halides react slowly and give much E2.
+evidence:
+  - >
+    The alkylated β-keto ester can be isolated. The β-keto carboxylate is
+    stable in cold base, and the free β-keto acid can be isolated only if kept
+    cold: it loses CO₂ slowly at room temperature and quickly on warming.
+  - The alkylation shows the SN2 pattern. Methyl and primary halides react fastest, tertiary halides give only elimination, and a stereocenter at the halide's carbon is inverted.
+  - When a β-keto acid is decarboxylated with bromine present, the α-bromo ketone forms at the same rate as the decarboxylation, whatever the bromine concentration, so the first product is the enol.
+  - Bicyclic β-keto acids whose enol would have a bridgehead double bond (against Bredt's rule) resist decarboxylation, as the cyclic enol-forming transition state predicts.
+related:
+  - id: malonic-ester-synthesis
+    relation: contrast
+    note: gives a carboxylic acid instead of a methyl ketone
+  - id: enolate-alkylation
+    relation: variant
+    note: a strong base is needed for a simple ketone
+  - id: beta-keto-acid-decarboxylation
+    relation: uses
+  - id: ester-saponification
+    relation: uses
+  - id: sn2
+    relation: uses
+  - id: claisen-condensation
+    relation: previous-step
+    note: makes ethyl acetoacetate from ethyl acetate; concentrated hydroxide reverses its C–C bond formation
+  - id: michael-addition
+    relation: contrast
+    note: the same stabilized enolate adds 1,4 to an enone instead of displacing a halide
+safety:
+  - Benzyl bromide is a strong lachrymator. Iodomethane and other reactive alkylating agents are toxic. Use them in a fume hood.
+provenance:
+  origin: added from the reviews (Fable 5.2, GPT-6.2 Astra, Gemini 4 Carbon)
+  changes:
+    - "v2: revised from the GPT-6.2 Astra and Gemini 4 Carbon reviews, judged by Fable 5.2: the hydrolysis step now ends at the β-keto carboxylate, with its proton transfer; the tautomerization is two proton transfers; the β-keto acid is no longer said to lose CO₂ only when heated; fixed the protonation states of the reverse-Claisen products; said when the α carbon is a stereocenter; added E2 and transesterification as competitors, three evidence items, two links and a safety note."
+  checked: false

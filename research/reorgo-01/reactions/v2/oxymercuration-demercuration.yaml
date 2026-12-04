@@ -1,0 +1,87 @@
+id: oxymercuration-demercuration
+name: Oxymercuration–demercuration of alkenes
+area: alkenes
+weeks:
+  taught: S1-W10
+  order: 2
+priority: core
+summary: >
+  Adds H and OH across a C=C bond with Markovnikov regiochemistry, like acid
+  hydration, but through a bridged mercurinium ion instead of a free
+  carbocation, so the carbon skeleton doesn't rearrange. NaBH₄ then replaces
+  mercury by H.
+outcome:
+  regiochemistry: Markovnikov. Water opens the mercurinium ion at the more substituted carbon, which carries more positive charge.
+  stereochemistry: >
+    The oxymercuration step is anti. The demercuration step goes through a
+    radical and scrambles the configuration at the carbon that held mercury,
+    so the overall addition of H and OH is not stereospecific. Separately,
+    mercury can add to either face of the alkene, so an achiral alkene that
+    gives one new stereocenter gives a racemate.
+steps:
+  - primitives: [electrophilic-addition]
+    text: The π bond attacks Hg(OAc)⁺, giving a three-membered mercurinium ion.
+    via: {kind: intermediate, name: mercurinium ion}
+  - primitives: [backside-substitution]
+    text: >
+      Water opens the mercurinium ion from the face opposite mercury, at the
+      more substituted carbon. The positive charge there is shared with
+      mercury, so the cation never becomes free and doesn't undergo the
+      1,2-shifts of a carbocation.
+  - primitives: [proton-transfer]
+    text: Water or acetate removes a proton from the oxonium ion, giving the alkylmercury alcohol.
+    via: {kind: intermediate, name: β-hydroxyalkylmercury acetate}
+  - primitives: [ligand-exchange, homolysis, atom-transfer]
+    text: >
+      NaBH₄ replaces acetate on mercury by hydride, giving an alkylmercury
+      hydride (R–Hg–H). Its C–Hg bond breaks homolytically, losing Hg metal.
+      The alkyl radical takes an H atom from another R–Hg–H, giving the
+      alcohol and a new radical that carries on the chain.
+    via: {kind: intermediate, name: alkyl radical}
+examples:
+  - shows: Markovnikov regiochemistry
+    substrate: hex-1-ene
+    product: (±)-hexan-2-ol
+    reagents: [Hg(OAc)₂ (one equivalent) in water and THF, then NaBH₄ in aqueous NaOH]
+    solvent: water and THF
+  - shows: no rearrangement
+    substrate: 3,3-dimethylbut-1-ene
+    product: (±)-3,3-dimethylbutan-2-ol
+    reagents: [Hg(OAc)₂ (one equivalent) in water and THF, then NaBH₄ in aqueous NaOH]
+    solvent: water and THF
+    notes: Acid-catalyzed hydration of the same alkene gives the rearranged 2,3-dimethylbutan-2-ol.
+competes_with:
+  - In an alcohol solvent, the alcohol opens the mercurinium ion instead of water, and demercuration then gives an ether (alkoxymercuration).
+fails_when:
+  - The molecule has groups that NaBH₄ reduces, such as aldehydes or ketones. They are reduced in the second step.
+evidence:
+  - Alkenes whose carbocations would rearrange, such as 3,3-dimethylbut-1-ene, give unrearranged alcohols, which argues against a free carbocation.
+  - Cyclic alkenes give trans hydroxy-mercury compounds, which can be isolated, so the oxymercuration step is anti.
+  - Demercuration of a single stereoisomer of a cyclic hydroxy-mercury compound with NaBD₄ puts D both cis and trans to the OH group. The configuration at that carbon is scrambled, as a radical predicts.
+related:
+  - id: acid-catalyzed-hydration
+    relation: contrast
+    note: Markovnikov too, but can rearrange
+  - id: hydroboration-oxidation
+    relation: contrast
+    note: anti-Markovnikov and syn
+  - id: halohydrin-formation
+    relation: contrast
+    note: water opens a bridged bromonium ion the same way
+  - id: alkyne-hydration
+    relation: variant
+    note: Hg²⁺-catalyzed hydration of an alkyne, which needs no NaBH₄ and gives a ketone through the enol
+  - id: carbocation-1-2-shift
+    relation: contrast
+    note: the bridged ion avoids it
+safety:
+  - Mercury salts are highly toxic, and the reaction leaves mercury waste. It is now rarely used in practice.
+provenance:
+  origin: original table, section 2, "Oxymercuration–demercuration"
+  changes:
+    - Demercuration reagent changed from NaBH₄ to NaBH₄ in aqueous NaOH (Gemini 4 Carbon).
+    - Added the anti opening by water, the deprotonation, and the radical demercuration (Fable 5.2, GPT-6.2 Astra, Gemini 4 Carbon).
+    - Said that the overall reaction is not stereospecific, and that hexan-2-ol forms as a racemate (Fable 5.2, GPT-6.2 Astra).
+    - Added an example showing that nothing rearranges (Fable 5.2, Gemini 4 Carbon).
+    - "v2: revised from the GPT-6.2 Astra review, judged by Fable 5.2: separated the two stereochemical points, which v1 ran together (the racemate comes from attack on either face of the alkene, not from the radical step); wrote the demercuration as a radical chain through R–Hg–H; said what the NaBD₄ experiment shows; softened 'nothing rearranges' and 'so no free carbocation forms'; said how alkyne hydration differs."
+  checked: false

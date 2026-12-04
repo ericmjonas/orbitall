@@ -1,0 +1,102 @@
+id: hydroboration-oxidation
+name: Hydroboration–oxidation of alkenes
+also_known_as: [Brown hydroboration]
+area: alkenes
+weeks:
+  taught: S1-W10
+  order: 1
+priority: core
+summary: >
+  Adds H and OH across a C=C bond, syn and anti-Markovnikov, without a
+  carbocation, so the carbon skeleton doesn't rearrange. The usual partner to
+  acid-catalyzed hydration and oxymercuration, which both give the
+  Markovnikov alcohol.
+outcome:
+  regiochemistry: >
+    Anti-Markovnikov. Boron, and then OH, ends up mainly on the less
+    substituted carbon. The preference is strong when the two carbons differ
+    in substitution and weak when they are alike.
+  stereochemistry: >
+    Syn addition of H and OH. Replacing C–B by C–O keeps the configuration at
+    carbon. With an achiral alkene and borane, a chiral product forms as a
+    racemate.
+steps:
+  - primitives: [concerted-addition]
+    text: >
+      The B–H bond adds across the C=C bond in one four-center step. Boron
+      bonds to the less substituted carbon, and H goes to the other carbon
+      from the same face. Partial positive charge builds on the more
+      substituted carbon in the transition state. With BH₃, the two B–H bonds
+      that remain add to two more alkene molecules in the same way, giving a
+      trialkylborane, unless the alkene is hindered.
+    via: {kind: transition-state, name: four-center B–H/C=C transition state}
+  - primitives: [proton-transfer]
+    text: Hydroxide removes a proton from H₂O₂, giving the hydroperoxide anion, HOO⁻.
+  - primitives: [nucleophilic-addition]
+    text: The hydroperoxide anion adds to the empty p orbital on boron.
+    via: {kind: intermediate, name: tetracoordinate borate}
+  - primitives: [1-2-shift]
+    text: >
+      An alkyl group moves from boron to oxygen as hydroxide leaves, keeping
+      its configuration at carbon. Steps 3 and 4 repeat for each alkyl group
+      on boron.
+  - primitives: [ligand-exchange]
+    text: >
+      Hydroxide cleaves the B–O bonds of the trialkyl borate, B(OR)₃,
+      releasing the alcohol. The C–O bonds made in the shift stay intact.
+examples:
+  - shows: regiochemistry and syn stereochemistry together
+    substrate: 1-methylcyclohexene
+    product: (±)-trans-2-methylcyclohexan-1-ol
+    reagents: [BH₃·THF, then H₂O₂ and aqueous NaOH]
+    solvent: THF
+    temperature: 0 °C to rt
+    notes: >
+      H and OH are cis, which puts the methyl group trans to OH. The racemate
+      is the (1R,2R) and (1S,2S) pair.
+    sources:
+      - url: https://en.wikipedia.org/wiki/Hydroboration%E2%80%93oxidation_reaction
+        match: analogous
+        read: true
+        note: "Secondary. Mechanism and scope: 1-methylcyclopentene reacts with diborane to give mainly trans-1-hydroxy-2-methylcyclopentane, after oxidation with hydrogen peroxide; THF is called the archetypal solvent. The five-membered-ring relative of this example's alkene; no temperature is given."
+  - shows: regiochemistry on a terminal alkene
+    substrate: hex-1-ene
+    product: hexan-1-ol
+    reagents: [9-BBN, then H₂O₂ and aqueous NaOH]
+    solvent: THF
+    notes: BH₃ gives a few percent of hexan-2-ol. The bulkier 9-BBN, which has only one B–H bond, gives less.
+    sources:
+      - url: https://en.wikipedia.org/wiki/Hydroboration%E2%80%93oxidation_reaction
+        match: close
+        read: true
+        note: "Secondary. It says the reaction was first described by H. C. Brown in 1957 for the conversion of 1-hexene into 1-hexanol. It doesn't describe that run with 9-BBN, which it lists only as a modified hydroboration reagent."
+      - doi: 10.15227/orgsyn.064.0164
+        match: analogous
+        read: false
+        note: "Title: SELECTIVE HYDROBORATION OF A 1,3,7-TRIENE: HOMOGERANIOL. A hydroboration of a triene that gives an alcohol, homogeraniol; the title doesn't name the borane or the oxidation. Chosen from the title; conditions not read."
+competes_with:
+  - With BH₃, a minor amount of the Markovnikov alcohol.
+fails_when:
+  - The molecule has groups that borane reduces, such as a carboxylic acid or an aldehyde. They use up the borane and are reduced themselves, so the alkene can't be hydrated selectively.
+evidence:
+  - Alkenes whose carbocations would rearrange, such as 3,3-dimethylbut-1-ene, give unrearranged alcohols, which argues against a free carbocation.
+  - Deuterioboration of a cyclic alkene, then oxidation, puts D and OH cis, so the addition is syn.
+related:
+  - id: alkyne-hydroboration-oxidation
+    relation: variant
+  - id: oxymercuration-demercuration
+    relation: contrast
+    note: Markovnikov, and also no rearrangement
+  - id: acid-catalyzed-hydration
+    relation: contrast
+    note: Markovnikov, and can rearrange
+safety:
+  - BH₃·THF is flammable and gives H₂ with water, so water is kept out during the hydroboration. Leftover B–H bonds give off H₂ when the aqueous base is added, and the peroxide oxidation gives off heat.
+provenance:
+  origin: original table, section 2, "Hydroboration–oxidation"
+  changes:
+    - Main example changed from hex-1-ene to 1-methylcyclohexene, to show syn addition (all three reviews).
+    - Added the steps of the oxidation, with the B-to-O shift that keeps configuration (all three reviews).
+    - "v2: revised from the GPT-6.2 Astra review, judged by Fable 5.2: added the step that makes HOO⁻ from H₂O₂ and hydroxide; said that BH₃ adds to three alkenes to give the trialkylborane the oxidation starts from; said that a racemate forms only when the product is chiral and the reagents are achiral; gave the main product's (1R,2R)/(1S,2S) descriptors; reworded fails_when as loss of selectivity; softened the regiochemistry rule and the carbocation evidence."
+    - "v3: 2 of 2 examples got sources: Wikipedia for both (read; analogous and close), and one Organic Syntheses procedure chosen from its title (not read). No changes to the examples."
+  checked: false

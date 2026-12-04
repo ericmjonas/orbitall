@@ -1,0 +1,79 @@
+id: amide-hydrolysis
+name: Amide hydrolysis
+area: acyl-derivatives
+weeks:
+  taught: S2-W9
+  order: 10
+priority: core
+summary: >
+  Amides are the least reactive acyl derivatives, so hydrolysis needs strong
+  acid or base and long heating. In acid, the amide is protonated on oxygen,
+  water adds, and nitrogen leaves only after it has been protonated. The
+  amine then picks up a proton and becomes an ammonium ion, which can't
+  attack again, so the reaction is irreversible. In base, the final
+  carboxylate makes it irreversible.
+outcome:
+  regiochemistry: Not applicable. The acyl–nitrogen bond breaks.
+  stereochemistry: >
+    No bond to a stereocenter is broken, so configurations are kept, though
+    long heating can epimerize an α-stereocenter.
+steps:
+  - primitives: [proton-transfer]
+    text: Acid protonates the amide on oxygen, the more basic site, because the cation is delocalized over O, C and N.
+  - primitives: [nucleophilic-addition]
+    text: Water adds to the protonated C=O carbon.
+    via: {kind: intermediate, name: tetrahedral intermediate}
+  - primitives: [proton-transfer]
+    text: >
+      Proton transfers move a proton from the added water oxygen to nitrogen,
+      making the amine a leaving group.
+  - primitives: [tetrahedral-collapse]
+    text: The C=O reforms and the neutral amine leaves.
+  - primitives: [proton-transfer]
+    text: >
+      The amine is protonated by the acid, and the protonated carboxylic acid
+      loses a proton. Protonating the amine makes the reaction irreversible.
+examples:
+  - shows: acid hydrolysis, giving the ammonium salt
+    substrate: N-phenylacetamide (acetanilide)
+    product: acetic acid and anilinium chloride (aniline after basic workup)
+    reagents: [aqueous HCl (about 6 M)]
+    solvent: H₂O
+    temperature: reflux
+    notes: This removes an acetyl group used to tame NH₂ during electrophilic aromatic substitution.
+  - shows: basic hydrolysis, giving the carboxylate
+    substrate: benzamide
+    product: sodium benzoate and NH₃ (benzoic acid after acid workup)
+    reagents: [aqueous NaOH, then H₃O⁺]
+    solvent: H₂O
+    temperature: reflux
+    notes: >
+      Hydroxide adds to the C=O; the tetrahedral intermediate expels NH₂⁻ only
+      as it is protonated by water, and the carboxylate forms.
+competes_with:
+  - Hydrolysis of other acyl derivatives or esters in the molecule, which react faster.
+fails_when:
+  - The molecule can't survive strong acid or base at reflux.
+evidence:
+  - In the protonated amide, NMR shows the proton on oxygen, not on nitrogen.
+  - Amide labeled with ¹⁸O at the carbonyl oxygen exchanges label with water during hydrolysis, so a tetrahedral intermediate forms.
+related:
+  - id: ester-saponification
+    relation: contrast
+    note: esters hydrolyze under much milder conditions
+  - id: nitrile-hydrolysis
+    relation: step-of
+    note: nitriles hydrolyze through the amide
+  - id: anhydride-acyl-substitution
+    relation: contrast
+    note: puts on the acetyl group that this removes
+  - id: acid-catalyzed-ester-hydrolysis
+    relation: variant
+    note: the same steps with an alcohol leaving
+provenance:
+  origin: original table, section 9, "Acidic amide hydrolysis"
+  changes:
+    - Added O-protonation, the proton transfer to nitrogen before it leaves, and the irreversible protonation to the ammonium ion (GPT-6.2 Astra, Gemini 4 Carbon).
+    - Said that NH₄⁺ or the anilinium ion is the by-product (GPT-6.2 Astra, Gemini 4 Carbon).
+    - Main example changed from acetamide to acetanilide, a real use of the reaction; added base-promoted hydrolysis as a second example (Fable 5.2).
+  checked: false

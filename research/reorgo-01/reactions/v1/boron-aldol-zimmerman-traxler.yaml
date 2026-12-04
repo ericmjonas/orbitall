@@ -1,0 +1,80 @@
+id: boron-aldol-zimmerman-traxler
+name: Boron aldol reaction (Zimmerman–Traxler model)
+area: enols-enolates
+weeks:
+  taught: S2-W12
+  order: 5
+priority: recommended
+summary: >
+  A dialkylboron enolate, made from a ketone with R₂BOTf or R₂BCl and an amine
+  base, adds to an aldehyde through a closed six-membered chair transition
+  state. Enolate geometry decides the relative configuration: (Z)-enolates
+  give syn aldols and (E)-enolates give anti aldols. Short B–O bonds make the
+  chair tight, so the selectivity is higher than with lithium.
+outcome:
+  regiochemistry: The enolate carbon bonds to the aldehyde carbonyl carbon, as in any directed aldol.
+  stereochemistry: >
+    (Z)-Enolate → syn aldol; (E)-enolate → anti aldol, with high
+    diastereoselectivity. In the chair, the aldehyde's R group sits
+    equatorial. With an achiral boron reagent, the product is racemic.
+steps:
+  - primitives: [ligand-exchange]
+    text: The ketone oxygen bonds to the boron of Bu₂BOTf, and triflate leaves, activating the α-H.
+    via: {kind: intermediate, name: O-boryl oxocarbenium ion}
+  - primitives: [proton-transfer]
+    text: >
+      The amine removes an α-H, giving the boron enolate. Bu₂BOTf with
+      i-Pr₂NEt gives the (Z)-enolate; (c-C₆H₁₁)₂BCl with Et₃N gives the
+      (E)-enolate.
+    via: {kind: intermediate, name: boron enolate}
+  - primitives: [nucleophilic-addition]
+    text: The aldehyde oxygen coordinates to boron.
+  - primitives: [nucleophilic-addition]
+    text: >
+      The enolate carbon adds to the aldehyde carbonyl carbon through a
+      six-membered chair, with the aldehyde's R group equatorial. The
+      enolate's α substituent, fixed by its geometry, sets the syn or anti
+      relationship.
+    via: {kind: transition-state, name: Zimmerman–Traxler chair transition state}
+  - primitives: [nucleophilic-addition, 1-2-shift]
+    text: >
+      Hydrogen peroxide at workup oxidizes the boron aldolate (hydroperoxide
+      adds to boron, then a group moves from B to O), freeing the β-hydroxy
+      ketone.
+examples:
+  - shows: (Z)-enolate giving the syn aldol
+    substrate: pentan-3-one + benzaldehyde
+    product: (±)-syn-1-hydroxy-2-methyl-1-phenylpentan-3-one
+    reagents: [Bu₂BOTf, i-Pr₂NEt, then benzaldehyde, then H₂O₂ in MeOH and pH 7 buffer]
+    solvent: CH₂Cl₂
+    temperature: −78 °C
+  - shows: (E)-enolate giving the anti aldol
+    substrate: pentan-3-one + benzaldehyde
+    product: (±)-anti-1-hydroxy-2-methyl-1-phenylpentan-3-one
+    reagents: [(c-C₆H₁₁)₂BCl, Et₃N, then benzaldehyde, then H₂O₂ in MeOH and pH 7 buffer]
+    solvent: Et₂O
+    temperature: −78 °C
+competes_with:
+  - A minor amount of the other diastereomer, from the minor enolate geometry.
+fails_when:
+  - The enolate has no α substituent (an acetate-type enolate); then there is no syn/anti pair and the chair gives little facial control.
+evidence:
+  - >
+    The enolate geometry can be measured before the aldehyde is added, and
+    it predicts the syn or anti product consistently, as a closed chair
+    transition state requires.
+related:
+  - id: directed-aldol-lda
+    relation: variant
+    note: lithium enolates, lower selectivity
+  - id: aldol-addition
+    relation: contrast
+    note: no syn/anti control under catalytic base
+  - id: hydroboration-oxidation
+    relation: contrast
+    note: the same peroxide oxidation of a C–B or O–B compound at the end
+safety:
+  - Bu₂BOTf and dialkylboron chlorides react with moisture and air; handle them under inert gas.
+provenance:
+  origin: added from the reviews (Gemini 4 Carbon)
+  checked: false

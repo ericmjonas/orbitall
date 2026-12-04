@@ -1,0 +1,59 @@
+id: sigmatropic-1-5-hydrogen-shift
+name: "[1,5]-Sigmatropic hydrogen shift"
+area: pericyclic
+weeks:
+  taught: S2-W7
+  order: 6
+priority: core
+summary: >
+  A hydrogen moves from one end of a pentadienyl system to the other, across
+  the same face, in one concerted step. With six electrons involved, the
+  suprafacial shift is thermally allowed, and it is fast. The suprafacial
+  [1,3]-H shift is forbidden, which is why hydrogens don't simply hop to the
+  next carbon but one.
+outcome:
+  regiochemistry: >
+    The hydrogen moves from C5 to C1 of the diene unit; in a
+    cyclopentadiene, this moves it to the next ring carbon and shifts the
+    double bonds.
+  stereochemistry: >
+    Suprafacial: the hydrogen stays on one face of the π system. (An
+    antarafacial [1,7]-H shift, as in previtamin D going to vitamin D, is the
+    thermally allowed eight-electron case.)
+steps:
+  - primitives: [sigmatropic]
+    text: >
+      The C–H bond at one end breaks as the hydrogen bonds to the other end
+      across the same face, and the two π bonds shift.
+    via: {kind: transition-state, name: suprafacial six-electron transition state}
+examples:
+  - shows: isomerization of a substituted cyclopentadiene
+    substrate: 5-methylcyclopenta-1,3-diene
+    product: 1-methylcyclopenta-1,3-diene and 2-methylcyclopenta-1,3-diene (a mixture)
+    reagents:
+      - none (it happens on standing)
+    solvent: none
+    temperature: room temperature
+    notes: Each step is a [1,5]-H shift; repeated shifts walk the hydrogen around the ring to the more stable, more substituted dienes.
+competes_with:
+  - Diels–Alder dimerization of the cyclopentadienes.
+fails_when:
+  - The geometry can't bring the hydrogen over the end of the π system, as in a dienyl chain locked s-trans.
+evidence:
+  - Experiments with a chiral, deuterium-labeled diene show that the hydrogen moves across one face, as orbital symmetry predicts.
+  - The reaction shows a primary kinetic isotope effect, so C–H breaking is part of the rate-determining step.
+related:
+  - id: cope-rearrangement
+    relation: contrast
+    note: a [3,3] shift of a carbon σ bond
+  - id: claisen-rearrangement
+    relation: contrast
+    note: a [3,3] shift through oxygen
+  - id: electrocyclic-6pi-thermal
+    relation: contrast
+    note: the same six-electron count in a ring closure
+provenance:
+  origin: added from the reviews (Fable 5.2, GPT-6.2 Astra, Gemini 4 Carbon)
+  changes:
+    - Contrasted with the forbidden suprafacial [1,3]-H shift, using a cyclopentadiene example (Gemini 4 Carbon).
+  checked: false

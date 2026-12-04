@@ -1,0 +1,62 @@
+id: dissolving-metal-alkyne-reduction
+name: Dissolving-metal reduction of alkynes
+also_known_as: [Na/NH₃ reduction of alkynes]
+area: alkynes
+weeks:
+  taught: S1-W11
+  order: 4
+  revisited: [S2-W13]
+priority: core
+summary: >
+  Sodium in liquid ammonia reduces an internal alkyne to the (E) alkene. The
+  alkyne takes one electron at a time from the metal and a proton at a time
+  from ammonia. The vinyl radical and anion along the way prefer the trans
+  shape. The partner to Lindlar reduction, which gives the (Z) alkene.
+outcome:
+  regiochemistry: Not applicable. Both atoms added are H.
+  stereochemistry: >
+    Anti overall, giving the (E) (trans) alkene. The geometry is set at the
+    vinyl radical and vinyl anion, which take the trans shape to keep the
+    alkyl groups apart. It is not a concerted anti addition of H₂.
+steps:
+  - primitives: [electron-transfer]
+    text: The alkyne takes an electron from sodium (as a solvated electron) into a π* orbital.
+    via: {kind: intermediate, name: radical anion}
+  - primitives: [proton-transfer]
+    text: The radical anion takes a proton from NH₃.
+    via: {kind: intermediate, name: (E)-vinyl radical}
+  - primitives: [electron-transfer]
+    text: The vinyl radical takes a second electron.
+    via: {kind: intermediate, name: (E)-vinyl anion}
+  - primitives: [proton-transfer]
+    text: The vinyl anion takes a proton from NH₃, giving the (E) alkene.
+examples:
+  - shows: anti addition, giving the (E) alkene
+    substrate: hex-3-yne
+    product: (E)-hex-3-ene
+    reagents: [Na]
+    solvent: liquid NH₃
+    temperature: −33 °C
+competes_with:
+  - With a terminal alkyne, the amide formed deprotonates the alkyne, and the acetylide is not reduced.
+fails_when:
+  - The alkyne is terminal, unless an ammonium salt is added to keep it protonated.
+  - Simple alkenes are not reduced under these conditions, so the reaction stops at the alkene.
+evidence:
+  - Internal alkynes give (E) alkenes, the opposite of the syn surface addition.
+  - The deep blue color of the solution comes from solvated electrons, the reducing agent.
+related:
+  - id: lindlar-hydrogenation
+    relation: contrast
+    note: gives the (Z) alkene
+  - id: birch-reduction
+    relation: variant
+    note: the same electron–proton sequence on an arene
+safety:
+  - Sodium reacts violently with water. Liquid ammonia is toxic and boils at −33 °C.
+provenance:
+  origin: original table, section 3, "Dissolving-metal reduction"
+  changes:
+    - Named the intermediates (radical anion, vinyl radical, vinyl anion), said where the trans geometry is set, and that NH₃ is the proton source (all three reviews).
+    - Product named (E)-hex-3-ene (Gemini 4 Carbon).
+  checked: false

@@ -1,0 +1,80 @@
+id: sn1
+name: SN1 substitution
+also_known_as: [unimolecular nucleophilic substitution, solvolysis]
+area: substitution-elimination
+weeks:
+  taught: S1-W7
+  order: 2
+priority: core
+summary: >
+  The leaving group departs first to give a planar carbocation, which a
+  nucleophile, often the solvent, then captures. Works at tertiary, allylic
+  and benzylic carbons in polar protic solvents. The cation can also lose a
+  proton (E1) or rearrange.
+outcome:
+  regiochemistry: >
+    The nucleophile bonds to the cationic carbon. If a 1,2-shift can give a
+    more stable cation, the nucleophile may end up on a different carbon from
+    the one that lost the leaving group.
+  stereochemistry: >
+    Mostly racemization at the reacting carbon, because the planar cation is
+    attacked from either face. There is often a small excess of inversion,
+    because the departing leaving group still shields the front face (ion
+    pairing). Not stereospecific.
+steps:
+  - primitives: [heterolysis]
+    text: >
+      The C–X bond breaks, with both electrons going to the leaving group.
+      This slow step sets the rate.
+    via: {kind: intermediate, name: planar carbocation}
+  - primitives: [cation-capture]
+    text: A lone pair on water bonds to the cationic carbon from either face.
+    via: {kind: intermediate, name: oxonium ion}
+  - primitives: [proton-transfer]
+    text: A solvent molecule removes the proton from the oxonium ion to give the neutral alcohol.
+examples:
+  - shows: the three steps, with a single substitution product
+    substrate: 2-chloro-2-methylpropane (tert-butyl chloride)
+    product: 2-methylpropan-2-ol (tert-butanol)
+    reagents: [H₂O]
+    solvent: aqueous acetone
+    notes: >
+      In aqueous ethanol, ethanol also captures the cation, so the product is
+      a mixture of tert-butanol and tert-butyl ethyl ether, with some
+      2-methylpropene from E1.
+  - shows: loss of stereochemistry at the reacting carbon
+    substrate: (R)-3-bromo-3-methylhexane
+    product: 3-methylhexan-3-ol, mostly racemic with a small excess of the inverted (S) alcohol
+    reagents: [H₂O]
+    solvent: aqueous acetone
+competes_with:
+  - E1 from the same carbocation, which grows with heat and with weakly nucleophilic counterions.
+  - Rearrangement of the carbocation by a 1,2-hydride or alkyl shift.
+  - Capture by any other nucleophile present, including the cosolvent.
+fails_when:
+  - The carbon is methyl or primary (not allylic or benzylic), since the cation is too unstable to form.
+  - The solvent is nonpolar or aprotic, which can't stabilize the ions.
+evidence:
+  - The rate is first order in substrate and doesn't depend on the nucleophile's concentration or identity.
+  - Rates follow carbocation stability (tertiary, allylic and benzylic fastest), and electron-donating para groups speed up the solvolysis of cumyl chlorides strongly (large negative Hammett ρ, the basis of the σ⁺ scale).
+  - Optically active substrates give largely racemic products, and substrates whose cations can rearrange give rearranged products.
+related:
+  - id: sn2
+    relation: contrast
+    note: concerted, with inversion
+  - id: e1-alcohol-dehydration
+    relation: contrast
+    note: the same carbocation losing a proton instead
+  - id: carbocation-1-2-shift
+    relation: contrast
+    note: what the cation does when a more stable one is one shift away
+  - id: alkene-hydrohalogenation
+    relation: contrast
+    note: makes the same kind of carbocation by protonating an alkene
+provenance:
+  origin: original table, section 1, "SN1"
+  changes:
+    - Changed the solvent from aqueous ethanol to aqueous acetone, and noted the ether and alkene that form in aqueous ethanol (all three reviews).
+    - Added the final proton transfer from the oxonium ion (Gemini 4 Carbon, GPT-6.2 Astra).
+    - Added a stereodefined example showing racemization (Fable 5.2, GPT-6.2 Astra).
+  checked: false

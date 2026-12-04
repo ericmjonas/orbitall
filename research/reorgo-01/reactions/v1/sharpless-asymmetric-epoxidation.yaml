@@ -1,0 +1,55 @@
+id: sharpless-asymmetric-epoxidation
+name: Sharpless asymmetric epoxidation
+area: alkenes
+weeks:
+  taught: S2-W14
+priority: optional
+summary: >
+  Epoxidizes an allylic alcohol enantioselectively. Ti(OiPr)₄, a diethyl
+  tartrate (DET) enantiomer and tert-butyl hydroperoxide form a chiral
+  titanium complex that binds both the allylic alcohol and the peroxide, and
+  delivers O to one face of the alkene. Which face depends only on which
+  tartrate is used. An example of catalytic enantioselective synthesis.
+outcome:
+  regiochemistry: Only the alkene next to the OH (the allylic alkene) reacts. Other alkenes in the molecule are left alone.
+  stereochemistry: >
+    Syn, stereospecific and enantioselective. In Sharpless's mnemonic, the
+    alkene is drawn in a horizontal plane with the CH₂OH at the lower right
+    corner; then (−)-DET delivers O from above and (+)-DET from below. One
+    enantiomer of the epoxy alcohol is major.
+steps:
+  - primitives: [ligand-exchange, proton-transfer]
+    text: >
+      The tartrate, the allylic alcohol and tert-butyl hydroperoxide each lose
+      a proton to an isopropoxide on titanium and bind to Ti in its place,
+      giving the chiral loaded catalyst.
+    via: {kind: intermediate, name: titanium–tartrate complex with bound allylic alkoxide and tert-butylperoxide}
+  - primitives: [concerted-addition]
+    text: >
+      The alkene attacks the Ti-bound peroxide oxygen. O is delivered to one
+      face, set by the tartrate, and tert-butoxide is left on titanium.
+  - primitives: [proton-transfer]
+    text: Isopropanol or the next allylic alcohol swaps in, releasing the epoxy alcohol and turning the catalyst over.
+examples:
+  - shows: enantioselectivity set by the tartrate
+    substrate: (E)-hex-2-en-1-ol
+    product: ((2S,3S)-3-propyloxiran-2-yl)methanol (major enantiomer)
+    reagents: [Ti(OiPr)₄ (catalytic), (+)-diethyl L-tartrate, tert-butyl hydroperoxide, 4 Å molecular sieves]
+    solvent: CH₂Cl₂
+    temperature: −20 °C
+    notes: (−)-DET gives the (2R,3R) enantiomer.
+fails_when:
+  - The alkene has no allylic OH, or the OH is protected. Such alkenes react poorly and without useful selectivity.
+  - Water is present. It destroys the catalyst, which is why molecular sieves are added.
+evidence:
+  - The face attacked depends only on which enantiomer of the tartrate is used, so the tartrate is bound to Ti when O is delivered.
+  - Alkenes without a free allylic OH react poorly, so the allylic alkoxide is bound to titanium too.
+related:
+  - id: epoxidation
+    relation: variant
+    note: the racemic peroxyacid epoxidation
+safety:
+  - Concentrated tert-butyl hydroperoxide is a strong oxidant and can decompose violently. It is used as a solution.
+provenance:
+  origin: added from the reviews (Fable 5.2, Gemini 4 Carbon)
+  checked: false

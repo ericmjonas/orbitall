@@ -1,0 +1,54 @@
+id: sulfonium-salt-formation
+name: Alkylation of sulfides to sulfonium salts
+area: ethers-epoxides-sulfides
+weeks:
+  taught: S2-W4
+  order: 8
+priority: optional
+summary: >
+  A sulfide is nucleophilic enough to displace a halide from a reactive alkyl
+  halide, giving a sulfonium salt; an ether is not. Sulfonium ions are in
+  turn good alkylating agents, which is how S-adenosylmethionine (SAM)
+  transfers methyl groups in cells, and their ylides make epoxides from
+  ketones (Corey–Chaykovsky).
+outcome:
+  regiochemistry: Sulfur bonds to the carbon that carried the leaving group.
+  stereochemistry: >
+    Inversion at a stereogenic alkyl carbon. A sulfonium ion with three
+    different groups is stereogenic at sulfur and forms as a racemate.
+steps:
+  - primitives: [backside-substitution]
+    text: The sulfur lone pair attacks the methyl carbon of iodomethane from the back, and iodide leaves.
+    via: {kind: transition-state, name: SN2 transition state}
+examples:
+  - shows: S-methylation of a sulfide
+    substrate: dimethyl sulfide
+    product: trimethylsulfonium iodide
+    reagents:
+      - iodomethane
+    solvent: none (neat)
+    notes: >
+      The salt precipitates. With NaH in DMSO it gives dimethylsulfonium
+      methylide, which turns cyclohexanone into an epoxide (Corey–Chaykovsky).
+competes_with:
+  - The reverse SN2, in which iodide dealkylates the sulfonium ion; it matters when the counterion is nucleophilic and the mixture is heated.
+fails_when:
+  - The alkyl halide is secondary or tertiary; sulfides are weak enough nucleophiles that these react slowly or eliminate.
+evidence:
+  - Sulfonium salts with three different groups have been resolved into enantiomers, showing that the cation is pyramidal at sulfur.
+related:
+  - id: thioether-synthesis
+    relation: previous-step
+    note: makes the sulfide; this reaction alkylates it again
+  - id: amine-alkylation
+    relation: variant
+    note: the same SN2 with nitrogen as the nucleophile
+  - id: sn2
+    relation: uses
+safety:
+  - Iodomethane is a toxic, volatile alkylating agent. Dimethyl sulfide is foul-smelling and flammable.
+provenance:
+  origin: added from the reviews (Gemini 4 Carbon)
+  changes:
+    - Mentioned the Corey–Chaykovsky epoxidation, which Gemini 4 Carbon also suggested, in the example notes rather than as its own reaction.
+  checked: false

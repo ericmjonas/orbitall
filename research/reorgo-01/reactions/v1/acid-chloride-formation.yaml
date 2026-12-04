@@ -1,0 +1,77 @@
+id: acid-chloride-formation
+name: Carboxylic acids to acid chlorides (SOCl₂ or oxalyl chloride)
+area: acyl-derivatives
+weeks:
+  taught: S2-W9
+  order: 1
+priority: core
+summary: >
+  Thionyl chloride or oxalyl chloride turns the OH of a carboxylic acid into a
+  good leaving group, and chloride then does an addition–elimination at the
+  acyl carbon. This is the usual way into the top of the reactivity ladder:
+  from the acid chloride, esters, amides, anhydrides and ketones are all
+  easy to make. The gaseous by-products (SO₂ and HCl, or CO, CO₂ and HCl)
+  leave the flask and drive the reaction.
+outcome:
+  regiochemistry: Not applicable. Cl replaces the OH of the carboxyl group.
+  stereochemistry: >
+    Not applicable at the acyl carbon, which is sp² before and after. A
+    stereocenter elsewhere is not touched.
+steps:
+  - primitives: [ligand-exchange]
+    text: >
+      The carbonyl oxygen of the acid attacks sulfur of SOCl₂, and chloride
+      leaves from sulfur.
+  - primitives: [proton-transfer]
+    text: Loss of a proton gives the acyl chlorosulfite.
+    via: {kind: intermediate, name: acyl chlorosulfite (RCO–O–S(O)Cl)}
+  - primitives: [nucleophilic-addition]
+    text: Chloride adds to the acyl carbon.
+    via: {kind: intermediate, name: tetrahedral intermediate}
+  - primitives: [tetrahedral-collapse]
+    text: >
+      The C=O reforms and the chlorosulfite group leaves, falling apart into
+      SO₂ and Cl⁻.
+examples:
+  - shows: the transformation, with thionyl chloride
+    substrate: benzoic acid
+    product: benzoyl chloride
+    reagents: [SOCl₂ (excess)]
+    solvent: none (neat SOCl₂)
+    temperature: reflux
+  - shows: milder conditions, with catalytic DMF
+    substrate: cyclohexanecarboxylic acid
+    product: cyclohexanecarbonyl chloride
+    reagents: [(COCl)₂, DMF (catalytic)]
+    solvent: CH₂Cl₂
+    temperature: rt
+    notes: >
+      DMF reacts with oxalyl chloride to give a chloroiminium ion (the
+      Vilsmeier reagent), which is the species that activates the acid.
+fails_when:
+  - The molecule has groups that HCl or the reagent attacks, such as alcohols, amines or acid-sensitive protecting groups.
+evidence:
+  - SO₂ and HCl (or CO, CO₂ and HCl) are given off in amounts that match the equation.
+  - The chloroiminium salt from DMF and oxalyl chloride can be isolated, and it converts acids to acid chlorides on its own.
+related:
+  - id: alcohol-to-chloride-socl2
+    relation: variant
+    note: the same reagent on an alcohol, where chloride attacks an sp³ carbon
+  - id: acid-chloride-alcoholysis
+    relation: next-step
+    note: the usual next step
+  - id: acid-chloride-aminolysis
+    relation: next-step
+    note: the usual next step
+  - id: fischer-esterification
+    relation: contrast
+    note: the direct, equilibrium route from acid to ester
+safety:
+  - SOCl₂ and oxalyl chloride are corrosive and react violently with water. Oxalyl chloride gives off CO.
+  - Oxalyl chloride and DMF form a little dimethylcarbamoyl chloride, a carcinogen. Use only a catalytic amount of DMF.
+provenance:
+  origin: added from the reviews (GPT-6.2 Astra, Gemini 4 Carbon; also Fable 5.2)
+  changes:
+    - New reaction, the entry from the acid into the derivative network (Fable 5.2, GPT-6.2 Astra, Gemini 4 Carbon).
+    - Added the oxalyl chloride and catalytic DMF version through the Vilsmeier chloroiminium ion (Gemini 4 Carbon).
+  checked: false

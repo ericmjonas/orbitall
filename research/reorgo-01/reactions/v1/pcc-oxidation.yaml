@@ -1,0 +1,65 @@
+id: pcc-oxidation
+name: PCC oxidation of alcohols
+also_known_as: [pyridinium chlorochromate oxidation, Corey–Suggs oxidation]
+area: alcohols
+weeks:
+  taught: S1-W11
+  order: 13
+priority: core
+summary: >
+  Pyridinium chlorochromate in dry CH₂Cl₂ oxidizes a primary alcohol to the
+  aldehyde and a secondary alcohol to the ketone. The alcohol forms a
+  chromate ester, and an E2-like loss of the α-hydrogen gives C=O. With no
+  water present, the aldehyde can't form a hydrate, so it isn't oxidized
+  further.
+outcome:
+  regiochemistry: >
+    Only the carbinol carbon is oxidized. Primary gives the aldehyde,
+    secondary the ketone, and tertiary alcohols, with no α-H, don't react.
+  stereochemistry: >
+    Not applicable at the carbinol carbon, which becomes trigonal. Other
+    stereocenters are untouched, though a stereocenter α to the new C=O can
+    epimerize under the mildly acidic conditions.
+steps:
+  - primitives: [ligand-exchange, proton-transfer]
+    text: >
+      The alcohol oxygen adds to a Cr=O bond of the Cr(VI) reagent, and proton
+      transfers turn it into a chromate ester, losing chloride or water.
+    via: {kind: intermediate, name: chromate ester}
+  - primitives: [concerted-elimination]
+    text: >
+      A base (pyridine or chloride) removes the hydrogen on the carbinol
+      carbon as the O–Cr bond breaks, with the electrons going to chromium. C=O
+      forms, and Cr(VI) is reduced to Cr(IV).
+examples:
+  - shows: a primary alcohol stopping at the aldehyde
+    substrate: butan-1-ol
+    product: butanal
+    reagents: [PCC]
+    solvent: CH₂Cl₂
+    notes: Celite or powdered molecular sieves are often added to hold the tarry chromium by-products.
+competes_with:
+  - Oxidation on to the carboxylic acid if water gets in and the aldehyde forms its hydrate.
+fails_when:
+  - The molecule has acid-sensitive groups; PCC is mildly acidic, and NaOAc is added as a buffer.
+  - The alcohol is tertiary.
+evidence:
+  - For chromic acid oxidation, which goes the same way, replacing the carbinol H by D slows the reaction several-fold (a primary isotope effect, Westheimer), so that C–H bond breaks in the slow step.
+  - Chromate esters of alcohols are known; di-tert-butyl chromate, which has no α-H to lose, can be isolated.
+related:
+  - id: jones-oxidation
+    relation: contrast
+    note: aqueous Cr(VI), which takes primary alcohols on to the acid
+  - id: dess-martin-oxidation
+    relation: variant
+    note: chromium-free, same outcome
+  - id: swern-oxidation
+    relation: variant
+    note: chromium-free, same outcome
+safety:
+  - Cr(VI) compounds are toxic and carcinogenic. Avoid skin contact and dust, and collect chromium waste separately.
+provenance:
+  origin: original table, section 3, "Primary alcohol oxidation"
+  changes:
+    - No reviewer corrections for this row. Added why PCC stops at the aldehyde, the absence of water (Fable 5.2, GPT-6.2 Astra, in their notes on the Jones row).
+  checked: false

@@ -1,0 +1,25 @@
+# ChatGPT (gpt-6.2-astra): review of pcc-oxidation
+
+*ChatGPT (gpt-6.2-astra)'s review of [`reactions/v1/pcc-oxidation.yaml`](../../reactions/v1/pcc-oxidation.yaml). Model `gpt-6.2-astra`, asked on 2026-12-04 with the prompt in `review_reactions.py`, no web search. It took 33 s (2160 input and 1292 output tokens). Everything below the line is the model's own text, unedited. We haven't checked it.*
+
+---
+
+**Verdict:** major
+
+## Errors
+
+1. `outcome.regiochemistry` and `fails_when[1]` — “Only the carbinol carbon is oxidized” and tertiary alcohols “don't react” turn a requirement of the ordinary elimination mechanism into a prediction of inertness. A tertiary **allylic** alcohol can undergo PCC-mediated oxidative rearrangement to an enone (the Babler–Dauben oxidation); the carbonyl need not form at the original carbinol carbon. **Corrected text:** “In ordinary PCC oxidation, C=O forms at the carbon that bore OH: a primary alcohol gives an aldehyde and a secondary alcohol gives a ketone. A tertiary alcohol lacks the carbinol H required for this pathway. Tertiary allylic alcohols can instead undergo oxidative rearrangement.” **Confidence: high.**
+2. `steps[0]` — “Losing chloride or water” conflates two reagent-specific accounts of ester formation. Water loss is familiar from esterification of **chromic acid**; water is not a required leaving group in forming the ester from chlorochromate in dry CH₂Cl₂. **Corrected text:** “The alcohol oxygen attacks electrophilic Cr(VI). Ligand exchange and proton transfer give a chromate ester, R₂CH–O–Cr(=O)₂–OH in one conventional representation, with chloride displaced.” Keep `[ligand-exchange, proton-transfer]`; the net description need not prescribe an order for the proton transfers. **Confidence: high.**
+
+## Suggestions
+
+1. `summary` and `competes_with[0]` — The hydrate explanation is sound, but “can't form a hydrate” is an idealization, and water alone does not oxidize an aldehyde. **Suggested text:** “Dry CH₂Cl₂ suppresses formation of the aldehyde hydrate, so a primary alcohol normally stops at the aldehyde. In the presence of water and remaining oxidant, the hydrate can be oxidized to the acid.” **Confidence: high.**
+2. `steps[1]` — The `[concerted-elimination]` tag and formal Cr(VI) → Cr(IV) reduction are appropriate. Make the electron flow explicit without implying that a particular external base has been established: **“In an E2-like transition state, a base accepts the carbinol H, the C–H bonding pair forms the C=O π bond, and the O–Cr bond breaks toward Cr. This is a formal two-electron reduction to Cr(IV), not a statement that Cr(IV) is the final chromium waste.”** **Confidence: high.**
+3. `outcome.stereochemistry` — “Becomes trigonal” is correct; the consequence is **loss**, not retention or inversion, of any stereocenter at the oxidized carbon. **Suggested text:** “A stereogenic carbinol carbon loses its configuration on becoming planar. Remote stereocenters normally retain their spatial configuration, though an R/S descriptor can change if CIP priorities change. An enolizable stereocenter next to the new carbonyl may epimerize.” Butan-1-ol and butanal are both achiral; no R/S, E/Z, racemic or meso designation is needed. **Confidence: high.**
+4. `examples[0]` — Butan-1-ol → butanal with PCC in CH₂Cl₂ is correct. The missing practical points are that PCC is consumed and that the chromium residues must be separated. **Suggested addition:** “Use a stoichiometric charge of PCC, commonly a modest excess, in dry CH₂Cl₂ at room temperature. Dilute with ether and filter off and wash the chromium-containing solids before isolating the aldehyde. Butanal is volatile, so take care not to lose it during solvent removal.” Celite is a useful filtration aid; molecular sieves also help keep the medium dry. **Confidence: high.**
+5. `fails_when[0]` — The acidity warning and sodium acetate remedy are sound, but an acid-sensitive group is a risk factor, not an automatic failure. **Suggested text:** “Acid-sensitive groups may undergo side reactions. Sodium acetate can be added to moderate the acidity; if the substrate is still incompatible, choose another oxidation.” **Confidence: high.**
+6. `evidence[0–1]` — Both are established observations: the classic chromic-acid oxidation studies show a primary carbinol H/D kinetic isotope effect, and di-tert-butyl chromate is isolable. Clarify what each demonstrates. **Suggested addition:** “The isotope effect implicates C–H cleavage in the rate-controlling process under the chromic-acid study conditions; it is not a direct kinetic measurement on PCC in dry CH₂Cl₂. Isolation of di-tert-butyl chromate demonstrates that alcohol-derived Cr(VI) esters exist, not that the ester of butan-1-ol was isolated in this reaction.” **Confidence: high.**
+
+## Claims I couldn't verify
+
+The file does not establish whether pyridine or chloride specifically accepts the carbinol H in the butan-1-ol example. The base-assisted elimination can be taught without assigning that identity.

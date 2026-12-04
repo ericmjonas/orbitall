@@ -1,0 +1,96 @@
+id: acetylide-alkylation
+name: Alkylation of acetylide anions
+area: alkynes
+weeks:
+  taught: S1-W11
+  order: 1
+priority: core
+summary: >
+  A terminal alkyne (pKa about 25) is deprotonated by NaNH₂, and the acetylide
+  anion displaces halide from a methyl or unhindered primary alkyl halide by
+  SN2. This makes a new C–C bond and a longer alkyne. It joins the acid–base
+  chemistry of S1-W3 to the SN2 of S1-W7.
+outcome:
+  regiochemistry: Only the terminal C–H is acidic enough, so the new C–C bond forms at the terminal carbon.
+  stereochemistry: >
+    Not applicable to the examples. The SN2 inverts the carbon that carries
+    the leaving group, but methyl and ordinary primary carbons aren't
+    stereocenters, and secondary halides mostly eliminate instead.
+    Stereocenters elsewhere in either partner are untouched.
+steps:
+  - primitives: [proton-transfer]
+    text: >
+      Amide removes the terminal alkyne proton. The equilibrium lies far to
+      the right, because NH₃ (pKa about 38) is a much weaker acid than the
+      alkyne. The sp carbon holds the negative charge well: its lone pair is
+      in an orbital with 50% s character, held close to the nucleus.
+    via: {kind: intermediate, name: acetylide anion (sodium alkynide)}
+  - primitives: [backside-substitution]
+    text: >
+      The acetylide carbon attacks the alkyl halide from the back, displacing
+      halide in one step. No carbocation forms.
+    via: {kind: transition-state, name: SN2 transition state}
+examples:
+  - shows: C–C bond formation at the terminal carbon
+    substrate: but-1-yne
+    product: pent-2-yne
+    reagents: [NaNH₂, then CH₃I]
+    solvent: liquid NH₃
+    temperature: −33 °C
+    notes: >
+      The acetylide is formed first, and the alkyl halide is added afterwards.
+      n-BuLi in THF is a common alternative base.
+  - shows: two alkylations of acetylene
+    substrate: ethyne (acetylene)
+    product: hept-2-yne
+    reagents: [NaNH₂ (1 equivalent), then 1-bromobutane, then NaNH₂ (1 equivalent), then CH₃I]
+    solvent: liquid NH₃
+    temperature: −33 °C
+    notes: >
+      The first alkylation gives hex-1-yne, which still has a terminal C–H.
+      A second deprotonation and methylation give hept-2-yne.
+competes_with:
+  - E2 elimination of HX from the alkyl halide, since the acetylide is also a strong base.
+fails_when:
+  - The alkyl halide is secondary or tertiary. E2 wins and gives an alkene.
+  - The halide can't do SN2 at all, as with aryl and vinyl halides (sp² C–X), or is very hindered, as with neopentyl halides.
+  - The base is too weak, such as hydroxide or alkoxide, which leave most of the alkyne protonated.
+  - Either partner has a more acidic group, such as O–H or CO₂H. It protonates the amide or the acetylide instead.
+evidence:
+  - >
+    With base in D₂O, a terminal alkyne exchanges its C–H for C–D, showing
+    that the C–H is acidic. Exchange only needs a tiny amount of acetylide at
+    any moment, so it doesn't conflict with hydroxide being too weak a base
+    for preparative alkylation.
+  - Deprotonating a terminal alkyne with NaNH₂ or n-BuLi and then adding D₂O gives the C–D alkyne, so the acetylide is a real intermediate.
+  - Methyl and unhindered primary halides give substitution, while secondary and tertiary halides give mostly alkenes, the SN2 against E2 pattern.
+related:
+  - id: proton-transfer-equilibrium
+    relation: uses
+  - id: sn2
+    relation: uses
+  - id: e2
+    relation: contrast
+    note: wins with secondary and tertiary halides
+  - id: alkyne-double-elimination
+    relation: contrast
+    note: another way to make an alkyne
+  - id: enolate-alkylation
+    relation: contrast
+    note: another carbon nucleophile alkylated by SN2, with the same limit on the halide
+  - id: lindlar-hydrogenation
+    relation: next-step
+    note: reduces the internal alkyne to the (Z)-alkene
+  - id: dissolving-metal-alkyne-reduction
+    relation: next-step
+    note: reduces the internal alkyne to the (E)-alkene
+safety:
+  - NaNH₂ reacts violently with water. Old, yellowed samples can explode.
+  - Liquid NH₃ boils at −33 °C and is toxic and corrosive. CH₃I is a volatile, toxic alkylating agent.
+provenance:
+  origin: original table, section 3, "Acetylide formation and SN2 alkylation"
+  changes:
+    - Stated that the alkyl halide must be methyl or primary, because secondary and tertiary halides eliminate (GPT-6.2 Astra).
+    - Added a double alkylation of acetylene (not from the reviews).
+    - "v2: revised from the GPT-6.2 Astra and Gemini 4 Carbon reviews, judged by Fable 5.2: said that SN2 inverts only the carbon carrying the leaving group; limited the halide to methyl and unhindered primary, and added aryl, vinyl and neopentyl halides and acidic groups to fails_when; explained why D₂O exchange doesn't conflict with hydroxide being too weak; added the SN2 transition state, equivalents in the double alkylation, links to the alkyne reductions, and safety notes."
+  checked: false

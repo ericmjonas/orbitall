@@ -1,0 +1,85 @@
+id: stork-enamine-reaction
+name: Stork enamine reaction
+area: enols-enolates
+weeks:
+  taught: S2-W12
+  order: 10
+priority: core
+summary: >
+  A ketone is turned into its enamine with a secondary amine such as
+  pyrrolidine. The neutral enamine is nucleophilic at its β carbon, like an
+  enolate, and adds to a Michael acceptor or a reactive alkyl halide. Aqueous
+  acid then hydrolyzes the iminium ion back to the ketone. It gives clean
+  monoalkylation without strong base, and avoids polymerizing the acceptor.
+outcome:
+  regiochemistry: >
+    The new bond forms at the ketone's α carbon. With an unsymmetrical ketone,
+    the less substituted enamine forms and reacts, because the more
+    substituted one has a strain between its ring substituent and the
+    pyrrolidine ring that twists it out of conjugation.
+  stereochemistry: A new α stereocenter forms as a racemate.
+steps:
+  - primitives: [nucleophilic-addition, proton-transfer]
+    text: Pyrrolidine adds to the ketone C=O, and proton transfers give the hemiaminal.
+  - primitives: [proton-transfer, heterolysis]
+    text: The OH is protonated and leaves as water, giving the iminium ion. Water is removed to drive this.
+    via: {kind: intermediate, name: iminium ion}
+  - primitives: [proton-transfer]
+    text: An α-H is removed from the iminium ion, giving the enamine.
+    via: {kind: intermediate, name: enamine}
+  - primitives: [nucleophilic-addition]
+    text: >
+      The enamine's β carbon, pushed by the nitrogen lone pair, adds to the β
+      carbon of the enone. The product is an iminium ion and an enolate.
+    via: {kind: intermediate, name: iminium–enolate zwitterion}
+  - primitives: [proton-transfer]
+    text: Proton transfer from carbon to the enolate gives the ketone side chain and a new enamine or iminium ion.
+  - primitives: [nucleophilic-addition, proton-transfer]
+    text: In aqueous acid, water adds to the iminium carbon, and proton transfers move the H to nitrogen.
+  - primitives: [heterolysis, proton-transfer]
+    text: Pyrrolidine leaves, and loss of the O–H proton gives the ketone.
+examples:
+  - shows: the basic reaction (Michael acceptor)
+    substrate: cyclohexanone + methyl vinyl ketone
+    product: (±)-2-(3-oxobutyl)cyclohexan-1-one
+    reagents: [pyrrolidine and catalytic TsOH with water removal, then methyl vinyl ketone, then H₂O and AcOH]
+    solvent: toluene, then dioxane or the neat enamine
+    notes: The product is the Michael adduct, not yet the Robinson annulation product.
+  - shows: alkylation with a reactive alkyl halide
+    substrate: cyclohexanone + allyl bromide
+    product: (±)-2-allylcyclohexan-1-one
+    reagents: [pyrrolidine and catalytic TsOH with water removal, then allyl bromide, then H₂O]
+    solvent: toluene, then MeCN
+  - shows: regiochemistry from the less substituted enamine
+    substrate: (±)-2-methylcyclohexan-1-one + methyl vinyl ketone
+    product: 2-methyl-6-(3-oxobutyl)cyclohexan-1-one (cis and trans, each racemic)
+    reagents: [pyrrolidine and catalytic TsOH with water removal, then methyl vinyl ketone, then H₂O and AcOH]
+    solvent: toluene
+competes_with:
+  - N-alkylation of the enamine, which is the main reaction with simple alkyl halides such as MeI or 1-bromobutane.
+fails_when:
+  - The electrophile is an unactivated alkyl halide; good partners are Michael acceptors and allylic, benzylic or α-halo carbonyl halides.
+evidence:
+  - >
+    The enamine can be isolated and characterized (its vinyl H shows in the ¹H
+    NMR spectrum). After it reacts, the C-alkylated iminium ion gives the
+    ketone only when water is added.
+related:
+  - id: enamine-formation
+    relation: uses
+  - id: michael-addition
+    relation: variant
+    note: an enolate as the donor
+  - id: enolate-alkylation
+    relation: contrast
+    note: strong base and a preformed enolate instead of a neutral enamine
+  - id: robinson-annulation
+    relation: contrast
+    note: the Stork adduct can be cyclized to the annulation product
+provenance:
+  origin: original table, section 10, "Stork enamine reaction"
+  changes:
+    - Split the conditions into three stages, enamine formation with water removal, conjugate addition and iminium hydrolysis (GPT-6.2 Astra).
+    - Said the product is the Michael adduct, not yet the annulation product (GPT-6.2 Astra).
+    - Labeled the product racemic, and added examples for alkylation and for regiochemistry.
+  checked: false

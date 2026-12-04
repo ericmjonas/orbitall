@@ -1,0 +1,74 @@
+id: hell-volhard-zelinsky
+name: Hell–Volhard–Zelinsky α-bromination
+also_known_as: [HVZ reaction]
+area: enols-enolates
+weeks:
+  taught: S2-W11
+  order: 7
+priority: optional
+summary: >
+  A carboxylic acid with Br₂ and a little PBr₃ (or red phosphorus) is
+  brominated once at the α carbon. The acid itself hardly enolizes, so PBr₃
+  turns it into the acyl bromide, which does enolize and reacts like a
+  ketone in acid-catalyzed α-halogenation.
+outcome:
+  regiochemistry: The α carbon only, and only once.
+  stereochemistry: A new α stereocenter forms as a racemate.
+steps:
+  - primitives: [ligand-exchange]
+    text: The acid's OH oxygen attacks phosphorus of PBr₃, and bromide leaves, activating the oxygen.
+  - primitives: [nucleophilic-addition, tetrahedral-collapse]
+    text: >
+      Bromide adds to the carbonyl carbon, and the tetrahedral intermediate
+      collapses, expelling the phosphorus-bound oxygen and giving the acyl
+      bromide.
+    via: {kind: intermediate, name: acyl bromide}
+  - primitives: [proton-transfer]
+    text: HBr protonates the carbonyl oxygen of the acyl bromide.
+  - primitives: [proton-transfer]
+    text: >
+      Loss of an α-H gives the enol. Acyl bromides enolize far more readily
+      than carboxylic acids do.
+    via: {kind: intermediate, name: enol of the acyl bromide}
+  - primitives: [electrophilic-addition]
+    text: The enol attacks Br₂, and bromide leaves.
+  - primitives: [proton-transfer]
+    text: Loss of the O–H proton gives the α-bromo acyl bromide.
+  - primitives: [nucleophilic-addition, tetrahedral-collapse]
+    text: >
+      Water at workup adds to the acyl bromide and bromide leaves, giving the
+      α-bromo acid. During the reaction, unreacted acid can do the same
+      exchange, making more acyl bromide, so PBr₃ is needed only in small
+      amounts.
+examples:
+  - shows: the basic reaction and a racemic new stereocenter
+    substrate: butanoic acid
+    product: (±)-2-bromobutanoic acid
+    reagents: [Br₂, catalytic PBr₃, then H₂O]
+    solvent: none (neat)
+    notes: >
+      The α-bromo acid is a good SN2 substrate; with excess NH₃ it gives the
+      racemic α-amino acid.
+competes_with:
+  - Dibromination with excess Br₂.
+fails_when:
+  - The acid has no α-H, as in 2,2-dimethylpropanoic acid.
+evidence:
+  - >
+    Without phosphorus or PBr₃, Br₂ brominates a carboxylic acid at the α
+    carbon only very slowly, but an acyl bromide is brominated readily, so
+    the acyl bromide (through its enol) is the species that reacts.
+related:
+  - id: alpha-halogenation
+    relation: variant
+    note: the same enol bromination, on a ketone
+  - id: acid-chloride-formation
+    relation: contrast
+    note: the same kind of acid-to-acyl-halide activation, with SOCl₂
+  - id: keto-enol-tautomerization
+    relation: uses
+safety:
+  - PBr₃ and Br₂ are corrosive, and PBr₃ reacts violently with water, releasing HBr.
+provenance:
+  origin: added from the reviews (Fable 5.2)
+  checked: false

@@ -1,0 +1,70 @@
+id: mannich-reaction
+name: Mannich reaction
+area: enols-enolates
+weeks:
+  taught: S2-W12
+  order: 6
+priority: recommended
+summary: >
+  An enolizable ketone, formaldehyde and a secondary amine salt give a
+  β-amino ketone (a Mannich base). The amine and formaldehyde make an iminium
+  ion, and the enol of the ketone adds to it. It is an aldol reaction with an
+  iminium ion in place of the carbonyl electrophile, and joins imine and enol
+  chemistry.
+outcome:
+  regiochemistry: >
+    The new CH₂NR₂ group goes on the α carbon of the ketone. The iminium ion,
+    not the ketone, is the electrophile, because it is far more electrophilic
+    than the ketone's C=O.
+  stereochemistry: A new α stereocenter forms as a racemate.
+steps:
+  - primitives: [nucleophilic-addition, proton-transfer]
+    text: The amine adds to formaldehyde, and proton transfers give the hemiaminal.
+  - primitives: [proton-transfer, heterolysis]
+    text: The OH is protonated and leaves as water, giving the iminium ion.
+    via: {kind: intermediate, name: CH₂=NMe₂⁺ iminium ion}
+  - primitives: [proton-transfer]
+    text: In acid, the ketone is protonated on oxygen and loses an α-H, giving the enol.
+    via: {kind: intermediate, name: enol}
+  - primitives: [nucleophilic-addition]
+    text: The enol's α carbon adds to the iminium carbon, forming the C–C bond.
+  - primitives: [proton-transfer]
+    text: Loss of the O–H proton gives the β-amino ketone, isolated as its ammonium salt.
+examples:
+  - shows: the basic reaction
+    substrate: acetophenone + formaldehyde + dimethylamine hydrochloride
+    product: 3-(dimethylamino)-1-phenylpropan-1-one hydrochloride
+    reagents: [paraformaldehyde, Me₂NH·HCl, catalytic HCl]
+    solvent: EtOH
+    temperature: reflux
+  - shows: a racemic new stereocenter
+    substrate: cyclohexanone + formaldehyde + dimethylamine hydrochloride
+    product: (±)-2-[(dimethylamino)methyl]cyclohexan-1-one hydrochloride
+    reagents: [paraformaldehyde, Me₂NH·HCl, catalytic HCl]
+    solvent: EtOH
+    temperature: reflux
+competes_with:
+  - A second aminomethylation, when the ketone has other α-H.
+  - Elimination of the amine from the Mannich base on heating, giving an α-methylene ketone.
+fails_when:
+  - The ketone has no α-H.
+evidence:
+  - >
+    A preformed iminium salt (Eschenmoser's salt, CH₂=NMe₂⁺ I⁻) gives the same
+    products with enols, enolates and silyl enol ethers, so the iminium ion is
+    the electrophile.
+related:
+  - id: imine-formation
+    relation: uses
+    note: an iminium ion forms the same way, from a secondary amine
+  - id: aldol-addition
+    relation: contrast
+    note: a C=O instead of a C=N⁺ as the electrophile
+  - id: keto-enol-tautomerization
+    relation: uses
+  - id: enamine-formation
+    relation: contrast
+    note: the iminium ion of a ketone loses an α-H instead of being attacked
+provenance:
+  origin: added from the reviews (Fable 5.2, Gemini 4 Carbon)
+  checked: false

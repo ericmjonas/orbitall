@@ -1,0 +1,85 @@
+id: enolate-alkylation
+name: Alkylation of ketone enolates
+area: enols-enolates
+weeks:
+  taught: S2-W11
+  order: 4
+priority: core
+summary: >
+  A preformed lithium enolate attacks a primary or methyl alkyl halide by SN2,
+  making a new C–C bond at the α carbon. Forming the enolate completely first,
+  with LDA, keeps the ketone from reacting with its own enolate and fixes
+  which α carbon is alkylated.
+outcome:
+  regiochemistry: >
+    C-alkylation at the α carbon where the enolate was formed: the less
+    substituted side with LDA at −78 °C. O-alkylation is minor with alkyl
+    iodides and bromides in THF.
+  stereochemistry: >
+    A new α stereocenter forms as a racemate. In a ring, the two faces of the
+    enolate give a mixture of diastereomers, which base can equilibrate. The
+    alkyl halide carbon is inverted, as in any SN2, though this is seldom seen
+    because good substrates are primary.
+steps:
+  - primitives: [proton-transfer]
+    text: LDA removes an α-H completely and irreversibly, giving the lithium enolate.
+    via: {kind: intermediate, name: lithium enolate}
+  - primitives: [backside-substitution]
+    text: >
+      The α carbon of the enolate attacks the alkyl halide from the side
+      opposite the halogen, and halide leaves, giving the α-alkyl ketone.
+    via: {kind: transition-state, name: SN2 transition state}
+examples:
+  - shows: the basic reaction and a racemic new stereocenter
+    substrate: cyclohexanone
+    product: (±)-2-methylcyclohexan-1-one
+    reagents: [LDA, then MeI]
+    solvent: THF
+    temperature: −78 °C, then warm to rt
+  - shows: regiochemistry from the kinetic enolate
+    substrate: (±)-2-methylcyclohexan-1-one
+    product: 2,6-dimethylcyclohexan-1-one (cis and trans)
+    reagents: [LDA, then MeI]
+    solvent: THF
+    temperature: −78 °C, then warm to rt
+    notes: >
+      Alkylation at C6, not C2. Base equilibrates the diastereomers toward
+      cis, with both methyl groups equatorial.
+competes_with:
+  - Dialkylation, when the product exchanges a proton with unreacted enolate.
+  - O-alkylation, with hard electrophiles and in very polar aprotic solvents.
+  - E2 of the alkyl halide, with secondary halides.
+fails_when:
+  - The halide is tertiary, aryl or vinyl.
+  - The enolate is made with a weak base that leaves much ketone, which then undergoes aldol reaction.
+evidence:
+  - >
+    The alkyl halide reactivity order is methyl > primary ≫ secondary, and
+    tertiary halides give elimination, as in SN2.
+  - >
+    The regiochemistry of alkylation matches that of the enolate shown by
+    trapping as the silyl enol ether.
+related:
+  - id: kinetic-enolate-formation
+    relation: uses
+  - id: sn2
+    relation: uses
+    note: the enolate is the nucleophile
+  - id: malonic-ester-synthesis
+    relation: variant
+    note: a stabilized enolate, made with alkoxide
+  - id: acetoacetic-ester-synthesis
+    relation: variant
+    note: a stabilized enolate, made with alkoxide
+  - id: stork-enamine-reaction
+    relation: contrast
+    note: an enamine as the neutral enolate equivalent
+  - id: acetylide-alkylation
+    relation: contrast
+    note: the same SN2 limits with another carbon nucleophile
+provenance:
+  origin: original table, section 10, "Enolate alkylation"
+  changes:
+    - Labeled the product racemic (GPT-6.2 Astra).
+    - Added a second example on 2-methylcyclohexanone to show that the kinetic enolate fixes the site of alkylation.
+  checked: false

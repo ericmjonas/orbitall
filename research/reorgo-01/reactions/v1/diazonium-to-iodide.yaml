@@ -1,0 +1,54 @@
+id: diazonium-to-iodide
+name: Arenediazonium salts to aryl iodides with KI
+area: amines
+weeks:
+  taught: S2-W8
+  order: 11
+priority: recommended
+summary: >
+  Adding potassium iodide to an arenediazonium salt gives the aryl iodide and
+  N₂, with no copper needed. Iodide is a much better electron donor than
+  chloride or bromide, so it can start the radical process that copper(I)
+  starts in the Sandmeyer reaction.
+outcome:
+  regiochemistry: Ipso. Iodine takes the place of the diazonium group.
+  stereochemistry: Not applicable.
+steps:
+  - primitives: [electron-transfer]
+    text: Iodide gives one electron to the diazonium ion, giving an iodine atom.
+    via: {kind: intermediate, name: aryldiazenyl radical (Ar–N=N·)}
+  - primitives: [homolysis]
+    text: N₂ leaves, giving the aryl radical.
+    via: {kind: intermediate, name: aryl radical}
+  - primitives: [atom-transfer]
+    text: >
+      The aryl radical takes an iodine atom from I₂ or I₃⁻, which forms in the
+      solution, giving the aryl iodide.
+examples:
+  - shows: an aryl iodide placed where NH₂ was
+    substrate: 4-bromoaniline (as 4-bromobenzenediazonium hydrogen sulfate)
+    product: 1-bromo-4-iodobenzene
+    reagents: [NaNO₂ and H₂SO₄ at 0–5 °C, then aqueous KI]
+    solvent: H₂O
+    notes: Electrophilic iodination of bromobenzene would give an ortho/para mixture.
+competes_with:
+  - Phenol formation, if the diazonium solution warms before iodide reacts.
+fails_when:
+  - Chloride or bromide is used in place of iodide. They don't react without copper(I).
+evidence:
+  - Iodide reacts without a catalyst while chloride and bromide need copper(I), which fits iodide's much lower oxidation potential.
+related:
+  - id: sandmeyer-reaction
+    relation: variant
+    note: the same idea, with Cu(I) as the electron donor
+  - id: diazotization
+    relation: uses
+  - id: balz-schiemann-reaction
+    relation: contrast
+    note: the other halide that doesn't use the Sandmeyer conditions
+provenance:
+  origin: added from the reviews (Gemini 4 Carbon; also Fable 5.2)
+  changes:
+    - New reaction, diazonium to aryl iodide with KI (Fable 5.2, Gemini 4 Carbon).
+    - Wrote the mechanism as electron transfer from iodide. Some textbooks draw it as attack of iodide on an aryl cation; the radical path is the more common modern account.
+  checked: false

@@ -1,0 +1,73 @@
+id: epoxide-opening-grignard
+name: Ring opening of epoxides by Grignard reagents and cuprates
+area: ethers-epoxides-sulfides
+weeks:
+  taught: S2-W4
+  order: 5
+priority: core
+summary: >
+  A carbon nucleophile opens an epoxide by SN2 at the less hindered carbon,
+  making a C–C bond and an alcohol two carbons away. With ethylene oxide this
+  adds a CH₂CH₂OH unit, a standard two-carbon chain extension. LiAlH₄ opens
+  epoxides the same way, delivering hydride to the less hindered carbon.
+outcome:
+  regiochemistry: The carbon nucleophile attacks the less substituted carbon, as in basic opening.
+  stereochemistry: >
+    Inversion at the attacked carbon; the other carbon keeps its configuration.
+    Cyclic epoxides give trans products.
+steps:
+  - primitives: [backside-substitution]
+    text: >
+      Magnesium coordinates the epoxide oxygen, and the carbanion-like carbon
+      of the Grignard reagent attacks the less hindered epoxide carbon from the
+      back, opening the ring.
+    via: {kind: intermediate, name: magnesium alkoxide}
+  - primitives: [proton-transfer]
+    text: Aqueous workup (NH₄Cl or dilute acid) protonates the alkoxide.
+examples:
+  - shows: attack at the less hindered carbon; the stereocenter is untouched
+    substrate: (R)-2-methyloxirane
+    product: (R)-1-phenylpropan-2-ol
+    reagents:
+      - PhMgBr
+      - then aqueous NH₄Cl
+    solvent: diethyl ether or THF
+  - shows: anti opening, giving the trans product
+    substrate: cyclohexene oxide
+    product: (±)-trans-2-methylcyclohexan-1-ol
+    reagents:
+      - (CH₃)₂CuLi
+      - then aqueous NH₄Cl
+    solvent: diethyl ether
+    notes: >
+      A cuprate is used here because MeMgBr with cyclohexene oxide gives
+      by-products from the Lewis-acidic MgBr₂ (see competes_with).
+competes_with:
+  - Opening by halide from MgX₂, giving a halohydrin.
+  - Lewis acid-promoted rearrangement of the epoxide to an aldehyde or ketone, which the Grignard reagent then attacks.
+fails_when:
+  - The molecule has an acidic proton (O–H, N–H, CO₂H), which destroys the Grignard reagent.
+  - Both epoxide carbons are highly substituted.
+evidence:
+  - Cyclic epoxides give trans products, so the carbon nucleophile attacks from the back.
+  - Attack at the less hindered carbon matches the SN2 pattern seen with alkoxides.
+related:
+  - id: epoxide-opening-basic
+    relation: variant
+    note: an oxygen nucleophile, the same regiochemistry
+  - id: grignard-addition
+    relation: contrast
+    note: addition to C=O puts the OH on the carbon that forms the new bond
+  - id: cuprate-conjugate-addition
+    relation: contrast
+    note: the same soft carbon nucleophile, adding to an enone
+  - id: grignard-formation
+    relation: previous-step
+    note: how the reagent is made
+safety:
+  - Grignard reagents react violently with water. Ethylene oxide is a toxic, flammable gas.
+provenance:
+  origin: added from the reviews (Fable 5.2, Gemini 4 Carbon)
+  changes:
+    - Mentioned hydride opening by LiAlH₄, which both reviews list with the Grignard opening.
+  checked: false

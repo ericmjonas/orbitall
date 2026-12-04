@@ -1,0 +1,62 @@
+id: simmons-smith-cyclopropanation
+name: Simmons–Smith cyclopropanation
+area: alkenes
+weeks:
+  taught: S2-W13
+priority: optional
+summary: >
+  CH₂I₂ and a zinc–copper couple make an iodomethylzinc reagent, a carbenoid
+  that delivers CH₂ to a C=C bond without forming a free carbene. Gives a
+  cyclopropane with the alkene's geometry kept. A nearby OH binds the zinc
+  and directs CH₂ to its own face.
+outcome:
+  regiochemistry: Not applicable for one alkene. With an allylic alcohol, the alkene next to the OH reacts first.
+  stereochemistry: >
+    Syn and stereospecific; the alkene's geometry is kept. CH₂ goes to the less
+    hindered face, or to the face of a nearby OH group.
+steps:
+  - primitives: [oxidative-addition]
+    text: Zinc inserts into a C–I bond of CH₂I₂, giving iodomethylzinc iodide.
+    via: {kind: intermediate, name: ICH₂ZnI (zinc carbenoid)}
+  - primitives: [concerted-addition]
+    text: >
+      The CH₂ group moves from zinc to the alkene in one step, forming both
+      C–C bonds on the same face, and ZnI₂ leaves.
+    via: {kind: transition-state, name: butterfly transition state}
+examples:
+  - shows: the basic reaction
+    substrate: cyclohexene
+    product: bicyclo[4.1.0]heptane (norcarane)
+    reagents: [CH₂I₂, Zn(Cu)]
+    solvent: diethyl ether
+    temperature: reflux
+  - shows: stereospecificity
+    substrate: (Z)-hex-3-ene
+    product: cis-1,2-diethylcyclopropane
+    reagents: [CH₂I₂, Zn(Cu)]
+    solvent: diethyl ether
+  - shows: direction by a hydroxyl group
+    substrate: (±)-cyclohex-2-en-1-ol
+    product: (±)-cis-bicyclo[4.1.0]heptan-2-ol
+    reagents: [CH₂I₂, Zn(Cu)]
+    solvent: diethyl ether
+    notes: CH₂ adds cis to the OH, because the OH binds zinc.
+fails_when:
+  - The alkene is electron-poor. The carbenoid is electrophilic.
+evidence:
+  - Cis and trans alkenes give cis and trans cyclopropanes, so both bonds form in one step.
+  - Allylic alcohols are cyclopropanated on the face of the OH, so the reagent is bound to oxygen when it reacts and is not a free carbene.
+related:
+  - id: dichlorocarbene-cyclopropanation
+    relation: variant
+    note: a free carbene, made from CHCl₃ and base
+  - id: epoxidation
+    relation: contrast
+    note: another syn one-atom addition with a butterfly transition state
+safety:
+  - CH₂I₂ is toxic. Et₂Zn, used in the Furukawa variant, catches fire in air.
+provenance:
+  origin: added from the reviews (Gemini 4 Carbon)
+  changes:
+    - Added the (Z)-alkene and allylic alcohol examples to show stereospecificity and direction by OH (Gemini 4 Carbon asked for stereospecific syn cyclopropanation).
+  checked: false

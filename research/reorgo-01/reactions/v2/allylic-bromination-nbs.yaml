@@ -1,0 +1,118 @@
+id: allylic-bromination-nbs
+name: Allylic bromination with NBS
+also_known_as: [Wohl–Ziegler bromination]
+area: radicals
+weeks:
+  taught: S2-W5
+  order: 5
+  revisited: [S2-W13]
+priority: core
+summary: >
+  A radical chain replaces an allylic C–H with C–Br. The allylic C–H is weak
+  because its radical is delocalized. NBS's job is to keep Br₂ at a very low,
+  steady concentration, which is enough to carry the chain but too little for
+  addition of Br₂ to the C=C bond to compete.
+outcome:
+  regiochemistry: >
+    Bromine goes to an allylic carbon. The allyl radical can bond at either
+    end. If the two ends are different, the product is a mixture that
+    includes the transposed allylic bromide, with the C=C bond shifted. The
+    isomer with the more substituted C=C bond usually predominates.
+  stereochemistry: >
+    The allyl radical is planar, so a new stereocenter at the brominated
+    carbon forms as a racemate when the substrate has no other stereocenter.
+    If the C=C bond of a product can be (E) or (Z), both form, usually with
+    more (E).
+steps:
+  - primitives: [homolysis, atom-transfer]
+    text: >
+      Initiation. Light splits a trace of Br₂ into two Br•. Or a radical
+      initiator (AIBN, benzoyl peroxide) splits on heating, and its radicals
+      give Br• by taking an atom from traces of Br₂ or HBr.
+  - primitives: [atom-transfer]
+    text: >
+      Propagation. Br• abstracts an allylic hydrogen, giving HBr and an allyl
+      radical.
+    via: {kind: intermediate, name: resonance-stabilized allyl radical}
+  - primitives: [proton-transfer, backside-substitution]
+    text: >
+      HBr reacts with NBS by an ionic path: protonation, then attack of bromide
+      on the bromine of NBS, with the N–Br bond breaking. This gives Br₂ and
+      succinimide, so each HBr made is turned into one Br₂. It isn't a
+      radical step: it runs alongside the chain and supplies its Br₂.
+  - primitives: [atom-transfer]
+    text: >
+      Propagation. The allyl radical takes a Br atom from Br₂, giving the
+      allylic bromide and a new Br•.
+  - primitives: [radical-coupling]
+    text: Termination. Two radicals combine.
+examples:
+  - shows: substitution at the allylic carbon, not addition to C=C
+    substrate: cyclohexene
+    product: (±)-3-bromocyclohex-1-ene
+    reagents:
+      - NBS (1 equivalent)
+      - AIBN or benzoyl peroxide (a small amount, as initiator)
+    solvent: CCl₄ (historical)
+    temperature: reflux
+    notes: >
+      The cyclohexenyl radical is symmetric, so both ends give the same
+      product. Trifluoromethylbenzene is a common replacement for CCl₄ today,
+      with its own conditions.
+  - shows: allylic transposition
+    substrate: oct-1-ene
+    product: a mixture of (E)- and (Z)-1-bromooct-2-ene (major) and (±)-3-bromooct-1-ene (minor)
+    reagents:
+      - NBS (1 equivalent)
+      - AIBN (a small amount, as initiator)
+    solvent: CCl₄ (historical)
+    temperature: reflux
+    notes: >
+      Bonding at the less hindered end of the radical gives the more
+      substituted alkene, the major product.
+competes_with:
+  - >
+    Addition of Br₂ to the alkene, if Br₂ builds up. Br• adds to the C=C
+    bond reversibly, and at low Br₂ the adduct radical falls back to alkene
+    and Br• before it is trapped.
+  - Bromination at a benzylic position, which is also weak.
+  - In water or wet polar solvents, NBS acts as an electrophilic bromine source and gives a bromohydrin instead.
+fails_when:
+  - The alkene has no allylic C–H.
+  - Radical inhibitors such as O₂ or phenols are present. They slow or stop the chain.
+evidence:
+  - The reaction is started by light or an initiator and is slowed or stopped by radical inhibitors, as a chain reaction should be.
+  - Allyl radicals with two different ends give transposed bromides, as expected for a delocalized radical.
+  - Br₂ kept at a very low concentration gives the same allylic products as NBS, which supports Br₂ as the bromine donor.
+  - NBS and Br₂ show the same selectivity between different C–H bonds, so Br•, not the succinimidyl radical, abstracts the hydrogen.
+related:
+  - id: radical-halogenation
+    relation: variant
+    note: the same chain at an unactivated C–H
+  - id: alkene-bromination
+    relation: contrast
+    note: what Br₂ does to the C=C bond at high concentration
+  - id: radical-hbr-addition
+    relation: contrast
+    note: there Br• adds to the C=C bond and the carbon radical takes H from HBr; here NBS removes the HBr
+  - id: diene-hbr-1-2-addition
+    relation: contrast
+    note: an allylic cation, also attacked at either end
+  - id: halohydrin-formation
+    relation: contrast
+    note: NBS in wet DMSO adds Br and OH across the C=C bond by an ionic path
+  - id: e2
+    relation: next-step
+    note: eliminating HBr from the allylic bromide gives a conjugated diene
+safety:
+  - CCl₄ is toxic and ozone-depleting, and is now restricted. Dry benzoyl peroxide can explode.
+  - Allylic bromides are lachrymators and alkylating agents.
+provenance:
+  origin: original table, section 11, "Allylic bromination"
+  changes:
+    - Added the role of NBS, which keeps Br₂ low and steady, and made Br• the chain carrier (all three reviews).
+    - Added oct-1-ene to show allylic transposition (Fable 5.2).
+    - Marked CCl₄ as historical and named replacements, without carrying over its temperature (all three reviews).
+    - Added initiation and termination steps.
+    - "v2: revised from the GPT-6.2 Astra and Gemini 4 Carbon reviews, judged by Fable 5.2: tagged initiation as homolysis then atom-transfer; said transposition depends on the two ends of the allyl radical being different, not on the alkene; limited the racemate and (E)/(Z) statements to where they apply; marked 1-bromooct-2-ene as the major product from oct-1-ene; called the initiator an initiator, not a catalyst; added reversible Br• addition, the bromohydrin pathway and the selectivity evidence for Br•; dropped acetonitrile as a replacement solvent; added links to halohydrin-formation and e2."
+  checked: false

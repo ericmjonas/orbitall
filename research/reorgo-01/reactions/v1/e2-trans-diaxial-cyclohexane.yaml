@@ -1,0 +1,70 @@
+id: e2-trans-diaxial-cyclohexane
+name: E2 on a cyclohexane (trans-diaxial elimination)
+area: substitution-elimination
+weeks:
+  taught: S1-W8
+  order: 3
+  revisited: [S1-W6]
+priority: core
+summary: >
+  On a cyclohexane chair, H and the leaving group are anti-periplanar only
+  when both are axial (trans-diaxial). So E2 needs the leaving group axial,
+  and it can only remove an axial β-hydrogen. This can override Zaitsev's
+  rule and makes diastereomers react at very different rates.
+outcome:
+  regiochemistry: >
+    Only β-hydrogens that are axial when the leaving group is axial can be
+    removed. If the only such hydrogen leads to the less substituted alkene,
+    that alkene forms, against Zaitsev's rule.
+  stereochemistry: >
+    Stereospecific. The leaving group and the β-H must be trans on the ring and
+    both axial. A diastereomer whose leaving group is axial only in a strained
+    chair reacts slowly, through that minor conformer.
+steps:
+  - primitives: [concerted-elimination]
+    text: >
+      The ring takes up (or already has) the chair with the leaving group
+      axial. Ethoxide removes an axial hydrogen on a neighboring carbon, anti to
+      the leaving group, as chloride leaves, in one step.
+    via: {kind: transition-state, name: trans-diaxial E2 transition state}
+examples:
+  - shows: fast elimination with the Zaitsev alkene, when the leaving group is already axial
+    substrate: neomenthyl chloride (Cl cis to the isopropyl group; Cl axial in the preferred chair)
+    product: p-menth-3-ene (1-isopropyl-4-methylcyclohexene, major), with p-menth-2-ene (minor)
+    reagents: [NaOEt]
+    solvent: ethanol
+    notes: Both neighboring carbons have an axial H anti to the axial Cl, so the more substituted alkene can form.
+  - shows: slow elimination against Zaitsev's rule, through the less stable chair
+    substrate: menthyl chloride (all three substituents equatorial in the preferred chair)
+    product: p-menth-2-ene (3-isopropyl-6-methylcyclohexene) only
+    reagents: [NaOEt]
+    solvent: ethanol
+    notes: >
+      Cl is axial only after a ring flip that puts all three groups axial. In
+      that chair, the H on the isopropyl-bearing carbon is equatorial, so the
+      only anti-diaxial H is on the CH₂, and the less substituted alkene forms.
+      Menthyl chloride reacts much more slowly than neomenthyl chloride.
+competes_with:
+  - SN2 and, with weak bases in polar solvents, E1, which doesn't need anti-periplanar geometry and gives the Zaitsev alkene.
+fails_when:
+  - The leaving group is locked equatorial, as in trans-1-bromo-4-tert-butylcyclohexane; E2 is then very slow.
+  - No neighboring carbon has an axial hydrogen when the leaving group is axial.
+evidence:
+  - Menthyl and neomenthyl chloride differ only in configuration at the C–Cl carbon, yet one reacts much faster than the other and they give different alkene mixtures, which only the trans-diaxial requirement explains (Hughes and Ingold).
+  - cis-1-Bromo-4-tert-butylcyclohexane, whose Br is held axial, eliminates much faster than the trans isomer, whose Br is held equatorial.
+related:
+  - id: e2
+    relation: variant
+    note: the same mechanism in an open chain
+  - id: e2-bulky-base-hofmann
+    relation: contrast
+    note: the less substituted alkene for a steric reason, not a geometric one
+  - id: e1-alcohol-dehydration
+    relation: contrast
+    note: no geometric requirement, so the Zaitsev alkene forms
+provenance:
+  origin: added from the reviews (GPT-6.2 Astra, Gemini 4 Carbon; Fable 5.2 in its table of errors)
+  changes:
+    - Added because the syllabus names antiperiplanar geometry and conformational control, and the original table has no cyclohexane E2 (all three reviews).
+    - Used the menthyl and neomenthyl chloride pair (Fable 5.2, Gemini 4 Carbon) for the examples, and the 4-tert-butylcyclohexyl bromides (Gemini 4 Carbon) as evidence.
+  checked: false

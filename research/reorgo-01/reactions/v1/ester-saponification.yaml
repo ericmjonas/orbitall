@@ -1,0 +1,73 @@
+id: ester-saponification
+name: Ester saponification
+also_known_as: [base-promoted ester hydrolysis]
+area: acyl-derivatives
+weeks:
+  taught: S2-W9
+  order: 7
+priority: core
+summary: >
+  Hydroxide adds to the ester C=O, and the tetrahedral intermediate expels
+  the alkoxide, giving the carboxylic acid. The alkoxide at once removes the
+  acid's proton, giving the carboxylate. This last proton transfer makes the
+  reaction irreversible and uses up a full equivalent of base. Acid workup is
+  needed to isolate the free carboxylic acid.
+outcome:
+  regiochemistry: >
+    Not applicable. The acyl–oxygen bond breaks, so the alkoxy oxygen leaves
+    with the alcohol.
+  stereochemistry: >
+    Retention at the alcohol carbon, because its C–O bond is not broken.
+steps:
+  - primitives: [nucleophilic-addition]
+    text: Hydroxide adds to the C=O carbon.
+    via: {kind: intermediate, name: tetrahedral intermediate}
+  - primitives: [tetrahedral-collapse]
+    text: The C=O reforms and ethoxide leaves, giving the carboxylic acid.
+  - primitives: [proton-transfer]
+    text: >
+      Ethoxide (or hydroxide) removes the acid's proton, giving carboxylate and
+      ethanol. This step is strongly downhill and makes the reaction
+      irreversible.
+  - primitives: [proton-transfer]
+    text: In the workup, aqueous acid protonates the carboxylate, if the free acid is wanted.
+examples:
+  - shows: the transformation, with ethanol as a product
+    substrate: ethyl benzoate
+    product: sodium benzoate and ethanol (benzoic acid after acid workup)
+    reagents: [NaOH (at least 1 equiv), then H₃O⁺]
+    solvent: H₂O/EtOH
+    temperature: reflux
+  - shows: retention at the alcohol carbon
+    substrate: (R)-butan-2-yl acetate
+    product: (R)-butan-2-ol and sodium acetate
+    reagents: [NaOH]
+    solvent: H₂O/MeOH
+competes_with:
+  - Epimerization at an α-stereocenter of the acid part, through the enolate, under harsh conditions.
+fails_when:
+  - The molecule has other base-sensitive groups, which are hydrolyzed or epimerized as well.
+evidence:
+  - When the alkoxy oxygen is ¹⁸O-labeled, the label ends up in the alcohol, so the acyl–oxygen bond breaks.
+  - If the reaction is stopped partway, ester labeled with ¹⁸O at the C=O oxygen has lost some label, which shows that a tetrahedral intermediate forms and can go back.
+  - The rate is first order in ester and in hydroxide.
+related:
+  - id: acid-catalyzed-ester-hydrolysis
+    relation: contrast
+    note: the reversible, acid-catalyzed route
+  - id: fischer-esterification
+    relation: previous-step
+    note: makes the ester
+  - id: transesterification
+    relation: variant
+    note: the same addition and collapse with an alkoxide
+  - id: amide-hydrolysis
+    relation: contrast
+    note: amides need much harsher conditions
+provenance:
+  origin: original table, section 9, "Ester saponification"
+  changes:
+    - Tetrahedral collapse gives the carboxylic acid first; added the final, irreversible proton transfer to the carboxylate (Fable 5.2, GPT-6.2 Astra, Gemini 4 Carbon).
+    - Said that ethanol is also a product and that acid workup gives the free acid (GPT-6.2 Astra, Gemini 4 Carbon).
+    - Changed the main example to ethyl benzoate, so the free acid is easy to isolate, and added a chiral alkyl ester to show retention at the alcohol carbon.
+  checked: false

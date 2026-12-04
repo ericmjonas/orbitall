@@ -1,0 +1,83 @@
+id: dichlorocarbene-cyclopropanation
+name: Cyclopropanation with dichlorocarbene
+also_known_as: [Carbene addition]
+area: alkenes
+weeks:
+  taught: S2-W13
+priority: recommended
+summary: >
+  Strong base removes the proton from chloroform, and the CCl₃⁻ anion loses
+  chloride to give dichlorocarbene, a neutral, electron-poor carbon with an
+  empty p orbital and a lone pair. The singlet carbene adds to a C=C bond in
+  one step, giving a 1,1-dichlorocyclopropane. A first example of a carbene as
+  a reactive intermediate.
+outcome:
+  regiochemistry: >
+    Not applicable to one alkene, since both new C–C bonds go to the same
+    carbon. With more than one C=C bond, the electrophilic carbene prefers the
+    more electron-rich, more substituted one. It adds 1,2 to a conjugated
+    diene, not 1,4.
+  stereochemistry: >
+    Syn and stereospecific. The alkene's geometry is kept: a cis alkene gives
+    a cis-disubstituted cyclopropane and a trans alkene gives a trans one. A
+    chiral product from an achiral alkene forms as a racemate.
+steps:
+  - primitives: [proton-transfer]
+    text: >
+      tert-Butoxide reversibly removes the proton from CHCl₃, which is acidic
+      because three Cl atoms stabilize the anion.
+    via: {kind: intermediate, name: trichloromethyl anion}
+  - primitives: [heterolysis]
+    text: The CCl₃⁻ anion loses chloride (α-elimination), giving dichlorocarbene.
+    via: {kind: intermediate, name: singlet dichlorocarbene}
+  - primitives: [concerted-addition]
+    text: >
+      The carbene adds to the C=C bond in one step. The alkene's π electrons
+      go into the carbene's empty p orbital while the carbene's lone pair
+      goes into the alkene's π* orbital. Both new C–C bonds form on the same
+      face, so the alkene substituents keep their relative positions.
+    via: {kind: transition-state, name: concerted three-center transition state}
+examples:
+  - shows: the basic reaction
+    substrate: cyclohexene
+    product: 7,7-dichlorobicyclo[4.1.0]heptane
+    reagents: [CHCl₃, KOtBu]
+    solvent: pentane
+    temperature: about 0 °C
+    notes: >
+      The base is used up, one equivalent for each carbene, giving tert-butanol
+      and KCl. 50% aqueous NaOH with a phase-transfer catalyst such as
+      benzyltriethylammonium chloride also works. The product has a cis ring
+      fusion and a mirror plane, so it is achiral.
+  - shows: stereospecificity
+    substrate: (Z)-but-2-ene
+    product: cis-1,1-dichloro-2,3-dimethylcyclopropane
+    reagents: [CHCl₃, KOtBu]
+    solvent: pentane
+    temperature: below 0 °C
+    notes: >
+      The cis product is achiral (meso). (E)-But-2-ene gives
+      (±)-trans-1,1-dichloro-2,3-dimethylcyclopropane, the (2R,3R) and (2S,3S)
+      pair. The butenes boil near 0 °C, so the reaction is run cold.
+competes_with:
+  - Water and hydroxide hydrolyze the carbene to CO and formate, and alcohols and alkoxides trap it. So the reaction is run dry with the bulky KOtBu, or under phase-transfer conditions, where the carbene forms in the organic layer away from the water. A high concentration of alkene helps it win.
+fails_when:
+  - The alkene is strongly electron-poor. The carbene is an electrophile, so it adds slowly and other reactions use it up first.
+evidence:
+  - Cis and trans alkenes give cis and trans cyclopropanes. That fits both bonds forming in one step, as expected for a singlet carbene, and rules out an intermediate that lives long enough to rotate about its C–C bond.
+  - In D₂O with base, CHCl₃ exchanges its H for D faster than it decomposes, so the CCl₃⁻ anion forms reversibly before losing chloride (Hine).
+related:
+  - id: simmons-smith-cyclopropanation
+    relation: variant
+    note: a zinc carbenoid that delivers CH₂
+  - id: epoxidation
+    relation: contrast
+    note: another syn, stereospecific one-atom addition to an alkene
+safety:
+  - Chloroform is toxic and a suspected carcinogen. Mixing it with strong base gives off heat, and hydrolysis of the carbene gives CO, so the reaction is cooled and run in a hood.
+provenance:
+  origin: added from the reviews (Gemini 4 Carbon; GPT-6.2 Astra as optional carbene addition)
+  changes:
+    - Added the (Z)-but-2-ene example to show stereospecificity (Gemini 4 Carbon asked for stereospecific cyclopropanation).
+    - "v2: revised from the GPT-6.2 Astra and Gemini 4 Carbon reviews, judged by Fable 5.2: rewrote competes_with, which wrongly said the alkene must be in excess, to say what water and alcohols do to the carbene and how the conditions avoid it; softened fails_when and the stereochemical evidence; added which C=C bond reacts in a polyene; labeled the but-2-ene products meso and racemic; made the deprotonation reversible; added the orbital picture, temperatures and a safety line."
+  checked: false

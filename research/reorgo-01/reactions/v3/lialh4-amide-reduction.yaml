@@ -1,0 +1,101 @@
+id: lialh4-amide-reduction
+name: Reduction of amides to amines with LiAlH₄
+area: acyl-derivatives
+weeks:
+  taught: S2-W10
+  order: 5
+priority: core
+summary: >
+  LiAlH₄ reduces an amide C=O all the way to CH₂, giving an amine. After the
+  first hydride adds, the tetrahedral intermediate expels oxygen (bound to
+  aluminum) and not nitrogen. The nitrogen lone pair pushes the oxygen out,
+  forming an iminium ion, which takes a second hydride. That is why amides
+  give amines while esters give alcohols. Tertiary, secondary and primary
+  amides give tertiary, secondary and primary amines.
+outcome:
+  regiochemistry: Not applicable. The C=O becomes CH₂ and the C–N bond stays.
+  stereochemistry: >
+    No new stereocenter forms at the former C=O carbon, which gets two H.
+    Stereocenters on nitrogen's substituents are not touched.
+steps:
+  - primitives: [nucleophilic-addition]
+    text: >
+      The steps are written for a tertiary amide. Hydride adds to the amide
+      C=O carbon; the oxygen binds to aluminum.
+    via: {kind: intermediate, name: tetrahedral intermediate (O–Al)}
+  - primitives: [tetrahedral-collapse]
+    text: >
+      The nitrogen lone pair forms a C=N⁺ bond and the C–O bond breaks, so
+      the oxygen leaves still bound to aluminum. This gives an iminium ion.
+      In an ester, the C=O reforms and the alkoxide leaves instead.
+    via: {kind: intermediate, name: iminium ion}
+  - primitives: [nucleophilic-addition]
+    text: A second hydride adds to the iminium carbon, giving the amine (here a tertiary amine).
+  - primitives: [proton-transfer]
+    text: >
+      Aqueous workup (water, aqueous NaOH, then more water) destroys the
+      leftover hydride and turns the aluminum compounds into solids that
+      filter off, leaving the amine.
+examples:
+  - shows: the iminium path, with a tertiary amide
+    substrate: N,N-dimethylbenzamide
+    product: N,N-dimethylbenzylamine
+    reagents: ["LiAlH₄, then H₂O, aqueous NaOH and more H₂O (Fieser workup)"]
+    solvent: dry THF
+    temperature: reflux
+    sources:
+      - doi: 10.15227/orgsyn.039.0019
+        match: analogous
+        read: false
+        note: "Title: N,N-DIMETHYLCYCLOHEXYLMETHYLAMINE. The title names a tertiary amine with a cyclohexyl group in place of this example's phenyl. Wikipedia's Amide reduction page cites this procedure among its references. Chosen from the title; conditions not read."
+  - shows: a primary amide, which is deprotonated first
+    substrate: benzamide
+    product: benzylamine
+    reagents: ["LiAlH₄ (excess), then H₂O, aqueous NaOH and more H₂O"]
+    solvent: dry THF
+    temperature: reflux
+    notes: >
+      Hydride first removes an N–H proton, giving H₂ and an aluminum-bound
+      amide anion. So extra LiAlH₄ is needed. After hydride adds, the
+      intermediate loses O–Al to give a C=N species with aluminum on
+      nitrogen in place of an iminium ion, and this is reduced.
+    sources:
+      - url: https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Organic_Chemistry_(OpenStax)/21:_Carboxylic_Acid_Derivatives-_Nucleophilic_Acyl_Substitution_Reactions/21.07:_Chemistry_of_Amides
+        match: analogous
+        read: true
+        note: "LibreTexts, OpenStax Organic Chemistry, section 21.7. Its example is a secondary amide, N-methyldodecanamide, which LiAlH₄ and then water reduce to dodecylmethylamine (95%). Its schemes give ether as the solvent, not THF. It has no primary amide example."
+      - doi: 10.15227/orgsyn.036.0048
+        match: analogous
+        read: false
+        note: "Title: LAURYLMETHYLAMINE. The title names N-methyldodecylamine, the product of the LibreTexts example above, a secondary amine. Wikipedia's Amide reduction page cites this procedure among its references. Chosen from the title; conditions not read."
+competes_with:
+  - Partial reduction of a tertiary amide to the aldehyde, which appears after workup. It takes a less reactive hydride donor, and is not a normal result with LiAlH₄.
+fails_when:
+  - Another group that LiAlH₄ reduces, such as an ester, ketone or nitrile, has to survive. The amide is still reduced, but so is the other group.
+evidence:
+  - Primary and secondary amides give off H₂ before they are reduced, but tertiary amides don't, as the N–H deprotonation step requires.
+  - Milder hydride donors, such as lithium triethoxyaluminum hydride in the cold, convert tertiary amides to aldehydes after hydrolysis. This fits a tetrahedral intermediate that still holds its oxygen, though it is not a direct observation of the one in the LiAlH₄ reaction.
+related:
+  - id: lialh4-ester-reduction
+    relation: contrast
+    note: the alkoxy group leaves instead, giving an alcohol
+  - id: reductive-amination
+    relation: contrast
+    note: hydride also reduces an iminium ion there
+  - id: nitrile-reduction
+    relation: contrast
+    note: another route to amines by LiAlH₄
+  - id: acid-chloride-aminolysis
+    relation: previous-step
+    note: makes the amide; acylation then reduction puts one RCH₂ group on nitrogen without overalkylation
+safety:
+  - LiAlH₄ reacts violently with water and can ignite. Quench slowly at 0 °C. The quench gives off flammable H₂, even after a tertiary amide.
+provenance:
+  origin: original table, section 9, "Amide reduction"
+  changes:
+    - Main example changed to N,N-dimethylbenzamide, which shows the iminium ion directly; benzamide kept as a second example (Fable 5.2).
+    - Replaced "C–O bond removal" with the step that matters, loss of O–Al to give the iminium ion (Fable 5.2, GPT-6.2 Astra, Gemini 4 Carbon).
+    - Added the aqueous workup and the N–H deprotonation of primary amides (GPT-6.2 Astra, Gemini 4 Carbon).
+    - "v2: revised from the GPT-6.2 Astra review, judged by Fable 5.2: said the steps are for a tertiary amide and that each amide class gives the matching amine; the benzamide note no longer says both N–H protons are removed first or that primary amides are the least clean; competes_with no longer says too little LiAlH₄ gives the aldehyde; Fieser workup given in full and its purpose corrected; fails_when reworded as a chemoselectivity limit; the aldehyde evidence softened."
+    - "v3: sources added by Fable 5.2: 2 of 2 examples sourced, each only with a related compound; one read LibreTexts page and two Organic Syntheses procedures chosen from their titles. No changes to the examples."
+  checked: false

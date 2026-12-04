@@ -1,0 +1,88 @@
+id: tbs-protection
+name: TBS protection of alcohols
+also_known_as: [TBDMS protection, silyl ether formation]
+area: alcohols
+weeks:
+  taught: S2-W10
+  order: 20
+priority: core
+summary: >
+  TBSCl and imidazole in DMF turn an alcohol into a tert-butyldimethylsilyl
+  ether, which survives bases, organometallics, hydride reagents and most
+  oxidants. Imidazole is a nucleophilic catalyst as well as the base: it
+  replaces chloride on silicon, giving a silylimidazolium ion, and the
+  alcohol then attacks silicon. A second imidazole takes up the HCl.
+outcome:
+  regiochemistry: >
+    The bulky silyl group usually goes on the least hindered OH. Primary
+    alcohols react faster than secondary ones, and tertiary alcohols barely
+    react under these conditions.
+  stereochemistry: Retention at carbon, since the C–O bond doesn't break.
+steps:
+  - primitives: [ligand-exchange]
+    text: >
+      Imidazole's nitrogen attacks silicon, and chloride leaves. Silicon can
+      take a fifth ligand, so the substitution goes through a five-coordinate
+      silicon, not a silyl cation. The product has four groups on silicon.
+    via: {kind: intermediate, name: N-silylimidazolium ion}
+  - primitives: [ligand-exchange]
+    text: >
+      The alcohol oxygen attacks silicon, again through a five-coordinate
+      silicon, and imidazole leaves. (The silylimidazolium ion may first lose
+      its N–H proton to another imidazole. The neutral N-silylimidazole is
+      also a silylating agent, and the alcohol attacks it in the same way.)
+    via: {kind: intermediate, name: protonated silyl ether (oxonium ion)}
+  - primitives: [proton-transfer]
+    text: Imidazole removes the proton from the oxygen, giving the neutral silyl ether and imidazolium chloride.
+examples:
+  - shows: the less hindered OH protected selectively
+    substrate: (±)-butane-1,3-diol
+    product: (±)-4-[(tert-butyldimethylsilyl)oxy]butan-2-ol
+    reagents: [TBSCl (about one equivalent), imidazole (about two equivalents)]
+    solvent: DMF
+    temperature: 0 °C to rt
+    notes: >
+      The primary OH on C1 is silylated. The product is numbered from the
+      other end, so the stereocenter, C3 of the diol, is C2 of the product. It
+      is not touched, and the product is still racemic. A little of the
+      bis-silyl ether forms as well.
+  - shows: the simple case
+    substrate: benzyl alcohol
+    product: benzyl tert-butyldimethylsilyl ether
+    reagents: [TBSCl, imidazole (about two equivalents)]
+    solvent: DMF
+    sources:
+      - url: https://en.wikipedia.org/wiki/Silyl_ether
+        match: analogous
+        read: true
+        note: "Wikipedia, 'Silyl ether', Formation section. A general statement, not benzyl alcohol by name: in the Corey protocol the alcohol reacts with a silyl chloride and imidazole at high concentration in DMF, and primary alcohols are protected in under an hour. It gives no amounts or temperature."
+      - doi: 10.1021/ja00772a043
+        match: analogous
+        read: false
+        note: "Corey and Venkateswarlu, 'Protection of hydroxyl groups as tert-butyldimethylsilyl derivatives', the paper Wikipedia cites for the TBSCl, imidazole and DMF protocol. Not read, so which alcohols it uses is not known."
+competes_with:
+  - Silylation of the second, more hindered OH, mainly when excess TBSCl is used.
+fails_when:
+  - The alcohol is tertiary or very hindered, and reacts too slowly; the more reactive TBSOTf with 2,6-lutidine is used instead.
+  - A later step uses fluoride or aqueous acid, which removes the TBS group.
+evidence:
+  - TBSCl reacts only slowly with alcohols under the older silylation conditions, such as in pyridine. With imidazole in DMF it reacts quickly and in high yield, which fits imidazole acting as a nucleophilic catalyst (Corey).
+  - N-Silylimidazoles, such as N-(trimethylsilyl)imidazole, are stable compounds that are themselves used as silylating reagents. This shows that a silyl group on imidazole nitrogen can be passed on to an alcohol, though not which species does it here.
+related:
+  - id: tbs-deprotection
+    relation: reverse
+  - id: acetal-formation
+    relation: contrast
+    note: protects a C=O instead of an OH
+  - id: boc-protection
+    relation: contrast
+    note: protects an amine
+provenance:
+  origin: original table, section 9, "Alcohol protection"
+  changes:
+    - Added imidazole's role as a nucleophilic catalyst, through the N-silylimidazolium ion (Fable 5.2, Gemini 4 Carbon, GPT-6.2 Astra).
+    - Added the pentacoordinate silicon in the substitution at silicon (Gemini 4 Carbon).
+    - Added butane-1,3-diol as an example of selectivity for the less hindered OH (beyond the reviews).
+    - "v2: revised from the GPT-6.2 Astra review, judged by Fable 5.2: tagged both substitutions at silicon as ligand-exchange, as the vocabulary asks; step 2's via is now the protonated silyl ether, since a discrete pentacoordinate intermediate isn't established; said the neutral N-silylimidazole may be the silyl donor; reworded the Corey evidence to the comparison his paper makes (older conditions such as pyridine), not Et₃N; said that aqueous acid, not only strong acid, removes TBS; gave the amount of imidazole and the renumbering in example 1."
+    - "v3: looked for sources for the examples (Fable 5.2). 1 of 2 examples has sources: a Wikipedia article that was read, and Corey's 1972 paper, which was not. Both are general, not this alcohol. No example was changed."
+  checked: false

@@ -1,0 +1,69 @@
+id: nitrile-reduction
+name: Reduction of nitriles
+area: acyl-derivatives
+weeks:
+  taught: S2-W10
+  order: 6
+priority: core
+summary: >
+  LiAlH₄ adds two hydrides to a C≡N group, giving a primary amine (RCH₂NH₂)
+  after workup. DIBAL-H at low temperature adds only one, giving an N-aluminum
+  imine that is hydrolyzed to the aldehyde in the workup. With cyanide SN2,
+  nitrile reduction adds a CH₂NH₂ group to an alkyl halide.
+outcome:
+  regiochemistry: Not applicable. The nitrile carbon becomes CH₂NH₂ (or CHO).
+  stereochemistry: Not applicable. The new CH₂ has two H.
+steps:
+  - primitives: [nucleophilic-addition]
+    text: Hydride adds to the nitrile carbon; nitrogen binds to aluminum.
+    via: {kind: intermediate, name: N-aluminum imine (R–CH=N–Al)}
+  - primitives: [nucleophilic-addition]
+    text: A second hydride adds to the C=N carbon.
+    via: {kind: intermediate, name: "N,N-dialuminum amide"}
+  - primitives: [proton-transfer]
+    text: Aqueous workup protonates nitrogen twice, giving the primary amine.
+examples:
+  - shows: LiAlH₄ to the primary amine
+    substrate: benzonitrile
+    product: benzylamine
+    reagents: [LiAlH₄, then H₂O and aqueous NaOH]
+    solvent: dry Et₂O or THF
+    temperature: reflux
+  - shows: DIBAL-H stopping at the aldehyde
+    substrate: hexanenitrile
+    product: hexanal
+    reagents: [DIBAL-H (1 equiv), then aqueous acid]
+    solvent: toluene or CH₂Cl₂
+    temperature: −78 °C
+    notes: >
+      The N-aluminum imine survives until workup. Acid then hydrolyzes the
+      imine to the aldehyde, through the iminium ion and hemiaminal.
+competes_with:
+  - With H₂ and a metal catalyst, secondary amines, from attack of the amine product on the intermediate imine.
+fails_when:
+  - The molecule has other groups that LiAlH₄ reduces.
+evidence:
+  - With one equivalent of DIBAL-H, hydrolysis gives the aldehyde, which shows that the imine stage is reached and survives until workup.
+related:
+  - id: nitrile-hydrolysis
+    relation: contrast
+    note: water adds instead of hydride
+  - id: lialh4-amide-reduction
+    relation: contrast
+    note: also gives amines with LiAlH₄
+  - id: dibal-ester-reduction
+    relation: variant
+    note: DIBAL-H stops at the aldehyde in the same way
+  - id: nitrile-grignard-ketone
+    relation: variant
+    note: a carbon nucleophile instead of hydride
+  - id: imine-formation
+    relation: reverse
+    note: the workup of the DIBAL-H reduction is imine hydrolysis
+safety:
+  - LiAlH₄ and DIBAL-H react violently with water.
+provenance:
+  origin: added from the reviews (GPT-6.2 Astra, Gemini 4 Carbon; also Fable 5.2)
+  changes:
+    - New reaction, nitrile to primary amine with LiAlH₄, and to aldehyde with DIBAL-H (Fable 5.2, GPT-6.2 Astra, Gemini 4 Carbon).
+  checked: false

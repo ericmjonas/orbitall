@@ -1,0 +1,89 @@
+id: electrocyclic-photochemical
+name: Photochemical electrocyclic reactions
+area: pericyclic
+weeks:
+  taught: S2-W6
+  order: 3
+priority: core
+summary: >
+  Light promotes an electron from the HOMO to the LUMO, and the orbital that
+  now controls the reaction has the opposite terminal symmetry. So the
+  rotation rule flips: 4π systems react disrotatory and 6π systems
+  conrotatory, for ring closing and ring opening alike. It is the other half
+  of the Woodward–Hoffmann rules. The photochemical ring opening of
+  7-dehydrocholesterol in skin to previtamin D₃, on the way to vitamin D₃, is
+  a 6π conrotatory example.
+outcome:
+  regiochemistry: Not applicable; the bond that forms or breaks is between the termini of the π system.
+  stereochemistry: >
+    4π photochemical: disrotatory. 6π photochemical: conrotatory. Each is the
+    opposite of the thermal reaction of the same system.
+steps:
+  - primitives: [electrocyclic]
+    text: >
+      Absorption of a photon puts one electron in the former LUMO (ψ3 of a
+      diene, ψ4 of a triene). That orbital's terminal lobes have the opposite
+      phase relationship from the ground-state HOMO, so the termini rotate in
+      the opposite sense from the thermal reaction as the σ bond forms, or,
+      in a ring opening, breaks. This frontier-orbital picture predicts the
+      sense of rotation; it is not a full description of the excited state.
+examples:
+  - shows: 6π photochemical closure is conrotatory
+    substrate: (2E,4Z,6E)-octa-2,4,6-triene
+    product: (±)-trans-5,6-dimethylcyclohexa-1,3-diene
+    reagents:
+      - hν (UV light)
+    solvent: an inert hydrocarbon
+    notes: >
+      Both methyl groups point outward in the coiled triene, and conrotation
+      puts them on opposite faces of the new ring. The same triene gives the
+      cis product, which is meso, on heating.
+    sources:
+      - url: https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Organic_Chemistry_(OpenStax)/30:_Orbitals_and_Organic_Chemistry_-_Pericyclic_Reactions/30.04:_Photochemical_Electrocyclic_Reactions
+        match: exact
+        read: true
+        note: "LibreTexts (OpenStax) 30.4, a secondary text: figure 30.4.1 and exercise 30.4.1 give trans-5,6-dimethyl-1,3-cyclohexadiene from (2E,4Z,6E)-2,4,6-octatriene with light, by conrotation. No solvent or wavelength is given."
+  - shows: 4π photochemical closure is disrotatory
+    substrate: (2E,4E)-hexa-2,4-diene
+    product: cis-3,4-dimethylcyclobut-1-ene (meso)
+    reagents:
+      - hν (UV light)
+    solvent: an inert hydrocarbon
+    notes: >
+      The thermal reaction runs the other way (conrotatory ring opening).
+      Light can close the ring, though the cyclobutene is the less stable
+      isomer, because at the wavelength used the conjugated diene absorbs and
+      the cyclobutene hardly does, so the product builds up.
+    sources:
+      - url: https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Organic_Chemistry_(OpenStax)/30:_Orbitals_and_Organic_Chemistry_-_Pericyclic_Reactions/30.04:_Photochemical_Electrocyclic_Reactions
+        match: exact
+        read: true
+        note: "LibreTexts (OpenStax) 30.4, a secondary text: figure 30.4.1 gives cis-3,4-dimethylcyclobutene from (2E,4E)-2,4-hexadiene with light, by disrotation. No solvent or wavelength is given."
+competes_with:
+  - E/Z isomerization of the double bonds, which also happens in the excited state. At high conversion the isomerized polyene can close to the other diastereomer, so the reaction looks less stereospecific.
+  - Other photochemical paths, such as sigmatropic shifts.
+fails_when:
+  - The product also absorbs at the wavelength used. It then reopens or reacts further, and doesn't build up.
+  - The polyene can't bring its ends together, as with a diene held s-trans in a ring system, or a triene whose central double bond is (E).
+  - A triplet sensitizer is used in place of direct irradiation. The triplet state gives mainly E/Z isomerization and stepwise reactions, not the concerted closure.
+evidence:
+  - (2E,4Z,6E)-Octa-2,4,6-triene closes to the trans-dimethyl diene under light and to the cis isomer on heating. The same substrate gives opposite diastereomers, as orbital symmetry predicts.
+related:
+  - id: electrocyclic-4pi-thermal
+    relation: contrast
+    note: thermal 4π, conrotatory
+  - id: electrocyclic-6pi-thermal
+    relation: contrast
+    note: thermal 6π, disrotatory
+  - id: photochemical-2-2-cycloaddition
+    relation: contrast
+    note: another reaction made possible by light
+safety:
+  - UV light damages eyes and skin; use shielded apparatus.
+provenance:
+  origin: added from the reviews (Fable 5.2, GPT-6.2 Astra, Gemini 4 Carbon)
+  changes:
+    - One 6π and one 4π example, as Gemini 4 Carbon suggested.
+    - "v2: revised from the GPT-6.2 Astra and Gemini 4 Carbon reviews, judged by Fable 5.2: removed the excited-state transition state from via, since excited-state reactions don't go through an ordinary transition state; said the rules cover ring opening too and named previtamin D₃; reworded why light can close the cyclobutene; tied the evidence to the 6π example; added failure modes (geometry, triplet sensitizers) and the effect of E/Z isomerization."
+    - "v3: looked for sources for the examples: 2 of 2 have sources (one LibreTexts page, read); no Organic Syntheses procedure was found. No example was changed."
+  checked: false

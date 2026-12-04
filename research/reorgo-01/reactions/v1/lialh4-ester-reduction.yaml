@@ -1,0 +1,75 @@
+id: lialh4-ester-reduction
+name: Reduction of esters to primary alcohols with LiAlH₄
+area: acyl-derivatives
+weeks:
+  taught: S2-W10
+  order: 2
+priority: core
+summary: >
+  Hydride adds to the ester C=O, and the tetrahedral intermediate expels the
+  alkoxide, giving an aldehyde. The aldehyde is more reactive than the ester,
+  so it takes a second hydride at once. Aqueous workup gives the primary
+  alcohol and the alcohol from the ester's alkoxy group. NaBH₄ is too weak
+  to reduce most esters.
+outcome:
+  regiochemistry: Not applicable. The acyl carbon becomes CH₂OH.
+  stereochemistry: >
+    No new stereocenter forms, because the carbon gets two H. An α-stereocenter
+    is not touched.
+steps:
+  - primitives: [nucleophilic-addition]
+    text: Aluminum hydride delivers hydride to the ester C=O carbon; the oxygen binds to aluminum or lithium.
+    via: {kind: intermediate, name: tetrahedral intermediate}
+  - primitives: [tetrahedral-collapse]
+    text: The C=O reforms and ethoxide leaves (bound to aluminum), giving benzaldehyde.
+    via: {kind: intermediate, name: aldehyde}
+  - primitives: [nucleophilic-addition]
+    text: A second hydride adds to the aldehyde, which is more electrophilic than the ester.
+    via: {kind: intermediate, name: aluminum alkoxide}
+  - primitives: [proton-transfer]
+    text: Aqueous workup protonates both alkoxides, giving benzyl alcohol and ethanol.
+examples:
+  - shows: the transformation, with both alcohols formed
+    substrate: ethyl benzoate
+    product: benzyl alcohol and ethanol
+    reagents: [LiAlH₄, then aqueous workup]
+    solvent: dry Et₂O or THF
+    temperature: 0 °C to rt
+  - shows: an α-stereocenter kept
+    substrate: methyl (S)-2-phenylpropanoate
+    product: (S)-2-phenylpropan-1-ol
+    reagents: [LiAlH₄, then aqueous workup]
+    solvent: dry THF
+    temperature: 0 °C
+competes_with:
+  - Reduction of other groups in the molecule, such as ketones, amides, nitriles, epoxides and halides.
+fails_when:
+  - The aldehyde is wanted. Use DIBAL-H at −78 °C.
+  - The molecule has groups that must survive a strong hydride donor.
+evidence:
+  - With LiAlD₄ the product is RCD₂OH, so both new hydrogens on carbon come from the reagent.
+  - The aldehyde can't be stopped at with LiAlH₄, because aldehydes are reduced faster than esters.
+related:
+  - id: dibal-ester-reduction
+    relation: contrast
+    note: stops at the aldehyde
+  - id: nabh4-reduction
+    relation: contrast
+    note: reduces aldehydes and ketones but not esters
+  - id: grignard-ester-addition
+    relation: variant
+    note: the same two additions with a carbon nucleophile
+  - id: lialh4-amide-reduction
+    relation: contrast
+    note: amides lose oxygen, not nitrogen, and give amines
+  - id: carboxylic-acid-reduction
+    relation: variant
+safety:
+  - LiAlH₄ reacts violently with water and can ignite. Quench slowly at 0 °C (for example, the Fieser workup).
+provenance:
+  origin: original table, section 9, "Ester reduction"
+  changes:
+    - Said that ethanol is also a product (Fable 5.2).
+    - Said that the aldehyde intermediate is reduced faster than the ester (GPT-6.2 Astra).
+    - Added an example with an α-stereocenter.
+  checked: false

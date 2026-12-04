@@ -1,0 +1,127 @@
+id: grignard-addition
+name: Grignard addition to aldehydes and ketones
+area: carbonyl-addition
+weeks:
+  taught: S1-W13
+  order: 3
+priority: core
+summary: >
+  The carbon of a Grignard reagent adds to the C=O of an aldehyde or ketone,
+  making a new C–C bond and a magnesium alkoxide. A separate aqueous workup
+  then protonates the alkoxide. Formaldehyde gives primary alcohols, other
+  aldehydes secondary alcohols and ketones tertiary alcohols. The addition is
+  effectively irreversible.
+outcome:
+  regiochemistry: Not applicable. The carbon nucleophile bonds to the carbonyl carbon.
+  stereochemistry: >
+    If the former carbonyl carbon ends up with four different groups, it is a
+    new stereocenter. It forms as a racemate when the carbonyl compound and
+    the reagent are achiral, because both faces of the C=O are attacked
+    equally. If two of the groups are the same, as in the cyclohexanone
+    example, no stereocenter forms. A carbonyl compound that already has a
+    stereocenter gives two diastereomers in unequal amounts.
+steps:
+  - primitives: [nucleophilic-addition]
+    text: >
+      Magnesium coordinates the carbonyl oxygen, which makes the carbonyl
+      carbon more electrophilic. The C–Mg bonding pair attacks the carbonyl
+      carbon and the C=O π pair moves onto oxygen. The transition state is
+      often drawn as a ring that includes a second RMgX; the details depend on
+      the solvent and on how the reagent is aggregated. The product is a
+      magnesium alkoxide, which is stable in the dry solution.
+    via:
+      kind: intermediate
+      name: magnesium alkoxide
+  - primitives: [proton-transfer]
+    text: >
+      In a separate step, aqueous NH₄Cl or dilute acid protonates the
+      alkoxide, giving the alcohol and magnesium salts.
+examples:
+  - shows: a secondary alcohol from an aldehyde, formed as a racemate
+    substrate: benzaldehyde
+    product: (±)-1-phenylethan-1-ol
+    reagents: [CH₃MgBr, then aqueous NH₄Cl or dilute HCl]
+    solvent: dry THF or diethyl ether
+    sources:
+      - url: https://en.wikipedia.org/wiki/1-Phenylethanol
+        match: close
+        read: true
+        note: "Wikipedia says that, to make racemic 1-phenylethanol, 'benzaldehyde can be reacted with methylmagnesium chloride or similar organometallic compounds'. It names the chloride, not the bromide, and gives no solvent or workup."
+  - shows: a tertiary alcohol from a ketone
+    substrate: cyclohexanone
+    product: 1-ethylcyclohexan-1-ol
+    reagents: [CH₃CH₂MgBr, then aqueous NH₄Cl]
+    solvent: dry diethyl ether
+    notes: >
+      A mild NH₄Cl workup avoids acid-catalyzed dehydration of the tertiary
+      alcohol. The product is achiral: the two ring arms on C1 are the same.
+competes_with:
+  - With hindered ketones that have an α-H, the reagent can act as a base and enolize the ketone, which returns on workup.
+  - >
+    With hindered ketones and a reagent that has β-hydrogens, such as
+    isopropylmagnesium bromide, hydride transfer from the β-carbon reduces
+    the ketone to the secondary alcohol. The reagent's alkyl group becomes an
+    alkene.
+fails_when:
+  - >
+    The molecule has an acidic O–H, N–H or S–H group or a terminal alkyne
+    C–H. Each one destroys an equivalent of the reagent by proton transfer.
+    Protect the group or, where the resulting magnesium salt does no harm,
+    use extra reagent.
+  - >
+    The molecule has another group that Grignard reagents attack, such as an
+    ester, acid chloride, nitrile or epoxide. If the carbonyl compound is
+    itself an ester, the reagent adds twice: the first addition expels
+    alkoxide to give a ketone, which is more reactive than the ester.
+evidence:
+  - >
+    Products of radical rearrangement are generally not seen when radical
+    clocks are built into aldehydes and simple ketones, which fits a polar
+    two-electron addition. With some aryl ketones such as benzophenone, ketyl
+    radicals have been detected, so electron transfer does occur in those
+    systems.
+  - >
+    The magnesium alkoxide is the product before workup. It can be trapped
+    on oxygen by an electrophile such as an acid chloride, and no alcohol is
+    present until water is added.
+related:
+  - id: grignard-formation
+    relation: previous-step
+    note: makes the reagent from an organohalide and Mg
+  - id: grignard-ester-addition
+    relation: variant
+    note: esters add two equivalents
+  - id: grignard-carboxylation
+    relation: variant
+    note: CO₂ as the electrophile
+  - id: grignard-enone-1-2-addition
+    relation: variant
+  - id: epoxide-opening-grignard
+    relation: contrast
+    note: SN2 opening of an epoxide, which puts the OH one carbon away from the new C–C bond
+  - id: nitrile-grignard-ketone
+    relation: variant
+    note: addition to C≡N; hydrolysis then gives a ketone, not an alcohol
+  - id: nabh4-reduction
+    relation: contrast
+    note: hydride instead of carbon
+  - id: cyanohydrin-formation
+    relation: contrast
+    note: a carbon nucleophile that adds reversibly
+  - id: wittig-reaction
+    relation: contrast
+    note: a carbon nucleophile that turns C=O into C=C
+  - id: aldol-addition
+    relation: contrast
+    note: an enolate as the carbon nucleophile, adding reversibly
+safety:
+  - Grignard reagents react violently with water. Ether solvents are very flammable.
+provenance:
+  origin: original table, section 4, "Grignard addition"
+  changes:
+    - Labeled the product racemic, (±)-1-phenylethan-1-ol (GPT-6.2 Astra, Gemini 4 Carbon).
+    - Made the aqueous workup a separate step after the dry addition, and added the protonation of the alkoxide (GPT-6.2 Astra, Gemini 4 Carbon).
+    - Added a ketone example (not from a review).
+    - "v2: revised from the GPT-6.2 Astra and Gemini 4 Carbon reviews, judged by Fable 5.2: said that a stereocenter forms only when the carbinol carbon gets four different groups, which it doesn't in the cyclohexanone example; relabeled grignard-formation as previous-step and epoxide-opening-grignard as contrast; widened the acidic groups and said they consume reagent rather than always stopping the reaction; explained the double addition to esters; softened the radical-clock evidence and replaced the D₂O quench with trapping of the alkoxide; described the cyclic transition state as a model; added links to wittig-reaction and aldol-addition."
+    - "v3: added one read source (Wikipedia) to example 1 (Fable 5.2). Example 2 has no source, and no Organic Syntheses title plainly fits either example. No example was changed."
+  checked: false

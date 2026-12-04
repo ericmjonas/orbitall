@@ -1,0 +1,25 @@
+# ChatGPT (gpt-6.2-astra): review of anti-dihydroxylation
+
+*ChatGPT (gpt-6.2-astra)'s review of [`reactions/v1/anti-dihydroxylation.yaml`](../../reactions/v1/anti-dihydroxylation.yaml). Model `gpt-6.2-astra`, asked on 2026-12-04 with the prompt in `review_reactions.py`, no web search. It took 34 s (2335 input and 1196 output tokens). Everything below the line is the model's own text, unedited. We haven't checked it.*
+
+---
+
+**Verdict:** major
+
+## Errors
+
+1. `outcome.stereochemistry` — “Cyclic alkenes give the racemic trans diol” conflates two predictions. Backside opening determines the **relative configuration** at the two reacting carbons; it does not establish that the whole product is racemic. For example, if a ring already has a stereocenter of fixed configuration, attack on opposite alkene faces can give diastereomers rather than enantiomers. **Corrected text:** “For a double bond within a ring, normal anti dihydroxylation places the two OH groups trans. Cyclohexene with achiral reagents gives racemic trans-cyclohexane-1,2-diol.” **Confidence: high.**
+2. `examples[0].notes` — “Peroxyacetic acid in aqueous acetic acid does both steps in one pot” is not reliable as an unqualified preparative instruction. Water can open the epoxide, but in acetic-acid-rich medium it competes with formation of a trans hydroxy acetate. That product is not the free diol. **Corrected text:** “Peroxyacetic acid can be used for epoxidation. In acetic acid, ring opening can also give a trans hydroxy acetate; hydrolyze any acetate ester to obtain the free trans diol.” **Confidence: high** on the competing chemistry; the product composition depends on the medium.
+3. `related[2].note` — “Syn, giving the other diastereomer” is not general. For propene, for example, syn and anti dihydroxylation with achiral reagents both give racemic propane-1,2-diol; there is only one stereocenter. **Corrected text:** “Syn rather than anti addition; for (Z)-but-2-ene, syn addition gives the meso diol rather than the racemic pair.” Keep `contrast`. Both `uses` links and the bromination `contrast` are also appropriate. **Confidence: high.**
+
+## Suggestions
+
+1. `examples[0].product`, `examples[1].product`, `outcome.stereochemistry`, `examples[1].notes` — The product names and the butene and OsO₄ assignments are correct. **Addition:** “At each new stereocenter in these diols the priority order is OH > neighboring OH-bearing carbon > other carbon substituent > H. Thus trans-cyclohexane-1,2-diol is the (1R,2R)/(1S,2S) pair. Anti addition to (Z)-but-2-ene gives the (2R,3R)/(2S,3S) pair. Anti addition to (E)-but-2-ene, like syn addition to the Z isomer, gives meso-(2R,3S)-butane-2,3-diol; (2S,3R) denotes that same compound.” **Confidence: high.**
+2. `outcome.regiochemistry`, `steps[2]` — The distinction between epoxide-opening regioselectivity and a single unlabeled diol connectivity is correct. “Water attacks the carbon that better carries positive charge” would be more informative as a preference, not an exclusive rule. **Addition:** “Positive-charge stabilization in the opening transition state can favor attack at one carbon, especially a tertiary or benzylic one; accessibility also matters. The water oxygen ends up on the attacked carbon, while the epoxide oxygen stays on the other.” The `backside-substitution` tag is appropriate for the examples; partial positive charge does not require a free carbocation. **Confidence: high.**
+3. `evidence[0]` — The stereochemical observations are established for the simple substrates illustrated. The line attributes the inference to opening alone without stating the independently known stereochemistry of epoxidation. **Corrected text:** “Epoxidation preserves the alkene’s relative geometry. Hydrolysis of cyclohexene oxide gives the trans diol; the cis and trans epoxides from the two but-2-enes give the racemic and meso diols, respectively. These observations support inversion at the attacked carbon during opening.” `evidence[1]` is also an established observation for isolable epoxides such as cyclohexene oxide. **Confidence: high.**
+4. `steps[0]`, `steps[3]` — The step order, intermediates, and primitive tags are correct. **Addition:** “Epoxidation transfers the terminal peroxy oxygen through a concerted cyclic transition state and releases a carboxylic acid. After water opens the protonated epoxide, the incoming oxygen bears the positive charge; its deprotonation regenerates hydronium.” **Confidence: high.**
+5. `competes_with`, `fails_when` — Alcohol trapping is a valid competing reaction; `fails_when` is absent. **Addition:** “Use water as the opening nucleophile when the free diol is required. Substrates with acid-sensitive groups may not tolerate the opening conditions, and epoxides particularly prone to acid-catalyzed rearrangement need not give clean diols.” The stated sequential mCPBA/CH₂Cl₂ and dilute aqueous acid conditions are suitable for the two examples; neither requires a special stereochemistry-determining temperature or workup. **Confidence: high.**
+
+## Claims I couldn't verify
+
+None.

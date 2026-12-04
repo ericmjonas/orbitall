@@ -1,0 +1,53 @@
+id: lindlar-hydrogenation
+name: Partial hydrogenation of alkynes with Lindlar's catalyst
+area: alkynes
+weeks:
+  taught: S1-W11
+  order: 3
+priority: core
+summary: >
+  H₂ adds once to a C≡C bond on a poisoned palladium catalyst, giving the (Z)
+  alkene. The poison slows the catalyst enough that the alkene, which binds
+  less strongly than the alkyne, leaves the surface before it is reduced
+  further.
+outcome:
+  regiochemistry: Not applicable. Both atoms added are H.
+  stereochemistry: Syn addition, giving the (Z) (cis) alkene.
+steps:
+  - primitives: [surface-catalysis]
+    text: H₂ adsorbs on the palladium and its H–H bond breaks.
+  - primitives: [surface-catalysis]
+    text: The alkyne binds to the surface through one π bond. It binds more strongly than an alkene does.
+  - primitives: [surface-catalysis]
+    text: Two H atoms move from the metal to the two alkyne carbons, one after the other, from the same face.
+    via: {kind: intermediate, name: surface-bound vinyl}
+  - primitives: [surface-catalysis]
+    text: The (Z) alkene leaves the surface and is displaced by more alkyne before it can be reduced.
+examples:
+  - shows: syn addition, giving the (Z) alkene
+    substrate: hex-3-yne
+    product: (Z)-hex-3-ene
+    reagents: [H₂ (1 equivalent), Lindlar catalyst (Pd on CaCO₃, poisoned with Pb(OAc)₂ and quinoline)]
+    solvent: ethanol
+    notes: Nickel boride (P-2 Ni) gives the same result.
+competes_with:
+  - Further reduction to the alkane, if the reaction runs too long or the catalyst is too active.
+  - Some isomerization of the (Z) alkene to the (E) alkene.
+evidence:
+  - Internal alkynes give (Z) alkenes, and D₂ gives the cis-1,2-dideuterio alkene, so both H atoms add to one face.
+  - Alkynes bind more strongly to palladium than alkenes do, so the alkyne is consumed before much alkene is reduced.
+related:
+  - id: catalytic-hydrogenation
+    relation: variant
+    note: the full hydrogenation of an alkene
+  - id: dissolving-metal-alkyne-reduction
+    relation: contrast
+    note: gives the (E) alkene
+safety:
+  - H₂ is flammable. Lead salts in the catalyst are toxic.
+provenance:
+  origin: original table, section 3, "Partial hydrogenation"
+  changes:
+    - Product named (Z)-hex-3-ene (Gemini 4 Carbon).
+    - Stated the surface syn addition (GPT-6.2 Astra).
+  checked: false

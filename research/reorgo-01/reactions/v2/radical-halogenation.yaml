@@ -1,0 +1,98 @@
+id: radical-halogenation
+name: Radical halogenation of alkanes
+area: radicals
+weeks:
+  taught: S2-W13
+  order: 2
+priority: core
+summary: >
+  Light splits Br₂ or Cl₂ into atoms, which start a chain: a halogen atom
+  takes a hydrogen from the alkane, and the alkyl radical takes a halogen atom
+  from X₂. Bromination is highly selective for the weakest C–H bond, usually
+  tertiary; chlorination is fast and much less selective. The difference is
+  the standard case of the Hammond postulate.
+outcome:
+  regiochemistry: >
+    Each hydrogen reacts faster the more stable the radical it leaves:
+    tertiary before secondary before primary. The amount of each product
+    depends on that rate times the number of hydrogens of that kind. Bromine
+    follows the order so strongly that the count hardly matters; chlorine
+    follows it only weakly, so the count often decides the major product.
+  stereochemistry: >
+    A stereocenter that becomes the radical carbon loses its configuration:
+    the radical is planar (or inverts fast), and the halogen adds to either
+    face. If it is the only stereocenter in the product, the product is
+    racemic.
+steps:
+  - primitives: [homolysis]
+    text: Initiation. Light breaks Br₂ into two Br• atoms.
+  - primitives: [atom-transfer]
+    text: >
+      Propagation. Br• takes a hydrogen from the alkane, giving HBr and an
+      alkyl radical. For bromine this step is endothermic, so its transition
+      state is late and radical-like, and radical stability strongly decides
+      which C–H reacts. For chlorine the same step is exothermic, so its
+      transition state is early and radical stability matters much less.
+    via: {kind: intermediate, name: "alkyl radical (tert-butyl from 2-methylpropane and Br•)"}
+  - primitives: [atom-transfer]
+    text: Propagation. The alkyl radical takes a Br atom from Br₂, giving the alkyl bromide and a new Br•.
+  - primitives: [radical-coupling]
+    text: Termination. Two radicals combine, for example R• with Br• or R• with R•.
+examples:
+  - shows: bromine's selectivity for tertiary C–H
+    substrate: 2-methylpropane
+    product: 2-bromo-2-methylpropane (nearly the only monobromide)
+    reagents:
+      - Br₂
+      - hν
+    solvent: none (gas phase, excess alkane)
+  - shows: chlorine's low selectivity
+    substrate: 2-methylpropane
+    product: 1-chloro-2-methylpropane (major) and 2-chloro-2-methylpropane
+    reagents:
+      - Cl₂
+      - hν
+    solvent: none (gas phase, excess alkane)
+    notes: >
+      Each tertiary hydrogen reacts faster than each primary one, but there
+      are nine primary hydrogens to one tertiary, so the primary chloride is
+      the larger share.
+  - shows: loss of configuration at the radical carbon
+    substrate: (S)-1-chloro-2-methylbutane
+    product: (±)-1,2-dichloro-2-methylbutane (among other products)
+    reagents:
+      - Cl₂
+      - hν
+    solvent: none
+    notes: C2 is the only stereocenter. Taking its hydrogen gives a planar radical, and chlorine adds to either face equally.
+competes_with:
+  - Polyhalogenation, kept down (not prevented) by using excess alkane.
+  - Halogenation at other positions, especially with chlorine.
+fails_when:
+  - O₂ or other radical inhibitors are present. They trap the alkyl radicals, which slows or stops the chain and can give oxygen-containing by-products.
+evidence:
+  - Many molecules react for each photon absorbed (high quantum yield), so the reaction is a chain.
+  - Chlorinating optically active 1-chloro-2-methylbutane gives 1,2-dichloro-2-methylbutane that is racemic, so the radical is planar or inverts fast.
+  - Bromination is far more selective than chlorination, as expected from a later, more product-like transition state.
+related:
+  - id: allylic-bromination-nbs
+    relation: variant
+    note: the same chain at a weak allylic C–H, with NBS keeping the Br₂ concentration low
+  - id: radical-hbr-addition
+    relation: contrast
+    note: Br• adding to a C=C bond instead of taking an H
+  - id: radical-cyclization-tin-hydride
+    relation: contrast
+    note: a tin radical chain that removes a halogen
+safety:
+  - Br₂, Cl₂ and the HBr or HCl formed are toxic and corrosive. Small alkanes are flammable gases.
+  - Mixtures of Cl₂ and a hydrocarbon can react violently in light.
+provenance:
+  origin: original table, section 11, "Radical halogenation"
+  changes:
+    - Substrate changed from cyclohexane, whose hydrogens are all equivalent, to 2-methylpropane with Br₂ and with Cl₂, to show selectivity (all three reviews).
+    - Initiation written as photolysis of Br₂, and termination added (Fable 5.2, GPT-6.2 Astra, Gemini 4 Carbon).
+    - Added the Hammond-postulate explanation (Fable 5.2, Gemini 4 Carbon). The selectivity ratios Gemini 4 Carbon gives are left out.
+    - Added a stereocenter example to show racemization.
+    - "v2: revised from the GPT-6.2 Astra review, judged by Fable 5.2: the regiochemistry field now separates the rate per hydrogen from the number of hydrogens; 'racemic there' became loss of configuration, racemic only when it is the sole stereocenter; step 2's intermediate is no longer always tertiary and now gives the chlorine side of the Hammond argument; the racemization evidence names the experiment; reworded the effect of O₂; added safety notes."
+  checked: false

@@ -1,0 +1,74 @@
+id: grignard-enone-1-2-addition
+name: 1,2-Addition of Grignard reagents to enones
+area: carbonyl-addition
+weeks:
+  taught: S2-W5
+  order: 2
+priority: core
+summary: >
+  A Grignard or organolithium reagent adds to an α,β-unsaturated ketone mainly
+  at the carbonyl carbon (1,2-addition), giving an allylic alcohol. The
+  addition is fast and irreversible, so the product reflects which site reacts
+  faster. It is the contrast to the cuprate, which adds at the β-carbon
+  (1,4-addition).
+outcome:
+  regiochemistry: >
+    Mainly 1,2-addition at the carbonyl carbon. Some 1,4-addition can
+    compete, more so with hindered carbonyls or traces of copper.
+  stereochemistry: >
+    The new stereocenter at the former carbonyl carbon forms as a racemate.
+steps:
+  - primitives: [nucleophilic-addition]
+    text: >
+      Magnesium coordinates the carbonyl oxygen, and the carbon nucleophile
+      adds directly to the carbonyl carbon, the site with the most positive
+      charge. This gives a magnesium alkoxide with the C=C intact.
+    via:
+      kind: intermediate
+      name: allylic magnesium alkoxide
+  - primitives: [proton-transfer]
+    text: Aqueous NH₄Cl protonates the alkoxide on workup, giving the tertiary allylic alcohol.
+examples:
+  - shows: 1,2-selectivity and a racemic product
+    substrate: cyclohex-2-en-1-one
+    product: (±)-1-methylcyclohex-2-en-1-ol (major)
+    reagents: [CH₃MgBr, then aqueous NH₄Cl]
+    solvent: dry diethyl ether
+    notes: >
+      3-Methylcyclohexan-1-one, from 1,4-addition, is minor. A mild NH₄Cl
+      workup is used because acid makes the tertiary allylic alcohol lose
+      water or rearrange.
+  - shows: the same 1,2-selectivity with a hydride (Luche reduction)
+    substrate: cyclohex-2-en-1-one
+    product: (±)-cyclohex-2-en-1-ol
+    reagents: [NaBH₄, CeCl₃·7H₂O]
+    solvent: methanol
+    notes: NaBH₄ alone gives some 1,4-reduction to cyclohexanone. The cerium salt makes the 1,2-reduction clean.
+competes_with:
+  - 1,4-addition, giving the β-substituted ketone after workup.
+  - Enolization of the enone by the basic reagent.
+fails_when:
+  - Copper salts are present, even in small amounts. They switch the Grignard reagent to mostly 1,4-addition.
+evidence:
+  - The 1,2-adduct doesn't turn into the 1,4-adduct under the reaction conditions, so the ratio is set by the relative rates of attack, not by product stability.
+  - Adding a catalytic copper(I) salt to the same Grignard reagent switches it to mainly 1,4-addition (Kharasch). The choice of site depends on the reagent, not on the enone.
+related:
+  - id: cuprate-conjugate-addition
+    relation: contrast
+    note: organocuprates add 1,4
+  - id: grignard-addition
+    relation: variant
+    note: the same addition to a simple ketone
+  - id: michael-addition
+    relation: contrast
+    note: soft, stabilized nucleophiles add 1,4
+  - id: nabh4-reduction
+    relation: variant
+    note: hydride as the nucleophile
+provenance:
+  origin: original table, section 7, "1,2-addition to enone"
+  changes:
+    - Named the substrate cyclohex-2-en-1-one, labeled the product racemic, and said 1,2-addition is favored, not exclusive (GPT-6.2 Astra).
+    - Moved from the conjugated-systems section to carbonyl addition (all three reviews, on placement).
+    - Added a Luche reduction as a hydride example of 1,2-selectivity (not from a review).
+  checked: false

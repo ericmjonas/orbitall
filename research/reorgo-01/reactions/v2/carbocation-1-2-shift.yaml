@@ -1,0 +1,128 @@
+id: carbocation-1-2-shift
+name: 1,2-Hydride and alkyl shifts in carbocations
+also_known_as: [Wagner–Meerwein rearrangement, Carbocation rearrangement]
+area: rearrangements
+weeks:
+  taught: S1-W9
+  order: 2
+  revisited: [S2-W13]
+priority: core
+summary: >
+  A carbocation can move an H, an alkyl group or an aryl group, with its
+  bonding pair, from the neighboring carbon onto the cationic carbon. The
+  positive charge moves to the carbon the group left. It happens when the
+  new cation is more stable: more substituted, stabilized by resonance, or
+  in a less strained ring. It can happen whenever a carbocation forms (HX
+  addition, acid hydration, SN1, E1, Friedel–Crafts alkylation), in
+  competition with capture of the first cation. An alkyl shift changes the
+  carbon skeleton; a hydride shift does not.
+outcome:
+  regiochemistry: >
+    The group moves so that a less stable cation becomes a more stable one
+    (secondary to tertiary, or to a benzylic or allylic cation). The
+    nucleophile then bonds at the new cationic carbon. A ring bond can also
+    move, so a strained ring can expand, as when the secondary
+    1-cyclobutylethyl cation becomes a 2-methylcyclopentyl cation.
+  stereochemistry: >
+    The group moves on one face, keeping its own configuration. The final
+    cation is planar, so a new stereocenter at the cationic carbon forms as a
+    racemate, unless another stereocenter in the cation makes its two faces
+    different.
+steps:
+  - primitives: [electrophilic-addition]
+    text: >
+      A carbocation forms, here by protonating an alkene. In the main example
+      H⁺ adds to C1, putting the charge on C2. (In SN1 and E1 it forms by
+      heterolysis of a C–X or C–OH₂⁺ bond.)
+    via: {kind: intermediate, name: less stable carbocation (secondary in the main example)}
+  - primitives: [1-2-shift]
+    text: >
+      A C–H or C–C bond on the neighboring carbon lines up with the empty p
+      orbital. The H or alkyl group moves across with its two electrons,
+      through a bridged transition state. In the main example a methyl group
+      moves from C3 to C2, leaving the charge on C3.
+    via: {kind: intermediate, name: more stable carbocation (tertiary in the main example)}
+  - primitives: [cation-capture]
+    text: The nucleophile bonds to the new, more stable carbocation. Loss of a β-proton (E1) can compete.
+examples:
+  - shows: a methyl shift during HX addition
+    substrate: 3,3-dimethylbut-1-ene
+    product: 2-chloro-2,3-dimethylbutane (major) and (±)-3-chloro-2,2-dimethylbutane (minor)
+    reagents: [HCl]
+    solvent: CH₂Cl₂
+    notes: The minor, unrearranged product comes from chloride capturing the secondary cation before it rearranges.
+  - shows: a hydride shift during HX addition
+    substrate: 3-methylbut-1-ene
+    product: 2-chloro-2-methylbutane (rearranged) and (±)-2-chloro-3-methylbutane (unrearranged), in comparable amounts
+    reagents: [HCl]
+    solvent: CH₂Cl₂
+    notes: >
+      Capture of the secondary cation by chloride and the hydride shift go at
+      similar rates here, so a shift being available doesn't mean that only
+      rearranged product forms.
+  - shows: a methyl shift in SN1 substitution of an alcohol
+    substrate: (±)-3,3-dimethylbutan-2-ol
+    product: 2-bromo-2,3-dimethylbutane
+    reagents: [concentrated aqueous HBr]
+    solvent: water
+  - shows: a ring expansion that relieves strain, during an E1 dehydration
+    substrate: (±)-1-cyclobutylethan-1-ol
+    product: 1-methylcyclopentene (major)
+    reagents: [H₂SO₄ or H₃PO₄]
+    solvent: none (the alcohol is heated with the acid)
+    temperature: heat
+    notes: >
+      Protonation and loss of water give the secondary 1-cyclobutylethyl
+      cation. A ring C–C bond moves to the cationic carbon, expanding the
+      strained four-membered ring to a five-membered one and giving the
+      secondary 2-methylcyclopentyl cation. This cation can lose the proton
+      on the carbon that bears the methyl group, giving 1-methylcyclopentene
+      directly. Or a hydride shift first gives the tertiary
+      1-methylcyclopentyl cation, which loses a proton to give the same
+      alkene. The product doesn't tell the two paths apart.
+competes_with:
+  - Capture of the first carbocation before it rearranges, which gives the unrearranged product.
+  - Loss of a β-proton from either cation, giving alkenes (E1).
+fails_when:
+  - Every available shift would give a clearly less stable cation, such as tertiary to secondary. Capture or loss of a proton is then faster than any shift.
+  - The shift is between identical cations (a degenerate shift). It still happens, but only an isotope label shows it. A shift between different cations of similar stability, such as two secondary cations, can happen too, and gives a mixture of isomers.
+evidence:
+  - Products have a carbon skeleton different from the starting material's, so a group must have moved.
+  - Reactions that avoid a free carbocation, such as oxymercuration and hydroboration of 3,3-dimethylbut-1-ene, give no rearranged product.
+  - With deuterium-labeled substrates, the label ends up on the neighboring carbon, as a hydride shift requires.
+  - NMR spectra of long-lived carbocations in superacid at low temperature show hydride and alkyl shifts going on directly, and show that they are very fast.
+related:
+  - id: alkene-hydrohalogenation
+    relation: step-of
+    note: an optional step there, and the usual place students first meet the shift
+  - id: acid-catalyzed-hydration
+    relation: step-of
+    note: an optional step; hydration through a carbocation can also rearrange
+  - id: sn1
+    relation: step-of
+    note: an optional step; SN1 cations rearrange the same way
+  - id: e1-alcohol-dehydration
+    relation: step-of
+    note: an optional step; E1 cations rearrange the same way
+  - id: friedel-crafts-alkylation
+    relation: step-of
+    note: an optional step; primary alkyl halides give rearranged alkylbenzenes
+  - id: oxymercuration-demercuration
+    relation: contrast
+    note: Markovnikov hydration without rearrangement
+  - id: hydroboration-oxidation
+    relation: contrast
+    note: anti-Markovnikov hydration without rearrangement
+  - id: pinacol-rearrangement
+    relation: variant
+    note: a 1,2-shift driven by forming a C=O bond
+provenance:
+  origin: added from the reviews (Fable 5.2, GPT-6.2 Astra, Gemini 4 Carbon)
+  changes:
+    - Main example 3,3-dimethylbut-1-ene with HCl, a methyl shift (Fable 5.2, Gemini 4 Carbon).
+    - Hydride-shift example 3-methylbut-1-ene with HCl (Fable 5.2).
+    - Mentioned ring expansion and the SN1/E1 setting (Fable 5.2, GPT-6.2 Astra).
+    - Linked to oxymercuration and hydroboration as the reactions that don't rearrange (GPT-6.2 Astra).
+    - Added the ring-expansion example, 1-cyclobutylethan-1-ol to 1-methylcyclopentene (our own, not from the reviews).
+    - "v2: revised from the GPT-6.2 Astra and Gemini 4 Carbon reviews, judged by Fable 5.2: labeled the unrearranged chloride of example 1 as (±); said example 2's two chlorides form in comparable amounts instead of calling the rearranged one major; in example 4, said the expanded cation can lose a proton directly, so the hydride shift is not required, and named the cations; replaced the primary cyclobutylmethyl cation with the secondary 1-cyclobutylethyl cation; rewrote fails_when, which wrongly said shifts always happen and never change the product; the summary now says a shift can happen, not that it always does, and includes aryl shifts; relabeled the four carbocation reactions as step-of, and added links to friedel-crafts-alkylation and hydroboration-oxidation; added the superacid NMR evidence."
+  checked: false

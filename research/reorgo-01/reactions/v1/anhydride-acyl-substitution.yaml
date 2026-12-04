@@ -1,0 +1,73 @@
+id: anhydride-acyl-substitution
+name: Acyl substitution of acid anhydrides
+also_known_as: [acetylation with acetic anhydride]
+area: acyl-derivatives
+weeks:
+  taught: S2-W9
+  order: 4
+priority: core
+summary: >
+  An alcohol or amine adds to one C=O of an anhydride, and the tetrahedral
+  intermediate expels a carboxylate. Anhydrides sit just below acid chlorides
+  on the reactivity ladder: they acylate amines readily and alcohols with an
+  acid or DMAP catalyst, and they are easier to handle. Only one of the two
+  acyl groups is transferred.
+outcome:
+  regiochemistry: >
+    Chemoselective. Amines are acylated faster than alcohols. With an
+    unsymmetrical anhydride, attack is at the less hindered or more
+    electrophilic C=O.
+  stereochemistry: >
+    No bond to a stereocenter of the alcohol or amine is broken, so its
+    configuration is kept.
+steps:
+  - primitives: [proton-transfer]
+    text: The acid catalyst protonates a C=O oxygen of the anhydride, making it more electrophilic.
+  - primitives: [nucleophilic-addition]
+    text: The phenol oxygen adds to that acyl carbon.
+    via: {kind: intermediate, name: tetrahedral intermediate}
+  - primitives: [proton-transfer]
+    text: Proton transfers move the proton from the added oxygen.
+  - primitives: [tetrahedral-collapse]
+    text: The C=O reforms and acetic acid leaves.
+  - primitives: [proton-transfer]
+    text: Loss of a proton gives the neutral ester.
+examples:
+  - shows: acylation of a phenol, chemoselective over the carboxylic acid
+    substrate: salicylic acid (2-hydroxybenzoic acid)
+    product: acetylsalicylic acid (aspirin)
+    reagents: [acetic anhydride, H₃PO₄ or H₂SO₄ (catalytic)]
+    solvent: none (excess acetic anhydride)
+    temperature: about 80 °C
+  - shows: acylation of an amine, with no catalyst
+    substrate: aniline
+    product: N-phenylacetamide (acetanilide)
+    reagents: [acetic anhydride, sodium acetate]
+    solvent: H₂O
+    notes: >
+      Acetylation tames the strongly activating NH₂ group for electrophilic
+      substitution; acid hydrolysis removes it again.
+competes_with:
+  - Hydrolysis of the anhydride by water, which is slower than for acid chlorides.
+fails_when:
+  - The alcohol is hindered and no catalyst is used.
+evidence:
+  - DMAP speeds up acylations by anhydrides greatly, and the N-acylpyridinium ion it forms can be observed.
+  - Anhydrides react with a given nucleophile more slowly than acid chlorides and faster than esters, in the order of the leaving groups' basicity.
+related:
+  - id: acid-chloride-alcoholysis
+    relation: variant
+    note: the same reaction with a more reactive acylating agent
+  - id: acid-chloride-aminolysis
+    relation: variant
+  - id: amide-hydrolysis
+    relation: contrast
+    note: removes the acetyl group from acetanilide
+  - id: friedel-crafts-acylation
+    relation: contrast
+    note: anhydrides also acylate arenes with AlCl₃
+provenance:
+  origin: added from the reviews (Fable 5.2, GPT-6.2 Astra, Gemini 4 Carbon)
+  changes:
+    - New reaction, an anhydride acyl substitution (Fable 5.2, GPT-6.2 Astra, Gemini 4 Carbon).
+  checked: false

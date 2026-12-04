@@ -1,0 +1,76 @@
+id: swern-oxidation
+name: Swern oxidation
+area: alcohols
+weeks:
+  taught: S1-W11
+  order: 15
+priority: recommended
+summary: >
+  DMSO, activated by oxalyl chloride at −78 °C, oxidizes primary alcohols to
+  aldehydes and secondary alcohols to ketones, and Et₃N finishes the
+  reaction. The alcohol bonds to sulfur, and a sulfur ylide removes the
+  α-hydrogen through a five-membered ring. The by-products are Me₂S, CO, CO₂
+  and Et₃N·HCl.
+outcome:
+  regiochemistry: Only the carbinol carbon is oxidized. Primary alcohols stop at the aldehyde.
+  stereochemistry: >
+    Not applicable at the carbinol carbon, which becomes trigonal. Et₃N can
+    epimerize a stereocenter α to a new aldehyde, if it carries H; the
+    bulkier iPr₂NEt reduces the risk.
+steps:
+  - primitives: [nucleophilic-addition, tetrahedral-collapse]
+    text: The DMSO oxygen adds to a C=O of oxalyl chloride, and chloride is expelled.
+  - primitives: [ligand-exchange]
+    text: >
+      Chloride attacks sulfur and displaces the oxalyl group as
+      ⁻O–CO–COCl, which falls apart into CO₂, CO and chloride.
+    via: {kind: intermediate, name: chlorodimethylsulfonium ion}
+  - primitives: [ligand-exchange, proton-transfer]
+    text: The alcohol oxygen attacks sulfur and displaces chloride, then loses its proton.
+    via: {kind: intermediate, name: alkoxysulfonium ion}
+  - primitives: [proton-transfer]
+    text: Et₃N, added after the alcohol, removes a proton from one S–CH₃ group.
+    via: {kind: intermediate, name: sulfonium ylide}
+  - primitives: [concerted-elimination]
+    text: >
+      The ylide's CH₂⁻ removes the hydrogen on the carbinol carbon through a
+      five-membered ring as the O–S bond breaks. C=O forms and Me₂S leaves.
+    via: {kind: transition-state, name: five-membered cyclic transition state}
+examples:
+  - shows: a primary alcohol stopping at the aldehyde
+    substrate: 3-phenylpropan-1-ol
+    product: 3-phenylpropanal
+    reagents: [(COCl)₂ and DMSO, then the alcohol, then Et₃N (excess)]
+    solvent: dry CH₂Cl₂
+    temperature: −78 °C, then warm to rt after Et₃N
+competes_with:
+  - Methylthiomethyl ether (ROCH₂SCH₃) formation if the mixture warms up before Et₃N is added.
+fails_when:
+  - The activated DMSO isn't kept cold, below about −60 °C, and used promptly. The chlorodimethylsulfonium ion decomposes as it warms.
+  - The alcohol is tertiary (no α-H).
+evidence:
+  - >
+    Labeling shows where the carbinol hydrogen goes. In the closely related
+    Pfitzner–Moffatt oxidation (DMSO activated by a carbodiimide), an alcohol
+    with D on the carbinol carbon gives dimethyl sulfide that contains one D.
+    So the ylide carbon, not an external base, removes that hydrogen.
+  - The gases CO and CO₂ are given off when DMSO meets oxalyl chloride, before any alcohol is added, which fits the activation step.
+related:
+  - id: pcc-oxidation
+    relation: variant
+    note: Cr(VI) instead of activated DMSO, same outcome
+  - id: dess-martin-oxidation
+    relation: variant
+    note: also mild and chromium-free, at room temperature
+  - id: jones-oxidation
+    relation: contrast
+    note: takes primary alcohols on to the acid
+safety:
+  - Dimethyl sulfide has a strong, unpleasant smell, and CO is toxic. Work in a fume hood and don't seal the flask. After the workup, rinsing the glassware with dilute bleach removes the smell.
+  - DMSO and oxalyl chloride react vigorously; mix them cold and slowly.
+provenance:
+  origin: added from the reviews (Gemini 4 Carbon)
+  changes:
+    - Added as the chromium-free standard oxidation, with the mechanism Gemini 4 Carbon gives (Fable 5.2 also lists it for week 11).
+    - "v2: revised from the GPT-6.2 Astra review, judged by Fable 5.2: rewrote the labeling evidence, which v1 attributed to DMSO-d₆ in the Swern reaction, as the labeled-alcohol experiment on the related Pfitzner–Moffatt oxidation (partly Fable 5.2's own); softened the −78 °C requirement to keeping the activated DMSO below about −60 °C; named the leaving group in step 2; said the bleach rinse comes after the workup; noted dry solvent and excess Et₃N."
+  checked: false

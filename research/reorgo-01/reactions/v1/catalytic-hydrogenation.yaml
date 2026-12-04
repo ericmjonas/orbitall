@@ -1,0 +1,60 @@
+id: catalytic-hydrogenation
+name: Catalytic hydrogenation of alkenes
+area: alkenes
+weeks:
+  taught: S1-W9
+  order: 4
+priority: core
+summary: >
+  H₂ adds across a C=C bond on the surface of a metal catalyst (Pt, Pd or Ni),
+  giving an alkane. Both H atoms come from the metal surface, so they add to
+  the same face of the alkene.
+outcome:
+  regiochemistry: Not applicable. Both atoms added are H.
+  stereochemistry: >
+    Syn addition, mostly. Both H atoms add to the face of the alkene bound to
+    the metal, usually its less hindered face. Pd can move the double bond
+    first, which erodes the syn selectivity.
+steps:
+  - primitives: [surface-catalysis]
+    text: H₂ adsorbs on the metal and its H–H bond breaks, giving metal–H bonds on the surface.
+  - primitives: [surface-catalysis]
+    text: The alkene binds to the surface through its π bond, on one face.
+  - primitives: [surface-catalysis]
+    text: >
+      One H moves from the metal to one alkene carbon. The other carbon is now
+      bonded to the metal. This step is reversible.
+    via: {kind: intermediate, name: surface-bound alkyl (half-hydrogenated state)}
+  - primitives: [surface-catalysis]
+    text: A second H moves from the metal to the other carbon, from the same face, and the alkane leaves the surface.
+examples:
+  - shows: syn addition
+    substrate: 1,2-dimethylcyclohexene
+    product: cis-1,2-dimethylcyclohexane (major)
+    reagents: [H₂, PtO₂]
+    solvent: acetic acid
+    notes: Pd catalysts give more of the trans isomer, because Pd also moves the double bond before adding H₂.
+competes_with:
+  - Movement of the double bond along the chain (isomerization), through the reversible half-hydrogenated state, especially on Pd.
+fails_when:
+  - The alkene is very hindered, as some tetrasubstituted alkenes are. These react slowly.
+  - Sulfur compounds or some amines poison the catalyst.
+evidence:
+  - Cyclic alkenes give cis products, and D₂ adds both D atoms to the same face, so the addition is syn.
+  - With D₂, recovered alkene contains D and has sometimes moved its double bond, so the first H transfer is reversible (the Horiuti–Polanyi mechanism).
+related:
+  - id: lindlar-hydrogenation
+    relation: variant
+    note: the same surface chemistry, stopped at the alkene
+  - id: dissolving-metal-alkyne-reduction
+    relation: contrast
+    note: a reduction by electrons and protons, not by H₂ on a surface
+safety:
+  - H₂ is flammable. Dry Pd/C and used catalysts can ignite solvent vapor in air.
+provenance:
+  origin: original table, section 2, "Catalytic hydrogenation"
+  changes:
+    - Main example changed from cyclohexene to 1,2-dimethylcyclohexene, to show syn addition (all three reviews).
+    - Wrote syn delivery on the surface as stepwise H transfer, with no free hydride or carbocation (GPT-6.2 Astra, Gemini 4 Carbon).
+    - Catalyst changed from Pd/C to PtO₂, because Pd isomerizes this alkene and gives more trans product (not from the reviews).
+  checked: false

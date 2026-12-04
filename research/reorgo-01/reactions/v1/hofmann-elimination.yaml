@@ -1,0 +1,75 @@
+id: hofmann-elimination
+name: Hofmann elimination of quaternary ammonium hydroxides
+also_known_as: [exhaustive methylation and elimination]
+area: amines
+weeks:
+  taught: S2-W8
+  order: 6
+  revisited: [S1-W8]
+priority: core
+summary: >
+  An amine is methylated to the quaternary ammonium salt with excess CH₃I.
+  Silver oxide in water swaps iodide for hydroxide, and heating then causes
+  E2 elimination with trimethylamine as the leaving group. The main alkene is
+  the less substituted one (the Hofmann product), unlike E2 of most alkyl
+  halides.
+outcome:
+  regiochemistry: >
+    Hofmann. The proton is removed from the least substituted, most accessible
+    β-carbon, so the less substituted alkene is the major product. The
+    bulky, poor NMe₃⁺ leaving group gives a transition state with
+    carbanion character at the β-carbon, which favors the more acidic and
+    less hindered β-hydrogens.
+  stereochemistry: >
+    Anti-periplanar E2, so in rings the β-hydrogen must be trans-diaxial to the
+    NMe₃⁺ group. In the acyclic example the main product, but-1-ene, has no
+    E/Z isomers; among the minor but-2-enes, (E) is more than (Z).
+steps:
+  - primitives: [backside-substitution, proton-transfer]
+    text: >
+      The amine nitrogen attacks CH₃I by SN2, and base removes the N–H proton.
+      This repeats until nitrogen carries no H and has four carbons.
+    via: {kind: intermediate, name: quaternary ammonium iodide}
+  - primitives: [concerted-elimination]
+    text: >
+      Silver oxide in water swaps iodide for hydroxide (AgI precipitates). On
+      heating, hydroxide removes a β-hydrogen anti-periplanar to the C–N bond
+      as trimethylamine leaves, in one step.
+    via: {kind: transition-state, name: E2 transition state with carbanion character}
+examples:
+  - shows: the Hofmann regiochemistry
+    substrate: (±)-butan-2-amine
+    product: but-1-ene (major), with (E)- and (Z)-but-2-ene (minor)
+    reagents: [excess CH₃I, K₂CO₃, then Ag₂O and H₂O, then heat]
+    solvent: MeOH for the methylation, then H₂O
+  - shows: ring opening of a cyclic amine, which keeps nitrogen in the product
+    substrate: 1-methylpiperidine
+    product: N,N-dimethylpent-4-en-1-amine
+    reagents: [CH₃I, then Ag₂O and H₂O, then heat]
+    solvent: H₂O
+    notes: >
+      This was used to work out the structures of alkaloids: repeating the
+      sequence removes nitrogen step by step.
+competes_with:
+  - SN2 attack of hydroxide on a methyl group, giving methanol and the tertiary amine.
+  - The Zaitsev alkene, as a minor product.
+fails_when:
+  - No β-hydrogen can reach an anti-periplanar position.
+evidence:
+  - The reaction shows a primary deuterium isotope effect when the β-hydrogens are replaced by deuterium, so the C–H bond breaks in the rate-determining step.
+  - In rings, the alkene forms only toward a β-hydrogen that can be anti-periplanar to the leaving group.
+related:
+  - id: e2
+    relation: uses
+  - id: e2-bulky-base-hofmann
+    relation: contrast
+    note: also gives the Hofmann alkene, but because of a bulky base, not a bulky leaving group
+  - id: amine-alkylation
+    relation: uses
+    note: exhaustive methylation is the first stage
+provenance:
+  origin: added from the reviews (Fable 5.2, GPT-6.2 Astra, Gemini 4 Carbon)
+  changes:
+    - New reaction, the Hofmann elimination of quaternary ammonium salts (Fable 5.2, GPT-6.2 Astra, Gemini 4 Carbon).
+    - Conditions as given by Gemini 4 Carbon (excess CH₃I; Ag₂O, H₂O; heat).
+  checked: false

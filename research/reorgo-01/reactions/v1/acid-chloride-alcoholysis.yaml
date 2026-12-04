@@ -1,0 +1,74 @@
+id: acid-chloride-alcoholysis
+name: Esters from acid chlorides and alcohols
+area: acyl-derivatives
+weeks:
+  taught: S2-W9
+  order: 2
+priority: core
+summary: >
+  An alcohol adds to the C=O of an acid chloride, and the tetrahedral
+  intermediate expels chloride, the best leaving group among the acyl
+  derivatives. An amine base (Et₃N or pyridine) takes up the HCl. The
+  alcohol is the nucleophile; the base is not. Only the O–H bond of the
+  alcohol breaks, so a stereocenter at the alcohol carbon keeps its
+  configuration.
+outcome:
+  regiochemistry: Not applicable. The alcohol oxygen bonds to the acyl carbon.
+  stereochemistry: >
+    Retention at the alcohol carbon, because its C–O bond is not broken. The
+    acyl carbon is sp² before and after.
+steps:
+  - primitives: [nucleophilic-addition]
+    text: The alcohol oxygen adds to the C=O carbon of the acid chloride.
+    via: {kind: intermediate, name: tetrahedral intermediate}
+  - primitives: [tetrahedral-collapse]
+    text: The C=O reforms and chloride leaves.
+    via: {kind: intermediate, name: protonated ester (oxonium ion)}
+  - primitives: [proton-transfer]
+    text: Triethylamine removes the proton from the oxonium ion, giving the ester and Et₃NH⁺Cl⁻.
+examples:
+  - shows: retention of configuration at the alcohol carbon
+    substrate: benzoyl chloride and (R)-butan-2-ol
+    product: (R)-butan-2-yl benzoate
+    reagents: [Et₃N]
+    solvent: CH₂Cl₂
+    temperature: 0 °C to rt
+    notes: >
+      Contrast with SN2 at the same carbon, which would invert it. DMAP is
+      often added as a catalyst.
+  - shows: the simplest case
+    substrate: benzoyl chloride
+    product: methyl benzoate
+    reagents: [MeOH, Et₃N]
+    solvent: CH₂Cl₂
+    temperature: 0 °C to rt
+competes_with:
+  - Hydrolysis to the carboxylic acid by any water present.
+fails_when:
+  - The alcohol is very hindered, such as a tertiary alcohol, and no acylation catalyst is used.
+evidence:
+  - An enantiopure secondary alcohol gives an ester of the same configuration, and saponification gives back the same alcohol, so the alcohol's C–O bond is never broken.
+  - With pyridine or DMAP, the N-acylpyridinium salt forms and can be observed, showing that these bases can also act as nucleophilic catalysts.
+related:
+  - id: acid-chloride-aminolysis
+    relation: variant
+    note: the same reaction with an amine
+  - id: acid-chloride-formation
+    relation: previous-step
+    note: makes the acid chloride
+  - id: fischer-esterification
+    relation: contrast
+    note: the acid-catalyzed equilibrium route to esters
+  - id: anhydride-acyl-substitution
+    relation: variant
+    note: the same reaction with a less reactive acylating agent
+  - id: sulfonate-ester-formation
+    relation: variant
+    note: the same idea at sulfur, also with retention at the alcohol carbon
+provenance:
+  origin: original table, section 9, "Acyl chloride alcoholysis"
+  changes:
+    - Said that the alcohol is the nucleophile and Et₃N only takes up HCl (GPT-6.2 Astra).
+    - Main example changed to (R)-butan-2-ol, to show retention at the alcohol carbon.
+    - Split the mechanism into addition, collapse and proton transfer.
+  checked: false

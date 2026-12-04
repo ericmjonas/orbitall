@@ -1,0 +1,89 @@
+id: malonic-ester-synthesis
+name: Malonic ester synthesis
+area: enols-enolates
+weeks:
+  taught: S2-W11
+  order: 9
+priority: core
+summary: >
+  Diethyl malonate is deprotonated by ethoxide, alkylated by SN2, then
+  hydrolyzed and decarboxylated. The net result is a carboxylic acid,
+  RCH₂COOH, as if acetic acid had been alkylated at its α carbon. The second
+  ester group makes the α-H acidic enough for alkoxide and is then removed.
+outcome:
+  regiochemistry: >
+    The new C–C bond forms at the central CH₂ of malonate. One or two alkyl
+    groups can be added before hydrolysis.
+  stereochemistry: >
+    The α carbon of the final acid is set when the enol tautomerizes, so a
+    stereocenter there forms as a racemate.
+steps:
+  - primitives: [proton-transfer]
+    text: >
+      Ethoxide removes the α-H between the two esters (pKa about 13, versus
+      about 16 for ethanol), giving the stabilized enolate almost completely.
+    via: {kind: intermediate, name: malonate enolate}
+  - primitives: [backside-substitution]
+    text: >
+      The enolate carbon attacks the alkyl halide by SN2. Steps 1 and 2 can be
+      repeated with a second halide.
+    via: {kind: intermediate, name: dialkyl alkylmalonate}
+  - primitives: [nucleophilic-addition, tetrahedral-collapse]
+    text: >
+      Aqueous hydroxide hydrolyzes both esters, through tetrahedral
+      intermediates that expel ethoxide, giving the dicarboxylate.
+  - primitives: [proton-transfer]
+    text: Acidifying gives the substituted malonic acid.
+    via: {kind: intermediate, name: alkylmalonic acid}
+  - primitives: [ene]
+    text: >
+      On heating, one carboxyl group leaves as CO₂ through a cyclic
+      six-membered transition state, giving the enol of the acid.
+    via: {kind: intermediate, name: "enol (1,1-enediol) of the carboxylic acid"}
+  - primitives: [proton-transfer]
+    text: The enol tautomerizes to the carboxylic acid by protonation on carbon and loss of the O–H proton.
+examples:
+  - shows: the basic sequence
+    substrate: diethyl malonate + 1-bromobutane
+    product: hexanoic acid
+    reagents: [NaOEt, then 1-bromobutane, then NaOH (aq), then H₃O⁺ and heat]
+    solvent: EtOH, then H₂O
+  - shows: two alkylations and a racemic stereocenter
+    substrate: diethyl malonate
+    product: (±)-2-methylbutanoic acid
+    reagents: [NaOEt then EtI, NaOEt then MeI, NaOH (aq), H₃O⁺ and heat]
+    solvent: EtOH, then H₂O
+  - shows: ring formation with a dihalide
+    substrate: diethyl malonate + 1,4-dibromobutane
+    product: cyclopentanecarboxylic acid
+    reagents: [NaOEt (2 equiv), then NaOH (aq), then H₃O⁺ and heat]
+    solvent: EtOH, then H₂O
+competes_with:
+  - Dialkylation when only monoalkylation is wanted.
+  - E2 of secondary alkyl halides.
+  - Transesterification, if the alkoxide doesn't match the ester; use NaOEt with ethyl esters.
+fails_when:
+  - The halide is tertiary, aryl or vinyl.
+evidence:
+  - >
+    Each stage can be stopped and its product isolated: the alkylated diester,
+    then the substituted malonic acid, which loses CO₂ only when heated.
+related:
+  - id: enolate-alkylation
+    relation: variant
+    note: a strong base is needed for a simple ketone
+  - id: beta-keto-acid-decarboxylation
+    relation: uses
+  - id: ester-saponification
+    relation: uses
+  - id: sn2
+    relation: uses
+  - id: acetoacetic-ester-synthesis
+    relation: contrast
+    note: gives a methyl ketone instead of an acid
+  - id: michael-addition
+    relation: contrast
+    note: the same malonate enolate, adding to an enone instead of an alkyl halide
+provenance:
+  origin: added from the reviews (Fable 5.2, GPT-6.2 Astra, Gemini 4 Carbon)
+  checked: false

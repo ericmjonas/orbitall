@@ -1,0 +1,80 @@
+id: dieckmann-condensation
+name: Dieckmann condensation
+also_known_as: [Dieckmann cyclization]
+area: enols-enolates
+weeks:
+  taught: S2-W12
+  order: 8
+priority: core
+summary: >
+  The intramolecular Claisen condensation. A diester whose ester groups are
+  1,6 or 1,7 to each other closes a five- or six-membered ring, giving a
+  cyclic β-keto ester. As in the Claisen, deprotonation of the product drives
+  the reaction and needs a full equivalent of base.
+outcome:
+  regiochemistry: >
+    The enolate of one ester attacks the other ester's carbonyl carbon. A
+    1,6-diester gives a five-membered ring, and a 1,7-diester a six-membered
+    ring. One ester group stays outside the ring, on the carbon next to the
+    ring ketone.
+  stereochemistry: >
+    The ring carbon bearing the ester is a stereocenter that forms as a
+    racemate and epimerizes easily.
+steps:
+  - primitives: [proton-transfer]
+    text: Ethoxide removes an α-H next to one ester group, reversibly.
+    via: {kind: intermediate, name: ester enolate}
+  - primitives: [nucleophilic-addition]
+    text: The enolate adds to the other ester's carbonyl carbon, closing the ring.
+    via: {kind: intermediate, name: cyclic tetrahedral intermediate}
+  - primitives: [tetrahedral-collapse]
+    text: The C=O reforms and ethoxide leaves, giving the cyclic β-keto ester.
+  - primitives: [proton-transfer]
+    text: >
+      Ethoxide removes the H between the ketone and the ester. This favorable
+      step drives the reaction and uses up one equivalent of base.
+    via: {kind: intermediate, name: stabilized enolate of the β-keto ester}
+  - primitives: [proton-transfer]
+    text: Aqueous acid at workup protonates the enolate.
+examples:
+  - shows: five-membered ring formation
+    substrate: diethyl hexanedioate (diethyl adipate)
+    product: (±)-ethyl 2-oxocyclopentane-1-carboxylate
+    reagents: [NaOEt (1 equiv), then H₃O⁺ workup]
+    solvent: EtOH or toluene
+    temperature: reflux
+  - shows: six-membered ring formation
+    substrate: diethyl heptanedioate (diethyl pimelate)
+    product: (±)-ethyl 2-oxocyclohexane-1-carboxylate
+    reagents: [NaOEt (1 equiv), then H₃O⁺ workup]
+    solvent: EtOH or toluene
+    temperature: reflux
+competes_with:
+  - Intermolecular Claisen condensation, when the ring would be large or strained.
+  - Transesterification, if the alkoxide doesn't match the ester.
+fails_when:
+  - The ring would be smaller than five or larger than about seven atoms.
+  - The product has no H between its ketone and ester groups to remove.
+evidence:
+  - >
+    As in the Claisen, a full equivalent of base is needed, and a diester
+    whose cyclic product can't be deprotonated between the carbonyl groups
+    doesn't give the product under alkoxide conditions.
+related:
+  - id: claisen-condensation
+    relation: variant
+    note: the intermolecular form
+  - id: aldol-condensation
+    relation: contrast
+    note: the intramolecular aldol also prefers five- and six-membered rings
+  - id: acetoacetic-ester-synthesis
+    relation: contrast
+    note: the cyclic β-keto ester can be alkylated and decarboxylated the same way
+provenance:
+  origin: original table, section 10, "Dieckmann cyclization"
+  changes:
+    - Added the deprotonation of the β-keto ester as the driving step and acid workup (all three reviews).
+    - Said that the alkoxide must match the ester (Fable 5.2).
+    - Said that the ring has five atoms, with one ester group outside it (GPT-6.2 Astra).
+    - Labeled the product racemic and added a six-membered ring example.
+  checked: false

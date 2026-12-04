@@ -1,0 +1,86 @@
+id: kinetic-enolate-formation
+name: Kinetic enolate formation with LDA
+area: enols-enolates
+weeks:
+  taught: S2-W11
+  order: 2
+priority: core
+summary: >
+  A strong, bulky, non-nucleophilic base at −78 °C removes the most
+  accessible α-H fast and irreversibly, turning essentially all of the ketone
+  into its lithium enolate. With an unsymmetrical ketone the main product is
+  usually the less substituted enolate. A carbon electrophile then bonds at
+  that α carbon, and Me₃SiCl traps the enolate on oxygen.
+outcome:
+  regiochemistry: >
+    Deprotonation mainly at the less substituted, less hindered α carbon. The
+    kinetic enolate is the one that forms faster; here it is not the more
+    stable enolate. Some of the other regioisomer also forms.
+  stereochemistry: >
+    The deprotonated α carbon becomes planar. Other stereocenters, such as
+    the methyl-bearing carbon of 2-methylcyclohexanone, are untouched when
+    the proton comes off the other side. An acyclic enolate with a
+    substituent on the enolate carbon can be (E) or (Z), and the ratio depends
+    on the ketone, the base and the solvent. Simple ethyl ketones such as
+    pentan-3-one give mainly the (E)-enolate with LDA in THF, and adding HMPA
+    shifts this toward the (Z)-enolate.
+steps:
+  - primitives: [proton-transfer]
+    text: >
+      Lithium coordinates to the carbonyl oxygen, and the amide nitrogen
+      removes the α-H. This is usually drawn as a six-membered cyclic
+      transition state (O, Li, N, H, the α carbon and the carbonyl carbon).
+      Diisopropylamine (pKa about 36) is a far weaker acid than the ketone
+      (pKa about 19–20), so the proton transfer goes to completion and does
+      not reverse. The ketone is added slowly to a slight excess of cold LDA,
+      so no neutral ketone is left to exchange protons with the enolate and
+      let it equilibrate.
+    via: {kind: transition-state, name: cyclic six-membered (Ireland) deprotonation transition state}
+examples:
+  - shows: regiochemistry, by trapping the enolate on oxygen
+    substrate: (±)-2-methylcyclohexan-1-one
+    product: (±)-6-methyl-1-(trimethylsilyloxy)cyclohex-1-ene (via lithium 6-methylcyclohex-1-en-1-olate)
+    reagents: [LDA (slight excess), then Me₃SiCl]
+    solvent: THF
+    temperature: −78 °C
+    notes: >
+      The more substituted silyl enol ether is the minor product. LDA is made
+      from i-Pr₂NH and n-BuLi. The ketone's C6 loses the proton; in the
+      product's name the numbering changes, so the methyl-bearing carbon,
+      whose configuration is unchanged, becomes C6.
+competes_with:
+  - Proton exchange between the enolate and any neutral ketone, which lets the enolates equilibrate, faster on warming. Here the equilibrium favors the more substituted enolate.
+fails_when:
+  - The solvent is protic, or the base is not strong enough to deprotonate the ketone completely.
+  - The substrate is an enolizable aldehyde. Its enolate adds to aldehyde that hasn't yet been deprotonated, so aldehyde enolates are generally not made cleanly this way.
+evidence:
+  - >
+    Trapping the enolate solution with Me₃SiCl gives the two silyl enol ethers,
+    which can be told apart and measured. The less substituted one is the main
+    product under these conditions, and the more substituted one under
+    equilibrating conditions.
+  - Quenching the enolate with D₂O gives the ketone with D on the α carbon that was deprotonated.
+related:
+  - id: thermodynamic-enolate-formation
+    relation: contrast
+    note: reversible conditions give the more stable enolate, usually the more substituted one
+  - id: keto-enol-tautomerization
+    relation: contrast
+    note: catalytic base gives only a trace of enolate
+  - id: enolate-alkylation
+    relation: step-of
+  - id: directed-aldol-lda
+    relation: step-of
+  - id: proton-transfer-equilibrium
+    relation: uses
+    note: the pKa gap makes the deprotonation complete
+safety:
+  - n-BuLi, used to make LDA, is pyrophoric.
+provenance:
+  origin: original table, section 10, "Kinetic enolate formation"
+  changes:
+    - Numbered the ketone so the deprotonated carbon is C6, and named the product as a lithium enolate, not an enol (GPT-6.2 Astra).
+    - Added trapping with Me₃SiCl so the example ends in an isolable product that shows the regiochemistry (Fable 5.2, GPT-6.2 Astra).
+    - Labeled the substrate and product racemic.
+    - "v2: revised from the GPT-6.2 Astra review, judged by Fable 5.2: separated complete deprotonation from regioselectivity, since some of the other enolate forms too; limited the (E)-enolate statement to simple ethyl ketones and said the ratio depends on substrate and conditions; said that Me₃SiCl bonds to oxygen while carbon electrophiles bond to the α carbon; separated the Me₃SiCl and D₂O evidence; softened the aldehyde statement; said that exchange needs neutral ketone."
+  checked: false

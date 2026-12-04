@@ -1,0 +1,87 @@
+id: mannich-reaction
+name: Mannich reaction
+area: enols-enolates
+weeks:
+  taught: S2-W12
+  order: 6
+priority: recommended
+summary: >
+  An enolizable ketone, formaldehyde and a secondary amine salt give a
+  β-amino ketone (a Mannich base). The amine and formaldehyde make an iminium
+  ion, and the enol of the ketone adds to it. It is an aldol reaction with an
+  iminium ion in place of the carbonyl electrophile, and joins imine and enol
+  chemistry.
+outcome:
+  regiochemistry: >
+    The new CH₂NR₂ group goes on the α carbon of the ketone. The iminium ion,
+    not the ketone, is the electrophile, because it is far more electrophilic
+    than the ketone's C=O. A ketone with two different enolizable α carbons
+    can give a mixture.
+  stereochemistry: >
+    The α carbon becomes a stereocenter only if it ends up with four different
+    groups, as with cyclohexanone but not acetophenone. When it does, it forms
+    as a racemate.
+steps:
+  - primitives: [nucleophilic-addition, proton-transfer]
+    text: >
+      The free amine, in equilibrium with its salt, adds to formaldehyde, and
+      proton transfers give the hemiaminal.
+  - primitives: [proton-transfer, heterolysis]
+    text: >
+      The OH is protonated and leaves as water, pushed out by the nitrogen
+      lone pair, giving the iminium ion.
+    via: {kind: intermediate, name: CH₂=NMe₂⁺ iminium ion}
+  - primitives: [proton-transfer, proton-transfer]
+    text: In acid, the ketone is protonated on oxygen and then loses an α-H, giving the enol.
+    via: {kind: intermediate, name: enol}
+  - primitives: [nucleophilic-addition]
+    text: >
+      The enol's α carbon adds to the iminium carbon, forming the C–C bond.
+      The C=N π electrons go to nitrogen, and the enol oxygen becomes a
+      protonated C=O.
+    via: {kind: intermediate, name: O-protonated β-amino ketone}
+  - primitives: [proton-transfer]
+    text: >
+      Loss of the O–H proton gives the β-amino ketone. In the acidic mixture
+      its nitrogen is protonated, so it is isolated as the ammonium salt.
+examples:
+  - shows: the basic reaction
+    substrate: acetophenone + formaldehyde + dimethylamine hydrochloride
+    product: 3-(dimethylamino)-1-phenylpropan-1-one hydrochloride
+    reagents: [paraformaldehyde, Me₂NH·HCl, catalytic HCl]
+    solvent: EtOH
+    temperature: reflux
+  - shows: a racemic new stereocenter
+    substrate: cyclohexanone + formaldehyde + dimethylamine hydrochloride
+    product: (±)-2-[(dimethylamino)methyl]cyclohexan-1-one hydrochloride
+    reagents: [paraformaldehyde, Me₂NH·HCl, catalytic HCl]
+    solvent: EtOH
+    temperature: reflux
+competes_with:
+  - A second aminomethylation, when the product still has an α-H.
+  - Elimination of the amine from the Mannich base on heating, giving an α-methylene ketone. This needs an H on the α carbon that bears the CH₂NR₂ group, and is sometimes done on purpose to make an enone.
+fails_when:
+  - The ketone has no α-H.
+evidence:
+  - >
+    A preformed iminium salt (Eschenmoser's salt, CH₂=NMe₂⁺ I⁻) puts the same
+    CH₂NMe₂ group on the α carbon of enols, enolates and silyl enol ethers.
+    So the iminium ion is able to act as the electrophile, which supports its
+    role here.
+related:
+  - id: imine-formation
+    relation: uses
+    note: the same addition and loss of water; with a secondary amine it stops at the iminium ion
+  - id: aldol-addition
+    relation: contrast
+    note: a C=O instead of a C=N⁺ as the electrophile
+  - id: keto-enol-tautomerization
+    relation: uses
+  - id: enamine-formation
+    relation: contrast
+    note: the iminium ion of a ketone loses an α-H instead of being attacked
+provenance:
+  origin: added from the reviews (Fable 5.2, Gemini 4 Carbon)
+  changes:
+    - "v2: revised from the GPT-6.2 Astra review, judged by Fable 5.2: the stereochemistry field no longer says a stereocenter always forms, since the acetophenone product has none; enol formation is now two proton transfers; said that the free amine is the nucleophile and why the product is an ammonium salt; reworded the Eschenmoser's salt evidence so it doesn't overclaim; said what the elimination needs."
+  checked: false

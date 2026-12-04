@@ -1,0 +1,124 @@
+id: aldol-condensation
+name: Aldol condensation
+also_known_as: [Claisen–Schmidt condensation (with an aromatic aldehyde)]
+area: enols-enolates
+weeks:
+  taught: S2-W12
+  order: 3
+priority: core
+summary: >
+  In base, an aldol addition followed by E1cB loss of water (as hydroxide),
+  giving an α,β-unsaturated carbonyl compound. Dehydration pulls the
+  reversible aldol equilibrium forward. A crossed reaction works best when
+  one partner has no α-H and is the better electrophile, and an
+  intramolecular one when it makes a five- or six-membered ring. Acid also
+  catalyzes aldol condensation, but through the enol and loss of water from
+  the protonated aldol, not by the steps shown here.
+outcome:
+  regiochemistry: >
+    The new C=C bond joins the α carbon of the nucleophilic partner (the
+    enolate) to the former carbonyl carbon of the electrophilic partner, and
+    it is conjugated with the nucleophile's C=O. In a crossed reaction with
+    one non-enolizable partner, only the enolizable partner can be the
+    nucleophile. In the intramolecular case, the enolate that closes a five-
+    or six-membered ring wins over one that would close a three- or
+    four-membered ring or a larger ring.
+  stereochemistry: >
+    In an acyclic product, the (E)-alkene, with the β substituent trans to
+    the carbonyl group, is the major product. A C=C bond formed inside a
+    five- or six-membered ring has its geometry fixed by the ring, so there
+    is nothing to select and the name needs no descriptor. Dehydration makes
+    the α and β carbons sp², so any stereocenters the aldol addition created
+    there are lost.
+steps:
+  - primitives: [proton-transfer]
+    text: Hydroxide removes an α-H of the enolizable partner, giving the enolate.
+    via: {kind: intermediate, name: enolate}
+  - primitives: [nucleophilic-addition]
+    text: The enolate adds to the carbonyl carbon of the electrophile.
+    via: {kind: intermediate, name: alkoxide (aldolate)}
+  - primitives: [proton-transfer]
+    text: Water protonates the alkoxide, giving the β-hydroxy carbonyl compound.
+    via: {kind: intermediate, name: aldol (β-hydroxy carbonyl compound)}
+  - primitives: [proton-transfer]
+    text: >
+      Hydroxide removes an α-H from the carbon between the C=O and the
+      OH-bearing carbon of the aldol, giving a new enolate.
+    via: {kind: intermediate, name: enolate of the aldol}
+  - primitives: [heterolysis]
+    text: >
+      The enolate expels hydroxide from the β carbon (E1cB): the C=C bond
+      forms as the C–O bond breaks, giving the conjugated α,β-unsaturated
+      carbonyl compound. Hydroxide can add back to the β carbon, so the step
+      is reversible in principle, but it is usually favorable, especially on
+      heating or when the new C=C is also conjugated with an aryl group, and
+      it pulls the earlier equilibria forward.
+examples:
+  - shows: a clean crossed condensation and the E alkene
+    substrate: benzaldehyde + acetone (excess)
+    product: (E)-4-phenylbut-3-en-2-one (benzalacetone)
+    reagents: ["NaOH (dilute, aqueous; catalytic)"]
+    solvent: EtOH/H₂O
+    temperature: room temperature
+    notes: >
+      Benzaldehyde has no α-H and is the more reactive electrophile.
+      Benzalacetone still has an enolizable CH₃ group, whose enolate can add
+      to a second benzaldehyde to give dibenzylideneacetone. Excess acetone
+      limits this second condensation.
+  - shows: regiochemistry in an intramolecular condensation
+    substrate: hexane-2,5-dione
+    product: 3-methylcyclopent-2-en-1-one
+    reagents: ["NaOH (dilute, aqueous; catalytic)"]
+    solvent: H₂O/EtOH
+    temperature: reflux
+    notes: >
+      The enolate of a terminal methyl group attacks the other C=O to close a
+      five-membered ring. The CH₂ enolate would close a three-membered ring and
+      does not.
+competes_with:
+  - Self-condensation of the enolizable partner.
+  - Double condensation, when the enolizable partner has α-H on both sides.
+fails_when:
+  - Two different partners are both enolizable and similar in reactivity. Without a preformed enolate, this gives a mixture of up to four products.
+  - >
+    The nucleophilic α carbon has only one H, as in 2-methylpropanal. The
+    aldol addition can still happen, but no α-H is left on that carbon for
+    the E1cB step, so the product can't dehydrate to the conjugated compound.
+evidence:
+  - >
+    The aldol can be isolated and then dehydrated. Ethanal with cold, dilute
+    base gives 3-hydroxybutanal, and warming this with base gives but-2-enal
+    (crotonaldehyde). So the β-hydroxy carbonyl compound is on the way to the
+    condensation product.
+  - >
+    Hydroxide is a poor leaving group, and simple alcohols don't eliminate
+    under these basic conditions. Dehydration needs the acidic α-H next to the
+    C=O, which fits loss of hydroxide from an enolate (E1cB) rather than a
+    direct E2.
+related:
+  - id: aldol-addition
+    relation: uses
+  - id: e1cb-dehydration
+    relation: uses
+  - id: directed-aldol-lda
+    relation: contrast
+    note: a preformed enolate makes crossed aldols with two enolizable partners possible
+  - id: robinson-annulation
+    relation: step-of
+    note: its ring-closing stage is an intramolecular aldol condensation
+  - id: wittig-reaction
+    relation: contrast
+    note: another way to make a C=C from a C=O
+  - id: horner-wadsworth-emmons
+    relation: contrast
+    note: makes an (E)-α,β-unsaturated ester from an aldehyde, with no self-condensation
+  - id: claisen-condensation
+    relation: contrast
+    note: an ester enolate adds to an ester, and substitution, not dehydration, follows
+provenance:
+  origin: original table, section 10, "Aldol condensation"
+  changes:
+    - Named the product (E)-4-phenylbut-3-en-2-one and said that excess acetone limits double condensation (GPT-6.2 Astra, Gemini 4 Carbon).
+    - Added an intramolecular aldol condensation as a second example (Fable 5.2, GPT-6.2 Astra).
+    - "v2: revised from the GPT-6.2 Astra and Gemini 4 Carbon reviews, judged by Fable 5.2: limited the (E) rule to acyclic products and said that a ring fixes the geometry in example 2; stated which atoms the new C=C joins; replaced \"effectively irreversible\" for the hydroxide-loss step; said the steps are the base pathway and that acid catalysis goes through the enol; added the need for a second α-H; generalized ketone-only wording; replaced the evidence with the ethanal example and an E1cB argument; added links to horner-wadsworth-emmons and claisen-condensation."
+  checked: false

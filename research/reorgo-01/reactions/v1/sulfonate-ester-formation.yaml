@@ -1,0 +1,79 @@
+id: sulfonate-ester-formation
+name: Sulfonate ester formation (tosylates and mesylates)
+also_known_as: [tosylation, mesylation, alcohol activation]
+area: alcohols
+weeks:
+  taught: S1-W11
+  order: 12
+priority: core
+summary: >
+  An alcohol reacts at oxygen with TsCl or MsCl and a base to give a tosylate
+  or mesylate. The C–O bond isn't touched, so configuration at carbon is
+  kept, but OH has become a leaving group about as good as bromide. A later
+  SN2 then inverts the carbon. This separates activating the OH from breaking
+  the C–O bond.
+outcome:
+  regiochemistry: >
+    Only the oxygen reacts. In a diol with one equivalent, the less hindered
+    (primary) OH reacts faster.
+  stereochemistry: >
+    Retention at carbon, since the C–O bond doesn't break. A following SN2
+    inverts that carbon, so the two steps together invert it.
+steps:
+  - primitives: [ligand-exchange]
+    text: >
+      The alcohol oxygen attacks sulfur of TsCl and displaces chloride.
+      Pyridine can also attack sulfur first to give a more reactive
+      sulfonylpyridinium ion.
+    via: {kind: intermediate, name: protonated sulfonate ester}
+  - primitives: [proton-transfer]
+    text: Pyridine removes the proton from oxygen, giving the neutral tosylate and pyridinium chloride.
+  - primitives: [concerted-elimination, nucleophilic-addition, proton-transfer]
+    text: >
+      With MsCl and Et₃N the path is different. Et₃N removes a proton from the
+      CH₃ of MsCl as chloride leaves, giving the sulfene CH₂=SO₂. The alcohol
+      then adds to the sulfene, and a proton transfer gives the mesylate.
+    via: {kind: intermediate, name: sulfene (CH₂=SO₂)}
+examples:
+  - shows: retention at carbon on activation
+    substrate: (S)-octan-2-ol
+    product: (S)-octan-2-yl 4-methylbenzenesulfonate ((S)-2-octyl tosylate)
+    reagents: [TsCl, pyridine]
+    solvent: CH₂Cl₂ (or pyridine alone)
+    temperature: 0 °C to rt
+  - shows: activation then SN2, for net inversion
+    substrate: (S)-octan-2-ol
+    product: (R)-2-azidooctane
+    reagents: [MsCl and Et₃N, then NaN₃]
+    solvent: CH₂Cl₂, then DMF
+    notes: Mesylation keeps the (S) configuration. Azide then displaces the mesylate with inversion.
+competes_with:
+  - Displacement of the new sulfonate by chloride (from the reagent) to give the alkyl chloride, mainly with reactive primary, allylic and benzylic alcohols.
+  - Elimination of the sulfonate if it is heated with base.
+fails_when:
+  - The alcohol is tertiary; it reacts slowly, and the tertiary sulfonate ionizes or eliminates.
+  - Other nucleophilic groups, such as amines, are present unprotected; they react with the sulfonyl chloride first.
+evidence:
+  - In Phillips and Kenyon's Walden cycles, an optically active alcohol acetylated at oxygen and the same alcohol taken through its tosylate and then displaced by acetate gave enantiomeric acetates. So tosylation keeps the configuration and the displacement inverts it.
+  - With MsCl and Et₃N in an O-deuterated alcohol, deuterium ends up on the mesylate's CH₂ group, which fits addition of R–OD to a sulfene (King).
+related:
+  - id: sn2
+    relation: next-step
+    note: the usual next step, which inverts the carbon
+  - id: alcohol-to-chloride-socl2
+    relation: contrast
+    note: activates and displaces in one pot
+  - id: alcohol-to-bromide-pbr3
+    relation: contrast
+    note: activates and displaces in one pot
+  - id: mitsunobu-reaction
+    relation: contrast
+    note: activation and inversion in one pot
+  - id: e2
+    relation: contrast
+    note: sulfonates also take part in E2, like halides
+provenance:
+  origin: added from the reviews (GPT-6.2 Astra, Gemini 4 Carbon)
+  changes:
+    - Added because the original table has no way to make an alcohol's OH a leaving group with retention (GPT-6.2 Astra, Gemini 4 Carbon; Fable 5.2 also lists tosylation).
+  checked: false

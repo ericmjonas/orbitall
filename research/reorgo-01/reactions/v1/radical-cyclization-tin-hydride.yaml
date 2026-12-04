@@ -1,0 +1,76 @@
+id: radical-cyclization-tin-hydride
+name: Radical cyclization with Bu₃SnH
+area: radicals
+weeks:
+  taught: S2-W13
+  order: 3
+priority: recommended
+summary: >
+  Bu₃SnH and a little AIBN replace a C–Br or C–I bond with C–H by a radical
+  chain. If the carbon radical has an alkene four carbons away, it can close
+  a five-membered ring first (5-exo-trig), and then pick up the hydrogen.
+  Cyclization competes with direct reduction, so the outcome depends on how
+  much Bu₃SnH is present.
+outcome:
+  regiochemistry: >
+    5-exo cyclization: the radical bonds to the nearer alkene carbon, giving a
+    cyclopentylmethyl radical, not the more stable cyclohexyl radical
+    (6-endo, minor). This is kinetic control by the geometry of approach.
+  stereochemistry: >
+    Through a chair-like transition state, a substituent at C1 of the
+    hex-5-enyl radical gives mainly the cis-1,2-disubstituted cyclopentane.
+steps:
+  - primitives: [homolysis]
+    text: Initiation. On heating, AIBN loses N₂ and gives two 2-cyano-2-propyl radicals.
+  - primitives: [atom-transfer]
+    text: Initiation. The initiator radical takes H from Bu₃SnH, giving Bu₃Sn•.
+  - primitives: [atom-transfer]
+    text: Propagation. Bu₃Sn• takes the bromine atom from the alkyl bromide, giving Bu₃SnBr and the hex-5-enyl radical.
+    via: {kind: intermediate, name: hex-5-enyl radical}
+  - primitives: [radical-addition]
+    text: Propagation. The radical adds to C5 of its own alkene, closing a five-membered ring.
+    via: {kind: intermediate, name: cyclopentylmethyl radical}
+  - primitives: [atom-transfer]
+    text: Propagation. The new radical takes H from Bu₃SnH, giving the product and a new Bu₃Sn•.
+  - primitives: [radical-coupling]
+    text: Termination. Two radicals combine.
+examples:
+  - shows: 5-exo cyclization against direct reduction
+    substrate: 6-bromohex-1-ene
+    product: methylcyclopentane (major), with hex-1-ene (direct reduction) and a little cyclohexane
+    reagents:
+      - Bu₃SnH (added slowly)
+      - AIBN (catalytic)
+    solvent: benzene or toluene
+    temperature: reflux
+    notes: Keeping the Bu₃SnH concentration low gives the radical time to cyclize before it is reduced.
+  - shows: cis selectivity from a chair-like transition state
+    substrate: 6-bromohept-1-ene
+    product: cis-1,2-dimethylcyclopentane (major) and trans-1,2-dimethylcyclopentane
+    reagents:
+      - Bu₃SnH
+      - AIBN (catalytic)
+    solvent: benzene or toluene
+    temperature: reflux
+competes_with:
+  - Direct reduction of the uncyclized radical by Bu₃SnH, which wins at high Bu₃SnH concentration.
+  - 6-endo cyclization, a minor path.
+fails_when:
+  - The alkene is too far away or held away from the radical, so reduction wins.
+evidence:
+  - The ratio of cyclized to uncyclized product changes with the Bu₃SnH concentration, as expected for a first-order ring closure competing with a second-order H transfer.
+  - 5-exo products dominate even though the 6-endo radical would be more stable, so the ring size is set by the rate of closure.
+related:
+  - id: radical-halogenation
+    relation: contrast
+    note: a halogen-atom chain that makes C–X instead of removing it
+  - id: radical-hbr-addition
+    relation: contrast
+    note: another radical addition to a C=C bond
+safety:
+  - Organotin compounds are toxic and hard to remove from products. Benzene is a carcinogen; toluene is the usual replacement.
+provenance:
+  origin: added from the reviews (Gemini 4 Carbon, GPT-6.2 Astra)
+  changes:
+    - Bu₃SnH/AIBN dehalogenation with a 5-exo-trig cyclization, as Gemini 4 Carbon and Fable 5.2 suggested.
+  checked: false

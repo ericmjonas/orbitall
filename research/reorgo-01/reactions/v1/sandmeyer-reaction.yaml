@@ -1,0 +1,72 @@
+id: sandmeyer-reaction
+name: Sandmeyer reaction
+area: amines
+weeks:
+  taught: S2-W8
+  order: 8
+priority: core
+summary: >
+  A copper(I) salt converts an arenediazonium ion into an aryl chloride,
+  bromide or nitrile. Copper(I) gives one electron to the diazonium ion, N₂
+  leaves, and the aryl radical takes Cl, Br or CN from copper(II). Because
+  the new group goes exactly where NH₂ was, it can make substitution patterns
+  that electrophilic substitution can't.
+outcome:
+  regiochemistry: Ipso. The new group takes the place of the diazonium group.
+  stereochemistry: Not applicable. All the atoms involved are sp² or sp ring atoms.
+steps:
+  - primitives: [electron-transfer]
+    text: Cu(I) gives one electron to the diazonium ion and becomes Cu(II).
+    via: {kind: intermediate, name: aryldiazenyl radical (Ar–N=N·)}
+  - primitives: [homolysis]
+    text: The C–N bond breaks and N₂ leaves, giving the aryl radical.
+    via: {kind: intermediate, name: aryl radical}
+  - primitives: [atom-transfer]
+    text: >
+      The aryl radical takes a chlorine atom from CuCl₂, giving the aryl
+      chloride and regenerating Cu(I).
+examples:
+  - shows: replacement of NH₂ by Cl at the same ring position
+    substrate: 4-methylaniline (as 4-methylbenzenediazonium chloride)
+    product: 4-chlorotoluene
+    reagents: [NaNO₂ and HCl at 0–5 °C, then CuCl in HCl]
+    solvent: H₂O
+    temperature: 0 °C, then warmed
+  - shows: the cyanide version, which makes a C–C bond
+    substrate: 2-methylaniline (as 2-methylbenzenediazonium chloride)
+    product: 2-methylbenzonitrile
+    reagents: [NaNO₂ and HCl at 0–5 °C, then CuCN]
+    solvent: H₂O
+    notes: The nitrile can be hydrolyzed to the acid or reduced to the amine.
+competes_with:
+  - Phenol formation from reaction with water, if the solution is warmed before copper acts.
+  - Biaryls and reduced arenes (Ar–H) from the aryl radical, as minor products.
+fails_when:
+  - Fluorides and iodides are wanted. Use the Balz–Schiemann reaction or KI instead.
+evidence:
+  - When the diazonium ion has an alkene side chain in the ortho position, cyclized products form, as expected for an aryl radical.
+  - Biaryls form as by-products, which also points to aryl radicals.
+related:
+  - id: diazotization
+    relation: uses
+  - id: diazonium-to-iodide
+    relation: variant
+    note: iodide needs no copper
+  - id: balz-schiemann-reaction
+    relation: contrast
+    note: makes aryl fluorides, through an aryl cation
+  - id: diazonium-to-phenol
+    relation: contrast
+    note: an aryl cation, not a radical
+  - id: nitrile-hydrolysis
+    relation: next-step
+    note: a way to use the nitrile product
+safety:
+  - CuCN releases HCN with acid. Keep diazonium salts cold and in solution.
+provenance:
+  origin: original table, section 8, "Sandmeyer reaction"
+  changes:
+    - Named the aryl radical intermediate and the copper electron transfer (Fable 5.2, GPT-6.2 Astra).
+    - Changed the example to a substituted aniline, so that the ipso replacement can be seen.
+    - Added the CuCN version (Fable 5.2, Gemini 4 Carbon).
+  checked: false

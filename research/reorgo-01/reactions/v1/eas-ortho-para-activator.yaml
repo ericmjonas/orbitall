@@ -1,0 +1,73 @@
+id: eas-ortho-para-activator
+name: Electrophilic substitution of an activated ring (ortho/para director)
+area: aromatic-substitution
+weeks:
+  taught: S1-W14
+  order: 6
+priority: core
+summary: >
+  A substituent with a lone pair on the atom next to the ring (OR, OH, NR₂) or
+  an alkyl group makes the ring react faster than benzene and sends the
+  electrophile ortho and para. Attack at those positions gives an arenium ion
+  in which the substituent can share the positive charge; attack meta doesn't.
+  Anisole is so activated that it brominates without a Lewis acid.
+outcome:
+  regiochemistry: >
+    Ortho and para, with para usually major because the ortho positions are
+    more hindered. Little or no meta product.
+  stereochemistry: Not applicable. The product is a planar aromatic ring.
+steps:
+  - primitives: [electrophilic-addition]
+    text: >
+      The ring attacks Br₂, para (or ortho) to the OMe group, and bromide
+      leaves. In one resonance form of the arenium ion the positive charge
+      sits on the carbon bearing OMe, and the oxygen lone pair forms C=O⁺Me,
+      giving every atom an octet. Meta attack has no such form, so it is
+      slower.
+    via:
+      kind: intermediate
+      name: arenium ion stabilized by the OMe lone pair (oxonium form)
+  - primitives: [proton-transfer]
+    text: Bromide (or the solvent) removes the proton from the sp³ carbon, and the ring becomes aromatic again.
+examples:
+  - shows: ortho/para selectivity, with para major, and no Lewis acid needed
+    substrate: anisole (methoxybenzene)
+    product: 1-bromo-4-methoxybenzene (major), with 1-bromo-2-methoxybenzene minor
+    reagents: [Br₂ (one equivalent)]
+    solvent: acetic acid or CH₂Cl₂
+  - shows: how strong activation leads to multiple substitution
+    substrate: phenol
+    product: 2,4,6-tribromophenol
+    reagents: [Br₂ in excess]
+    solvent: water
+    notes: Every ortho and para position is brominated, quickly and without a catalyst.
+competes_with:
+  - The ortho isomer, as a minor product.
+  - A second substitution, if more than one equivalent of electrophile is used.
+fails_when:
+  - The activating group is an amine and the conditions are strongly acidic. The ammonium ion that forms is a meta director and deactivating.
+  - Friedel–Crafts conditions are used with an amine or, less severely, an ether. The Lewis acid binds the heteroatom.
+evidence:
+  - Rates of substitution of substituted benzenes correlate with Brown's σ⁺ constants, with a large negative ρ. Groups that donate by resonance to a carbocation speed the reaction most, as expected for a cationic, arenium-like transition state.
+  - Anisole brominates fast with no catalyst, while benzene needs FeBr₃, so the OMe group raises the rate, not only the ortho/para preference.
+related:
+  - id: eas-bromination
+    relation: variant
+    note: benzene, which needs FeBr₃
+  - id: eas-meta-director
+    relation: contrast
+  - id: eas-halogen-director
+    relation: contrast
+    note: ortho/para, but slower than benzene
+  - id: azo-coupling
+    relation: variant
+    note: a phenoxide attacked by a weak electrophile
+safety:
+  - Br₂ is very toxic and corrosive.
+provenance:
+  origin: original table, section 5, "Directed EAS"
+  changes:
+    - Listed the ortho isomer as the minor product, and noted that excess bromine leads to further substitution and that no FeBr₃ is needed (GPT-6.2 Astra).
+    - Named the arenium ion and its oxonium resonance form (Fable 5.2).
+    - Added phenol with excess bromine, to show multiple substitution on a strongly activated ring (not from a review).
+  checked: false

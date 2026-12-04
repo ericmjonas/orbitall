@@ -1,0 +1,74 @@
+id: azo-coupling
+name: Azo coupling
+area: amines
+weeks:
+  taught: S2-W8
+  order: 14
+priority: core
+summary: >
+  An arenediazonium ion, a weak electrophile, attacks a strongly activated
+  arene such as a phenoxide or an N,N-dialkylaniline, giving an azo compound
+  (Ar–N=N–Ar′). Both N atoms are kept. The pH must be chosen with care: high
+  enough to make the phenoxide, but not so high that the diazonium ion turns
+  into the unreactive diazotate. Azo compounds are the largest family of
+  synthetic dyes.
+outcome:
+  regiochemistry: >
+    Para to the OH or NR₂ group. If the para position is taken, coupling goes
+    ortho.
+  stereochemistry: The N=N bond forms as (E), the more stable isomer.
+steps:
+  - primitives: [proton-transfer]
+    text: In mildly basic water, phenol (pKa about 10) is partly deprotonated to phenoxide.
+    via: {kind: intermediate, name: phenoxide ion}
+  - primitives: [electrophilic-addition]
+    text: >
+      The para carbon of phenoxide attacks the terminal nitrogen of the
+      diazonium ion.
+    via: {kind: intermediate, name: arenium ion (cyclohexadienone σ-complex)}
+  - primitives: [proton-transfer]
+    text: Loss of the para proton restores the aromatic ring.
+  - primitives: [proton-transfer]
+    text: On neutralizing, the phenoxide of the product takes back a proton.
+examples:
+  - shows: para coupling to a phenol and the (E) azo product
+    substrate: benzenediazonium chloride and phenol
+    product: (E)-4-(phenyldiazenyl)phenol ((E)-4-hydroxyazobenzene)
+    reagents: [aqueous Na₂CO₃ or dilute NaOH to about pH 9–10]
+    solvent: H₂O
+    temperature: 0–5 °C
+  - shows: coupling to an amine, in weak acid
+    substrate: benzenediazonium chloride and N,N-dimethylaniline
+    product: (E)-N,N-dimethyl-4-(phenyldiazenyl)aniline (4-dimethylaminoazobenzene)
+    reagents: [aqueous sodium acetate buffer (weakly acidic)]
+    solvent: H₂O
+    temperature: 0–5 °C
+    notes: >
+      In strong acid the amine is protonated and no longer activates the ring;
+      in base the diazonium ion is lost.
+competes_with:
+  - Conversion of the diazonium ion to the diazohydroxide and diazotate in strong base, which stops coupling.
+  - Attack on nitrogen instead of carbon by primary and secondary arylamines, giving triazenes.
+fails_when:
+  - The arene is not strongly activated. Benzene, toluene and anisole are too weak as nucleophiles.
+  - The solution is strongly basic (above about pH 12) or, for phenols, acidic.
+evidence:
+  - The rate is first order in phenoxide and in diazonium ion, and it rises with pH and then falls as the diazonium ion becomes diazotate.
+  - Replacing the ring hydrogen by deuterium usually has no effect on the rate, so forming the arenium ion is rate-determining, as in other electrophilic aromatic substitutions.
+related:
+  - id: diazotization
+    relation: uses
+  - id: eas-ortho-para-activator
+    relation: variant
+    note: the same arenium-ion mechanism, with a weak electrophile
+  - id: proton-transfer-equilibrium
+    relation: uses
+    note: pH sets how much phenoxide and diazonium ion are present
+provenance:
+  origin: original table, section 8, "Azo coupling"
+  changes:
+    - Changed the conditions from NaOH to mildly basic water at about pH 9–10, because strong base turns the diazonium ion into the unreactive diazotate (Fable 5.2, GPT-6.2 Astra, Gemini 4 Carbon).
+    - Named the nucleophile as phenoxide and the product as (E)-4-(phenyldiazenyl)phenol (Fable 5.2, Gemini 4 Carbon).
+    - Said that the ring attacks the terminal nitrogen and both nitrogens are kept (GPT-6.2 Astra).
+    - Added a second example with N,N-dimethylaniline, to show the pH needed for amine couplers.
+  checked: false

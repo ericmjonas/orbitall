@@ -1,0 +1,27 @@
+# ChatGPT (gpt-6.2-astra): review of anhydride-acyl-substitution
+
+*ChatGPT (gpt-6.2-astra)'s review of [`reactions/v1/anhydride-acyl-substitution.yaml`](../../reactions/v1/anhydride-acyl-substitution.yaml). Model `gpt-6.2-astra`, asked on 2026-12-04 with the prompt in `review_reactions.py`, no web search. It took 36 s (2250 input and 1237 output tokens). Everything below the line is the model's own text, unedited. We haven't checked it.*
+
+---
+
+**Verdict:** major
+
+## Errors
+
+1. `fails_when[0]` — “The alcohol is hindered and no catalyst is used” treats slow reaction as failure. Steric hindrance slows attack, but whether useful conversion occurs also depends on the anhydride, temperature and reaction time. **Corrected text:** “An uncatalyzed acylation of a hindered alcohol may be impractically slow under mild conditions.” **Confidence:** high.
+2. `outcome.regiochemistry` — “Attack is at the less hindered or more electrophilic C=O” gives a categorical site prediction for unsymmetrical anhydrides. Either carbonyl can react; steric and electronic preferences can compete, and attack at the two sites expels different carboxylates. **Corrected text:** “For a mixed anhydride, either acyl group can be transferred. Carbonyl accessibility, electrophilicity and the leaving ability of the departing carboxylate influence the product distribution.” **Confidence:** high.
+3. `summary` — “The tetrahedral intermediate expels a carboxylate” is correct for a common uncatalyzed pathway but not for the acid-catalyzed pathway actually drawn in `steps`, which expels neutral acetic acid. **Corrected text:** “The tetrahedral intermediate collapses, expelling a carboxylate or, if the departing oxygen has been protonated, a carboxylic acid.” **Confidence:** high.
+
+## Suggestions
+
+1. `steps[2–4]` — “Proton transfers move the proton from the added oxygen” leaves out its destination, which determines both the leaving group and the charge on the ester. **Suggested text:** “A proton relay transfers a proton from the incoming phenolic oxygen to the anhydride’s bridging oxygen. The former carbonyl oxygen reforms C=O, expelling acetic acid and giving the carbonyl-protonated ester. Deprotonation gives aspirin and regenerates the acid catalyst.” With this bookkeeping, the order, tetrahedral intermediate and primitive tags are appropriate. **Confidence:** high.
+2. `steps` / `examples[1]` — The five steps describe the aspirin example, not the uncatalyzed aminolysis. **Suggested addition:** “Free aniline attacks unprotonated acetic anhydride (`nucleophilic-addition`), giving a tetrahedral intermediate with O⁻ and N⁺. One way to complete the mechanism is collapse with loss of acetate (`tetrahedral-collapse`), followed by deprotonation of the resulting N-acylammonium ion (`proton-transfer`).” Sodium acetate is compatible with aqueous acetylation but is not required to activate the anhydride; its role is particularly clear when an anilinium salt is used, since acetate helps furnish free aniline. **Confidence:** high.
+3. `outcome.regiochemistry` / `outcome.stereochemistry` — “Amines are acylated faster” assumes an available nitrogen lone pair; “configuration is kept” is best applied to an existing stereogenic carbon, not to nitrogen becoming an amide. **Suggested text:** “A free amine generally competes successfully with an alcohol; protonation suppresses amine nucleophilicity. Acylation at O or N leaves the spatial arrangement at an existing stereogenic carbon unchanged, though an R/S descriptor depends on the product’s CIP priorities.” Both named products are correct and achiral; neither requires an R/S, E/Z, racemic or meso designation. **Confidence:** high.
+4. `examples[0]` — The catalysts, excess acetic anhydride as reaction medium, and temperature are appropriate. The stated chemoselectivity describes the **isolated product**: the phenolic O is acetylated and the carboxyl group is present as CO₂H. **Suggested workup:** “After heating, carefully add water to destroy excess anhydride, then cool to crystallize aspirin and collect it by filtration.” Avoid prolonged hot aqueous treatment, which can hydrolyze the ester. **Confidence:** high.
+5. `examples[1].notes` — “Acid hydrolysis removes it again” leaves the identity of the removed group ambiguous. **Suggested text:** “Acetylation makes the nitrogen substituent less strongly activating toward electrophilic aromatic substitution, while retaining ortho/para direction. Heating with aqueous acid cleaves the acetyl group, giving the anilinium salt; basification gives the free amine.” **Confidence:** high.
+6. `evidence[0–1]` — DMAP acceleration and observation of N-acylpyridinium intermediates are established. The second line is an established **general trend** for comparable acyl derivatives, not a universal kinetic ordering. **Suggested text for `evidence[1]`:** “For comparable acyl groups under comparable conditions, the usual substitution reactivity is acid chloride > anhydride > ester. Leaving-group basicity runs in the opposite direction: chloride is a weaker base than carboxylate, which is weaker than alkoxide.” **Confidence:** high.
+7. `summary` — “Only one of the two acyl groups is transferred” is correct per ordinary substitution event. **Suggested addition:** “With an acyclic anhydride the other acyl group ends up in the acid/carboxylate coproduct; with a cyclic anhydride, ring opening leaves that carboxyl group in the same molecule as the new ester or amide.” **Confidence:** high.
+
+## Claims I couldn't verify
+
+None.

@@ -1,0 +1,82 @@
+id: jones-oxidation
+name: Jones oxidation
+also_known_as: [chromic acid oxidation]
+area: alcohols
+weeks:
+  taught: S1-W11
+  order: 16
+priority: core
+summary: >
+  CrO₃ in aqueous sulfuric acid and acetone (chromic acid) oxidizes primary
+  alcohols to carboxylic acids and secondary alcohols to ketones. A primary
+  alcohol goes first to the aldehyde, which in water forms its hydrate; the
+  hydrate is an alcohol too, so it is oxidized again.
+outcome:
+  regiochemistry: >
+    Only the carbinol carbon is oxidized. Primary gives the carboxylic acid
+    (through the aldehyde), secondary the ketone, and tertiary alcohols don't
+    react.
+  stereochemistry: >
+    Not applicable at the carbinol carbon, which becomes trigonal. The strong
+    acid can epimerize a stereocenter α to the new C=O.
+steps:
+  - primitives: [ligand-exchange, proton-transfer]
+    text: >
+      The alcohol oxygen adds to Cr=O of chromic acid, and proton transfers
+      and loss of water give the chromate ester.
+    via: {kind: intermediate, name: chromate ester}
+  - primitives: [concerted-elimination]
+    text: >
+      Water removes the hydrogen on the carbinol carbon as the O–Cr bond
+      breaks, giving the aldehyde (or ketone) and Cr(IV).
+  - primitives: [nucleophilic-addition, proton-transfer]
+    text: Water adds to the aldehyde C=O, and proton transfers give the hydrate (a 1,1-diol).
+    via: {kind: intermediate, name: aldehyde hydrate}
+  - primitives: [ligand-exchange, concerted-elimination]
+    text: >
+      One OH of the hydrate forms a new chromate ester, and the same E2-like
+      step removes its C–H to give the carboxylic acid.
+examples:
+  - shows: a primary alcohol oxidized all the way to the acid
+    substrate: butan-1-ol
+    product: butanoic acid
+    reagents: [CrO₃, aqueous H₂SO₄ (Jones reagent)]
+    solvent: acetone
+    temperature: 0 °C to rt
+    notes: The orange Cr(VI) turns green Cr(III) as it is used up, which shows when the oxidation is done.
+  - shows: a secondary alcohol to the ketone
+    substrate: 4-tert-butylcyclohexan-1-ol (cis/trans mixture)
+    product: 4-tert-butylcyclohexan-1-one
+    reagents: [CrO₃, aqueous H₂SO₄ (Jones reagent)]
+    solvent: acetone
+    temperature: 0 °C
+competes_with:
+  - Stopping partly at the aldehyde, or forming esters from the aldehyde and unreacted alcohol.
+fails_when:
+  - The molecule has acid-sensitive groups such as acetals or silyl ethers.
+  - The aldehyde is the target; use PCC, Dess–Martin or Swern instead.
+evidence:
+  - Replacing the carbinol H by D slows chromic acid oxidation several-fold (a primary isotope effect, Westheimer), so that C–H bond breaks in the slow step.
+  - Under dry conditions, as with PCC in CH₂Cl₂, primary alcohols stop at the aldehyde, which fits oxidation of the hydrate in water.
+related:
+  - id: pcc-oxidation
+    relation: contrast
+    note: dry Cr(VI), which stops at the aldehyde
+  - id: dess-martin-oxidation
+    relation: contrast
+    note: stops at the aldehyde, without chromium
+  - id: carbonyl-hydration
+    relation: uses
+    note: the hydrate is what is oxidized to the acid
+  - id: benzylic-oxidation
+    relation: contrast
+    note: another strong oxidation, at a benzylic C–H
+safety:
+  - Cr(VI) compounds are toxic and carcinogenic, and the reaction is strongly exothermic. Add the reagent slowly with cooling.
+provenance:
+  origin: original table, section 3, "Strong oxidation"
+  changes:
+    - Changed the temperature from 20–40 °C to 0 °C to rt (Fable 5.2, Gemini 4 Carbon).
+    - Wrote out the steps, with the aldehyde hydrate as the species oxidized the second time (Fable 5.2, Gemini 4 Carbon, GPT-6.2 Astra).
+    - Added a secondary alcohol as a second example (beyond the reviews).
+  checked: false

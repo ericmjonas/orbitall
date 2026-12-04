@@ -1,0 +1,69 @@
+id: simmons-smith-cyclopropanation
+name: Simmons–Smith cyclopropanation
+area: alkenes
+weeks:
+  taught: S2-W13
+priority: optional
+summary: >
+  CH₂I₂ and a zinc–copper couple make an iodomethylzinc reagent, a carbenoid
+  that delivers CH₂ to a C=C bond without forming a free carbene. Gives a
+  cyclopropane with the alkene's geometry kept. A nearby OH binds the zinc
+  and directs CH₂ to its own face.
+outcome:
+  regiochemistry: >
+    Not applicable for one alkene: CH₂ bonds to both alkene carbons. In a
+    molecule with several C=C bonds, the one next to an OH group usually
+    reacts first.
+  stereochemistry: >
+    Syn and stereospecific: both new bonds form on the same face, so the
+    alkene's geometry is kept. When the two faces differ, CH₂ usually goes to
+    the less hindered one, unless an allylic OH is placed to bind the zinc
+    and deliver CH₂ to its own face.
+steps:
+  - primitives: [oxidative-addition]
+    text: Zinc inserts into a C–I bond of CH₂I₂, giving iodomethylzinc iodide.
+    via: {kind: intermediate, name: ICH₂ZnI (zinc carbenoid)}
+  - primitives: [concerted-addition]
+    text: >
+      The CH₂ group moves from zinc to the alkene in one step, forming both
+      C–C bonds on the same face, and ZnI₂ leaves.
+    via: {kind: transition-state, name: butterfly transition state}
+examples:
+  - shows: the basic reaction
+    substrate: cyclohexene
+    product: bicyclo[4.1.0]heptane (norcarane)
+    reagents: [CH₂I₂, Zn(Cu)]
+    solvent: diethyl ether
+    temperature: reflux
+  - shows: stereospecificity
+    substrate: (Z)-hex-3-ene
+    product: cis-1,2-diethylcyclopropane (meso)
+    reagents: [CH₂I₂, Zn(Cu)]
+    solvent: diethyl ether
+    notes: (E)-Hex-3-ene gives (±)-trans-1,2-diethylcyclopropane instead.
+  - shows: direction by a hydroxyl group
+    substrate: (±)-cyclohex-2-en-1-ol
+    product: "(±)-cis-bicyclo[4.1.0]heptan-2-ol, the (1R,2S,6S) and (1S,2R,6R) pair"
+    reagents: [CH₂I₂, Zn(Cu)]
+    solvent: diethyl ether
+    notes: Cis here means the OH is on the same side of the six-membered ring as the new CH₂, because the OH binds zinc.
+fails_when:
+  - The alkene is electron-poor. The carbenoid is electrophilic, so such alkenes react slowly or not at all.
+evidence:
+  - Cis and trans alkenes give cis and trans cyclopropanes, so there is no intermediate that lasts long enough to rotate about the old C=C bond. This fits both bonds forming in one step.
+  - Allylic alcohols are cyclopropanated on the face of the OH, and faster than simple alkenes. This fits a reagent bound to oxygen through zinc as it reacts, not a free carbene.
+related:
+  - id: dichlorocarbene-cyclopropanation
+    relation: variant
+    note: a free carbene, CCl₂, made from CHCl₃ and base; gives a dichlorocyclopropane
+  - id: epoxidation
+    relation: contrast
+    note: peracid epoxidation is another syn one-atom addition with a butterfly transition state
+safety:
+  - CH₂I₂ is toxic. Et₂Zn, used in the Furukawa variant, catches fire in air.
+provenance:
+  origin: added from the reviews (Gemini 4 Carbon)
+  changes:
+    - Added the (Z)-alkene and allylic alcohol examples to show stereospecificity and direction by OH (Gemini 4 Carbon asked for stereospecific syn cyclopropanation).
+    - "v2: revised from the GPT-6.2 Astra review, judged by Fable 5.2: labeled cis-1,2-diethylcyclopropane meso and added the (E)-alkene's racemic trans product; gave the CIP descriptors of the directed product, (1R,2S,6S) and its enantiomer, and said what cis refers to; reworded the outcome so the OH effect on which alkene reacts and on which face is a tendency; the evidence now says what each observation rules out; electron-poor alkenes are slow rather than always unreactive."
+  checked: false

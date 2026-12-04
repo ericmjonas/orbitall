@@ -1,0 +1,72 @@
+id: hofmann-rearrangement
+name: Hofmann rearrangement
+area: rearrangements
+weeks:
+  taught: S2-W13
+  order: 6
+priority: recommended
+summary: >
+  A primary amide with Br₂ and NaOH gives an amine with one carbon fewer. The
+  amide is N-brominated, and its anion loses bromide as the alkyl or aryl
+  group moves from carbon to nitrogen, giving an isocyanate. Water adds, and
+  the carbamic acid loses CO₂.
+outcome:
+  regiochemistry: The carbonyl carbon is lost as CO₂; the group on it ends up bonded to nitrogen.
+  stereochemistry: The migrating group keeps its configuration.
+steps:
+  - primitives: [proton-transfer]
+    text: Hydroxide removes an N–H proton from the amide.
+  - primitives: [backside-substitution]
+    text: The amide anion's nitrogen attacks Br₂, displacing bromide.
+    via: {kind: intermediate, name: N-bromoamide}
+  - primitives: [proton-transfer]
+    text: Hydroxide removes the second, now more acidic, N–H proton.
+  - primitives: [1-2-shift]
+    text: >
+      The R group moves from carbon to nitrogen with its bonding pair as
+      bromide leaves, in one step.
+    via: {kind: intermediate, name: isocyanate}
+  - primitives: [nucleophilic-addition, proton-transfer]
+    text: Hydroxide adds to the isocyanate carbon, and proton transfer gives the carbamate.
+    via: {kind: intermediate, name: carbamic acid or carbamate}
+  - primitives: [heterolysis, proton-transfer]
+    text: The carbamate loses CO₂, and the nitrogen is protonated to give the amine.
+examples:
+  - shows: loss of one carbon
+    substrate: benzamide
+    product: aniline
+    reagents:
+      - Br₂
+      - aqueous NaOH
+    solvent: water
+    temperature: heat after the bromination
+  - shows: retention of configuration
+    substrate: (S)-2-methylbutanamide
+    product: (S)-butan-2-amine
+    reagents:
+      - Br₂
+      - aqueous NaOH
+    solvent: water
+competes_with:
+  - Reaction of the amine product with the isocyanate, giving a urea.
+fails_when:
+  - The amide is secondary or tertiary; it needs two N–H protons.
+  - The molecule has other groups that Br₂ and base attack, such as methyl ketones (haloform) or alkenes.
+evidence:
+  - A stereocenter on the migrating group keeps its configuration.
+  - Run in methanol with NaOMe, the isocyanate is trapped as a methyl carbamate.
+related:
+  - id: curtius-rearrangement
+    relation: variant
+    note: the same isocyanate, from an acyl azide
+  - id: beckmann-rearrangement
+    relation: contrast
+    note: another 1,2-shift to nitrogen
+  - id: hofmann-elimination
+    relation: contrast
+    note: the same name, an unrelated E2 of ammonium salts
+safety:
+  - Br₂ is toxic and corrosive.
+provenance:
+  origin: added from the reviews (Fable 5.2, GPT-6.2 Astra)
+  checked: false

@@ -1,0 +1,63 @@
+id: nitrile-grignard-ketone
+name: Ketones from nitriles and Grignard reagents
+area: acyl-derivatives
+weeks:
+  taught: S2-W10
+  order: 8
+priority: recommended
+summary: >
+  A Grignard reagent adds once to a nitrile, giving the magnesium salt of an
+  imine. This anion is negatively charged and doesn't react with a second
+  Grignard reagent. Aqueous acid in the workup hydrolyzes the imine to the
+  ketone. Unlike esters, nitriles give ketones cleanly.
+outcome:
+  regiochemistry: Not applicable. The new C–C bond forms at the nitrile carbon.
+  stereochemistry: Not applicable. The ketone carbon is sp².
+steps:
+  - primitives: [nucleophilic-addition]
+    text: The carbon of the Grignard reagent adds to the nitrile carbon; nitrogen binds to magnesium.
+    via: {kind: intermediate, name: N-magnesio imine (imine anion salt)}
+  - primitives: [proton-transfer]
+    text: In the acid workup, nitrogen is protonated twice, giving the iminium ion.
+    via: {kind: intermediate, name: iminium ion}
+  - primitives: [nucleophilic-addition, proton-transfer]
+    text: Water adds to the iminium carbon, and a proton moves, giving the hemiaminal.
+    via: {kind: intermediate, name: hemiaminal}
+  - primitives: [proton-transfer, tetrahedral-collapse]
+    text: Nitrogen is protonated and the C=O forms as ammonia leaves (as NH₄⁺).
+  - primitives: [proton-transfer]
+    text: Loss of a proton from the C=O oxygen gives the ketone.
+examples:
+  - shows: one addition, giving a ketone
+    substrate: benzonitrile
+    product: propiophenone (1-phenylpropan-1-one)
+    reagents: [EtMgBr, then aqueous H₃O⁺]
+    solvent: dry Et₂O
+competes_with:
+  - Deprotonation of the nitrile's α-hydrogens by the Grignard reagent, for alkyl nitriles.
+fails_when:
+  - The molecule has acidic protons or other electrophilic groups that react with the Grignard reagent.
+evidence:
+  - When the magnesium salt is protonated without water, the imine can be isolated; benzophenone imine is made this way from benzonitrile and PhMgBr.
+related:
+  - id: grignard-ester-addition
+    relation: contrast
+    note: esters add twice
+  - id: weinreb-ketone-synthesis
+    relation: contrast
+    note: the other way to stop at a ketone
+  - id: imine-formation
+    relation: reverse
+    note: the workup is imine hydrolysis
+  - id: nitrile-reduction
+    relation: variant
+    note: hydride instead of a carbon nucleophile
+  - id: grignard-addition
+    relation: variant
+safety:
+  - Et₂O is very flammable. Grignard reagents react violently with water.
+provenance:
+  origin: added from the reviews (Gemini 4 Carbon; also Fable 5.2)
+  changes:
+    - New reaction, Grignard addition to a nitrile (Fable 5.2, Gemini 4 Carbon).
+  checked: false

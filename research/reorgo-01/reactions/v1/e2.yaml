@@ -1,0 +1,82 @@
+id: e2
+name: E2 elimination
+also_known_as: [bimolecular elimination]
+area: substitution-elimination
+weeks:
+  taught: S1-W8
+  order: 1
+priority: core
+summary: >
+  A base removes a β-hydrogen as the leaving group departs, forming a C=C bond
+  in one step. The H and the leaving group must be anti-periplanar. With small
+  bases the more substituted (Zaitsev) alkene is major, and the more stable
+  (E) isomer is favored.
+outcome:
+  regiochemistry: >
+    With a small base such as ethoxide, mainly the more substituted alkene
+    (Zaitsev). Bulky bases shift it toward the less substituted alkene
+    (Hofmann).
+  stereochemistry: >
+    Stereospecific: H and the leaving group leave from anti-periplanar
+    positions, so a given diastereomer gives one alkene geometry. When there
+    is a choice of β-hydrogens on one carbon, the (E) alkene is favored.
+steps:
+  - primitives: [concerted-elimination]
+    text: >
+      The base bonds to a β-hydrogen. The C–H electrons move into the new π
+      bond as the C–Br bond breaks, all in one step. The C–H σ orbital
+      overlaps best with the C–Br σ* orbital when they are anti-periplanar.
+    via: {kind: transition-state, name: anti-periplanar E2 transition state}
+examples:
+  - shows: Zaitsev regiochemistry and (E) selectivity
+    substrate: 2-bromobutane
+    product: (E)-but-2-ene (major), with (Z)-but-2-ene and but-1-ene (minor)
+    reagents: [NaOEt]
+    solvent: ethanol
+    temperature: reflux
+    notes: Some 2-ethoxybutane also forms by SN2.
+  - shows: anti-periplanar stereospecificity
+    substrate: meso-1,2-dibromo-1,2-diphenylethane
+    product: (E)-1-bromo-1,2-diphenylethene (the two phenyls cis)
+    reagents: [KOH]
+    solvent: ethanol
+    notes: >
+      The H and Br that leave must be anti, which fixes where the phenyls end
+      up. The (±) dibromide gives the (Z) isomer instead. Stronger heating
+      with more base removes a second HBr to give diphenylacetylene.
+competes_with:
+  - SN2, especially at primary and unhindered secondary carbons.
+  - The less substituted alkene, and the (Z) isomer, as minor products.
+fails_when:
+  - No β-hydrogen can become anti-periplanar to the leaving group, as with an equatorial leaving group in a locked cyclohexane.
+  - The base is weak and a good nucleophile (I⁻, N₃⁻, RS⁻), so SN2 wins at primary and secondary carbons.
+evidence:
+  - The rate is first order in substrate and first order in base.
+  - Replacing the β-hydrogens with deuterium slows the reaction a lot (a large primary isotope effect), so the C–H bond breaks in the rate-determining step.
+  - Diastereomers give different alkene isomers, as anti elimination predicts, and recovered starting material doesn't exchange its β-H with deuterated solvent, so there is no separate carbanion (unlike E1cB).
+related:
+  - id: e2-bulky-base-hofmann
+    relation: variant
+    note: a bulky base gives the less substituted alkene
+  - id: e2-trans-diaxial-cyclohexane
+    relation: variant
+    note: the anti-periplanar rule on a cyclohexane chair
+  - id: sn2
+    relation: contrast
+    note: the same reagents attacking carbon instead of a β-H
+  - id: e1-alcohol-dehydration
+    relation: contrast
+    note: stepwise through a carbocation
+  - id: e1cb-dehydration
+    relation: contrast
+    note: stepwise through a carbanion
+  - id: hofmann-elimination
+    relation: variant
+    note: an ammonium leaving group, which gives the Hofmann alkene
+provenance:
+  origin: original table, section 1, "E2"
+  changes:
+    - Named (E)-but-2-ene as the major product, with (Z)-but-2-ene and but-1-ene as minor (all three reviews).
+    - Noted that SN2 competes at a secondary carbon (Fable 5.2, GPT-6.2 Astra).
+    - Added a stereodefined example to show anti-periplanar elimination (Fable 5.2, GPT-6.2 Astra). The cyclohexane case is in its own file, e2-trans-diaxial-cyclohexane.
+  checked: false

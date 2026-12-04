@@ -1,0 +1,66 @@
+id: fischer-esterification
+name: Fischer esterification
+area: acyl-derivatives
+weeks:
+  taught: S2-W9
+  order: 5
+priority: core
+summary: >
+  A carboxylic acid and an alcohol give an ester and water with an acid
+  catalyst. Every step is reversible and the equilibrium constant is near 1,
+  so the ester is made by using a large excess of the alcohol or by removing
+  water. The acid catalyst speeds both directions; the reverse is acid
+  hydrolysis.
+outcome:
+  regiochemistry: >
+    Not applicable. The alcohol oxygen ends up in the ester, and the acid's OH
+    leaves as water.
+  stereochemistry: >
+    Retention at the alcohol carbon, because its C–O bond is not broken.
+steps:
+  - primitives: [proton-transfer]
+    text: The acid catalyst protonates the C=O oxygen.
+  - primitives: [nucleophilic-addition]
+    text: Ethanol adds to the protonated C=O carbon.
+    via: {kind: intermediate, name: tetrahedral intermediate}
+  - primitives: [proton-transfer]
+    text: >
+      Proton transfers move a proton from the added ethanol oxygen to one of
+      the OH groups.
+  - primitives: [tetrahedral-collapse]
+    text: The C=O reforms and water leaves.
+  - primitives: [proton-transfer]
+    text: Loss of a proton from the C=O oxygen gives the ester and regenerates the catalyst.
+examples:
+  - shows: the transformation, driven by excess alcohol
+    substrate: benzoic acid
+    product: ethyl benzoate
+    reagents: [EtOH (large excess), H₂SO₄ (catalytic)]
+    solvent: EtOH
+    temperature: reflux
+    notes: Water can also be removed, for example with a Dean–Stark trap.
+competes_with:
+  - The reverse reaction, acid-catalyzed ester hydrolysis.
+  - Dehydration or ether formation of the alcohol, for secondary and tertiary alcohols.
+fails_when:
+  - The alcohol is tertiary; it forms a carbocation instead.
+  - The molecule has acid-sensitive groups.
+evidence:
+  - With ¹⁸O-labeled methanol, the label ends up in the ester and not in the water, so the acid's C–O bond breaks and not the alcohol's.
+related:
+  - id: acid-catalyzed-ester-hydrolysis
+    relation: reverse
+  - id: transesterification
+    relation: variant
+  - id: acid-chloride-alcoholysis
+    relation: contrast
+    note: irreversible, through a more reactive derivative
+  - id: acetal-formation
+    relation: contrast
+    note: the same acid-catalyzed addition and loss of water, at an aldehyde or ketone
+provenance:
+  origin: original table, section 9, "Fischer esterification"
+  changes:
+    - Said that the reaction is an equilibrium driven by excess alcohol or removal of water (Fable 5.2, GPT-6.2 Astra, Gemini 4 Carbon).
+    - Added the final deprotonation that regenerates the catalyst (GPT-6.2 Astra).
+  checked: false

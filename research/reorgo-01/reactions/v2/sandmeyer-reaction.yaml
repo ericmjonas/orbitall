@@ -1,0 +1,84 @@
+id: sandmeyer-reaction
+name: Sandmeyer reaction
+area: amines
+weeks:
+  taught: S2-W8
+  order: 8
+priority: core
+summary: >
+  A copper(I) salt converts an arenediazonium ion into an aryl chloride,
+  bromide or nitrile. Copper(I) gives one electron to the diazonium ion, N₂
+  leaves, and the aryl radical takes Cl, Br or CN from copper(II). The new
+  group goes exactly where NH₂ was, so the position is set by the amine and
+  not by directing effects. This makes substitution patterns that
+  electrophilic substitution can't easily give.
+outcome:
+  regiochemistry: Ipso. The new group takes the place of the diazonium group.
+  stereochemistry: Not applicable. One group replaces another on the same sp² ring carbon.
+steps:
+  - primitives: [electron-transfer]
+    text: Cu(I) gives one electron to the diazonium ion and becomes Cu(II).
+    via: {kind: intermediate, name: aryldiazenyl radical (Ar–N=N·)}
+  - primitives: [homolysis]
+    text: >
+      The C–N bond breaks and N₂ leaves, giving the aryl radical. This
+      follows the electron transfer so fast that the two may be close to one
+      event.
+    via: {kind: intermediate, name: aryl radical}
+  - primitives: [atom-transfer]
+    text: >
+      The aryl radical takes a chlorine atom from CuCl₂, giving the aryl
+      chloride and regenerating Cu(I). Bromide is transferred in the same way
+      from copper(II) bromide. In the cyanide version, a CN group bound to
+      copper is transferred through its carbon.
+examples:
+  - shows: replacement of NH₂ by Cl at the same ring position
+    substrate: 4-methylaniline (as 4-methylbenzenediazonium chloride)
+    product: 4-chlorotoluene
+    reagents: [NaNO₂ and HCl at 0–5 °C, then CuCl in HCl]
+    solvent: H₂O
+    temperature: 0 °C, then warmed
+  - shows: the cyanide version, which makes a C–C bond
+    substrate: 2-methylaniline (as 2-methylbenzenediazonium chloride)
+    product: 2-methylbenzonitrile
+    reagents: [NaNO₂ and HCl at 0–5 °C, "then neutralized, and added to CuCN with KCN"]
+    solvent: H₂O
+    notes: >
+      The cold diazonium solution is neutralized before it meets the cyanide,
+      so that no HCN is released. The nitrile can be hydrolyzed to
+      2-methylbenzoic acid or reduced to (2-methylphenyl)methanamine. Both
+      keep the new carbon.
+competes_with:
+  - Phenol formation from reaction with water, if the solution is warmed before copper acts.
+  - Biaryls and reduced arenes (Ar–H) from the aryl radical, as minor products.
+fails_when:
+  - Fluorides and iodides are wanted. Use the Balz–Schiemann reaction or KI instead.
+evidence:
+  - When the diazonium ion has a suitably placed alkene side chain in the ortho position, cyclized products form, as expected if an aryl radical adds to the alkene before copper traps it.
+  - Biaryls form as by-products, which is consistent with aryl radicals.
+related:
+  - id: diazotization
+    relation: uses
+  - id: diazonium-to-iodide
+    relation: variant
+    note: iodide needs no copper
+  - id: balz-schiemann-reaction
+    relation: contrast
+    note: makes aryl fluorides, through an aryl cation
+  - id: diazonium-to-phenol
+    relation: contrast
+    note: an aryl cation, not a radical
+  - id: nitrile-hydrolysis
+    relation: next-step
+    note: a way to use the nitrile product
+safety:
+  - CuCN and KCN release HCN with acid. Keep diazonium salts cold and in solution, and never dry them.
+  - N₂ is given off as the reaction is warmed, so the vessel must be open.
+provenance:
+  origin: original table, section 8, "Sandmeyer reaction"
+  changes:
+    - Named the aryl radical intermediate and the copper electron transfer (Fable 5.2, GPT-6.2 Astra).
+    - Changed the example to a substituted aniline, so that the ipso replacement can be seen.
+    - Added the CuCN version (Fable 5.2, Gemini 4 Carbon).
+    - "v2: revised from the GPT-6.2 Astra review, judged by Fable 5.2: the cyanide example now neutralizes the diazonium solution before it meets CuCN and KCN, instead of adding CuCN to the acid; corrected the stereochemistry line, which called the nitrogens, halogen and nitrile carbon ring atoms; said how CN is transferred; named the products of nitrile hydrolysis and reduction; softened the radical-clock and biaryl evidence and the claim about electrophilic substitution; added the N₂ hazard."
+  checked: false

@@ -1,0 +1,73 @@
+id: sulfide-oxidation
+name: Oxidation of sulfides to sulfoxides and sulfones
+area: ethers-epoxides-sulfides
+weeks:
+  taught: S2-W4
+  order: 7
+priority: core
+summary: >
+  The sulfur lone pair attacks an electrophilic oxygen, such as the terminal
+  oxygen of a peracid, and takes it. One equivalent of a mild oxidant stops at
+  the sulfoxide; excess oxidant goes on to the sulfone, more slowly, because
+  the sulfoxide sulfur is less nucleophilic.
+outcome:
+  regiochemistry: >
+    Not applicable; only sulfur is oxidized. Sulfides react faster with
+    peracids than most alkenes do.
+  stereochemistry: >
+    A sulfoxide with two different groups is stereogenic at sulfur, since the
+    lone pair acts as a fourth group. It forms as a racemate with an achiral
+    oxidant and holds its configuration at room temperature. A sulfone is not
+    stereogenic at sulfur.
+steps:
+  - primitives: [backside-substitution, proton-transfer]
+    text: >
+      The sulfur lone pair attacks the terminal oxygen of the peracid,
+      opposite the O–O bond. The O–O bond breaks and the peracid's own proton
+      moves to the carboxylate, in one step.
+    via: {kind: transition-state, name: "O-transfer transition state, like that of alkene epoxidation"}
+  - primitives: [backside-substitution, proton-transfer]
+    text: With a second equivalent, the sulfoxide sulfur attacks a second peracid in the same way, giving the sulfone.
+examples:
+  - shows: stopping at the sulfoxide, a new stereocenter at sulfur
+    substrate: thioanisole (methyl phenyl sulfide)
+    product: (±)-methyl phenyl sulfoxide
+    reagents:
+      - NaIO₄ (1 equiv)
+    solvent: methanol and water
+    temperature: 0 °C
+  - shows: full oxidation to the sulfone
+    substrate: thioanisole (methyl phenyl sulfide)
+    product: methyl phenyl sulfone
+    reagents:
+      - mCPBA (2 equiv or more)
+    solvent: CH₂Cl₂
+competes_with:
+  - Over-oxidation to the sulfone when a sulfoxide is wanted.
+  - Epoxidation of electron-rich alkenes elsewhere in the molecule, with excess peracid.
+fails_when:
+  - A single sulfoxide enantiomer is needed; that takes a chiral oxidant or catalyst.
+evidence:
+  - Electron-rich sulfides are oxidized faster than electron-poor ones, so sulfur acts as the nucleophile.
+  - Sulfoxides can be isolated with one equivalent of oxidant, so the second oxidation is slower than the first.
+  - Unsymmetrical sulfoxides have been resolved into enantiomers, so sulfur is pyramidal and inverts only slowly.
+related:
+  - id: epoxidation
+    relation: contrast
+    note: the same peracid giving its oxygen to a C=C bond
+  - id: baeyer-villiger-oxidation
+    relation: contrast
+    note: peracid oxygen inserted next to a carbonyl
+  - id: swern-oxidation
+    relation: contrast
+    note: DMSO, a sulfoxide, is the oxidant there and is reduced to Me₂S
+  - id: thioether-synthesis
+    relation: previous-step
+    note: makes the sulfide
+safety:
+  - mCPBA is a peroxide; it is sold at about 75% purity because the pure solid is shock-sensitive.
+provenance:
+  origin: added from the reviews (Fable 5.2, GPT-6.2 Astra, Gemini 4 Carbon)
+  changes:
+    - Reagents NaIO₄ or one equivalent of mCPBA for the sulfoxide, and excess mCPBA for the sulfone (Gemini 4 Carbon).
+  checked: false

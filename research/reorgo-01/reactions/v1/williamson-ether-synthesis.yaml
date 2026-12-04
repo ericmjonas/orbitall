@@ -1,0 +1,86 @@
+id: williamson-ether-synthesis
+name: Williamson ether synthesis
+area: ethers-epoxides-sulfides
+weeks:
+  taught: S2-W4
+  order: 1
+  revisited: [S1-W7]
+priority: core
+summary: >
+  An alkoxide or phenoxide displaces a halide or sulfonate from a methyl or
+  primary carbon by SN2, making an ether. The key decision is the
+  disconnection: the oxygen can sit on any carbon, but the carbon it attacks
+  must be unhindered, or E2 takes over.
+outcome:
+  regiochemistry: >
+    The new C–O bond forms at the carbon that carried the leaving group. Choose
+    the disconnection so that this carbon is methyl or primary; put the
+    secondary, tertiary or aryl group on the oxygen.
+  stereochemistry: >
+    The alkoxide carbon keeps its configuration, because its C–O bond isn't
+    broken. A stereocenter at the attacked carbon inverts, as in any SN2.
+steps:
+  - primitives: [proton-transfer]
+    text: >
+      A base removes the O–H proton. K₂CO₃ is enough for a phenol (pKa about
+      10). An aliphatic alcohol (pKa about 16) needs a stronger base such as NaH,
+      which releases H₂ and makes the deprotonation irreversible.
+    via: {kind: intermediate, name: alkoxide or phenoxide ion}
+  - primitives: [backside-substitution]
+    text: >
+      The oxygen anion attacks the alkyl carbon from the side opposite the
+      leaving group, and the halide leaves in the same step.
+    via: {kind: transition-state, name: trigonal bipyramidal SN2 transition state}
+examples:
+  - shows: O-alkylation of a phenoxide at the ethyl carbon, never at the aryl carbon
+    substrate: phenol
+    product: ethoxybenzene
+    reagents:
+      - K₂CO₃
+      - bromoethane
+    solvent: acetone
+    temperature: reflux
+  - shows: the alkoxide carbon keeps its configuration
+    substrate: (R)-butan-2-ol
+    product: (R)-2-methoxybutane
+    reagents:
+      - NaH
+      - then iodomethane
+    solvent: THF
+    notes: >
+      The other disconnection, sodium methoxide with 2-bromobutane, would give
+      mostly but-2-ene by E2.
+competes_with:
+  - E2 elimination, which takes over at secondary halides and is nearly the only path at tertiary halides.
+  - With phenoxides, a little C-alkylation of the ring.
+fails_when:
+  - The halide is tertiary, or on an sp² carbon (aryl or vinyl halides don't undergo SN2).
+  - The alkyl halide is neopentyl-like and too hindered for backside attack.
+evidence:
+  - The rate depends on both the alkoxide and the alkyl halide (second order), as for SN2.
+  - Secondary and tertiary halides give alkenes instead of ethers, matching the SN2/E2 competition.
+related:
+  - id: sn2
+    relation: uses
+  - id: e2
+    relation: contrast
+    note: the main side reaction with hindered halides
+  - id: thioether-synthesis
+    relation: variant
+    note: the sulfur version, with a better nucleophile and weaker base
+  - id: ether-cleavage-hx
+    relation: contrast
+    note: breaks the C–O bond this reaction makes
+  - id: epoxide-opening-basic
+    relation: contrast
+    note: an alkoxide opening a strained ether instead of displacing a halide
+safety:
+  - NaH gives flammable H₂ with water and alcohols. NaH in DMF can decompose violently on heating.
+  - Iodomethane and other small alkyl halides are toxic alkylating agents.
+provenance:
+  origin: original table, section 6, "Williamson ether synthesis"
+  changes:
+    - Base changed from NaH in DMF to K₂CO₃ in acetone, since a phenol needs no strong base and NaH/DMF is a thermal hazard (Fable 5.2, GPT-6.2 Astra).
+    - Said that the new bond forms at the ethyl carbon, not the aryl carbon (GPT-6.2 Astra).
+    - Added an alkoxide example with a note that the reverse disconnection gives E2 (Fable 5.2).
+  checked: false

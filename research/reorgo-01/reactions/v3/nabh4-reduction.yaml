@@ -1,0 +1,99 @@
+id: nabh4-reduction
+name: Sodium borohydride reduction of aldehydes and ketones
+area: carbonyl-addition
+weeks:
+  taught: S1-W13
+  order: 1
+priority: core
+summary: >
+  NaBH₄ transfers hydride from a B–H bond to the carbonyl carbon of an aldehyde
+  or ketone, and the solvent or the workup supplies the O–H proton.
+  Aldehydes give primary alcohols and ketones give secondary alcohols. It is
+  mild and chemoselective: esters, amides, nitriles and nitro groups are
+  normally not reduced, which is the main contrast with LiAlH₄. Carboxylic
+  acids are not reduced either, but they use up reagent by an acid–base
+  reaction that gives H₂.
+outcome:
+  regiochemistry: >
+    Not applicable for a simple carbonyl. Aldehydes and ketones are reduced
+    and esters are not. With an enone, NaBH₄ often gives a mixture from
+    1,2-reduction (the allylic alcohol) and 1,4-reduction (which leads to the
+    saturated alcohol); how much of each depends on the enone.
+  stereochemistry: >
+    A new stereocenter from an achiral ketone forms as a racemate. In an
+    unhindered cyclohexanone held in one chair, such as
+    4-tert-butylcyclohexanone, the small hydride donor attacks mainly from
+    the axial direction, giving the equatorial alcohol as the major
+    diastereomer.
+steps:
+  - primitives: [nucleophilic-addition]
+    text: >
+      A B–H bond of borohydride delivers hydride to the carbonyl carbon. No
+      free H⁻ forms. The protic solvent hydrogen bonds to the carbonyl oxygen
+      and helps. The new oxygen ends up bonded to boron. The B–H bonds that
+      remain can reduce more carbonyl groups, so each borohydride can deliver
+      up to four hydrides.
+    via:
+      kind: intermediate
+      name: alkoxyborate
+  - primitives: [ligand-exchange, proton-transfer]
+    text: >
+      The methanol solvent, or water in the workup, replaces the alkoxy group
+      on boron and gives its proton to the oxygen, releasing the alcohol.
+examples:
+  - shows: chemoselectivity (ketone over ester) and a racemic stereocenter
+    substrate: methyl 4-acetylbenzoate
+    product: (±)-methyl 4-(1-hydroxyethyl)benzoate
+    reagents: [NaBH₄]
+    solvent: methanol
+    temperature: 0 °C
+    sources:
+      - doi: 10.3762/bjoc.6.94
+        match: analogous
+        read: true
+        note: "Beilstein J. Org. Chem. 2010, 6, 748, read on PubMed Central and the journal's site. With methanolic NaBH₄ (4 equiv) at room temperature, 'only the oxo function of 4-alkyl-4-oxoester 3 was selectively reduced', giving a lactone. The compound is not named in the text. The paper's main finding is that 4-aryl-4-oxoesters lose the ester too under these conditions, so the selectivity depends on the substrate. Its experimental section is in the supporting information, which was not read."
+  - shows: diastereoselectivity from axial attack
+    substrate: 4-tert-butylcyclohexan-1-one
+    product: trans-4-tert-butylcyclohexan-1-ol (major), with the cis isomer minor
+    reagents: [NaBH₄]
+    solvent: ethanol
+    notes: In the trans product the OH is equatorial. Bulky hydrides such as L-Selectride reverse this, attacking equatorially. Both products are achiral.
+    sources:
+      - doi: 10.1021/jo5022635
+        match: close
+        read: true
+        note: "J. Org. Chem. 2014, 79, 11609, read on PubMed Central. Its introduction says NaBH₄ delivers hydride to the axial face of 4-tert-butylcyclohexanone, giving the equatorial alcohol as the major product, and that L-Selectride gives the axial alcohol. It cites earlier work for this and gives no solvent, temperature or ratio."
+      - doi: 10.15227/orgsyn.047.0016
+        match: analogous
+        read: false
+        note: "Title: trans-4-t-BUTYLCYCLOHEXANOL. The title names this example's major product but not the reducing agent, so it may not be a NaBH₄ reduction. Chosen from the title; conditions not read."
+competes_with:
+  - NaBH₄ slowly reacts with the methanol solvent, giving H₂, so a small excess is used.
+fails_when:
+  - The target is an ester, amide, acid or nitrile. These need LiAlH₄ or another stronger reductant.
+evidence:
+  - NaBD₄ in CH₃OH puts deuterium on the carbinol carbon, while NaBH₄ in CH₃OD puts none on carbon, only on oxygen (where it exchanges away in a water workup). So the C–H hydrogen comes from boron and the O–H hydrogen from the solvent.
+  - The diastereomer ratio from substituted cyclohexanones depends on the size of the hydride donor, as expected for direct delivery from the reagent to one face of the C=O.
+related:
+  - id: lialh4-ester-reduction
+    relation: contrast
+    note: LiAlH₄ also reduces esters and acids
+  - id: grignard-addition
+    relation: contrast
+    note: a carbon nucleophile instead of hydride
+  - id: reductive-amination
+    relation: contrast
+    note: a milder borohydride reduces the iminium ion faster than the aldehyde or ketone
+  - id: grignard-enone-1-2-addition
+    relation: contrast
+    note: Luche conditions (NaBH₄ with CeCl₃) make hydride addition to an enone selectively 1,2
+safety:
+  - NaBH₄ gives H₂ with acids and, slowly, with water and methanol.
+provenance:
+  origin: original table, section 4, "Hydride addition"
+  changes:
+    - Wrote the hydride as coming from a B–H bond, not free H⁻ (GPT-6.2 Astra).
+    - Replaced benzaldehyde, which shows neither stereochemistry nor chemoselectivity, with methyl 4-acetylbenzoate and 4-tert-butylcyclohexanone (not from a review; Fable 5.2 asks for the NaBH₄ versus LiAlH₄ comparison).
+    - "v2: revised from the GPT-6.2 Astra review, judged by Fable 5.2: made the second step release the alcohol from the alkoxyborate (ligand exchange at boron plus proton transfer), since the first step ends at a B–O bonded intermediate; said carboxylic acids are not reduced but do use up reagent; no longer said enones give mainly 1,2-reduction; limited the axial-attack rule to unhindered, conformationally fixed cyclohexanones; noted that the O–D label is exchangeable."
+    - "v3: 2 of 2 examples got sources: 2 read (primary papers; one analogous, one a statement without conditions) and 1 Organic Syntheses procedure chosen from its title. No changes to the examples."
+  checked: false

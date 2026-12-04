@@ -1,0 +1,95 @@
+id: claisen-condensation
+name: Claisen condensation
+area: enols-enolates
+weeks:
+  taught: S2-W12
+  order: 7
+priority: core
+summary: >
+  An ester enolate attacks a second ester molecule, and the tetrahedral
+  intermediate expels alkoxide, giving a β-keto ester. Every step up to the
+  neutral β-keto ester is uphill or roughly even. The reaction goes because
+  alkoxide then deprotonates the β-keto ester, which is far more acidic than
+  ethanol, so a full equivalent of base is needed, and acid workup gives the
+  neutral product.
+outcome:
+  regiochemistry: >
+    The α carbon of one ester bonds to the carbonyl carbon of the other. In a
+    crossed Claisen, the partner without α-H (or the less acidic one) is the
+    electrophile.
+  stereochemistry: >
+    A new stereocenter between the two carbonyl groups forms as a racemate and
+    epimerizes easily through the enol.
+steps:
+  - primitives: [proton-transfer]
+    text: >
+      Ethoxide removes an α-H of the ester, reversibly. Only a small amount of
+      ester enolate forms (ester pKa about 25).
+    via: {kind: intermediate, name: ester enolate}
+  - primitives: [nucleophilic-addition]
+    text: The enolate adds to the carbonyl carbon of a second ester molecule.
+    via: {kind: intermediate, name: tetrahedral intermediate}
+  - primitives: [tetrahedral-collapse]
+    text: The C=O reforms and ethoxide leaves, giving the β-keto ester.
+    via: {kind: intermediate, name: β-keto ester}
+  - primitives: [proton-transfer]
+    text: >
+      Ethoxide removes the H between the two carbonyl groups (pKa about 11).
+      This step is strongly favorable and drives the whole sequence. It uses
+      up one equivalent of base.
+    via: {kind: intermediate, name: stabilized enolate of the β-keto ester}
+  - primitives: [proton-transfer]
+    text: Aqueous acid at workup protonates the enolate, giving the neutral β-keto ester.
+examples:
+  - shows: the basic reaction
+    substrate: ethyl acetate (2 equiv)
+    product: ethyl 3-oxobutanoate (ethyl acetoacetate)
+    reagents: [NaOEt (1 equiv), then H₃O⁺ workup]
+    solvent: EtOH
+    temperature: reflux
+  - shows: a racemic stereocenter between the carbonyl groups
+    substrate: ethyl propanoate (2 equiv)
+    product: (±)-ethyl 2-methyl-3-oxopentanoate
+    reagents: [NaOEt (1 equiv), then H₃O⁺ workup]
+    solvent: EtOH
+    temperature: reflux
+  - shows: a crossed Claisen, with an electrophile that has no α-H
+    substrate: cyclohexanone + diethyl carbonate
+    product: (±)-ethyl 2-oxocyclohexane-1-carboxylate
+    reagents: [NaH, then H₃O⁺ workup]
+    solvent: diethyl carbonate (excess) or THF
+    notes: The ketone is the nucleophile. Diethyl carbonate can't enolize.
+competes_with:
+  - Transesterification, if the alkoxide doesn't match the ester's alkoxy group.
+  - In a crossed reaction between two enolizable esters, a mixture of four products.
+fails_when:
+  - The ester has only one α-H, so the product has no H between its carbonyl groups to remove (for example ethyl 2-methylpropanoate with NaOEt).
+  - Only a catalytic amount of base is used.
+evidence:
+  - >
+    Esters with only one α-H fail with NaOEt but condense with a much stronger
+    base, and a β-keto ester with no H between its carbonyl groups is cleaved
+    by ethoxide (reverse Claisen). Both show that the final deprotonation is
+    what drives the reaction.
+related:
+  - id: dieckmann-condensation
+    relation: intramolecular-version
+  - id: aldol-addition
+    relation: contrast
+    note: the tetrahedral intermediate is protonated instead of expelling alkoxide
+  - id: transesterification
+    relation: contrast
+    note: the same addition–elimination, with alkoxide as the nucleophile
+  - id: acetoacetic-ester-synthesis
+    relation: next-step
+    note: uses the product, ethyl acetoacetate
+  - id: claisen-rearrangement
+    relation: contrast
+    note: a different reaction with the same name
+provenance:
+  origin: original table, section 10, "Claisen condensation"
+  changes:
+    - Added the deprotonation of the β-keto ester as the driving step, the need for a full equivalent of base, and acid workup to reprotonate it (all three reviews).
+    - Added that the alkoxide must match the ester, and that esters with only one α-H fail (Fable 5.2, Gemini 4 Carbon).
+    - Added a crossed Claisen example (Fable 5.2).
+  checked: false

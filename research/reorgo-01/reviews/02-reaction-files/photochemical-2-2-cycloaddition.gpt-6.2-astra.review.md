@@ -1,0 +1,31 @@
+# ChatGPT (gpt-6.2-astra): review of photochemical-2-2-cycloaddition
+
+*ChatGPT (gpt-6.2-astra)'s review of [`reactions/v1/photochemical-2-2-cycloaddition.yaml`](../../reactions/v1/photochemical-2-2-cycloaddition.yaml). Model `gpt-6.2-astra`, asked on 2026-12-04 with the prompt in `review_reactions.py`, no web search. It took 1 min 6 s (2285 input and 1997 output tokens). Everything below the line is the model's own text, unedited. We haven't checked it.*
+
+---
+
+**Verdict:** major
+
+## Errors
+
+1. `summary`, `fails_when`, `evidence[0]` — “Two alkenes give a cyclobutane under light, but not on heating” turns a selection rule into a prediction of experimental success. The rule concerns a **concerted pathway**. It neither guarantees photodimerization nor rules out stepwise thermal cycloaddition. **Correction:** “For two ordinary alkenes, a concerted suprafacial–suprafacial [2+2] is thermally forbidden and photochemically allowed. The thermally allowed suprafacial–antarafacial geometry is generally inaccessible to ordinary alkenes. Ketenes are a standard case in which thermal [2+2] is feasible.” For `evidence[0]`, use the actual observation in `examples[1]`: “Irradiation of crystalline α-(E)-cinnamic acid gives the cyclobutane α-truxillic acid.” That is evidence for *photocycloaddition*, not proof of concertedness. **Confidence: high.**
+
+2. `related[2].note` — “The oxaphosphetane forms by a polar [2+2]-like path, not a pericyclic one” draws a categorical distinction that polarity does not justify. In the standard salt-free Wittig mechanism, oxaphosphetane formation is commonly described as an asynchronous, concerted [2+2] cycloaddition. **Correction:** Keep `contrast`; use “In the salt-free Wittig reaction, a carbonyl and an ylide form an oxaphosphetane by an asynchronous thermal cycloaddition, unlike the usual triplet enone–alkene photocycloaddition.” **Confidence: high.**
+
+## Suggestions
+
+1. `examples[0].product`, `examples[0].notes` — “Bicyclo[4.2.0]octan-2-one” is the correct constitution: ethylene adds across the enone C=C, not the C=O. The name alone leaves both junction configurations unspecified. **Addition:** “The cis-fused ketone is the (1R,6S)/(1S,6R) pair; the trans-fused ketone is the (1R,6R)/(1S,6S) pair. Each diastereomer formed under these achiral conditions is racemic. Base can epimerize the junction **at C1**, the carbon α to the ketone, to favor cis fusion.” The CIP orders are C2 > C6 > C8 > H at C1 and C1 > C7 > C5 > H at C6. **Confidence: high.**
+
+2. `examples[1].product`, `examples[1].notes` — The α crystal form, head-to-tail connectivity, and α-truxillic acid assignment are correct. Parallel, head-to-tail alignment explains the connectivity but does not by itself specify all the stereochemistry. **Addition:** “The packing fixes both proximity and relative face orientation. Each original (E) alkene contributes a trans Ph/CO₂H pair. The carboxyl groups occupy opposite ring carbons and are trans to each other; the two phenyl groups are likewise trans to each other. The product is centrosymmetric and achiral (meso), not a racemate.” Geometry retention here does not distinguish a concerted reaction from a stepwise one constrained by the lattice. **Confidence: high.**
+
+3. `steps[0–1]`, `outcome.stereochemistry` — The radical primitives and their order are appropriate for the usual triplet enone pathway. “Absorbs light and crosses” compresses two distinct events; “can rotate” is correct but does not require complete scrambling. **Addition:** “Absorption first gives a singlet excited enone. Intersystem crossing populates a triplet enone, which adds to the alkene to give a triplet 1,4-biradical (`radical-addition`). Intersystem crossing to the singlet manifold permits ring closure (`radical-coupling`). Rotation before closure can reduce stereospecificity; the biradical can also fragment rather than close.” Neither excitation nor intersystem crossing is `electron-transfer`. Reserve `cycloaddition` as a primitive for the **concerted model**, not this two-bond, two-step sequence. **Confidence: high.**
+
+4. `competes_with[0]` — E/Z photoisomerization is a genuine competitor, but not every substrate listed can give an isolable E/Z isomer. Ethylene has no E/Z geometry, and ordinary cyclohexenone cannot accumulate a stable trans double bond. **Addition:** “E/Z photoisomerization can compete for stereodefined substrates, especially acyclic ones.” Enone self-dimerization is a valid competing reaction; excess alkene helps the excited enone encounter the intended partner. **Confidence: high.**
+
+5. `evidence[1]` — Loss of alkene stereospecificity and inhibition by triplet quenchers are established observations in enone photocycloaddition, but they probe different parts of the mechanism. **Addition:** “With a stereodefined alkene, loss of stereospecificity **after accounting for starting-alkene photoisomerization** supports rotation in an intermediate. Suppression of cycloadduct formation by a triplet quencher supports involvement of a triplet excited state.” Neither observation by itself establishes the whole sequence. **Confidence: high.**
+
+6. `examples[0].reagents`, `examples[0].solvent`, `safety` — UV irradiation with excess ethylene is chemically reasonable; wavelength and gas availability matter more here than a fixed number of equivalents. **Addition:** “Use an irradiation band absorbed by the enone and transmitted by the solvent and irradiation vessel; maintain dissolved ethylene during irradiation. Use UV shielding and appropriate flammable-gas handling.” No stoichiometric chemical workup is intrinsic to the cycloaddition; base treatment is a **separate epimerization**, not a required workup. **Confidence: high.**
+
+## Claims I couldn't verify
+
+I could not verify the **specific preparative combination** in `examples[0]`: direct irradiation in CH₂Cl₂ with excess ethylene and an experimentally observed trans-fused fraction under those conditions. The solvent is plausible, and neither trans fusion nor subsequent base epimerization is mechanistically anomalous. I would check the experimental source before teaching the trans-product observation as a result for that particular solvent and substrate pair.

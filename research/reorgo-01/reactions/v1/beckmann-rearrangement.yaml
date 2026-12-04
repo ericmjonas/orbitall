@@ -1,0 +1,73 @@
+id: beckmann-rearrangement
+name: Beckmann rearrangement
+area: rearrangements
+weeks:
+  taught: S2-W13
+  order: 5
+priority: recommended
+summary: >
+  Acid or a sulfonyl chloride turns an oxime's OH into a leaving group. The
+  group anti to it moves from carbon to nitrogen as it leaves, giving a
+  nitrilium ion that water turns into an amide. Cyclohexanone oxime gives
+  caprolactam, the monomer of nylon 6.
+outcome:
+  regiochemistry: >
+    The group anti to the oxime OH migrates to nitrogen and ends up on the
+    amide nitrogen. So the oxime's geometry, not the groups' migratory
+    aptitudes, decides the product.
+  stereochemistry: The migrating group keeps its configuration.
+steps:
+  - primitives: [proton-transfer]
+    text: The acid protonates the oxime OH (or TsCl turns it into a tosylate).
+  - primitives: [1-2-shift]
+    text: >
+      The group anti to the leaving group moves from carbon to nitrogen with
+      its bonding pair as water leaves, in one step.
+    via: {kind: intermediate, name: nitrilium ion}
+  - primitives: [cation-capture]
+    text: Water adds to the nitrilium carbon.
+  - primitives: [proton-transfer]
+    text: Loss of a proton gives the imidic acid, the enol-like tautomer of the amide.
+    via: {kind: intermediate, name: imidic acid}
+  - primitives: [proton-transfer]
+    text: Two proton transfers (on N, then off O) convert the imidic acid to the amide.
+examples:
+  - shows: the anti group migrates
+    substrate: (E)-acetophenone oxime (OH anti to phenyl)
+    product: N-phenylacetamide (acetanilide)
+    reagents:
+      - concentrated H₂SO₄, or PCl₅
+    solvent: none
+    notes: If methyl migrated, the product would be N-methylbenzamide.
+  - shows: ring expansion to a lactam
+    substrate: cyclohexanone oxime
+    product: azepan-2-one (caprolactam)
+    reagents:
+      - concentrated H₂SO₄ (industrially, oleum)
+    solvent: none
+competes_with:
+  - E/Z isomerization of the oxime under strong acid, which gives a mixture of amides.
+  - Beckmann fragmentation to a nitrile and a carbocation, when the anti group forms a stable cation.
+fails_when:
+  - The oxime isomerizes faster than it rearranges and a single amide is needed; milder activation (TsCl and pyridine) helps.
+evidence:
+  - The two geometric isomers of an oxime give different amides, each from migration of the anti group.
+  - A stereocenter on the migrating group keeps its configuration.
+related:
+  - id: hofmann-rearrangement
+    relation: contrast
+    note: a 1,2-shift to nitrogen giving an isocyanate
+  - id: baeyer-villiger-oxidation
+    relation: contrast
+    note: a 1,2-shift to oxygen
+  - id: imine-formation
+    relation: contrast
+    note: oximes form from ketones and hydroxylamine the same way
+  - id: amide-hydrolysis
+    relation: contrast
+    note: what happens to the amide in hot acid if the reaction runs too long
+provenance:
+  origin: added from the reviews (Fable 5.2, GPT-6.2 Astra, Gemini 4 Carbon)
+  changes:
+    - Anti migration, as Gemini 4 Carbon described.
+  checked: false

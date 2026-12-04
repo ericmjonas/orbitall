@@ -1,0 +1,82 @@
+id: acetoacetic-ester-synthesis
+name: Acetoacetic ester synthesis
+area: enols-enolates
+weeks:
+  taught: S2-W11
+  order: 10
+priority: core
+summary: >
+  Ethyl acetoacetate is deprotonated by ethoxide, alkylated by SN2 at the
+  carbon between its two carbonyl groups, then hydrolyzed and decarboxylated.
+  The net result is a methyl ketone, CH₃COCH₂R, as if acetone had been
+  alkylated on one side only.
+outcome:
+  regiochemistry: >
+    Alkylation at C2, the carbon between the two carbonyl groups, which is the
+    one ethoxide deprotonates. The final ketone carries the new group on the
+    carbon next to C=O, away from the original methyl.
+  stereochemistry: >
+    The α carbon of the ketone is set when the enol tautomerizes, so a
+    stereocenter there forms as a racemate.
+steps:
+  - primitives: [proton-transfer]
+    text: >
+      Ethoxide removes the C2 proton (pKa about 11), giving the stabilized
+      enolate almost completely.
+    via: {kind: intermediate, name: acetoacetate enolate}
+  - primitives: [backside-substitution]
+    text: >
+      The enolate carbon attacks the alkyl halide by SN2. Steps 1 and 2 can be
+      repeated with a second halide.
+  - primitives: [nucleophilic-addition, tetrahedral-collapse]
+    text: >
+      Dilute aqueous base hydrolyzes the ester, through a tetrahedral
+      intermediate that expels ethoxide.
+  - primitives: [proton-transfer]
+    text: Acidifying gives the β-keto acid.
+    via: {kind: intermediate, name: β-keto acid}
+  - primitives: [ene]
+    text: >
+      On heating, CO₂ leaves through a cyclic six-membered transition state,
+      giving the enol of the ketone.
+    via: {kind: intermediate, name: enol}
+  - primitives: [proton-transfer]
+    text: The enol tautomerizes to the methyl ketone by protonation on carbon and loss of the O–H proton.
+examples:
+  - shows: the basic sequence
+    substrate: ethyl acetoacetate + benzyl bromide
+    product: 4-phenylbutan-2-one
+    reagents: [NaOEt, then benzyl bromide, then NaOH (aq), then H₃O⁺ and heat]
+    solvent: EtOH, then H₂O
+  - shows: two alkylations and a racemic stereocenter
+    substrate: ethyl acetoacetate
+    product: (±)-3-methylpentan-2-one
+    reagents: [NaOEt then MeI, NaOEt then EtI, NaOH (aq), H₃O⁺ and heat]
+    solvent: EtOH, then H₂O
+competes_with:
+  - Dialkylation when only monoalkylation is wanted.
+  - O-alkylation of the enolate, usually minor.
+  - With concentrated hydroxide, cleavage of the β-keto ester at the ketone (a reverse Claisen), giving acetate and a carboxylic acid instead of the ketone.
+fails_when:
+  - The halide is tertiary, aryl or vinyl.
+evidence:
+  - >
+    The alkylated β-keto ester and the β-keto acid can each be isolated; the
+    acid loses CO₂ only when heated.
+related:
+  - id: malonic-ester-synthesis
+    relation: contrast
+    note: gives a carboxylic acid instead of a methyl ketone
+  - id: enolate-alkylation
+    relation: variant
+    note: a strong base is needed for a simple ketone
+  - id: beta-keto-acid-decarboxylation
+    relation: uses
+  - id: sn2
+    relation: uses
+  - id: claisen-condensation
+    relation: previous-step
+    note: makes ethyl acetoacetate; concentrated base runs it backwards
+provenance:
+  origin: added from the reviews (Fable 5.2, GPT-6.2 Astra, Gemini 4 Carbon)
+  checked: false

@@ -1,0 +1,73 @@
+id: acid-catalyzed-ester-hydrolysis
+name: Acid-catalyzed ester hydrolysis
+area: acyl-derivatives
+weeks:
+  taught: S2-W9
+  order: 8
+priority: recommended
+summary: >
+  The reverse of Fischer esterification, through the same intermediates. It
+  is an equilibrium, driven toward the acid by a large excess of water.
+  Unlike saponification it uses only a catalytic amount of acid and gives the
+  free carboxylic acid directly. tert-Butyl esters are the exception: they
+  are cleaved by a different path, through the tert-butyl cation.
+outcome:
+  regiochemistry: >
+    Not applicable for ordinary esters: the acyl–oxygen bond breaks. For
+    tert-butyl esters the alkyl–oxygen bond breaks instead.
+  stereochemistry: >
+    Retention at the alcohol carbon for ordinary esters, because its C–O bond
+    is not broken.
+steps:
+  - primitives: [proton-transfer]
+    text: The acid catalyst protonates the C=O oxygen.
+  - primitives: [nucleophilic-addition]
+    text: Water adds to the C=O carbon.
+    via: {kind: intermediate, name: tetrahedral intermediate}
+  - primitives: [proton-transfer]
+    text: Proton transfers move a proton from the added water to the ethoxy oxygen.
+  - primitives: [tetrahedral-collapse]
+    text: The C=O reforms and ethanol leaves.
+  - primitives: [proton-transfer]
+    text: Loss of a proton gives the carboxylic acid and regenerates the catalyst.
+examples:
+  - shows: the transformation, driven by excess water
+    substrate: ethyl benzoate
+    product: benzoic acid and ethanol
+    reagents: [H₂O (large excess), H₂SO₄ (catalytic)]
+    solvent: H₂O (with dioxane if needed to dissolve the ester)
+    temperature: reflux
+  - shows: the tert-butyl ester exception, which breaks the alkyl–oxygen bond
+    substrate: tert-butyl benzoate
+    product: benzoic acid and isobutylene
+    reagents: [CF₃CO₂H (TFA)]
+    solvent: CH₂Cl₂
+    temperature: rt
+    notes: >
+      The protonated ester loses the tert-butyl cation (SN1-like), which loses
+      a proton. Methyl and ethyl esters survive these conditions.
+competes_with:
+  - The reverse reaction, Fischer esterification.
+fails_when:
+  - There isn't a large excess of water, so the equilibrium doesn't lie toward the acid.
+evidence:
+  - With ¹⁸O-labeled water, the label ends up in the acid and not in the alcohol, for methyl and ethyl esters.
+  - For esters of tertiary alcohols the label ends up in the alcohol instead, and tertiary cation products such as isobutylene form.
+related:
+  - id: fischer-esterification
+    relation: reverse
+  - id: ester-saponification
+    relation: contrast
+    note: irreversible, uses up base, gives the carboxylate
+  - id: boc-deprotection
+    relation: contrast
+    note: the same tert-butyl cleavage, on a carbamate
+  - id: acetal-hydrolysis
+    relation: contrast
+    note: another acid-catalyzed hydrolysis driven by excess water
+provenance:
+  origin: added from the reviews (GPT-6.2 Astra)
+  changes:
+    - New reaction, acid-catalyzed ester hydrolysis compared with saponification (GPT-6.2 Astra).
+    - Added tert-butyl esters as the case that breaks the alkyl–oxygen bond.
+  checked: false

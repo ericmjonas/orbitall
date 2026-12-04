@@ -1,0 +1,72 @@
+id: photochemical-2-2-cycloaddition
+name: Photochemical [2+2] cycloaddition
+area: pericyclic
+weeks:
+  taught: S2-W7
+  order: 2
+priority: core
+summary: >
+  Two alkenes give a cyclobutane under light, but not on heating. With four
+  π electrons, the suprafacial–suprafacial reaction is forbidden thermally
+  and allowed photochemically, the counterpart to the Diels–Alder reaction.
+  The common synthetic case, an enone with an alkene, actually goes stepwise
+  through a triplet excited state and a 1,4-biradical.
+outcome:
+  regiochemistry: >
+    With enones, the regiochemistry depends on the alkene and is often
+    mixed; it isn't predicted reliably by a simple rule at this level.
+  stereochemistry: >
+    In the concerted model, both alkenes keep their geometry. Enone reactions
+    go through a biradical that can rotate, so alkene geometry is often lost,
+    and cyclohexenones can give some trans-fused products.
+steps:
+  - primitives: [radical-addition]
+    text: >
+      The enone absorbs light and crosses to its triplet excited state. Its
+      β-carbon (or α-carbon) bonds to one carbon of the alkene, giving a
+      triplet 1,4-biradical.
+    via: {kind: intermediate, name: "triplet 1,4-biradical"}
+  - primitives: [radical-coupling]
+    text: After spin inversion, the two radical centers bond and close the cyclobutane.
+examples:
+  - shows: an enone and an alkene giving a cyclobutane
+    substrate: cyclohex-2-en-1-one and ethylene
+    product: bicyclo[4.2.0]octan-2-one
+    reagents:
+      - hν (UV light)
+      - excess ethylene
+    solvent: CH₂Cl₂
+    notes: Some trans-fused product forms; base converts it to the more stable cis-fused ketone.
+  - shows: alkene geometry kept when the alignment is fixed
+    substrate: (E)-cinnamic acid (α crystal form)
+    product: α-truxillic acid (the head-to-tail dimer)
+    reagents:
+      - hν (UV light)
+    solvent: none (solid state)
+    notes: The crystal packing holds the two alkenes parallel and head-to-tail, which sets the product.
+competes_with:
+  - E/Z isomerization of the alkene or enone.
+  - Dimerization of the enone with itself.
+fails_when:
+  - The mixture is only heated; a thermal [2+2] of two ordinary alkenes is forbidden. Ketenes are the exception, because they can react antarafacially.
+evidence:
+  - Two simple alkenes do not give cyclobutanes on heating but do under light, as orbital symmetry predicts.
+  - With enones, alkene geometry is often scrambled and triplet quenchers slow the reaction, pointing to a stepwise triplet path.
+related:
+  - id: diels-alder
+    relation: contrast
+    note: the thermally allowed [4+2]
+  - id: electrocyclic-photochemical
+    relation: contrast
+    note: light changes the rules there too
+  - id: wittig-reaction
+    relation: contrast
+    note: the oxaphosphetane forms by a polar [2+2]-like path, not a pericyclic one
+safety:
+  - UV light damages eyes and skin. Ethylene is a flammable gas.
+provenance:
+  origin: added from the reviews (Fable 5.2, GPT-6.2 Astra, Gemini 4 Carbon)
+  changes:
+    - Said that the enone reaction is stepwise through a triplet, not a concerted [π2s+π2s] (GPT-6.2 Astra).
+    - Mentioned the thermal ketene [2+2] as the exception (Gemini 4 Carbon).
+  checked: false

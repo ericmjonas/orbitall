@@ -1,0 +1,105 @@
+id: alpha-halogenation
+name: Acid-catalyzed α-halogenation of ketones
+area: enols-enolates
+weeks:
+  taught: S2-W11
+  order: 5
+priority: core
+summary: >
+  In acid, a ketone reacts with Br₂ (or Cl₂, I₂) through its enol, putting one
+  halogen on the α carbon. The first halogen makes the C=O oxygen less basic,
+  which slows the next acid-catalyzed enolization, so monohalogenation is
+  easy to stop at. In base the opposite is true: each halogen makes the
+  remaining α-H atoms more acidic, so halogenation continues. With a methyl
+  ketone it ends in the haloform reaction.
+outcome:
+  regiochemistry: >
+    The halogen replaces an H on an α carbon. In an unsymmetrical ketone it
+    usually goes mainly to the more substituted α carbon, because the more
+    substituted enol forms faster, but both α carbons can react. With one
+    equivalent of halogen the main product has one halogen.
+  stereochemistry: >
+    A new α stereocenter forms as a racemate when the enol has no other
+    stereocenter, because its two faces are then attacked equally. A
+    stereocenter that was already at the α carbon is lost in the enol. If
+    another stereocenter remains in the enol, the two faces differ and
+    diastereomers form in unequal amounts.
+steps:
+  - primitives: [proton-transfer]
+    text: The carbonyl oxygen is protonated.
+    via: {kind: intermediate, name: protonated ketone}
+  - primitives: [proton-transfer]
+    text: >
+      The solvent removes an α-H, giving the enol. This is the slow step.
+    via: {kind: intermediate, name: enol}
+  - primitives: [electrophilic-addition]
+    text: >
+      The enol's C=C attacks Br₂, pushed by a lone pair on the OH oxygen,
+      which reforms the C=O π bond. Bromide leaves, and the α carbon now
+      carries Br.
+    via: {kind: intermediate, name: protonated α-bromo ketone (oxocarbenium ion)}
+  - primitives: [proton-transfer]
+    text: The O–H proton is lost, giving the α-bromo ketone and HBr, which catalyzes further enolization.
+examples:
+  - shows: the basic reaction
+    substrate: cyclohexanone
+    product: (±)-2-bromocyclohexan-1-one
+    reagents: [Br₂ (1 equiv)]
+    solvent: AcOH
+  - shows: the usual preference for the more substituted α carbon
+    substrate: (±)-2-methylcyclohexan-1-one
+    product: (±)-2-bromo-2-methylcyclohexan-1-one (major)
+    reagents: [Br₂ (1 equiv)]
+    solvent: AcOH
+    notes: >
+      Some 2-bromo-6-methylcyclohexan-1-one, from bromination at the other α
+      carbon, forms as a minor product, as cis and trans isomers.
+competes_with:
+  - Dibromination, if excess Br₂ is used.
+fails_when:
+  - The ketone has no α-H.
+  - >
+    The medium is basic. Then each halogen makes the remaining α-H atoms more
+    acidic, so the reaction doesn't stop at one halogen. A methyl ketone goes
+    on to C–C cleavage (see the haloform reaction).
+evidence:
+  - >
+    The rate is first order in ketone and in acid and zero order in halogen.
+    Under the same conditions it is the same for bromination and iodination,
+    and it matches the rates of racemization and of H/D exchange at the same
+    α carbon, so enol formation is rate-determining.
+  - >
+    Replacing the α-H atoms by D slows the reaction (a primary kinetic
+    isotope effect), as expected when the α C–H bond breaks in the slow step.
+related:
+  - id: keto-enol-tautomerization
+    relation: uses
+  - id: haloform-reaction
+    relation: contrast
+    note: in base, polyhalogenation, then C–C cleavage for methyl ketones
+  - id: hell-volhard-zelinsky
+    relation: variant
+    note: the same enol halogenation, for carboxylic acids via the acyl bromide
+  - id: eas-bromination
+    relation: contrast
+    note: another π nucleophile attacking Br₂
+  - id: thermodynamic-enolate-formation
+    relation: contrast
+    note: equilibrating base gives the more substituted enolate; acid goes through the more substituted enol
+  - id: e2
+    relation: next-step
+    note: a base such as pyridine removes HBr from the α-bromo ketone, giving the α,β-unsaturated ketone
+  - id: sn2
+    relation: next-step
+    note: α-halo ketones are very reactive SN2 electrophiles
+safety:
+  - Br₂ is corrosive and toxic, and its vapor is hard to contain; handle it in a fume hood.
+  - α-Bromo ketones are strong lachrymators, and the reaction gives off HBr. Keep the products in the hood too.
+provenance:
+  origin: original table, section 10, "α-Halogenation"
+  changes:
+    - Added the final deprotonation of the protonated α-bromo ketone (Gemini 4 Carbon).
+    - Labeled the product racemic and limited Br₂ to one equivalent for monobromination (GPT-6.2 Astra).
+    - Added an unsymmetrical ketone to show regiochemistry, and the contrast with base-promoted polyhalogenation (Fable 5.2).
+    - "v2: revised from the GPT-6.2 Astra and Gemini 4 Carbon reviews, judged by Fable 5.2: renamed the minor product 2-bromo-6-methylcyclohexan-1-one; limited the haloform outcome in base to methyl ketones and said that other ketones are polyhalogenated; softened the regiochemistry rule to a usual preference set by the rate of enol formation; made the racemate statement conditional on the enol having no other stereocenter; said why the first halogen slows further enolization; qualified the rate comparison; added the lachrymator warning and links to thermodynamic-enolate-formation, e2 and sn2."
+  checked: false

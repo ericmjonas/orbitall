@@ -1,0 +1,65 @@
+id: diazonium-deamination
+name: Removal of an amino group through the diazonium salt (H₃PO₂)
+also_known_as: [reductive deamination, hydrodediazoniation]
+area: amines
+weeks:
+  taught: S2-W8
+  order: 13
+priority: recommended
+summary: >
+  Hypophosphorous acid (H₃PO₂) replaces the diazonium group with H. Its real
+  use is in synthesis: NH₂ is put on a ring to direct substitution, and then
+  removed. The mechanism is a radical chain in which the aryl radical takes a
+  hydrogen atom from H₃PO₂.
+outcome:
+  regiochemistry: Ipso. H takes the place of the diazonium group.
+  stereochemistry: Not applicable.
+steps:
+  - primitives: [electron-transfer]
+    text: >
+      Initiation. An electron donor (a trace of Cu(I), or a phosphorus radical
+      in the chain) gives one electron to the diazonium ion.
+    via: {kind: intermediate, name: aryldiazenyl radical (Ar–N=N·)}
+  - primitives: [homolysis]
+    text: N₂ leaves, giving the aryl radical.
+    via: {kind: intermediate, name: aryl radical}
+  - primitives: [atom-transfer]
+    text: The aryl radical takes a hydrogen atom from the P–H bond of H₃PO₂, giving Ar–H.
+    via: {kind: intermediate, name: H₂PO₂· radical}
+  - primitives: [electron-transfer]
+    text: >
+      The phosphorus radical gives one electron to another diazonium ion,
+      which carries the chain on.
+examples:
+  - shows: NH₂ used as a temporary ortho/para director and then removed
+    substrate: 2,4,6-tribromoaniline (from aniline and Br₂ in water)
+    product: 1,3,5-tribromobenzene
+    reagents: [NaNO₂ and H₂SO₄ at 0–5 °C, then H₃PO₂]
+    solvent: H₂O
+    notes: >
+      Direct bromination of benzene can't give the 1,3,5 pattern, because Br
+      directs ortho/para.
+competes_with:
+  - Phenol formation from reaction with water.
+fails_when:
+  - The diazonium salt can't be formed, for example from an alkylamine.
+evidence:
+  - With H₃PO₂ whose P–H hydrogens are replaced by deuterium, the arene picks up deuterium, so the new H comes from the P–H bond and not from water.
+related:
+  - id: diazotization
+    relation: uses
+  - id: sandmeyer-reaction
+    relation: variant
+    note: the same aryl radical, trapped by Cl instead of H
+  - id: eas-ortho-para-activator
+    relation: contrast
+    note: NH₂ is the activating director that is later removed
+  - id: eas-bromination
+    relation: previous-step
+    note: makes the tribromoaniline
+provenance:
+  origin: added from the reviews (Gemini 4 Carbon; also Fable 5.2)
+  changes:
+    - New reaction, deamination with H₃PO₂ (Fable 5.2, Gemini 4 Carbon).
+    - Example chosen to show NH₂ as a temporary directing group, as Gemini 4 Carbon suggests.
+  checked: false

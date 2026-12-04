@@ -1,0 +1,110 @@
+id: sn2
+name: SN2 substitution
+also_known_as: [bimolecular nucleophilic substitution]
+area: substitution-elimination
+weeks:
+  taught: S1-W7
+  order: 1
+priority: core
+summary: >
+  A nucleophile attacks carbon from the side opposite the leaving group and
+  displaces it in one step, inverting the configuration at that carbon. Fast
+  at methyl and primary carbons, slower at secondary, and not seen at
+  tertiary. Primary allylic and benzylic halides react especially fast. Best
+  with good nucleophiles in polar aprotic solvents.
+outcome:
+  regiochemistry: The nucleophile bonds to the carbon that carried the leaving group. There is no rearrangement.
+  stereochemistry: >
+    Inversion of configuration at the carbon attacked (Walden inversion).
+    Stereospecific. The (R)/(S) label changes when the nucleophile takes the
+    same priority rank that the leaving group had, as is usual, but work the
+    label out each time.
+steps:
+  - primitives: [backside-substitution]
+    text: >
+      The nucleophile's lone pair enters the C–X σ* orbital from the back
+      side. The C–Nu bond forms as the C–X bond breaks, and the other three
+      groups flip over like an umbrella in a strong wind. The
+      five-coordinate carbon is a transition state, not an intermediate.
+    via: {kind: transition-state, name: trigonal bipyramidal SN2 transition state with Nu and X apical}
+examples:
+  - shows: inversion of configuration at a stereocenter
+    substrate: (R)-2-bromooctane
+    product: (S)-2-azidooctane
+    reagents: [NaN₃]
+    solvent: DMF
+    notes: >
+      Azide is a good nucleophile and a weak base, so E2 is minor. NaI isn't
+      used for this example: the product would be 2-iodooctane, and free I⁻
+      would go on displacing iodide from it, inverting it each time, until it
+      was racemic.
+  - shows: halide exchange at a primary carbon (the Finkelstein reaction), driven by precipitation
+    substrate: 1-bromobutane
+    product: 1-iodobutane
+    reagents: [NaI]
+    solvent: acetone
+    temperature: reflux
+    notes: >
+      NaI dissolves in acetone but NaBr does not, so NaBr precipitates and
+      pulls the equilibrium toward the iodide.
+competes_with:
+  - E2, especially at secondary carbons with strongly basic nucleophiles such as alkoxides, and with heat.
+  - SN1 at secondary, allylic and benzylic carbons in polar protic solvents with weak nucleophiles.
+fails_when:
+  - The carbon is tertiary. It doesn't react by SN2; depending on the conditions it reacts by E2 or by SN1 and E1 instead.
+  - The carbon is neopentyl, or otherwise crowded on the β-carbon, which slows it greatly.
+  - The carbon is sp² (vinyl or aryl halides).
+  - The carbon is a bridgehead of a small bicyclic ring, as in 1-bromonorbornane. The cage blocks the back side and the carbon can't invert.
+  - >
+    The leaving group is poor, such as OH, OR or NH₂. An alcohol's OH can be
+    converted to a sulfonate or halide first, or protonated when the
+    nucleophile survives strong acid, as bromide and iodide do. An ether's OR
+    leaves only after protonation by HBr or HI, except in an epoxide, where
+    ring strain helps. NH₂ doesn't leave even when protonated.
+evidence:
+  - The rate is first order in substrate and first order in nucleophile.
+  - >
+    A stereocenter is inverted. When radioactive iodide reacts with optically
+    active 2-iodooctane, the rate of racemization is twice the rate of iodide
+    exchange (Hughes and co-workers, 1935). That is the result if every
+    exchange inverts: each inverted molecule cancels the optical rotation of
+    one molecule that has not yet reacted.
+  - Rates fall in the order methyl > primary > secondary, with neopentyl very slow and tertiary not reacting, as expected for crowding at a backside approach.
+related:
+  - id: sn1
+    relation: contrast
+    note: stepwise through a carbocation, with racemization that is often incomplete
+  - id: e2
+    relation: contrast
+    note: the same reagents can remove a β-H instead
+  - id: sulfonate-ester-formation
+    relation: previous-step
+    note: turns an alcohol's OH into a good leaving group, without touching the carbon
+  - id: williamson-ether-synthesis
+    relation: step-of
+    note: an alkoxide as the nucleophile
+  - id: epoxide-opening-basic
+    relation: step-of
+    note: an epoxide as the electrophile
+  - id: acetylide-alkylation
+    relation: step-of
+  - id: azide-reduction-amine-synthesis
+    relation: step-of
+    note: azide displaces the halide, as in the first example, and is then reduced to the amine
+  - id: mitsunobu-reaction
+    relation: step-of
+    note: the last step, which inverts the alcohol carbon
+  - id: snar
+    relation: contrast
+    note: how an activated aryl halide is substituted, by addition and then elimination
+safety:
+  - Sodium azide is very toxic and gives toxic, explosive HN₃ with acid. Small organic azides can explode.
+  - Good SN2 substrates such as iodomethane and methyl sulfonates are toxic alkylating agents.
+provenance:
+  origin: original table, section 1, "SN2"
+  changes:
+    - Added (R)-2-bromooctane as a stereodefined example, since 1-bromobutane can't show inversion (all three reviews).
+    - Used NaN₃ instead of NaI for the chiral example, because excess iodide racemizes a secondary iodide (Gemini 4 Carbon).
+    - Kept 1-bromobutane as the Finkelstein example and said that NaBr precipitates from acetone (Fable 5.2, GPT-6.2 Astra).
+    - "v2: revised from the GPT-6.2 Astra and Gemini 4 Carbon reviews, judged by Fable 5.2: the poor-leaving-group entry no longer implies that NH₂ or OR can be made into a sulfonate or that protonated NH₂ leaves; removed Finkelstein from the other names, since it is one case of SN2; fixed the example 1 note, which spoke of iodide in an azide product; said that tertiary carbons don't react by SN2 rather than react slowly; added bridgehead carbons, fast allylic and benzylic substrates, and a safety section; credited the 2-iodooctane experiment to Hughes and co-workers; relabeled the Williamson and epoxide links as step-of and added three links."
+  checked: false

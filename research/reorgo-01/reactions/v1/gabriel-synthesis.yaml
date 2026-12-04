@@ -1,0 +1,77 @@
+id: gabriel-synthesis
+name: Gabriel synthesis of primary amines
+area: amines
+weeks:
+  taught: S2-W8
+  order: 2
+priority: recommended
+summary: >
+  Phthalimide's anion is alkylated once by SN2 and then cut off with
+  hydrazine, giving a primary amine. The imide nitrogen's lone pair is shared
+  with two C=O groups, so the N-alkylphthalimide is not nucleophilic and
+  can't be alkylated again. This solves the overalkylation problem of direct
+  amine alkylation.
+outcome:
+  regiochemistry: Not applicable. Nitrogen ends up where the halide was.
+  stereochemistry: >
+    Inversion at the carbon that bore the halide (SN2). In practice the
+    reaction works well only at primary and unhindered carbons.
+steps:
+  - primitives: [proton-transfer]
+    text: >
+      Base removes the N–H proton of phthalimide (pKa about 8), which is acidic
+      because the anion is delocalized onto both carbonyl oxygens. Potassium
+      phthalimide is usually bought or made beforehand.
+    via: {kind: intermediate, name: phthalimide anion}
+  - primitives: [backside-substitution]
+    text: The phthalimide nitrogen attacks the alkyl halide, and the halide leaves.
+    via: {kind: transition-state, name: SN2 transition state}
+  - primitives: [nucleophilic-addition, tetrahedral-collapse]
+    text: >
+      Hydrazine adds to one imide C=O. The tetrahedral intermediate collapses,
+      expelling the alkylated nitrogen as an amide anion and opening the ring.
+    via: {kind: intermediate, name: tetrahedral intermediate}
+  - primitives: [proton-transfer]
+    text: Proton transfers give a neutral acyl hydrazide and a neutral amide nitrogen.
+  - primitives: [nucleophilic-addition, tetrahedral-collapse, proton-transfer]
+    text: >
+      The free NH₂ of the hydrazide attacks the other C=O intramolecularly.
+      Collapse expels the primary amine, and phthalhydrazide forms as a cyclic
+      by-product, which precipitates.
+examples:
+  - shows: a primary amine with no secondary or tertiary amine
+    substrate: 1-bromobutane
+    product: butan-1-amine
+    reagents: [potassium phthalimide, then N₂H₄ (hydrazine) in EtOH at reflux]
+    solvent: DMF for the alkylation
+    notes: >
+      The hydrazine step is the Ing–Manske procedure. Hydrolysis with strong
+      acid or base also frees the amine, but slowly and under harsh
+      conditions.
+competes_with:
+  - E2 elimination with secondary halides.
+fails_when:
+  - The halide is secondary and hindered, or tertiary (slow SN2, E2 instead).
+  - The halide is aryl or vinyl (no SN2).
+  - A secondary or tertiary amine is wanted; the method only makes primary amines.
+evidence:
+  - The N-alkylphthalimide is a stable compound that can be isolated before the hydrazine step, and it does not react with more alkyl halide.
+related:
+  - id: amine-alkylation
+    relation: contrast
+    note: direct alkylation overalkylates
+  - id: azide-reduction-amine-synthesis
+    relation: contrast
+    note: the other common route to primary amines from alkyl halides
+  - id: sn2
+    relation: uses
+  - id: amide-hydrolysis
+    relation: contrast
+    note: the older, harsher way to free the amine
+safety:
+  - Hydrazine is toxic and a suspected carcinogen.
+provenance:
+  origin: added from the reviews (GPT-6.2 Astra, Gemini 4 Carbon; also Fable 5.2)
+  changes:
+    - New reaction, the standard answer to overalkylation (Fable 5.2, GPT-6.2 Astra, Gemini 4 Carbon).
+  checked: false

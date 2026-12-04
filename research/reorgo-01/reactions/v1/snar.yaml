@@ -1,0 +1,79 @@
+id: snar
+name: Nucleophilic aromatic substitution (SNAr)
+also_known_as: [addition–elimination aromatic substitution]
+area: aromatic-substitution
+weeks:
+  taught: S2-W8
+  order: 10
+priority: core
+summary: >
+  A nucleophile replaces a leaving group, usually a halide, on an aromatic ring
+  that carries a strong electron-withdrawing group (NO₂, CN, C=O) ortho or para
+  to it. The nucleophile adds first, giving an anionic Meisenheimer complex,
+  and the leaving group then leaves. It is the mirror image of electrophilic
+  substitution: electron-poor rings react, and the groups that slow EAS speed
+  SNAr.
+outcome:
+  regiochemistry: >
+    Ipso substitution: the nucleophile takes the leaving group's place. The
+    leaving group must be ortho or para to the activating group; a meta one
+    hardly reacts.
+  stereochemistry: Not applicable. The product is a planar aromatic ring.
+steps:
+  - primitives: [nucleophilic-addition]
+    text: >
+      Methoxide adds to the ring carbon bearing fluorine. This breaks the
+      aromaticity and is the slow step. The negative charge spreads over the
+      ring and onto the oxygens of the para nitro group.
+    via:
+      kind: intermediate
+      name: Meisenheimer complex
+  - primitives: [tetrahedral-collapse]
+    text: >
+      Fluoride leaves from the sp³ carbon, and the ring becomes aromatic again.
+      This is the aromatic version of the collapse of a tetrahedral
+      intermediate.
+examples:
+  - shows: ipso substitution activated by a para nitro group
+    substrate: 1-fluoro-4-nitrobenzene
+    product: 1-methoxy-4-nitrobenzene (4-nitroanisole)
+    reagents: [NaOMe]
+    solvent: methanol
+  - shows: an amine nucleophile and a doubly activated ring
+    substrate: 1-fluoro-2,4-dinitrobenzene
+    product: 1-(2,4-dinitrophenyl)piperidine
+    reagents: [piperidine]
+    solvent: ethanol
+    notes: With two nitro groups the reaction is fast at room temperature. The same reagent (Sanger's reagent) labels the N-terminal amine of peptides.
+competes_with:
+  - With very strong bases and an unactivated aryl halide, elimination to a benzyne can take over.
+fails_when:
+  - The ring has no electron-withdrawing group ortho or para to the leaving group.
+  - The activating group is meta. The negative charge then can't reach it.
+evidence:
+  - Aryl fluorides react fastest and the order is roughly F > Cl ≈ Br > I, the reverse of SN2. So C–X bond breaking isn't in the slow step; the electronegative F speeds the addition.
+  - Meisenheimer complexes have been isolated as colored salts, for example from 2,4,6-trinitroanisole and alkoxides.
+  - With weakly activated rings, some SNAr reactions turn out to be concerted, with no intermediate. The stepwise picture fits nitro-activated rings.
+related:
+  - id: benzyne-substitution
+    relation: contrast
+    note: unactivated ring and strong base; the nucleophile can end up on the next carbon
+  - id: eas-meta-director
+    relation: contrast
+    note: the same groups slow electrophilic substitution
+  - id: sn2
+    relation: contrast
+    note: no backside attack is possible at an aryl carbon
+  - id: suzuki-coupling
+    relation: contrast
+    note: substitutes at an aryl halide carbon without needing an activated ring
+safety:
+  - Nitroaryl halides are toxic and skin sensitizers. 1-Fluoro-2,4-dinitrobenzene is a strong skin irritant.
+provenance:
+  origin: original table, section 8, "Nucleophilic aromatic substitution (SNAr)"
+  changes:
+    - Moved from amine chemistry to aromatic substitution (all three reviews).
+    - Added that addition is the slow step, which is why fluoride is the best leaving group, and that the activating group must be ortho or para (Fable 5.2, GPT-6.2 Astra).
+    - Noted that not every SNAr has a long-lived Meisenheimer intermediate (GPT-6.2 Astra).
+    - Added a doubly activated example with an amine nucleophile (not from a review).
+  checked: false

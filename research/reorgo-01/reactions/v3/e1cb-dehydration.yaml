@@ -1,0 +1,111 @@
+id: e1cb-dehydration
+name: E1cB dehydration of aldols
+also_known_as: [E1cB elimination]
+area: enols-enolates
+weeks:
+  taught: S2-W12
+  order: 2
+priority: core
+summary: >
+  In base, a β-hydroxy carbonyl compound loses water in two steps: removal of
+  the acidic α-H gives an enolate, which then expels hydroxide from the β
+  carbon. Hydroxide is a poor leaving group, but the carbonyl group makes the
+  carbanion easy to form and the conjugated product stable. The hydroxide
+  used in the first step comes back in the second, so the base is a catalyst.
+outcome:
+  regiochemistry: >
+    The new C=C forms between the α and β carbons, in conjugation with the
+    carbonyl group.
+  stereochemistry: >
+    The (E)-alkene is usually the major product. The enolate can rotate about
+    its Cα–Cβ single bond before hydroxide leaves, and it leaves through the
+    less crowded transition state, the one that leads to the more stable E
+    isomer. The reaction is not stereospecific: unlike E2, the α-H and the
+    β-OH of the starting material need not be antiperiplanar, so
+    diastereomeric aldols give the same alkene.
+steps:
+  - primitives: [proton-transfer]
+    text: >
+      Hydroxide removes the α-H reversibly, giving a little of the enolate at
+      equilibrium. The α-H must be on the carbon between the C=O and the
+      carbon bearing OH.
+    via: {kind: intermediate, name: "enolate (the conjugate base, cB)"}
+  - primitives: [heterolysis]
+    text: >
+      The enolate pushes its electrons down to form the C=C, and hydroxide
+      leaves from the β carbon. This step is usually rate-determining.
+examples:
+  - shows: the basic reaction and the E alkene
+    substrate: (±)-3-hydroxybutanal
+    product: (E)-but-2-enal (crotonaldehyde)
+    reagents: [NaOH (catalytic)]
+    solvent: H₂O/EtOH
+    temperature: heat
+    notes: This is the textbook equation. In practice, hot base also makes crotonaldehyde condense further, so the product must not be left in the base.
+    sources:
+      - url: https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Organic_Chemistry_(OpenStax)/23:_Carbonyl_Condensation_Reactions/23.03:_Dehydration_of_Aldol_Products_-_Synthesis_of_Enones
+        match: close
+        read: true
+        note: "A textbook page (OpenStax). Its worked example starts from acetaldehyde and NaOH: the β-hydroxy aldehyde forms and then dehydrates to 2-butenal. So it shows this dehydration as the second half of an aldol condensation, not from isolated 3-hydroxybutanal. It gives no solvent or temperature and does not say E."
+  - shows: the E alkene from a crossed-aldol product
+    substrate: (±)-4-hydroxy-4-phenylbutan-2-one
+    product: (E)-4-phenylbut-3-en-2-one
+    reagents: [NaOH (catalytic)]
+    solvent: H₂O/EtOH
+    notes: Only the enolate at C3 can expel the OH on C4. The enolate on the methyl side (C1) also forms, but has no leaving group next to it. The new C=C is conjugated with both the C=O and the ring.
+    sources:
+      - doi: 10.15227/orgsyn.003.0017
+        match: analogous
+        read: false
+        note: "Title: BENZALACETONE. This is the example's product, 4-phenylbut-3-en-2-one. The title does not say how it is made; if it is made from benzaldehyde and acetone, the dehydration is only the last step, and the β-hydroxy ketone is not the starting material. Chosen from the title; conditions not read."
+  - shows: that the C=C forms in conjugation with the carbonyl group
+    substrate: (±)-3-hydroxy-3-methylcyclohexan-1-one
+    product: 3-methylcyclohex-2-en-1-one
+    reagents: [NaOH (catalytic)]
+    solvent: H₂O/EtOH
+    temperature: heat
+    notes: The C=C forms between C2 (α) and C3 (β), not toward C4 or the methyl group, although those carbons have hydrogens too. Only the C2–H is acidic enough for hydroxide to remove.
+competes_with:
+  - Retro-aldol cleavage of the β-hydroxy carbonyl compound.
+  - Further aldol or conjugate addition reactions of the enal or enone if it is left in the base.
+fails_when:
+  - The α carbon between the carbonyl group and the β-OH has no H. An α-H on the other side of a ketone doesn't help.
+  - There is no carbonyl group (or other anion-stabilizing group) to acidify the α-H; ordinary alcohols don't dehydrate in base.
+evidence:
+  - >
+    The test for this mechanism is to run the reaction in D₂O. When the
+    starting material recovered partway through has D in place of the α-H,
+    the carbanion forms reversibly, and faster than hydroxide leaves.
+  - >
+    The rate is proportional to both the aldol and the hydroxide
+    concentrations, because the amount of enolate is. E2 has the same rate
+    law, which is why the exchange test is needed to tell them apart.
+  - >
+    Hydroxide is not lost from alcohols without an acidifying group, which
+    fits the carbonyl group, through the enolate, being what makes the
+    leaving group go.
+related:
+  - id: aldol-condensation
+    relation: step-of
+  - id: aldol-addition
+    relation: previous-step
+    note: makes the β-hydroxy carbonyl compound; warming it in base dehydrates it
+  - id: e2
+    relation: contrast
+    note: concerted, and strongly prefers an antiperiplanar H and leaving group
+  - id: e1-alcohol-dehydration
+    relation: contrast
+    note: acid, through a carbocation
+  - id: robinson-annulation
+    relation: step-of
+safety:
+  - Crotonaldehyde is toxic, flammable and a strong lachrymator. Use a fume hood.
+  - Warm NaOH solution burns skin and eyes.
+provenance:
+  origin: original table, section 10, "E1cB elimination"
+  changes:
+    - Said that the alkene is mainly E, and how E1cB differs from E2 and from acid-catalyzed dehydration (GPT-6.2 Astra).
+    - Labeled the substrate racemic, and added a second example that shows where the C=C forms.
+    - "v2: revised from the GPT-6.2 Astra and Gemini 4 Carbon reviews, judged by Fable 5.2: corrected the reason for E selectivity, which is not the reversible enolate step; the phenyl example no longer claims to show regiochemistry, since it can dehydrate only one way, and a new example, 3-hydroxy-3-methylcyclohexan-1-one, shows it instead; aldol-addition relabeled previous-step; the D₂O exchange is now given as the test, not as a stated result; added the rate law, that hydroxide is catalytic, which α carbon needs the H, and safety notes; replaced the unsourced 60–80 °C by 'heat'."
+    - "v3: looked for published sources for the examples (Fable 5.2). 2 of 3 examples have sources: one textbook page that was read and one Organic Syntheses procedure chosen from its title. No example was changed."
+  checked: false

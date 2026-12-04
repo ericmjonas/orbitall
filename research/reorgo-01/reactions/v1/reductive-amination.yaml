@@ -1,0 +1,78 @@
+id: reductive-amination
+name: Reductive amination
+area: amines
+weeks:
+  taught: S2-W8
+  order: 4
+priority: core
+summary: >
+  An aldehyde or ketone and an amine form an iminium ion, which a mild
+  hydride donor reduces to the amine in the same flask. NaBH(OAc)₃ and
+  NaBH₃CN reduce iminium ions much faster than ketones, so the carbonyl
+  compound survives until it has condensed with the amine. It adds one alkyl
+  group to nitrogen without the overalkylation of SN2 alkylation.
+outcome:
+  regiochemistry: >
+    Not applicable. The new C–N bond forms at the former carbonyl carbon.
+  stereochemistry: >
+    If the carbonyl carbon becomes a stereocenter, hydride adds to either face
+    of the planar iminium ion, and an achiral substrate gives a racemate.
+steps:
+  - primitives: [nucleophilic-addition]
+    text: The amine nitrogen adds to the C=O carbon.
+  - primitives: [proton-transfer]
+    text: Proton transfers give the neutral hemiaminal (carbinolamine).
+    via: {kind: intermediate, name: hemiaminal}
+  - primitives: [proton-transfer]
+    text: Acid protonates the OH, turning it into a good leaving group.
+  - primitives: [heterolysis]
+    text: The nitrogen lone pair pushes out water, forming the iminium ion.
+    via: {kind: intermediate, name: iminium ion}
+  - primitives: [nucleophilic-addition]
+    text: >
+      Triacetoxyborohydride delivers hydride to the iminium carbon, giving the
+      amine. Basic workup gives the free amine.
+examples:
+  - shows: the transformation, with a primary amine
+    substrate: cyclohexanone
+    product: N-methylcyclohexanamine
+    reagents: [CH₃NH₂, NaBH(OAc)₃, AcOH]
+    solvent: 1,2-dichloroethane (DCE)
+    temperature: rt
+    notes: Acetic acid speeds iminium formation from ketones.
+  - shows: a new stereocenter formed as a racemate
+    substrate: butan-2-one and benzylamine
+    product: (±)-N-benzylbutan-2-amine
+    reagents: [NaBH(OAc)₃, AcOH]
+    solvent: 1,2-dichloroethane (DCE)
+    temperature: rt
+competes_with:
+  - Reduction of the aldehyde or ketone to the alcohol, if the hydride donor is too strong (NaBH₄ added at the start).
+  - A second reductive amination when a primary amine and an aldehyde are used, giving some tertiary amine.
+fails_when:
+  - The amine is very weakly nucleophilic or the ketone very hindered, so little iminium forms.
+  - A tertiary alkyl group must go on nitrogen; that would need an iminium from a tertiary carbon, which can't form.
+evidence:
+  - The imine can be made first and then reduced in a separate step, giving the same amine, so the iminium is on the path.
+  - Under the conditions used, NaBH(OAc)₃ and NaBH₃CN reduce ketones only slowly but iminium ions quickly, which is why the one-pot reaction works.
+related:
+  - id: imine-formation
+    relation: uses
+  - id: nabh4-reduction
+    relation: variant
+    note: the same hydride addition, to a C=O instead of a C=N⁺
+  - id: amine-alkylation
+    relation: contrast
+    note: SN2 alkylation overalkylates
+  - id: enamine-formation
+    relation: contrast
+    note: a secondary amine's iminium ion loses an α-proton if no reducing agent is present
+safety:
+  - NaBH₃CN gives HCN with strong acid. 1,2-Dichloroethane is toxic and a suspected carcinogen.
+provenance:
+  origin: original table, section 8, "Reductive amination"
+  changes:
+    - Spelled out DCE as 1,2-dichloroethane (GPT-6.2 Astra).
+    - Added acetic acid, the hemiaminal and the loss of water as separate steps.
+    - Added a second example in which a new stereocenter forms as a racemate.
+  checked: false

@@ -1,0 +1,76 @@
+id: diazotization
+name: Diazotization of aromatic amines
+area: amines
+weeks:
+  taught: S2-W8
+  order: 7
+priority: core
+summary: >
+  A primary arylamine reacts with nitrous acid, made in the flask from NaNO₂
+  and a strong acid, to give an arenediazonium salt. The nitrosonium ion
+  N-nitrosates the amine, and proton transfers and loss of water turn the
+  N-nitrosamine into Ar–N≡N⁺. Arenediazonium ions are stable for a while at
+  0–5 °C and are used at once for Sandmeyer, substitution and azo coupling
+  reactions.
+outcome:
+  regiochemistry: Not applicable. The diazonium group forms on the nitrogen of the amine.
+  stereochemistry: Not applicable. The Ar–N≡N⁺ unit is linear.
+steps:
+  - primitives: [proton-transfer]
+    text: Nitrite is protonated twice by the strong acid, giving H₂O–N=O⁺.
+  - primitives: [heterolysis]
+    text: Water leaves, giving the nitrosonium ion, N≡O⁺.
+    via: {kind: intermediate, name: nitrosonium ion}
+  - primitives: [cation-capture]
+    text: The lone pair of the free (unprotonated) amine attacks the nitrogen of NO⁺.
+  - primitives: [proton-transfer]
+    text: Loss of an N–H proton gives the N-nitrosamine.
+    via: {kind: intermediate, name: N-nitrosamine (Ar–NH–N=O)}
+  - primitives: [proton-transfer]
+    text: >
+      Two proton transfers move the remaining N–H proton to oxygen, giving the
+      diazohydroxide.
+    via: {kind: intermediate, name: diazohydroxide (Ar–N=N–OH)}
+  - primitives: [proton-transfer]
+    text: Acid protonates the OH.
+  - primitives: [heterolysis]
+    text: Water leaves, and the arenediazonium ion forms.
+    via: {kind: intermediate, name: arenediazonium ion (Ar–N≡N⁺)}
+examples:
+  - shows: the transformation
+    substrate: aniline
+    product: benzenediazonium chloride
+    reagents: [NaNO₂, HCl (about 2.5 equiv)]
+    solvent: H₂O
+    temperature: 0–5 °C
+    notes: Used at once in solution, not isolated.
+competes_with:
+  - Azo coupling of the diazonium ion with unreacted, unprotonated amine, if too little acid is used.
+  - Loss of N₂ to give the phenol, if the solution warms.
+fails_when:
+  - The amine is a primary alkylamine. The alkyldiazonium ion loses N₂ at once, giving a carbocation and a mixture of alcohols, alkenes and rearranged products.
+  - The amine is secondary. It stops at the N-nitrosamine.
+evidence:
+  - The rate depends on the concentration of the free amine and of the nitrosating agent, so the amine nitrogen is the nucleophile.
+  - Arenediazonium salts such as the tetrafluoroborates can be isolated and show a strong N≡N stretch in the IR.
+related:
+  - id: sandmeyer-reaction
+    relation: next-step
+    note: a common next step
+  - id: azo-coupling
+    relation: next-step
+    note: a common next step
+  - id: diazonium-to-phenol
+    relation: contrast
+    note: what happens if the solution is warmed
+  - id: nitroarene-reduction
+    relation: previous-step
+    note: makes the aniline
+safety:
+  - Dry diazonium salts, especially chlorides, can explode. Make them cold and use them in solution.
+  - N-Nitrosamines are potent carcinogens.
+provenance:
+  origin: original table, section 8, "Diazotization"
+  changes:
+    - Added the proton transfers to the diazohydroxide and its protonation and loss of water (GPT-6.2 Astra).
+  checked: false

@@ -1,0 +1,77 @@
+id: nitrile-grignard-ketone
+name: Ketones from nitriles and Grignard reagents
+area: acyl-derivatives
+weeks:
+  taught: S2-W10
+  order: 8
+priority: recommended
+summary: >
+  A Grignard reagent adds once to a nitrile, giving the magnesium salt of an
+  imine. This anion is negatively charged and normally doesn't react with a
+  second Grignard reagent. Aqueous acid in the workup destroys any Grignard
+  reagent left and hydrolyzes the imine to the ketone, so the ketone never
+  meets the Grignard reagent. With an ester, the ketone forms while the
+  Grignard reagent is still there, and reacts again.
+outcome:
+  regiochemistry: Not applicable. The new C–C bond forms at the nitrile carbon, which becomes the C=O carbon.
+  stereochemistry: Not applicable. The ketone carbon is sp².
+steps:
+  - primitives: [nucleophilic-addition]
+    text: The carbon of the Grignard reagent adds to the nitrile carbon; nitrogen binds to magnesium.
+    via: {kind: intermediate, name: N-magnesio imine (imine anion salt)}
+  - primitives: [proton-transfer, proton-transfer]
+    text: >
+      In the acid workup, nitrogen is protonated twice. The first proton gives
+      the neutral imine, R₂C=NH, and the second gives the iminium ion,
+      R₂C=NH₂⁺.
+    via: {kind: intermediate, name: iminium ion}
+  - primitives: [nucleophilic-addition, proton-transfer]
+    text: >
+      Water adds to the iminium carbon, and the new –OH₂⁺ group loses a proton,
+      giving the hemiaminal, R₂C(OH)NH₂.
+    via: {kind: intermediate, name: hemiaminal}
+  - primitives: [proton-transfer, tetrahedral-collapse]
+    text: >
+      Nitrogen is protonated, giving an –NH₃⁺ group. A lone pair on oxygen
+      forms the C=O as neutral NH₃ leaves, giving the O-protonated ketone. The
+      acid then turns the NH₃ into NH₄⁺.
+  - primitives: [proton-transfer]
+    text: Loss of a proton from the C=O oxygen gives the ketone.
+examples:
+  - shows: one addition, giving a ketone
+    substrate: benzonitrile
+    product: propiophenone (1-phenylpropan-1-one)
+    reagents: [EtMgBr, then aqueous H₃O⁺]
+    solvent: dry Et₂O
+    notes: >
+      The nitrile carbon becomes the C=O carbon, the ethyl group comes from
+      EtMgBr, and the oxygen comes from the water of the workup.
+competes_with:
+  - Deprotonation of the nitrile's α-hydrogens by the Grignard reagent, for nitriles that have them.
+fails_when:
+  - The molecule has acidic protons, which destroy the Grignard reagent, or a more electrophilic group such as an aldehyde or ketone, which reacts first.
+evidence:
+  - When the magnesium salt is protonated without water, the imine can be isolated; benzophenone imine is made this way from benzonitrile and PhMgBr.
+related:
+  - id: grignard-ester-addition
+    relation: contrast
+    note: esters add twice
+  - id: weinreb-ketone-synthesis
+    relation: contrast
+    note: the other way to stop at a ketone
+  - id: imine-formation
+    relation: contrast
+    note: the hydrolysis in the workup is imine formation run backward
+  - id: nitrile-reduction
+    relation: variant
+    note: hydride instead of a carbon nucleophile; DIBAL-H also adds once and gives an aldehyde, but LiAlH₄ adds twice and gives the amine
+  - id: grignard-addition
+    relation: variant
+safety:
+  - Et₂O is very flammable. Grignard reagents react violently with water.
+provenance:
+  origin: added from the reviews (Gemini 4 Carbon; also Fable 5.2)
+  changes:
+    - New reaction, Grignard addition to a nitrile (Fable 5.2, Gemini 4 Carbon).
+    - "v2: revised from the GPT-6.2 Astra review, judged by Fable 5.2: neutral NH₃ now leaves the protonated hemiaminal and is protonated afterward, instead of leaving as NH₄⁺; showed the neutral imine between the two protonations, and tagged them as two proton transfers; the summary now says why the ketone survives (it forms only in the workup); relabeled imine-formation from reverse to contrast, since only the workup is its reverse."
+  checked: false

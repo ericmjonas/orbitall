@@ -1,0 +1,115 @@
+id: aldol-addition
+name: Aldol addition
+area: enols-enolates
+weeks:
+  taught: S2-W12
+  order: 1
+priority: core
+summary: >
+  An enolate adds to the carbonyl carbon of a second aldehyde or ketone,
+  giving a β-hydroxy carbonyl compound (an aldol). With catalytic hydroxide
+  only a little enolate is present, and every step is reversible. Cold
+  conditions slow the dehydration, so the aldol can be isolated.
+outcome:
+  regiochemistry: >
+    The new C–C bond joins the α carbon of one partner (the nucleophile,
+    which must have an α-H) to the carbonyl carbon of the other (the
+    electrophile, which need not). The product's OH is on the carbon β to the
+    remaining C=O, which is the nucleophile's.
+  stereochemistry: >
+    From achiral partners, a chiral aldol forms as a racemate. When two
+    stereocenters form (at the α and β carbons), both diastereomers, syn and
+    anti, are obtained, each as a racemate. Hydroxide-catalyzed conditions
+    give little diastereoselectivity, and the syn:anti ratio need not be 1:1.
+steps:
+  - primitives: [proton-transfer]
+    text: >
+      Hydroxide removes an α-H, reversibly, giving a small amount of enolate
+      alongside much unreacted aldehyde.
+    via: {kind: intermediate, name: enolate}
+  - primitives: [nucleophilic-addition]
+    text: >
+      The enolate's α carbon adds to the carbonyl carbon of a second aldehyde
+      molecule, forming the C–C bond.
+    via: {kind: intermediate, name: alkoxide (aldolate)}
+  - primitives: [proton-transfer]
+    text: Water protonates the alkoxide, giving the β-hydroxy aldehyde and regenerating hydroxide.
+examples:
+  - shows: the basic reaction, with one new stereocenter, so the product is racemic
+    substrate: acetaldehyde (2 equiv)
+    product: (±)-3-hydroxybutanal
+    reagents: [catalytic dilute NaOH]
+    solvent: H₂O/EtOH
+    temperature: 0–5 °C
+  - shows: two new stereocenters, giving a mixture of two diastereomers, each racemic
+    substrate: propanal (2 equiv)
+    product: >-
+      3-hydroxy-2-methylpentanal, as a mixture of the syn diastereomer,
+      (2R,3S) and (2S,3R), and the anti diastereomer, (2R,3R) and (2S,3S),
+      each racemic
+    reagents: [catalytic dilute NaOH]
+    solvent: H₂O/EtOH
+    temperature: 0–5 °C
+    notes: >
+      Syn and anti describe the methyl and OH groups when the main chain is
+      drawn as a zigzag. The two are diastereomers, so they need not form in
+      equal amounts.
+competes_with:
+  - Dehydration to the α,β-unsaturated carbonyl compound on warming (aldol condensation).
+  - The reverse reaction (retro-aldol).
+  - >
+    In a crossed reaction between two enolizable partners, a mixture of up to
+    four aldols: two self-aldols and two crossed aldols. An unsymmetrical
+    ketone with two different α carbons can give more.
+fails_when:
+  - >
+    Both partners are simple ketones reacting intermolecularly. The aldol
+    does form, but the equilibrium lies on the side of the starting ketone,
+    so little accumulates unless the product is removed from the base or the
+    reaction is intramolecular and closes a five- or six-membered ring.
+  - Neither partner has an α-H.
+evidence:
+  - >
+    The reaction is reversible: a β-hydroxy ketone such as
+    4-hydroxy-4-methylpentan-2-one gives back acetone with base.
+  - >
+    For acetone in D₂O with base, the α-H atoms exchange for D much faster
+    than the aldol forms, so the enolate forms reversibly under the
+    conditions.
+  - >
+    For acetaldehyde at ordinary concentrations, the rate is first order in
+    aldehyde and first order in hydroxide, and in D₂O almost no deuterium
+    ends up on carbon in the aldol. Enolate formation is then the slow step,
+    and each enolate is captured by a second aldehyde before water can
+    reprotonate it.
+related:
+  - id: keto-enol-tautomerization
+    relation: contrast
+    note: the same enolate, protonated on oxygen or carbon instead of adding to a C=O
+  - id: aldol-condensation
+    relation: step-of
+  - id: e1cb-dehydration
+    relation: next-step
+    note: warming with base dehydrates the aldol to the conjugated enal or enone
+  - id: directed-aldol-lda
+    relation: variant
+    note: a preformed enolate controls which partner is the nucleophile
+  - id: boron-aldol-zimmerman-traxler
+    relation: variant
+    note: controls syn versus anti
+  - id: claisen-condensation
+    relation: contrast
+    note: the tetrahedral intermediate expels alkoxide instead of being protonated
+  - id: michael-addition
+    relation: contrast
+    note: an enolate adds to the β carbon of an enone instead of to the C=O carbon
+  - id: grignard-addition
+    relation: contrast
+    note: another carbon nucleophile adding to C=O, irreversibly
+provenance:
+  origin: original table, section 10, "Aldol addition"
+  changes:
+    - Labeled the product racemic.
+    - Added a second example that forms two stereocenters, to show that simple aldol conditions give no syn/anti control (Gemini 4 Carbon asks for the Zimmerman–Traxler contrast).
+    - "v2: revised from the GPT-6.2 Astra and Gemini 4 Carbon reviews, judged by Fable 5.2: reworded the stereochemistry so that products, not stereocenters, are racemic and syn and anti are diastereomers; gave the (R)/(S) labels of the syn and anti aldols of propanal (worked out by Fable, not the labels Astra gave); replaced the D₂O exchange evidence, which is wrong for acetaldehyde, with the acetone exchange and the acetaldehyde kinetics; changed the keto-enol-tautomerization link from uses to contrast; said that ketone self-aldol is equilibrium-limited rather than impossible; added links to e1cb-dehydration and michael-addition."
+  checked: false

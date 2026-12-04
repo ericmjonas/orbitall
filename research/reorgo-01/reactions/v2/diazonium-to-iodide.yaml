@@ -1,0 +1,80 @@
+id: diazonium-to-iodide
+name: Arenediazonium salts to aryl iodides with KI
+area: amines
+weeks:
+  taught: S2-W8
+  order: 11
+priority: recommended
+summary: >
+  Adding potassium iodide to an arenediazonium salt gives the aryl iodide and
+  N₂, with no copper needed. Iodide is much easier to oxidize than chloride
+  or bromide, so it can start the radical process that copper(I) starts in
+  the Sandmeyer reaction. The radical mechanism below is the usual modern
+  account; its last step is less certain than the first two.
+outcome:
+  regiochemistry: Ipso. Iodine takes the place of the diazonium group.
+  stereochemistry: Not applicable. The substitution is at an sp² carbon of the ring.
+steps:
+  - primitives: [electron-transfer]
+    text: Iodide gives one electron to the diazonium ion, giving an iodine atom.
+    via: {kind: intermediate, name: aryldiazenyl radical (Ar–N=N·)}
+  - primitives: [homolysis]
+    text: N₂ leaves, giving the aryl radical.
+    via: {kind: intermediate, name: aryl radical}
+  - primitives: [atom-transfer]
+    text: >
+      The aryl radical takes an iodine atom from I₂ or I₃⁻, giving the aryl
+      iodide. I₂ forms when iodine atoms from step 1 combine, and with iodide
+      it gives I₃⁻. The aryl radical may also combine directly with an iodine
+      atom.
+examples:
+  - shows: an aryl iodide placed where NH₂ was
+    substrate: 4-bromoaniline (diazotized first, to 4-bromobenzenediazonium hydrogen sulfate)
+    product: 1-bromo-4-iodobenzene
+    reagents: [NaNO₂ and aqueous H₂SO₄, then aqueous KI]
+    solvent: H₂O
+    temperature: 0–5 °C for the diazotization; allowed to warm after KI is added
+    notes: >
+      The diazonium salt is used in solution as it is made, without being
+      isolated. Electrophilic iodination of bromobenzene would give an
+      ortho/para mixture.
+competes_with:
+  - Phenol formation (4-bromophenol in the example), if the diazonium solution warms before iodide reacts.
+fails_when:
+  - Chloride or bromide is used in place of iodide. Without copper(I) they give little aryl halide; use the Sandmeyer reaction.
+evidence:
+  - >
+    Iodide reacts without a catalyst, while chloride and bromide give good
+    yields only with copper(I). This fits electron transfer from iodide,
+    which is much easier to oxidize, but doesn't prove it on its own.
+  - >
+    A diazonium ion with an allyloxy group ortho to N₂⁺ gives, with sodium
+    iodide in acetone, a 3-(iodomethyl)-2,3-dihydrobenzofuran. The ring closes
+    onto the C=C before iodine is added, as expected of an aryl radical
+    (Beckwith and Meijs).
+related:
+  - id: sandmeyer-reaction
+    relation: variant
+    note: the same idea, with Cu(I) as the electron donor
+  - id: diazotization
+    relation: previous-step
+    note: makes the arenediazonium salt from the primary arylamine
+  - id: balz-schiemann-reaction
+    relation: contrast
+    note: the other halide that doesn't use the Sandmeyer conditions
+  - id: diazonium-to-phenol
+    relation: contrast
+    note: what happens on warming in water without iodide
+  - id: suzuki-coupling
+    relation: next-step
+    note: aryl iodides are the most reactive aryl halides in oxidative addition
+safety:
+  - Dry arenediazonium salts can explode. Make the salt cold, in solution, and use it at once without isolating it.
+  - N₂ is given off quickly and the mixture can foam; add the KI slowly in an open flask.
+provenance:
+  origin: added from the reviews (Gemini 4 Carbon; also Fable 5.2)
+  changes:
+    - New reaction, diazonium to aryl iodide with KI (Fable 5.2, Gemini 4 Carbon).
+    - Wrote the mechanism as electron transfer from iodide. Some textbooks draw it as attack of iodide on an aryl cation; the radical path is the more common modern account.
+    - "v2: revised from the GPT-6.2 Astra and Gemini 4 Carbon reviews, judged by Fable 5.2: relabeled the diazotization link from uses to previous-step; said that the last step of the radical mechanism is less certain and that I₂ comes from iodine atoms combining; softened the claims that chloride and bromide don't react at all and that the copper comparison proves the mechanism; replaced 'lower oxidation potential' by 'easier to oxidize'; added the radical ring-closure evidence, the temperature, safety notes and links to diazonium-to-phenol and suzuki-coupling."
+  checked: false

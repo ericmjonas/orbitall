@@ -1,0 +1,95 @@
+id: acetal-formation
+name: Acetal formation
+also_known_as: [ketal formation, acetal protection of a carbonyl group]
+area: carbonyl-addition
+weeks:
+  taught: S1-W12
+  order: 3
+  revisited: [S2-W10]
+priority: core
+summary: >
+  An aldehyde or ketone and two equivalents of an alcohol (or one of a 1,2-diol)
+  give an acetal and water, with an acid catalyst. Every step is reversible, so
+  the water must be removed or trapped. The key intermediate is an
+  oxocarbenium ion. Acetals are stable to base, hydride and organometallic
+  reagents, so they are the standard protecting group for aldehydes and
+  ketones.
+outcome:
+  regiochemistry: >
+    Not applicable for a single carbonyl group. Aldehydes react faster than
+    ketones, and esters, acids and amides don't form acetals under these
+    conditions, so a ketone can be protected next to an ester.
+  stereochemistry: Not applicable. An acetal from one alcohol or from ethylene glycol has no new stereocenter.
+steps:
+  - primitives: [proton-transfer]
+    text: The acid catalyst protonates the carbonyl oxygen.
+    via:
+      kind: intermediate
+      name: protonated carbonyl (oxocarbenium ion)
+  - primitives: [nucleophilic-addition]
+    text: The alcohol adds to the carbonyl carbon.
+  - primitives: [proton-transfer]
+    text: The added oxygen loses its proton, giving the neutral hemiacetal.
+    via:
+      kind: intermediate
+      name: hemiacetal
+  - primitives: [proton-transfer]
+    text: The acid protonates the OH of the hemiacetal, making water the leaving group.
+  - primitives: [heterolysis]
+    text: >
+      Water leaves, pushed out by a lone pair on the OR oxygen. This gives an
+      oxocarbenium ion, with C=O⁺R.
+    via:
+      kind: intermediate
+      name: oxocarbenium ion
+  - primitives: [cation-capture]
+    text: A second alcohol (or the second OH of the diol) adds to the oxocarbenium ion.
+  - primitives: [proton-transfer]
+    text: Loss of a proton gives the acetal and returns the acid catalyst.
+examples:
+  - shows: a dimethyl acetal, with water trapped chemically
+    substrate: benzaldehyde
+    product: (dimethoxymethyl)benzene (benzaldehyde dimethyl acetal)
+    reagents:
+      - MeOH
+      - p-TsOH (catalytic)
+      - HC(OMe)₃ or 3 Å molecular sieves, to remove water
+    solvent: methanol
+    notes: >
+      Methanol boils below water and forms no azeotrope with it, so a
+      Dean–Stark trap doesn't work here. Trimethyl orthoformate reacts with
+      the water instead.
+  - shows: chemoselective protection of a ketone next to an ester, as a cyclic acetal
+    substrate: ethyl 4-oxocyclohexane-1-carboxylate
+    product: ethyl 1,4-dioxaspiro[4.5]decane-8-carboxylate
+    reagents: [ethylene glycol, p-TsOH (catalytic)]
+    solvent: toluene
+    temperature: reflux, with a Dean–Stark trap
+    notes: The ester is untouched. The cyclic acetal forms more easily than a dimethyl acetal, because the second addition is intramolecular.
+competes_with:
+  - With enolizable ketones, the oxocarbenium ion can lose an α-proton to give a minor enol ether.
+fails_when:
+  - Water isn't removed. With ketones especially, the equilibrium lies on the carbonyl side.
+  - The molecule has groups that don't survive acid, such as a tert-butyl ester or a silyl ether that is easily cleaved.
+evidence:
+  - Hemiacetals of simple aldehydes are seen directly by NMR in alcohol solution, and they don't go on to the acetal without acid.
+  - Acetals form and hydrolyze only with acid, and are stable to base. That fits a mechanism whose C–O cleavage needs a protonated, neutral leaving group (water or alcohol).
+related:
+  - id: acetal-hydrolysis
+    relation: reverse
+  - id: carbonyl-hydration
+    relation: variant
+    note: water instead of alcohol, and stops at the 1,1-diol
+  - id: imine-formation
+    relation: contrast
+    note: the same addition then loss of water, with an amine
+  - id: tbs-protection
+    relation: contrast
+    note: the usual protecting group for an alcohol
+provenance:
+  origin: original table, section 4, "Acetal formation"
+  changes:
+    - Replaced "water removal" from methanol, which a Dean–Stark trap can't do, with trimethyl orthoformate or molecular sieves (Gemini 4 Carbon).
+    - Renamed the "oxocarbenium-like intermediate" an oxocarbenium ion, and wrote out all the proton transfers (Fable 5.2, Gemini 4 Carbon).
+    - Added a cyclic acetal from ethylene glycol with a Dean–Stark trap, as a chemoselective protecting group (Fable 5.2, Gemini 4 Carbon, GPT-6.2 Astra).
+  checked: false

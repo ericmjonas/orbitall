@@ -1,0 +1,121 @@
+id: diene-hbr-1-4-addition
+name: 1,4-Addition of HBr to a conjugated diene (thermodynamic control)
+area: conjugated-systems
+weeks:
+  taught: S2-W5
+  order: 4
+priority: core
+summary: >
+  The same allylic cation as in 1,2-addition, but under conditions where the
+  products can re-ionize. With time and some warmth, the mixture equilibrates
+  toward the more stable adduct. For buta-1,3-diene that is the 1,4-adduct,
+  whose internal, disubstituted C=C bond is more stable than the terminal one
+  of the 1,2-adduct. It is the textbook case of thermodynamic versus kinetic
+  control.
+outcome:
+  regiochemistry: >
+    Number the diene C1 to C4 from the end that takes the proton. The proton
+    adds to C1 and bromide ends up on C4, and the new C=C bond lies between C2
+    and C3. (In the product's name the numbering restarts: the old C4 is C1 of
+    1-bromobut-2-ene.) An unsymmetrical diene takes the proton at the end that
+    gives the more stable allylic cation.
+  stereochemistry: >
+    From buta-1,3-diene the new internal alkene is mainly (E), with some (Z),
+    and the 1,4-adduct has no stereocenter. With other dienes the carbon that
+    takes bromide can become a stereocenter. It then forms as a racemate,
+    because bromide attacks either face of the planar allylic cation.
+steps:
+  - primitives: [electrophilic-addition]
+    text: The C1=C2 π bond takes the proton of HBr, giving the delocalized allylic cation, with its positive charge shared by C2 and C4.
+    via: {kind: intermediate, name: allylic cation}
+  - primitives: [cation-capture]
+    text: >
+      Bromide bonds to C4 or to C2. With buta-1,3-diene, capture at C2 is
+      faster, so the first-formed mixture is rich in the 1,2-adduct.
+  - primitives: [heterolysis]
+    text: >
+      With warmth and time the allylic bromides ionize again, giving back the
+      same allylic cation and bromide.
+    via: {kind: intermediate, name: allylic cation}
+  - primitives: [cation-capture]
+    text: >
+      Bromide bonds to the cation again, at C2 or C4. Ionization and capture
+      repeat until the mixture reaches equilibrium, which favors the more
+      stable adduct: for buta-1,3-diene, the 1,4-adduct.
+examples:
+  - shows: the 1,4-adduct under equilibrating conditions
+    substrate: buta-1,3-diene
+    product: (E)-1-bromobut-2-ene (major), with (Z)-1-bromobut-2-ene and (±)-3-bromobut-1-ene (minor)
+    reagents:
+      - HBr (1 equiv)
+    solvent: an inert solvent, or none
+    temperature: 40 °C
+    notes: >
+      Both reactants are gases at room temperature, so the reaction is run in
+      a closed vessel. Peroxides must be absent, or radical addition
+      competes. The temperature is the usual textbook one; the mixture also
+      needs time to equilibrate.
+    sources:
+      - url: https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Organic_Chemistry_(Morsch_et_al.)/14:_Conjugated_Compounds_and_Ultraviolet_Spectroscopy/14.03:_Kinetic_vs._Thermodynamic_Control_of_Reactions
+        match: exact
+        read: true
+        note: "LibreTexts (Morsch et al.) section 14.3, on HBr and 1,3-butadiene: 'if the same reaction is run at 40 °C the 1,4 addition product dominates', while at 0 °C or lower the 1,2 product dominates. It gives no ratio, solvent or E/Z composition."
+      - url: https://en.wikipedia.org/wiki/Thermodynamic_and_kinetic_reaction_control
+        match: close
+        read: true
+        note: "Wikipedia says that addition of HBr to 1,3-butadiene above room temperature 'leads predominantly to the thermodynamically more stable 1,4 adduct, 1-bromo-2-butene'. It gives 'above room temperature', not 40 °C, and no ratio in its text."
+  - shows: equilibration of the kinetic product
+    substrate: (±)-3-bromobut-1-ene
+    product: an equilibrium mixture rich in (E)-1-bromobut-2-ene
+    reagents:
+      - HBr (catalytic)
+    solvent: none
+    temperature: 40 °C
+competes_with:
+  - 1,2-addition, which stays significant even at equilibrium.
+  - Addition of a second HBr to the remaining C=C bond, if HBr is in excess.
+  - Radical-chain addition of HBr, if peroxides are present.
+fails_when:
+  - >
+    The temperature is so low, or the time so short, that the products can't
+    re-ionize. Both adducts still form, but in the kinetic ratio, which for
+    buta-1,3-diene favors the 1,2-adduct.
+  - >
+    The 1,4-adduct is not the more stable one. With 4-methylpenta-1,3-diene,
+    for example, the 1,2-adduct has the more substituted C=C bond, so
+    equilibration does not favor 1,4-addition.
+evidence:
+  - >
+    The 1,2-rich mixture formed at low temperature changes to the 1,4-rich
+    mixture on warming with HBr, and either pure adduct gives the same final
+    mixture. So the adducts interconvert, which fits ionization back to a
+    shared allylic cation.
+  - The equilibrium favors 1-bromobut-2-ene, which has a disubstituted C=C bond, over 3-bromobut-1-ene, which has a monosubstituted one, in line with the usual order of alkene stability.
+related:
+  - id: diene-hbr-1-2-addition
+    relation: contrast
+    note: the same intermediate under kinetic control
+  - id: sn1
+    relation: uses
+    note: equilibration is ionization of an allylic bromide and recapture of bromide, at either end
+  - id: cuprate-conjugate-addition
+    relation: contrast
+    note: 1,4-addition of a nucleophile to an enone, a different mechanism
+  - id: alkene-hydrohalogenation
+    relation: variant
+    note: the same addition to an isolated alkene, where only one cation carbon can be captured
+  - id: radical-hbr-addition
+    relation: contrast
+    note: the radical-chain pathway that peroxides open
+safety:
+  - Buta-1,3-diene is an extremely flammable gas and a carcinogen. HBr is a toxic, corrosive gas.
+  - Allylic bromides are lachrymators and alkylating agents. Handle them in a hood.
+provenance:
+  origin: original table, section 7, "Electrophilic 1,4-addition"
+  changes:
+    - Named the product (E)-1-bromobut-2-ene (Fable 5.2, Gemini 4 Carbon).
+    - Added re-ionization as the step that sets the thermodynamic ratio, and said that heating alone doesn't establish equilibrium without time (Fable 5.2, GPT-6.2 Astra, Gemini 4 Carbon).
+    - Removed the 85% figure (GPT-6.2 Astra).
+    - "v2: revised from the GPT-6.2 Astra and Gemini 4 Carbon reviews, judged by Fable 5.2: limited the disubstituted-alkene, (E) and no-stereocenter statements to buta-1,3-diene, and said that other dienes can give a racemic stereocenter or a more stable 1,2-adduct; labeled 3-bromobut-1-ene as (±); split re-ionization and recapture into two steps; replaced \"heat\" as a reagent with catalytic HBr; said that low temperature stops equilibration, not 1,4-capture; added radical addition and second addition as competitors, a safety section, and links to alkene-hydrohalogenation and radical-hbr-addition."
+    - "v3: added two read sources (LibreTexts and Wikipedia) to example 1 (Fable 5.2). Example 2 has no source. No Organic Syntheses procedure fits. No example was changed."
+  checked: false

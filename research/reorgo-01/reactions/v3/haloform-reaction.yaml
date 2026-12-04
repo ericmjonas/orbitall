@@ -1,0 +1,104 @@
+id: haloform-reaction
+name: Haloform reaction
+also_known_as: [iodoform test]
+area: enols-enolates
+weeks:
+  taught: S2-W11
+  order: 6
+priority: optional
+summary: >
+  A methyl ketone with halogen and hydroxide is halogenated three times on the
+  methyl group, and then hydroxide cleaves off CX₃⁻. The products in base are
+  a carboxylate with one carbon fewer and haloform, CHX₃; acid workup gives
+  the carboxylic acid. It is the base-promoted contrast to acid-catalyzed
+  monohalogenation.
+outcome:
+  regiochemistry: >
+    Only a methyl group next to the carbonyl is cleaved off, because only a
+    carbon with three halogens can leave, as CX₃⁻. On the methyl carbon, each
+    halogen makes the remaining α-H more acidic, so halogenation goes on there
+    until it is CX₃. If the other α carbon has hydrogens too, it can also be
+    halogenated, which lowers the yield, so the reaction is cleanest when that
+    side has none.
+  stereochemistry: >
+    Not applicable. The halogenated carbon leaves as CHX₃, and no new
+    stereocenter forms. A stereocenter with an H at the other α carbon can
+    epimerize in the base.
+steps:
+  - primitives: [proton-transfer]
+    text: Hydroxide removes an α-H from the methyl group, giving the enolate.
+    via: {kind: intermediate, name: enolate}
+  - primitives: [electrophilic-addition]
+    text: >
+      The enolate carbon attacks X₂, and halide leaves. Steps 1 and 2 repeat
+      twice more, each time more easily than the last, giving the
+      trihalomethyl ketone. In all, the reaction uses three X₂ and four
+      hydroxide ions.
+    via: {kind: intermediate, name: trihalomethyl ketone}
+  - primitives: [nucleophilic-addition]
+    text: Hydroxide adds to the carbonyl carbon.
+    via: {kind: intermediate, name: tetrahedral intermediate}
+  - primitives: [tetrahedral-collapse]
+    text: >
+      The C=O reforms and expels CX₃⁻, which the three halogens stabilize
+      enough to act as a leaving group.
+    via: {kind: intermediate, name: carboxylic acid and CX₃⁻}
+  - primitives: [proton-transfer]
+    text: >
+      CX₃⁻ takes the proton from the carboxylic acid, giving the carboxylate
+      and CHX₃. This step is effectively irreversible.
+  - primitives: [proton-transfer]
+    text: Acid workup protonates the carboxylate. This is needed only to isolate the acid; the haloform has already formed.
+examples:
+  - shows: the iodoform test, in which only the methyl group can be cleaved off as CHI₃
+    substrate: butan-2-one
+    product: propanoic acid + CHI₃ (iodoform)
+    reagents: [I₂ (excess), NaOH (aq), then H₃O⁺ workup]
+    solvent: H₂O
+    notes: CHI₃ is a yellow solid that comes out of the basic mixture, which is the basis of the iodoform test for methyl ketones. Ethanal gives the test too. So do ethanol and alcohols CH₃CH(OH)R, which the halogen in base first oxidizes to ethanal or a methyl ketone.
+  - shows: a preparative use
+    substrate: acetophenone
+    product: benzoic acid + CHCl₃
+    reagents: ["NaOCl (aq, excess)", NaOH, then Na₂SO₃ (aq), then H₃O⁺ workup]
+    solvent: H₂O
+    notes: Hypochlorite, by way of HOCl, supplies the electrophilic chlorine in place of Cl₂. Sulfite destroys the leftover hypochlorite before the acid is added. Acetophenone has no other α-H, so nothing else is halogenated.
+    sources:
+      - doi: 10.15227/orgsyn.069.0238
+        match: analogous
+        read: false
+        note: "Title: SYNTHESIS OF ALKYL PROPANOATES BY A HALOFORM REACTION OF A TRICHLORO KETONE: ETHYL 3,3-DIETHOXYPROPANOATE. It supports only the cleavage step: a trichloromethyl ketone that is already made, giving an ester, not acetophenone with hypochlorite giving an acid. Chosen from the title; conditions not read."
+competes_with:
+  - Halogenation at the other α carbon, when it has hydrogens, as in RCH₂COCH₃.
+fails_when:
+  - The ketone has no methyl group next to the carbonyl. Its α carbons are still halogenated, but no CX₃ group can form, so the C–C bond isn't cleaved.
+evidence:
+  - >
+    Monohalo and dihalo ketones don't accumulate in base, because each
+    halogenation is faster than the one before; CHX₃ is isolated as a
+    product.
+  - >
+    The rate of base-promoted halogenation of a ketone is proportional to the
+    ketone and hydroxide concentrations and doesn't depend on the halogen
+    concentration, and chlorine, bromine and iodine react at the same rate. So
+    the slow step is forming the enolate, which the halogen then traps
+    quickly.
+  - Trihalomethyl ketones made separately are cleaved quickly by aqueous hydroxide alone, giving the carboxylate and CHX₃.
+related:
+  - id: alpha-halogenation
+    relation: contrast
+    note: in acid, the reaction goes through the enol, and the first halogen slows further reaction
+  - id: keto-enol-tautomerization
+    relation: contrast
+    note: the same enolate forms in base, but here halogen traps it on carbon
+  - id: ester-saponification
+    relation: contrast
+    note: the same addition, collapse and final proton transfer, with CX₃⁻ leaving instead of an alkoxide
+safety:
+  - Bleach (NaOCl) releases Cl₂ if acidified; add the acid for workup only after excess hypochlorite is destroyed, for example with aqueous sodium sulfite.
+  - Chloroform and bromoform are toxic.
+provenance:
+  origin: added from the reviews (Fable 5.2, Gemini 4 Carbon)
+  changes:
+    - "v2: revised from the GPT-6.2 Astra and Gemini 4 Carbon reviews, judged by Fable 5.2: no longer says only the methyl side of butan-2-one reacts, since the other α carbon is halogenated too, and gives the real reason only methyl is cleaved (CX₃⁻ needs three halogens); the bleach example now destroys hypochlorite before acid is added; alcohol oxidation moved out of competes_with; keto-enol-tautomerization relabeled contrast; added the kinetic evidence, the stoichiometry and a link to ester-saponification."
+    - "v3: looked for published sources for the examples (Fable 5.2). 1 of 2 examples has a source: one Organic Syntheses procedure chosen from its title, for the cleavage step of a related compound. None was read. No example was changed."
+  checked: false

@@ -1,0 +1,85 @@
+id: azide-reduction-amine-synthesis
+name: Primary amines from alkyl halides by azide substitution and reduction
+also_known_as: [azide route to amines, Staudinger reduction (for the PPh₃ step)]
+area: amines
+weeks:
+  taught: S2-W8
+  order: 3
+priority: recommended
+summary: >
+  Azide ion displaces a halide or sulfonate by SN2, and the alkyl azide is
+  then reduced to the primary amine with loss of N₂. The alkyl azide is not
+  nucleophilic, so there is no overalkylation. Azide is a strong nucleophile
+  and a weak base, so the SN2 step works even at secondary carbons.
+outcome:
+  regiochemistry: Not applicable. Nitrogen ends up where the leaving group was.
+  stereochemistry: >
+    Inversion at carbon in the SN2 step. The reduction doesn't touch the C–N
+    bond, so the amine has the configuration of the azide.
+steps:
+  - primitives: [backside-substitution]
+    text: >
+      Azide attacks the carbon bearing bromide from the back side, inverting
+      it, and bromide leaves.
+    via: {kind: transition-state, name: SN2 transition state}
+  - primitives: [nucleophilic-addition]
+    text: >
+      In the Staudinger reduction, triphenylphosphine adds to the terminal
+      nitrogen of the azide.
+    via: {kind: intermediate, name: phosphazide}
+  - primitives: [heterolysis]
+    text: >
+      The phosphazide closes to a four-membered P–N–N–N ring, which breaks
+      apart to lose N₂.
+    via: {kind: intermediate, name: iminophosphorane (R–N=PPh₃)}
+  - primitives: [nucleophilic-addition, proton-transfer]
+    text: Water adds to phosphorus and protons move to nitrogen.
+  - primitives: [heterolysis, proton-transfer]
+    text: >
+      The P–N bond breaks, releasing the primary amine and triphenylphosphine
+      oxide, whose strong P=O bond drives the step.
+examples:
+  - shows: inversion at a secondary carbon, kept through the reduction
+    substrate: (S)-2-bromooctane
+    product: (R)-octan-2-amine
+    reagents: [NaN₃ in DMF, then PPh₃ in THF, then H₂O]
+    solvent: DMF, then THF
+    notes: The intermediate is (R)-2-azidooctane.
+  - shows: other reducing agents for the azide
+    substrate: 1-azido-2-phenylethane
+    product: 2-phenylethan-1-amine
+    reagents: [LiAlH₄, then aqueous workup]
+    solvent: Et₂O
+    notes: H₂ with Pd/C also reduces azides to amines, but also reduces alkenes.
+competes_with:
+  - E2 elimination at hindered secondary carbons, though azide's low basicity keeps it small.
+fails_when:
+  - The substrate is tertiary, aryl or vinyl (no SN2).
+  - With LiAlH₄ or H₂, other reducible groups in the molecule are reduced too. The Staudinger reduction avoids this.
+evidence:
+  - An enantioenriched secondary substrate gives the amine of inverted configuration.
+  - In the Staudinger reduction N₂ is given off, and the iminophosphorane can be isolated before water is added.
+related:
+  - id: sn2
+    relation: uses
+  - id: gabriel-synthesis
+    relation: contrast
+    note: also avoids overalkylation, but works mainly at primary carbons
+  - id: amine-alkylation
+    relation: contrast
+    note: direct alkylation overalkylates
+  - id: curtius-rearrangement
+    relation: contrast
+    note: also uses an azide, an acyl azide, and loses N₂
+  - id: mitsunobu-reaction
+    relation: contrast
+    note: can install azide at an alcohol carbon with inversion
+safety:
+  - Sodium azide is highly toxic. With acid it gives HN₃, which is volatile, toxic and explosive.
+  - Small organic azides can explode. Don't mix NaN₃ with CH₂Cl₂, which can give explosive diazidomethane.
+provenance:
+  origin: added from the reviews (Gemini 4 Carbon; also Fable 5.2)
+  changes:
+    - New reaction, the azide route to primary amines (Fable 5.2, Gemini 4 Carbon).
+    - Used a stereodefined secondary substrate to show inversion in the SN2 step.
+  checked: false

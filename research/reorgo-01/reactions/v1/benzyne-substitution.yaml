@@ -1,0 +1,75 @@
+id: benzyne-substitution
+name: Nucleophilic substitution through benzyne
+also_known_as: [elimination–addition aromatic substitution, aryne mechanism]
+area: aromatic-substitution
+weeks:
+  taught: S2-W13
+priority: recommended
+summary: >
+  An unactivated aryl halide and a very strong base such as NaNH₂ give
+  substitution by elimination and then addition. The base removes the proton
+  next to the halogen, halide leaves, and the result is benzyne, a strained
+  ring with a very reactive "triple bond". A nucleophile then adds to either
+  end. So the new group can end up on the carbon that held the halogen or on
+  the one next to it.
+outcome:
+  regiochemistry: >
+    The nucleophile adds to either end of the benzyne. With a substituent on
+    the ring this gives a mixture (cine substitution), unless an inductive
+    effect favors one end. The nucleophile adds so that the aryl anion forms
+    closer to an electron-withdrawing group such as OMe.
+  stereochemistry: Not applicable. The product is a planar aromatic ring.
+steps:
+  - primitives: [proton-transfer]
+    text: Amide ion removes the proton ortho to the halogen, giving an aryl anion.
+    via:
+      kind: intermediate
+      name: ortho-haloaryl anion
+  - primitives: [heterolysis]
+    text: Chloride leaves, giving benzyne. The new π bond is made from two sp² orbitals in the ring plane, so it is weak.
+    via:
+      kind: intermediate
+      name: benzyne
+  - primitives: [nucleophilic-addition]
+    text: Amide ion adds to one end of the benzyne triple bond, giving a new aryl anion.
+  - primitives: [proton-transfer]
+    text: NH₃ protonates the aryl anion, giving the aniline and regenerating NH₂⁻.
+examples:
+  - shows: cine substitution gives a mixture of positions
+    substrate: 4-chlorotoluene
+    product: 4-methylaniline and 3-methylaniline, as a mixture
+    reagents: [NaNH₂]
+    solvent: liquid NH₃
+    temperature: −33 °C
+  - shows: an inductive substituent controls where the nucleophile adds
+    substrate: 2-bromoanisole (1-bromo-2-methoxybenzene)
+    product: 3-methoxyaniline
+    reagents: [NaNH₂]
+    solvent: liquid NH₃
+    temperature: −33 °C
+    notes: The amide adds to the benzyne carbon meta to OMe, so the aryl anion forms next to the electronegative OMe group.
+competes_with:
+  - Mixtures of position isomers whenever the benzyne is unsymmetrical.
+fails_when:
+  - There is no hydrogen ortho to the halogen. No benzyne can form, and the halide doesn't react.
+evidence:
+  - Chlorobenzene labeled with ¹⁴C at C1 gives aniline with the label split about equally between C1 and C2, as expected from a symmetrical intermediate (Roberts).
+  - Aryl halides with substituents on both ortho positions don't react with NaNH₂.
+  - Benzyne can be trapped as a Diels–Alder adduct, for example with furan.
+related:
+  - id: snar
+    relation: contrast
+    note: an activated ring, and ipso substitution only
+  - id: e2
+    relation: contrast
+    note: the elimination step, here with a stepwise anion
+  - id: diels-alder
+    relation: contrast
+    note: benzyne is a reactive dienophile and can be trapped this way
+safety:
+  - NaNH₂ reacts violently with water, and old samples can form explosive peroxides. Liquid ammonia boils at −33 °C and is toxic.
+provenance:
+  origin: added from the reviews (Fable 5.2, GPT-6.2 Astra, Gemini 4 Carbon)
+  changes:
+    - Added benzyne as the contrast to SNAr (all three reviews).
+  checked: false

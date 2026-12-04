@@ -1,0 +1,76 @@
+id: eas-meta-director
+name: Electrophilic substitution of a deactivated ring (meta director)
+area: aromatic-substitution
+weeks:
+  taught: S1-W14
+  order: 7
+priority: core
+summary: >
+  A substituent that withdraws electrons by resonance and induction (NO₂,
+  CO₂R, COR, CN, SO₃H, NR₃⁺) makes the ring react more slowly than benzene and
+  sends the electrophile meta. Ortho or para attack would put positive charge
+  on the ring carbon next to the electron-poor group; meta attack avoids that.
+  Meta is the least bad position, not a good one.
+outcome:
+  regiochemistry: Meta major. Ortho and para minor.
+  stereochemistry: Not applicable. The product is a planar aromatic ring.
+steps:
+  - primitives: [proton-transfer, heterolysis]
+    text: Sulfuric acid protonates nitric acid, and water leaves to give the nitronium ion.
+    via:
+      kind: intermediate
+      name: nitronium ion
+  - primitives: [electrophilic-addition]
+    text: >
+      The ring attacks NO₂⁺ meta to the ester. In the arenium ion from meta
+      attack, the positive charge sits on C2, C4 and C6 but never on C1, the
+      carbon bearing the ester. Ortho or para attack would put it on C1, right
+      next to the δ+ carbonyl carbon. This is the slow step, slower than for
+      benzene.
+    via:
+      kind: intermediate
+      name: arenium ion with the charge kept off the ester-bearing carbon
+  - primitives: [proton-transfer]
+    text: HSO₄⁻ or water removes the proton from the sp³ carbon, and the ring becomes aromatic again.
+examples:
+  - shows: meta selectivity on a deactivated ring
+    substrate: methyl benzoate
+    product: methyl 3-nitrobenzoate (major)
+    reagents: [concentrated HNO₃, concentrated H₂SO₄]
+    solvent: none (the acid mixture)
+    temperature: ice bath, kept below about 15 °C
+    notes: Kept cold to avoid a second nitration. The ortho and para isomers are minor.
+  - shows: the same rule with a different electrophile
+    substrate: nitrobenzene
+    product: 1-bromo-3-nitrobenzene
+    reagents: [Br₂, FeBr₃]
+    solvent: none
+    temperature: heated
+    notes: The reaction needs heating because the ring is strongly deactivated.
+competes_with:
+  - Ortho and para substitution, as minor products.
+fails_when:
+  - Friedel–Crafts alkylation or acylation is tried. Strongly deactivated rings don't react.
+evidence:
+  - Nitrobenzene reacts so slowly in Friedel–Crafts reactions that it is used as their solvent, so a meta director lowers the rate at every position.
+  - The meta preference matches where the arenium ion keeps its positive charge away from the substituent; meta σ constants of these groups are large and positive, consistent with a cationic transition state.
+related:
+  - id: eas-ortho-para-activator
+    relation: contrast
+  - id: eas-halogen-director
+    relation: contrast
+    note: also deactivating, but ortho/para
+  - id: eas-nitration
+    relation: variant
+    note: the same reaction on benzene
+  - id: snar
+    relation: contrast
+    note: electron-withdrawing groups that slow EAS speed up SNAr
+safety:
+  - The nitrating mixture is strongly corrosive and the reaction is exothermic.
+provenance:
+  origin: added from the reviews (Fable 5.2, GPT-6.2 Astra, Gemini 4 Carbon)
+  changes:
+    - Added a meta-director, using nitration of methyl benzoate (Fable 5.2, GPT-6.2 Astra).
+    - Added why deactivated rings fail in Friedel–Crafts reactions (GPT-6.2 Astra).
+  checked: false
