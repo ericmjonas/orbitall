@@ -66,6 +66,20 @@ SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 RUN curl -fsSL https://claude.ai/install.sh | bash -s "$CLAUDE_CODE_VERSION" \
     && "$HOME_DIR/.local/bin/claude" --version
 
+# Cloudflare's Wrangler, with Node.js and npm from Ubuntu. Ubuntu's npm has no
+# cooldown setting, so the version is pinned, and --before limits its
+# dependencies to versions released before that date. Keep the date at least
+# 14 days in the past, and on or after the day the pinned version came out.
+ARG WRANGLER_VERSION=4.165.0
+ARG WRANGLER_BEFORE=2026-11-19
+RUN sudo apt-get update \
+    && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+        nodejs npm \
+    && sudo rm -rf /var/lib/apt/lists/* \
+    && sudo npm install -g --before="$WRANGLER_BEFORE" "wrangler@$WRANGLER_VERSION" \
+    && sudo rm -rf /root/.npm \
+    && wrangler --version
+
 # Interactive shells activate the env, which also sets variables that Rust and
 # Quarto need. For other commands, such as `docker exec <name> <command>`, use
 # `micromamba run -n <env> <command>`. The PATH and CONDA_PREFIX below are a

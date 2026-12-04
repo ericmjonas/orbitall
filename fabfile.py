@@ -450,6 +450,11 @@ CREDENTIALS = NAMES.get("credentials", {})
 
 # Folders on the host that new workcontainers mount read-only, from project.toml.
 READ_ONLY_MOUNTS = NAMES.get("workcontainers", {}).get("read_only", {})
+
+# The size of /dev/shm in new workcontainers, from project.toml.
+SHM_SIZE = str(NAMES.get("workcontainers", {}).get("shm_size", "64m"))
+if not re.fullmatch(r"[0-9]+[bkmg]?", SHM_SIZE):
+    abort(f"project.toml: bad shm_size {SHM_SIZE!r}; use a size such as 8g")
 CONTAINER_CREDENTIALS = CONTAINER_HOME / "credentials.sh"
 CONTAINER_CREDENTIAL_FILES = CONTAINER_HOME / ".credentials"
 LOAD_CREDENTIALS = "[ -r ~/credentials.sh ] && . ~/credentials.sh"
@@ -654,7 +659,8 @@ def workcontainer_create(slug):
             f"--label {SLUG_LABEL}={slug} --label {quote(f'{PROJECT}.main={MAIN}')}"
         )
         local(
-            f"docker run -d --init --name {name} --hostname {slug} {labels} "
+            f"docker run -d --init --shm-size {SHM_SIZE} --name {name} "
+            f"--hostname {slug} {labels} "
             f"-e WORKCONTAINER={slug} {mounts} {WORKCONTAINER_IMAGE}"
         )
     elif status != "running":

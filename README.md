@@ -106,6 +106,11 @@ Each one is a folder in `~/orbitall-workcontainers/` (`WORKCONTAINER_DIR` in
 | the main checkout | `/mnt/orbitall-main`, read-only |
 | each folder in `project.toml`'s `[workcontainers.read_only]`, such as `~/software` | its path there, such as `/opt/software`, read-only |
 
+Each container's shared memory, `/dev/shm`, is 8 GB rather than Docker's 64 MB,
+since parallel programs such as ORCA need more. It's memory, used only as programs
+fill it; change it with `shm_size` in `project.toml`. Files that crashed jobs
+leave in `/dev/shm` use memory until they're deleted or the container stops.
+
 The container's user is you, with the same name, user ID and home folder path,
 so files made inside are yours. The clone's worktrees use relative paths, so Git
 finds them both inside and out; this needs Git 2.48 or newer on the host. The
@@ -117,7 +122,9 @@ Inside, the env is called `orbitall`, like the main env, and is active in every
 shell. Install packages there as usual, following [SECURITY.md](SECURITY.md); the
 cooldowns are already set. `sudo apt install` also works. Installed packages last
 until the workcontainer is removed, so add the ones you want to keep to
-`environment.yml`. The image doesn't include TeX, so the book doesn't build there.
+`environment.yml`. The image also has Node.js, npm and Cloudflare's Wrangler
+(`wrangler`), pinned in `workcontainer/Dockerfile`. It doesn't include TeX, so
+the book doesn't build there.
 
 The image is made from `workcontainer/Dockerfile` and `environment.yml`, with
 the env already installed, so new containers start with it ready.

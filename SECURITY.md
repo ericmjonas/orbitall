@@ -163,6 +163,12 @@ base image, the micromamba image and Claude Code to versions that were at least
 Claude Code's updater is off, so it stays at that version. `apt` packages have
 no cooldown; they come from Ubuntu's own repositories.
 
+Wrangler is installed with Ubuntu's npm 9.2, which has no cooldown setting. The
+Dockerfile pins its version, and npm's `--before` option limits its dependencies
+to versions released before a date at least 14 days in the past. npm installs
+inside a workcontainer get no cooldown: pin an exact version at least 14 days
+old, and pass `--before` with a date at least 14 days ago.
+
 ## Urgent security fixes
 
 The cooldown also delays security fixes. If you can't wait 14 days for one:

@@ -43,6 +43,12 @@ export = ["ANTHROPIC_KEY"]
 file = "~/.ssh/gemini-api-key"
 export = ["GEMINI_KEY", "GEMINI_API_KEY"]
 
+[workcontainers]
+# The size of /dev/shm, shared memory, in new workcontainers. Docker's default
+# of 64m is too small for parallel programs such as ORCA. It's memory, used
+# only as programs fill it, and each workcontainer has its own.
+shm_size = "8g"
+
 # Folders on the host that new workcontainers mount read-only, as
 # "folder on the host" = "path inside the container". ~ and $USER are expanded.
 # A folder that doesn't exist on this machine is skipped.
