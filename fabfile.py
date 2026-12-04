@@ -922,3 +922,11 @@ def log_preview():
     """Open a live preview of the Quarto log. Press Ctrl-C to stop."""
     with lcd(str(HERE)):
         local("quarto preview log")
+
+
+@task
+def log_deploy():
+    """Put the built log on Cloudflare: live from main, a preview from a branch."""
+    branch = quiet("git branch --show-current")
+    with lcd(str(HERE)):
+        local("wrangler deploy" if branch == "main" else "wrangler preview")

@@ -4,3 +4,6 @@ __pycache__/
 delphi/examples/*.json
 delphi/examples/*.jsonl
 delphi/examples/*.html
+
+# Wrangler's local state (see wrangler.jsonc)
+.wrangler/

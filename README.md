@@ -191,7 +191,11 @@ In the project's env, run:
 ```sh
 fab log_build      # build the site; home page: log/_site/index.html
 fab log_preview    # live preview that updates as you edit; Ctrl-C to stop
+fab log_deploy     # put the built site on Cloudflare: live from main, a preview from a branch
 ```
+
+`log_deploy` sends `log/_site/` as it is, so run `log_build` first. It needs
+Wrangler, logged in to Cloudflare; `wrangler.jsonc` names the Worker.
 
 These use the log in the checkout or worktree you run them from. In a worktree,
 use its own env.
