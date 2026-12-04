@@ -44,6 +44,10 @@ projects.
   review of Delphi, which found that a run could overwrite its own molecule
   file; Delphi now refuses to. Not yet checked: anything on macOS, a whole
   calculation with f functions, and the HTML report in a browser.
+- [reorgo-01](research/reorgo-01/README.md): a two-semester undergraduate
+  organic chemistry syllabus, and one file for each of the 149 reactions it
+  teaches, compiled into pages by week, by area and by mechanism step. None of
+  the reaction files is checked against a textbook yet.
 
 ## Delphi
 
