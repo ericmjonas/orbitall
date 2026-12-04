@@ -66,7 +66,8 @@ MICROMAMBA = quote(os.environ.get("MAMBA_EXE") or "micromamba")
 # Git-ignored files that worktree_remove may delete, because they can be rebuilt.
 REBUILDABLE = re.compile(
     rf"{PACKAGE}/target/|{PACKAGE}/pysrc/{PACKAGE}/native\.[^/]+\.(so|pyd)"
-    r"|log/(_site|\.quarto)/|docs/dftiaw2/build/"
+    r"|log/(_site|\.quarto)/|docs/dftiaw2/build/|\.wrangler/"
+    r"|(.+/)?[^/]+\.egg-info/.*"
     r"|(.+/)?(__pycache__|\.pytest_cache|\.ruff_cache)/.*|(.+/)?\.DS_Store"
 )
 
