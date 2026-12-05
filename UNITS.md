@@ -9,10 +9,23 @@ same values.
 ```python
 from orbitall import units
 
-units.Quantity(1.0, "hartree").to("eV").magnitude  # 27.21138624598103
-positions = units.Quantity(coordinates, "bohr").to("angstrom").magnitude
-force = 0.1 * units.eV / units.angstrom  # any pint unit, by name
+energy = 1.5 * units.hartree
+energy.to(units.eV).magnitude                      # 40.81707936897...
+force = 0.1 * units.eV / units.angstrom
+
+units.HARTREE_IN_EV                                # 27.21138624598103
+positions_in_angstrom = positions_in_bohr * units.BOHR_IN_ANGSTROM
 ```
+
+`orbitall/pysrc/orbitall/units.py` names the units the project uses:
+`angstrom`, `bohr`, `eV`, `hartree`, `kcal_per_mol`, `kJ_per_mol`, `amu`, `fs`,
+`e`, `kelvin`, `debye` and `boltzmann_constant`. It also has plain numbers such
+as `HARTREE_IN_EV` and `BOHR_IN_ANGSTROM`, for code that works with bare
+arrays. Every unit is pint's, and every number is worked out by pint when the
+module loads; none is typed in. To use a unit that isn't there, add it there.
+
+`units.Quantity(1.0, "hartree")` reads a unit from a string. Use it for the
+unit strings that `orbitall.molsim` keeps for each column.
 
 `import orbitall` doesn't load `orbitall.units`, so code that needs no units
 doesn't pay the 0.1 seconds that importing pint takes.
@@ -75,9 +88,11 @@ So:
 
 ## A pint habit to know
 
-pint keeps "per mole" as a dimension, so `kcal/mol` doesn't convert to eV
-directly. Divide by Avogadro's constant:
+pint keeps "per mole" as a dimension, so its own `kcal/mol` doesn't convert to
+eV directly. `units.kcal_per_mol` and `units.kJ_per_mol` are already divided by
+Avogadro's constant, so they do:
 
 ```python
-units.Quantity(1.0, "kcal/mol / avogadro_constant").to("eV")
+(1.0 * units.kcal_per_mol).to(units.eV)
+units.KCAL_PER_MOL_IN_EV
 ```

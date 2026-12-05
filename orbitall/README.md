@@ -40,12 +40,15 @@ Whenever code needs a unit or a conversion factor, it gets it from
 ```python
 from orbitall import units
 
-units.Quantity(1.0, "hartree").to("eV").magnitude
+(1.5 * units.hartree).to(units.eV).magnitude
+units.HARTREE_IN_EV  # a plain number, worked out by pint
 ```
 
 Don't type physical constants or conversion factors into code, and don't make
-a registry of your own. `import orbitall` doesn't load `orbitall.units`, so
-code that needs no units doesn't import pint. Not all existing code does this yet; new code must.
+a registry of your own. The units the project uses are named in
+`pysrc/orbitall/units.py`; to use another, add it there. `import orbitall`
+doesn't load `orbitall.units`, so code that needs no units doesn't import
+pint. Not all existing code does this yet; new code must.
 [`UNITS.md`](../UNITS.md) has the rules, which units we store, and how pint's
 values differ from ASE's.
 
