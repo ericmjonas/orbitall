@@ -700,10 +700,11 @@ In order, each usable on its own:
 1. **The three schemas, in Python**: the column table defined once, the
    schemas built from it and from the codec's state columns, and reading and
    writing files with pyarrow.
-1. **The ASE and XYZ converters.**
-1. **The OMol25 importer**, tested on the 400 rows we have.
 1. **`Calculation` and `Properties` in Rust, and perhaps a Rust codec**, when
    Rust code first needs them, such as Delphi's.
+
+**Not yet** (decided on 2026-12-05): the ASE and XYZ converters, and the
+OMol25 importer. Their design is under [Converters](#converters).
 
 None of this needs a new crate. pyarrow goes in `environment.yml` and the
 package's Python dependencies, from the codec's step on.
