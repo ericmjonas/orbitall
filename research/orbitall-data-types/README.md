@@ -18,11 +18,9 @@ output is in [`measurements.txt`](measurements.txt).
    and multiplicity. It is enough to start a calculation or continue a
    molecular dynamics run.
 
-   Two more are designed here but not built in Rust yet (decided on
-   2026-12-05): `Calculation`, how a result was computed, and `Properties`,
-   what was computed. For now they exist only as columns in the file, which
-   Python reads and writes with pyarrow. A row on disk is a state, and
-   optionally a calculation and its properties.
+   Results aren't a Rust type yet (decided on 2026-12-05). They are columns
+   in the file, which Python reads and writes with pyarrow. A row on disk is a
+   state, a `meta` column of JSON, and optionally results.
 2. **Explicit schemas, each built from the one before.** `molsim.output` is
    the columns of `molsim.input` plus energy and forces, and
    `molsim.output.rich` is those plus every other property. The columns are
@@ -42,8 +40,9 @@ output is in [`measurements.txt`](measurements.txt).
    ways ([traps](#traps-we-found)).
 5. **Missing means null.** Never NaN, zero, or an empty list. A column that
    isn't in the file is the same as a column of nulls.
-6. **Every result says how it was computed**, in ordinary columns next to it.
-   The same structure computed with two methods is two rows.
+6. **Every row has a `meta` column of JSON** for everything else about it:
+   where it came from, and which program and method computed it. There are no
+   separate columns for those (decided on 2026-12-05).
 7. **Float64 everywhere, no dictionary encoding for floats.** Float32 would
    lose up to 9 meV on the OMol25 total energies we have. pyarrow's default
    settings make float columns 25% *larger* than the raw numbers
@@ -254,7 +253,7 @@ From their documentation; we didn't run these.
 
 | Ours | QCSchema | ASE | OMol25 | Elsewhere |
 |---|---|---|---|---|
-| `atomic_numbers` | `symbols` | `numbers` | `numbers` | `atomnos` (cclib), `species` (H5MD) |
+| `atomicnos` | `symbols` | `numbers` | `numbers` | `atomnos` (cclib), `atomic_numbers` (ColabFit, SPICE), `species` (H5MD) |
 | `positions`, Å | `geometry`, bohr | `positions`, Å | `positions`, Å | `conformations`, bohr (SPICE) |
 | `velocities` | none | `momenta` | none | `velocity` (H5MD), nm/ps (OpenMM) |
 | `masses`, amu | `masses`, isotope by default | `masses`, average by default | none | `atommasses` (cclib) |
@@ -304,7 +303,7 @@ proposal.
 
 ```rust
 pub struct AtomState {
-    atomic_numbers: Vec<u8>,
+    atomicnos: Vec<u8>,
     positions: Vec<[f64; 3]>,           // Å
     velocities: Option<Vec<[f64; 3]>>,  // √(eV/amu)
     masses: Option<Vec<f64>>,           // atomic mass units
@@ -330,21 +329,14 @@ pub struct AtomState {
 **The rest isn't built in Rust yet.** Results are plain columns, added and
 read in Python with pyarrow, next to the state columns the codec makes. When
 Delphi or a Rust dynamics code needs to hand back results as a type, that is
-the time to build the two types below.
+the time to build the type below.
 
 The column table still has to be defined once. It lives in Python, with the
 codec.
 
-When they are built, `Calculation` is a few strings: `program`,
-`program_version`, `method`, `basis`, the program's own `keywords` as JSON
-text, and whether it was `unrestricted`.
-
-`Properties` is a struct of optional fields, one per property column in the
+`Properties` would be a struct of optional fields, one per property column in the
 table below. It is a struct and not a map of names to arrays, so that Rust
 code gets `properties.forces` with a type, and a misspelt name doesn't compile.
-
-`Record` is an optional `id`, an `AtomState`, an optional `Calculation` and a
-`Properties`.
 
 From Python, the same types, wrapped thinly as Delphi's are, with arrays as
 NumPy arrays:
@@ -352,7 +344,7 @@ NumPy arrays:
 ```python
 from orbitall import molsim
 
-state = molsim.AtomState(atomic_numbers=[8, 1, 1], positions=xyz, charge=0, multiplicity=1)
+state = molsim.AtomState(atomicnos=[8, 1, 1], positions=xyz, charge=0, multiplicity=1)
 state.positions                                   # NumPy array, shape (3, 3), in Å
 
 columns = molsim.to_arrow([state, other])         # the six state columns, as Arrow
@@ -369,15 +361,15 @@ Decided on 2026-12-05: schemas are explicit and named, and each includes the
 one before it, as a Python dict would with `**`:
 
 ```python
-input = {**atom_state()}
-output = {**input, **calculation(), "energy": ..., "forces": ...}
+input = {**atom_state(), "meta": ...}
+output = {**input, "energy": ..., "forces": ...}
 output_rich = {**output, **more_properties()}
 ```
 
 | Schema | Columns |
 |---|---|
-| `molsim.input` | `id`, and the columns of one `AtomState` |
-| `molsim.output` | those of `molsim.input`, the calculation columns, `energy` and `forces` |
+| `molsim.input` | the columns of one `AtomState`, and `meta` |
+| `molsim.output` | those of `molsim.input`, `energy` and `forces` |
 | `molsim.output.rich` | those of `molsim.output`, and every other property column, each optional |
 
 - **Nesting means including, not Parquet structs.** The columns stay flat and
@@ -389,22 +381,29 @@ output_rich = {**output, **more_properties()}
   reader can then check a file by comparing schemas, not by inspecting data.
 - **A result row repeats the state it was computed for.** A file of results
   stands alone, and nothing has to be joined back to its inputs.
-- **A structure computed with two methods is two rows** with the same `id`.
-  That keeps the list of columns fixed, where putting the method in the
-  column's name would not.
+- **Every schema has `meta`,** because every schema includes
+  `molsim.input`. It is one JSON object per row, as text, and can be null.
+  The schema gives it no required keys. It is where a row's name, its source,
+  and the program, method and basis of a calculation go. An earlier draft had
+  columns for those; they were removed on 2026-12-05.
+- **`meta` belongs to the row, not to a state.** It takes no prefix, and it
+  isn't a field of `AtomState`.
+- **What this gives up:** a query can't filter on a key inside `meta` without
+  parsing the JSON of every row. If one key turns out to be filtered on
+  often, it can become a column then.
 
 ### Prefixes: several states in one row
 
 The codec takes a prefix, and reads or writes the columns of an `AtomState`
 under it. With the prefix `initial_`, the columns are
-`initial_atomic_numbers`, `initial_positions`, and so on. The default prefix
+`initial_atomicnos`, `initial_positions`, and so on. The default prefix
 is empty. A row can then hold several states:
 
 ```python
 optimization = {
     **atom_state("initial_"),
     **atom_state("final_"),
-    **calculation(),
+    "meta": ...,
     "final_energy": ...,
 }
 ```
@@ -429,35 +428,26 @@ Flat, top-level columns with plain names. `N` is the number of atoms. All
 floats are float64. A first draft: the property rows are the ones to argue
 about.
 
-**Identity and state**
+**`molsim.input`**
 
 | Column | Shape | Unit | Meaning |
 |---|---|---|---|
-| `id` | text | | The caller's name for the row. |
-| `atomic_numbers` | N, uint8 | | Required. |
+| `atomicnos` | N, uint8 | | Required. Atomic numbers. |
 | `positions` | N × 3 | Å | Required. |
 | `charge` | int32 | e | Required. The total charge. |
 | `multiplicity` | int32 | | Required. 2S + 1: 1 for a singlet, 2 for a doublet. |
 | `velocities` | N × 3 | √(eV/amu) | |
 | `masses` | N | amu | Null means nobody chose them. |
+| `meta` | text (JSON) | | One JSON object for the row. No required keys. |
 
-**How it was computed**
-
-| Column | Shape | Meaning |
-|---|---|---|
-| `program`, `program_version` | text | Such as `orca` and `6.1.1`. |
-| `method`, `basis` | text | Such as `wb97m-v` and `def2-tzvpd`. |
-| `keywords` | text (JSON) | The program's own settings. |
-| `unrestricted` | bool | Whether α and β orbitals could differ. |
-
-**Energy and forces**
+**`molsim.output` adds**
 
 | Column | Shape | Unit | Meaning |
 |---|---|---|---|
 | `energy` | 1 | eV | The total energy as the method defines it, with the nuclear repulsion and any dispersion term. Nothing subtracted. |
 | `forces` | N × 3 | eV/Å | Minus the gradient of `energy`. |
 
-**More properties**
+**`molsim.output.rich` adds**
 
 | Column | Shape | Unit | Meaning |
 |---|---|---|---|
@@ -603,6 +593,10 @@ small sample, so sizes are a guide, not a benchmark. The whole output is in
 The cost is per row group, not per row. A column of text that is the same in
 every row, such as `method`, costs about 100 bytes for the 400 rows.
 
+The measured file used an earlier draft's names: `atomic_numbers` for
+`atomicnos`, and separate `method`, `basis` and `program` columns where the
+proposal now has `meta`. Neither changes the sizes.
+
 ### Floats barely compress
 
 One N × 3 float64 column of the 400 rows is 290,664 bytes of raw numbers.
@@ -700,7 +694,7 @@ In order, each usable on its own:
 1. **The three schemas, in Python**: the column table defined once, the
    schemas built from it and from the codec's state columns, and reading and
    writing files with pyarrow.
-1. **`Calculation` and `Properties` in Rust, and perhaps a Rust codec**, when
+1. **`Properties` in Rust, and perhaps a Rust codec**, when
    Rust code first needs them, such as Delphi's.
 
 **Not yet** (decided on 2026-12-05): the ASE and XYZ converters, and the
