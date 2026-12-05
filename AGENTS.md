@@ -25,7 +25,7 @@ from pint's. Not all existing code does this yet; new code must. Read
 # Molsim columns
 
 When you add, remove or change a column in
-`orbitall/pysrc/orbitall/molsim/columns.py`, update its row in the column tables
+`orbitall/pysrc/orbitall/molsim/schema.py`, update its row in the column tables
 of `orbitall/docs/molsim.md` in the same change. Nothing checks this for you.
 
 # Portability

@@ -1,105 +1,50 @@
-"""The codec: AtomStates to Arrow columns and back, under a prefix."""
+"""The codec: AtomStates to Arrow columns and back, and Parquet files."""
 
+import json
+
+import numpy as np
 import pyarrow as pa
+import pyarrow.parquet as pq
 import pytest
-from orbitall.molsim import codec, columns
+from orbitall.molsim import codec, schema
 
 
 def test_states_survive_a_round_trip(water, hydrogen, hydroxide):
     states = [water, hydrogen, hydroxide]
-    table = pa.table(codec.to_arrow(states))
-    assert codec.from_arrow(table) == states
+    assert codec.from_arrow(pa.table(codec.to_arrow(states))) == states
+    assert codec.from_arrow(pa.table(codec.to_arrow([]))) == []
 
 
-def test_columns_have_the_documented_names_and_types(water):
-    arrays = codec.to_arrow([water])
-    assert list(arrays) == [
-        "atomicnos",
-        "positions",
-        "charge",
-        "multiplicity",
-        "velocities",
-        "masses",
-    ]
-    for column in columns.STATE:
-        assert arrays[column.name].type == column.kind
-    assert str(arrays["atomicnos"].type) == "list<element: uint8 not null>"
-    assert (
-        str(arrays["positions"].type)
-        == "list<element: fixed_size_list<element: double not null>[3] not null>"
-    )
-    assert arrays["charge"].type == pa.int32()
-
-
-def test_missing_velocities_and_masses_are_null(water, hydrogen):
+def test_columns_are_the_state_schemas(water, hydrogen):
     arrays = codec.to_arrow([water, hydrogen])
+    for field in schema.state_fields():
+        assert arrays[field.name].type == field.type
+    # water has velocities and no masses; hydrogen the reverse.
     assert arrays["velocities"].is_null().to_pylist() == [False, True]
-    assert arrays["masses"].is_null().to_pylist() == [True, False]
-    assert arrays["masses"].to_pylist()[1] == [1.008, 2.014]
+    assert arrays["masses"].to_pylist() == [None, [1.008, 2.014]]
 
 
-def test_a_prefix_names_every_column(water, hydrogen):
-    arrays = codec.to_arrow([water, hydrogen], prefix="final_")
-    assert all(name.startswith("final_") for name in arrays)
-    assert "final_atomicnos" in arrays
-    table = pa.table(arrays)
-    assert codec.from_arrow(table, prefix="final_") == [water, hydrogen]
-    with pytest.raises(KeyError, match="no column 'atomicnos'"):
-        codec.from_arrow(table)
-
-
-def test_one_row_can_hold_several_states(water, hydrogen, hydroxide):
+def test_a_prefix_puts_several_states_in_one_row(water, hydrogen, hydroxide):
     table = pa.table(
         {
             **codec.to_arrow([water, hydrogen], prefix="initial_"),
             **codec.to_arrow([hydroxide, None], prefix="final_"),
         }
     )
+    assert "final_atomicnos" in table.column_names
     assert codec.from_arrow(table, prefix="initial_") == [water, hydrogen]
-    assert codec.from_arrow(table, prefix="final_", optional=True) == [hydroxide, None]
-    with pytest.raises(ValueError, match="row 1 has no final_state"):
-        codec.from_arrow(table, prefix="final_")
+    assert codec.from_arrow(table, prefix="final_") == [hydroxide, None]
 
 
-def test_a_half_null_state_is_refused(water, hydrogen):
-    arrays = codec.to_arrow([water, hydrogen])
-    arrays["charge"] = pa.array([0, None], pa.int32())
-    with pytest.raises(ValueError, match="row 1: charge is null but"):
-        codec.from_arrow(pa.table(arrays), optional=True)
-    arrays = codec.to_arrow([water, None])
-    arrays["masses"] = pa.array([None, [1.0]], columns.FLOATS)
-    with pytest.raises(
-        ValueError, match="row 1: masses is filled in but atomicnos is null"
-    ):
-        codec.from_arrow(pa.table(arrays), optional=True)
-
-
-def test_a_bad_state_in_a_table_names_its_row(water):
-    arrays = codec.to_arrow([water, water])
-    arrays["multiplicity"] = pa.array([1, 2], pa.int32())
-    with pytest.raises(
-        ValueError, match="row 1: 10 electrons can't have multiplicity 2"
-    ):
-        codec.from_arrow(pa.table(arrays))
-
-
-def test_only_atom_states_are_accepted(water):
-    with pytest.raises(TypeError, match="expected an AtomState or None, got dict"):
-        codec.to_arrow([water, {}])
-
-
-def test_tables_without_velocities_or_masses_read(water):
-    arrays = codec.to_arrow([water])
-    del arrays["velocities"], arrays["masses"]
-    (state,) = codec.from_arrow(pa.table(arrays))
-    assert state.velocities is None
-    assert state.positions.tolist() == water.positions.tolist()
+def test_tables_without_velocities_or_masses_read(hydroxide):
+    table = pa.table(codec.to_arrow([hydroxide])).drop_columns(["velocities", "masses"])
+    assert codec.from_arrow(table) == [hydroxide]
 
 
 @pytest.mark.parametrize("layout", ["list of lists", "large list", "two chunks"])
 def test_other_writers_layouts_read(water, hydrogen, layout):
-    """DuckDB writes N x 3 columns as lists of plain lists, and polars as
-    large lists. Both lose the fixed size of 3."""
+    """DuckDB rewrites N x 3 columns as lists of plain lists, and polars as
+    large lists."""
     table = pa.table(codec.to_arrow([water, hydrogen]))
     if layout == "two chunks":
         table = pa.concat_tables([table.slice(0, 1), table.slice(1, 1)])
@@ -112,7 +57,57 @@ def test_other_writers_layouts_read(water, hydrogen, layout):
     assert codec.from_arrow(table) == [water, hydrogen]
 
 
-def test_no_rows(water):
-    table = pa.table(codec.to_arrow([]))
-    assert table.num_rows == 0
-    assert codec.from_arrow(table) == []
+def results(water, hydrogen):
+    """A properties table for two molecules. The numbers are made up."""
+    return codec.table(
+        schema.properties,
+        {
+            **codec.to_arrow([water, hydrogen]),
+            "meta": [json.dumps({"name": "water"}), None],
+            "energy": [-2079.1, -31.7],
+            "forces": codec.vectors([np.full((3, 3), 0.25), np.zeros((2, 3))]),
+            "dipole": [[0.0, 0.0, 0.4], None],
+            "mulliken_charges": [[-0.8, 0.4, 0.4], [0.0, 0.0]],
+            "n_scf_steps": [12, None],
+            "warnings": [["one", "two"], None],
+        },
+    )
+
+
+def test_table_fills_in_the_columns_nobody_gave(water, hydrogen):
+    table = results(water, hydrogen)
+    assert table.schema.equals(schema.properties, check_metadata=True)
+    assert table["hessian"].null_count == 2
+    assert table["dipole"].to_pylist() == [[0.0, 0.0, 0.4], None]
+    assert table["forces"].to_pylist()[0] == [[0.25] * 3] * 3
+
+
+def test_a_file_round_trips(tmp_path, water, hydrogen):
+    path = tmp_path / "results.parquet"
+    codec.write_parquet(results(water, hydrogen), path)
+    table = pq.read_table(path)
+    assert table.schema.equals(schema.properties, check_metadata=True)
+    assert codec.from_arrow(table) == [water, hydrogen]
+    assert table["energy"].to_pylist() == [-2079.1, -31.7]
+    assert json.loads(table["meta"][0].as_py()) == {"name": "water"}
+    # A file read with fewer columns is a file of the smaller schema.
+    assert codec.from_arrow(pq.read_table(path, columns=schema.state.names)) == [
+        water,
+        hydrogen,
+    ]
+
+
+def test_files_are_written_with_our_settings(tmp_path, water, hydrogen):
+    path = tmp_path / "results.parquet"
+    codec.write_parquet(results(water, hydrogen), path)
+    group = pq.ParquetFile(path).metadata.row_group(0)
+    found = {
+        group.column(index).path_in_schema: group.column(index)
+        for index in range(group.num_columns)
+    }
+    positions = found["positions.list.element.list.element"]
+    assert positions.compression == "ZSTD"
+    assert "BYTE_STREAM_SPLIT" in positions.encodings
+    assert "RLE_DICTIONARY" not in positions.encodings
+    assert "BYTE_STREAM_SPLIT" in found["energy"].encodings
+    assert "RLE_DICTIONARY" in found["meta"].encodings

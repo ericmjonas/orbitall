@@ -1,170 +1,166 @@
-"""Turn `AtomState`s into Arrow columns, and back.
+"""Turn `AtomState`s into Arrow columns and back, and write Parquet files.
 
 One call handles the columns of one state per row, under a prefix:
 
     columns = codec.to_arrow(states)                    # atomicnos, positions, ...
     columns = codec.to_arrow(finals, prefix="final_")   # final_atomicnos, ...
     states = codec.from_arrow(table)
-    finals = codec.from_arrow(table, prefix="final_", optional=True)
+    finals = codec.from_arrow(table, prefix="final_")
 
 It makes columns, not files, so that a row can hold several states next to
-other columns. `orbitall.molsim.schema` puts them together and writes files.
+other columns. `table` puts columns together as one of the schemas in
+`orbitall.molsim.schema`, and `write_parquet` writes it.
 """
 
 import numpy as np
 import pyarrow as pa
 import pyarrow.compute as pc
+import pyarrow.parquet as pq
 
-from orbitall.molsim import columns
+from orbitall.molsim import schema
 from orbitall.native import AtomState
 
 
-def list_array(kind, parts, width=None):
+def lists(parts, kind=schema.FLOATS):
     """An Arrow list column from one NumPy array per row, or None for a null row.
 
-    With `width`, each array has shape (n, width) and the column holds
-    fixed-size lists.
+    For `schema.VECTORS`, each array has shape (n, 3).
     """
     lengths = [0 if part is None else len(part) for part in parts]
-    offsets = np.zeros(len(parts) + 1, dtype=np.int64)
-    np.cumsum(lengths, out=offsets[1:])
-    if offsets[-1] > np.iinfo(np.int32).max:
-        raise ValueError(
-            "too many values for one Arrow list column; write the rows in smaller batches"
-        )
-    present = [part for part in parts if part is not None and len(part)]
+    offsets = np.concatenate([[0], np.cumsum(lengths)]).astype(np.int32)
+    present = [np.asarray(part) for part in parts if part is not None]
     element = kind.value_type
-    if width is None:
-        values = np.concatenate(present) if present else np.zeros(0)
-        child = pa.array(values, type=element)
-    else:
-        values = np.concatenate(present) if present else np.zeros((0, width))
+    if pa.types.is_fixed_size_list(element):
+        values = (
+            np.concatenate(present) if present else np.zeros((0, element.list_size))
+        )
         flat = pa.array(
             np.ascontiguousarray(values).reshape(-1), type=element.value_type
         )
         child = pa.FixedSizeListArray.from_arrays(flat, type=element)
+    else:
+        values = np.concatenate(present) if present else np.zeros(0)
+        child = pa.array(values, type=element)
     mask = pa.array([part is None for part in parts], type=pa.bool_())
-    return pa.ListArray.from_arrays(
-        pa.array(offsets.astype(np.int32)), child, type=kind, mask=mask
-    )
+    return pa.ListArray.from_arrays(pa.array(offsets), child, type=kind, mask=mask)
 
 
-def vectors_array(parts):
-    """An N x 3 column from one (N, 3) array per row, or None."""
-    return list_array(columns.VECTORS, parts, width=3)
+def vectors(parts):
+    """An N x 3 column, such as forces, from one (N, 3) array per row, or None."""
+    return lists(parts, schema.VECTORS)
 
 
 def to_arrow(states, prefix=""):
     """The Arrow columns of one `AtomState` per row, as a dict by column name.
 
-    Each name starts with `prefix`. A row whose state is None gets nulls in
-    every column.
+    Each name starts with `prefix`. A row whose state is None gets nulls.
     """
-    states = list(states)
-    for state in states:
-        if state is not None and not isinstance(state, AtomState):
-            raise TypeError(
-                f"expected an AtomState or None, got {type(state).__name__}"
-            )
 
-    def each(get):
-        return [None if state is None else get(state) for state in states]
+    def get(name):
+        return [None if state is None else getattr(state, name) for state in states]
 
-    result = {
-        "atomicnos": list_array(
-            columns.BY_NAME["atomicnos"].kind, each(lambda state: state.atomicnos)
-        ),
-        "positions": vectors_array(each(lambda state: state.positions)),
-        "charge": pa.array(each(lambda state: state.charge), type=pa.int32()),
-        "multiplicity": pa.array(
-            each(lambda state: state.multiplicity), type=pa.int32()
-        ),
-        "velocities": vectors_array(each(lambda state: state.velocities)),
-        "masses": list_array(columns.FLOATS, each(lambda state: state.masses)),
+    return {
+        prefix + "atomicnos": lists(get("atomicnos"), schema.ATOMICNOS),
+        prefix + "positions": vectors(get("positions")),
+        prefix + "charge": pa.array(get("charge"), type=pa.int32()),
+        prefix + "multiplicity": pa.array(get("multiplicity"), type=pa.int32()),
+        prefix + "velocities": vectors(get("velocities")),
+        prefix + "masses": lists(get("masses")),
     }
-    return {prefix + name: array for name, array in result.items()}
 
 
-def one_array(table, name, kind):
-    """A table's column as one Arrow array of the type we expect.
-
-    Other writers change the types a little: DuckDB writes a list of plain
-    lists, and polars a `large_list`. Both cast back.
-    """
-    if name not in table.column_names:
-        raise KeyError(f"the table has no column {name!r}")
-    column = table[name]
-    if column.type != kind:
-        column = column.cast(kind)
-    return column.combine_chunks() if isinstance(column, pa.ChunkedArray) else column
-
-
-def split(array, width=None):
+def split(table, name, kind):
     """A list column as one NumPy array per row, or None for a null row."""
-    valid = array.is_valid().to_numpy(zero_copy_only=False)
-    lengths = pc.list_value_length(array).fill_null(0).to_numpy()
+    if name not in table.column_names:
+        return [None] * table.num_rows
+    # The cast is for files other programs rewrote: DuckDB turns N x 3
+    # columns into lists of plain lists, and polars into large lists.
+    array = table[name].cast(kind).combine_chunks()
     values = array.flatten()
-    if width is not None:
-        values = values.flatten()
-    values = values.to_numpy(zero_copy_only=False)
-    if width is not None:
-        values = values.reshape(-1, width)
+    if pa.types.is_fixed_size_list(kind.value_type):
+        width = kind.value_type.list_size
+        values = values.flatten().to_numpy(zero_copy_only=False).reshape(-1, width)
+    else:
+        values = values.to_numpy(zero_copy_only=False)
+    lengths = pc.list_value_length(array).fill_null(0).to_numpy()
     ends = np.cumsum(lengths)
-    starts = ends - lengths
     return [
-        values[start:end] if present else None
-        for start, end, present in zip(starts, ends, valid)
+        values[end - length : end] if present else None
+        for end, length, present in zip(ends, lengths, array.is_valid().to_pylist())
     ]
 
 
-def from_arrow(table, prefix="", optional=False):
+def from_arrow(table, prefix=""):
     """The `AtomState` in each row of a table, from the columns under `prefix`.
 
-    If `optional`, a row where all the state's columns are null gives None.
-    Otherwise such a row is an error. A row where only some are null is
-    always an error. The table needn't have `velocities` or `masses`.
+    A row whose `atomicnos` is null gives None. The table needn't have
+    `velocities` or `masses`.
     """
-    core = {
-        "atomicnos": split(
-            one_array(table, prefix + "atomicnos", columns.STATE[0].kind)
-        ),
-        "positions": split(one_array(table, prefix + "positions", columns.VECTORS), 3),
-        "charge": one_array(table, prefix + "charge", pa.int32()).to_pylist(),
-        "multiplicity": one_array(
-            table, prefix + "multiplicity", pa.int32()
-        ).to_pylist(),
-    }
-    extras = {}
-    for name, kind, width in (
-        ("velocities", columns.VECTORS, 3),
-        ("masses", columns.FLOATS, None),
-    ):
-        if prefix + name in table.column_names:
-            extras[name] = split(one_array(table, prefix + name, kind), width)
-        else:
-            extras[name] = [None] * table.num_rows
+    columns = zip(
+        split(table, prefix + "atomicnos", schema.ATOMICNOS),
+        split(table, prefix + "positions", schema.VECTORS),
+        table[prefix + "charge"].to_pylist(),
+        table[prefix + "multiplicity"].to_pylist(),
+        split(table, prefix + "velocities", schema.VECTORS),
+        split(table, prefix + "masses", schema.FLOATS),
+    )
+    return [
+        None
+        if atomicnos is None
+        else AtomState(
+            atomicnos,
+            positions,
+            charge=charge,
+            multiplicity=multiplicity,
+            velocities=velocities,
+            masses=masses,
+        )
+        for atomicnos, positions, charge, multiplicity, velocities, masses in columns
+    ]
 
-    states = []
-    for row in range(table.num_rows):
-        values = {name: column[row] for name, column in core.items()}
-        missing = [name for name, value in values.items() if value is None]
-        more = {name: column[row] for name, column in extras.items()}
-        if len(missing) == len(values):
-            filled = [name for name, value in more.items() if value is not None]
-            if filled:
-                raise ValueError(
-                    f"row {row}: {prefix}{filled[0]} is filled in but {prefix}atomicnos is null"
-                )
-            if not optional:
-                raise ValueError(f"row {row} has no {prefix or 'unprefixed '}state")
-            states.append(None)
-            continue
-        if missing:
-            raise ValueError(
-                f"row {row}: {prefix}{missing[0]} is null but the state's other columns aren't"
-            )
-        try:
-            states.append(AtomState(**values, **more))
-        except ValueError as error:
-            raise ValueError(f"row {row}: {error}") from None
-    return states
+
+def table(arrow_schema, columns):
+    """A table of one of our schemas, from a dict of columns.
+
+    Each column is an Arrow array, or a plain sequence with one value per row
+    for pyarrow to convert. Columns the dict lacks are filled with nulls.
+    """
+    count = len(next(iter(columns.values())))
+    arrays = [
+        pa.array(columns[field.name], type=field.type)
+        if field.name in columns
+        else pa.nulls(count, field.type)
+        for field in arrow_schema
+    ]
+    return pa.table(arrays, schema=arrow_schema)
+
+
+def float_leaves(kind, path):
+    """The Parquet paths of the float values inside a column."""
+    if pa.types.is_list(kind) or pa.types.is_fixed_size_list(kind):
+        return float_leaves(kind.value_type, f"{path}.list.element")
+    return [path] if pa.types.is_floating(kind) else []
+
+
+def write_parquet(a_table, path):
+    """Write a table to a Parquet file, with settings that suit our data.
+
+    pyarrow's defaults make float columns larger than the raw numbers. This
+    uses zstd, byte-stream-split for floats, and dictionaries only for text.
+    """
+    text = [field.name for field in a_table.schema if pa.types.is_string(field.type)]
+    floats = [
+        leaf
+        for field in a_table.schema
+        for leaf in float_leaves(field.type, field.name)
+    ]
+    # About 100 MB per row group. A row with a Hessian can be megabytes.
+    row_bytes = max(1, a_table.nbytes // max(1, a_table.num_rows))
+    pq.write_table(
+        a_table,
+        path,
+        compression="zstd",
+        use_dictionary=text,
+        use_byte_stream_split=floats,
+        row_group_size=max(1, 100 * 1024 * 1024 // row_bytes),
+    )

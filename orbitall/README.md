@@ -60,8 +60,9 @@ name, unit and meaning, is [`docs/molsim.md`](docs/molsim.md).
 
 ```python
 import numpy as np
+import pyarrow.parquet as pq
 from orbitall import molsim
-from orbitall.molsim import schema
+from orbitall.molsim import codec, schema
 
 water = molsim.AtomState(
     atomicnos=[8, 1, 1],
@@ -70,19 +71,24 @@ water = molsim.AtomState(
     multiplicity=1,
 )
 # Example numbers, not results.
-schema.singlepoint.write("water.parquet", [water], energy=[-2079.1], forces=[np.zeros((3, 3))])
-table = schema.singlepoint.read("water.parquet")  # a checked pyarrow Table
+table = codec.table(
+    schema.singlepoint,
+    {**codec.to_arrow([water]), "energy": [-2079.1], "forces": codec.vectors([np.zeros((3, 3))])},
+)
+codec.write_parquet(table, "water.parquet")
+codec.from_arrow(pq.read_table("water.parquet"))  # [AtomState(3 atoms, ...)]
 ```
 
 - **`AtomState`** is Rust code, in `src/molsim/`, with a Python wrapper. It
   holds atomic numbers, positions, optional velocities and masses, the total
   charge and the multiplicity, and checks itself when made.
-- **The schemas** are `schema.state`, `schema.singlepoint` and
-  `schema.properties`. Each includes the one before it.
-- **The codec and schemas are Python code** and need pyarrow. Importing
-  `orbitall.molsim` for `AtomState` alone doesn't load it.
-- **Every column is defined once**, in `pysrc/orbitall/molsim/columns.py`.
-  After changing one, change its row in the tables of `docs/molsim.md` too.
+- **`schema.py`** is three plain pyarrow schemas: `state`, `singlepoint` and
+  `properties`. Each includes the one before it. Every column is defined
+  there, once. After changing one, change its row in `docs/molsim.md` too.
+- **`codec.py`** turns `AtomState`s into Arrow columns and back, under a
+  prefix, and writes Parquet files.
+- **The schemas and codec need pyarrow.** Importing `orbitall.molsim` for
+  `AtomState` alone doesn't load it.
 
 Delphi still has its own `Molecule`.
 
