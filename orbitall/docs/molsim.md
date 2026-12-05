@@ -259,7 +259,6 @@ described [above](#the-hessian), and `orbitals` is any length.
 | `n_basis` | int32 | 1 |  |  | The number of basis functions. |
 | `n_ecp_electrons` | int32 | 1 |  |  | Electrons replaced by effective core potentials. |
 | `integrated_electrons` | float64 | 1 |  |  | The density summed over the integration grid. How far it is from the true count shows how good the grid is. |
-| `warnings` | text | any |  |  | The program's warnings. |
 
 ### Adding a column
 

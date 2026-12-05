@@ -36,7 +36,6 @@ MATRIX_3X3_F64 = pa.list_(element(pa.float64()), 9)
 # One value per atom, or per orbital.
 F64_LIST = pa.list_(element(pa.float64()))
 UINT8_LIST = pa.list_(element(pa.uint8()))
-STRING_LIST = pa.list_(element(pa.string()))
 
 ANGSTROM = {"unit": "angstrom"}
 EV = {"unit": "eV"}
@@ -154,7 +153,6 @@ properties = pa.schema(
         # The density summed over the integration grid. How far it is from
         # the true count shows how good the grid is.
         pa.field("integrated_electrons", pa.float64()),
-        pa.field("warnings", STRING_LIST),
     ],
     metadata=named("molsim.properties"),
 )

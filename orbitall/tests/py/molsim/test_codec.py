@@ -69,7 +69,6 @@ def results(water, hydrogen):
             "dipole": [[0.0, 0.0, 0.4], None],
             "mulliken_charges": [[-0.8, 0.4, 0.4], [0.0, 0.0]],
             "n_scf_steps": [12, None],
-            "warnings": [["one", "two"], None],
         },
     )
 
