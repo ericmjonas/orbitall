@@ -21,10 +21,10 @@ from orbitall.molsim import schema
 from orbitall.native import AtomState
 
 
-def lists(parts, kind=schema.FLOATS):
+def lists(parts, kind=schema.F64_LIST):
     """An Arrow list column from one NumPy array per row, or None for a null row.
 
-    For `schema.VECTORS`, each array has shape (n, 3).
+    For `schema.VECTORS_COORDS_3D`, each array has shape (n, 3).
     """
     lengths = [0 if part is None else len(part) for part in parts]
     offsets = np.concatenate([[0], np.cumsum(lengths)]).astype(np.int32)
@@ -47,7 +47,7 @@ def lists(parts, kind=schema.FLOATS):
 
 def vectors(parts):
     """An N x 3 column, such as forces, from one (N, 3) array per row, or None."""
-    return lists(parts, schema.VECTORS)
+    return lists(parts, schema.VECTORS_COORDS_3D)
 
 
 def to_arrow(states, prefix=""):
@@ -60,7 +60,7 @@ def to_arrow(states, prefix=""):
         return [None if state is None else getattr(state, name) for state in states]
 
     return {
-        prefix + "atomicnos": lists(get("atomicnos"), schema.ATOMICNOS),
+        prefix + "atomicnos": lists(get("atomicnos"), schema.UINT8_LIST),
         prefix + "positions": vectors(get("positions")),
         prefix + "charge": pa.array(get("charge"), type=pa.int32()),
         prefix + "multiplicity": pa.array(get("multiplicity"), type=pa.int32()),
@@ -97,12 +97,12 @@ def from_arrow(table, prefix=""):
     `velocities` or `masses`.
     """
     columns = zip(
-        split(table, prefix + "atomicnos", schema.ATOMICNOS),
-        split(table, prefix + "positions", schema.VECTORS),
+        split(table, prefix + "atomicnos", schema.UINT8_LIST),
+        split(table, prefix + "positions", schema.VECTORS_COORDS_3D),
         table[prefix + "charge"].to_pylist(),
         table[prefix + "multiplicity"].to_pylist(),
-        split(table, prefix + "velocities", schema.VECTORS),
-        split(table, prefix + "masses", schema.FLOATS),
+        split(table, prefix + "velocities", schema.VECTORS_COORDS_3D),
+        split(table, prefix + "masses", schema.F64_LIST),
     )
     return [
         None
