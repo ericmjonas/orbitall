@@ -3,13 +3,13 @@
 #
 #     micromamba run -n orbitall make sync
 #
-# local.mk (not in Git) says which doc and which credentials; see README.md:
+# GDOC is the book's doc and tab. An optional local.mk (not in Git) can set the
+# service account's key, or point at another doc; see README.md:
 #
-#     GDOC  := https://docs.google.com/document/d/<id>/edit?tab=<the book's tab>
 #     CREDS := <path to the service account's key>.json
 -include local.mk
 
-GDOC   ?=
+GDOC   ?= https://docs.google.com/document/d/1TdH68VpeEIerG5072wyWrv3r9aqVy0DVy4l1rt_rczY/edit?tab=t.0
 CREDS  ?= $(GOOGLE_APPLICATION_CREDENTIALS)
 PYTHON ?= python
 GDOCTEX := $(PYTHON) -m orbitall.tools.gdoctex

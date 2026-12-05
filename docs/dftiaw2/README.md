@@ -70,14 +70,17 @@ questions we have     other tabs are left out
    account (it needs no roles) and download a JSON key for it. Keep the key out
    of the repo.
 2. Share the doc with the service account's email, as Viewer.
-3. Create `local.mk` in this folder. Git ignores it:
+3. Tell `make sync` where the key is. It uses `$GOOGLE_APPLICATION_CREDENTIALS`
+   if that's set. Otherwise, create `local.mk` in this folder, which Git
+   ignores:
 
    ```make
-   GDOC  := https://docs.google.com/document/d/<id>/edit?tab=<the book's tab, such as t.0>
    CREDS := <path to the key>.json
    ```
 
-   Without `CREDS`, `make sync` uses `$GOOGLE_APPLICATION_CREDENTIALS`.
+The doc's link, `GDOC`, is in the `Makefile`. To sync from another doc, such as
+a test copy, set `GDOC` in `local.mk` or on the command line
+(`make sync GDOC=<link>`).
 
 `make sync` writes `chapters/<name>.tex` for every chapter, and `gdoc-book.tex`,
 which holds the title and the list of chapters. Commit them, so the book builds
@@ -205,7 +208,8 @@ References within the chapter should always work.
 ## Files
 
 - `Makefile`: `make sync`, and the builds
-- `local.mk`: this machine's doc link and key for `make sync`. Not in Git.
+- `local.mk`: optional; this machine's key for `make sync`, or another doc. Not
+  in Git.
 - `main.tex`: the book's subtitle, author and date, and what goes around the
   chapters
 - `gdoc-book.tex`: the book's title and its chapters in order, written by
