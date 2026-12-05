@@ -1,0 +1,116 @@
+# Output of measure_parquet.py and rust-check on 2026-12-05.
+# pyarrow 26.0.1, polars 2.1.0, duckdb 2.0.1, pandas 3.1.1, numpy 2.5.5; arrow and parquet crates 60.2.0.
+
+## Size of each column, for the 400 real rows
+
+rows: 400, atoms: 12111, file: 834,251 bytes
+  id                                           2,551 bytes  PLAIN+RLE+RLE_DICTIONARY
+  atomic_numbers.list.element                  5,927 bytes  RLE+PLAIN
+  positions.list.element.list.element        262,435 bytes  RLE+BYTE_STREAM_SPLIT
+  charge                                         351 bytes  RLE+PLAIN
+  multiplicity                                   234 bytes  RLE+PLAIN
+  velocities.list.element.list.element            46 bytes  RLE+BYTE_STREAM_SPLIT
+  masses.list.element                             46 bytes  RLE+BYTE_STREAM_SPLIT
+  method                                          99 bytes  PLAIN+RLE+RLE_DICTIONARY
+  basis                                          105 bytes  PLAIN+RLE+RLE_DICTIONARY
+  program                                         87 bytes  PLAIN+RLE+RLE_DICTIONARY
+  energy                                       2,986 bytes  RLE+BYTE_STREAM_SPLIT
+  forces.list.element.list.element           263,660 bytes  RLE+BYTE_STREAM_SPLIT
+  dipole.list.element                             46 bytes  RLE+BYTE_STREAM_SPLIT
+  hessian.list.element                            46 bytes  RLE+BYTE_STREAM_SPLIT
+  mulliken_charges.list.element               88,838 bytes  RLE+BYTE_STREAM_SPLIT
+  lowdin_charges.list.element                 89,028 bytes  RLE+BYTE_STREAM_SPLIT
+  nbo_charges.list.element                    82,277 bytes  RLE+BYTE_STREAM_SPLIT
+  mulliken_spins.list.element                 27,191 bytes  RLE+BYTE_STREAM_SPLIT
+  s_squared                                    1,556 bytes  RLE+BYTE_STREAM_SPLIT
+
+## What an all-null column costs
+
+400 real rows: 834,251 bytes with the 4 all-null columns (velocities, masses, dipole, hessian), 832,443 without: 452 bytes per null column
+1,000,000 rows in 1 row group(s): 2,638 bytes per null column, 2638 per column per row group
+1,000,000 rows in 100 row group(s): 16,161 bytes per null column, 162 per column per row group
+
+## Layouts and encodings for an N x 3 float column
+
+raw size of one N x 3 float64 column: 290,664 bytes
+positions:
+  list<fixed_size_list<float64, 3>>  pyarrow's defaults (dictionary, snappy): 364,578; dictionary, zstd: 355,065; plain, zstd: 283,233; byte-stream-split, zstd: 263,079
+  list<list<float64>>                pyarrow's defaults (dictionary, snappy): 364,536; dictionary, zstd: 355,023; plain, zstd: 283,191; byte-stream-split, zstd: 263,037
+  flat list<float64>                 pyarrow's defaults (dictionary, snappy): 363,737; dictionary, zstd: 354,377; plain, zstd: 282,568; byte-stream-split, zstd: 267,525
+  list<fixed_size_list<float32, 3>>  pyarrow's defaults (dictionary, snappy): 219,706; dictionary, zstd: 209,575; plain, zstd: 137,284; byte-stream-split, zstd: 128,967
+atomic_forces:
+  list<fixed_size_list<float64, 3>>  pyarrow's defaults (dictionary, snappy): 365,386; dictionary, zstd: 353,298; plain, zstd: 280,727; byte-stream-split, zstd: 264,304
+  list<list<float64>>                pyarrow's defaults (dictionary, snappy): 365,344; dictionary, zstd: 353,256; plain, zstd: 280,685; byte-stream-split, zstd: 264,262
+  flat list<float64>                 pyarrow's defaults (dictionary, snappy): 364,545; dictionary, zstd: 352,610; plain, zstd: 280,072; byte-stream-split, zstd: 269,559
+  list<fixed_size_list<float32, 3>>  pyarrow's defaults (dictionary, snappy): 220,110; dictionary, zstd: 211,553; plain, zstd: 138,875; byte-stream-split, zstd: 133,893
+
+## What float32 would lose
+
+energy: largest error 9.13e-03 eV (values from -480269 to -1790.17)
+forces: largest error 1.68e-06 eV/Å (values from -44.7698 to 42.2679)
+positions: largest error 1.90e-06 Å (values from -35.9272 to 36.4941)
+
+## What each reader sees
+
+pyarrow 26.0.1, polars 2.1.0, duckdb 2.0.1, pandas 3.1.1
+pyarrow: schema, nullability and all metadata equal to what was written: True
+pyarrow: positions is list<element: fixed_size_list<element: double not null>[3] not null>
+pyarrow: positions metadata {b'unit': b'angstrom', b'shape': b'natoms,3'}
+pyarrow: all positions as one NumPy view without copying: shape (12111, 3); molecule 0 is rows 0 to 7
+polars: {'atomic_numbers': 'List(UInt8)', 'positions': 'List(Array(Float64, shape=(3,)))', 'dipole': 'Array(Float64, shape=(3,))', 'hessian': 'List(Float64)'}
+polars: file keys ['ARROW:schema', 'molsim']
+after a polars rewrite: positions is large_list<element: fixed_size_list<element: double>[3]> | unit metadata: None | file keys: []
+duckdb: {'atomic_numbers': 'UTINYINT[]', 'positions': 'DOUBLE[][]', 'dipole': 'DOUBLE[]', 'hessian': 'DOUBLE[]'}
+duckdb: file keys ['ARROW:schema', 'molsim']
+duckdb: lowest-energy triplet (id, energy, atoms, z of atom 1): ('OMol25_validation_data0028_8252', -121401.14405192788, 53, 19.418845)
+after a duckdb rewrite: positions is list<element: list<element: double>> | unit metadata: None | file keys: []
+pandas: positions column dtype object; one cell is a ndarray of shape (7,) holding ndarrays
+
+## Hessian-sized cells (random symmetric numbers, not chemistry)
+
+full matrix, row by row: 19.2 MB on disk (21.9 MB as full matrices in memory), read in 20 ms
+  a 350-atom Hessian is one 8.8 MB cell; it reads back exactly: True
+upper triangle only: 9.6 MB on disk (21.9 MB as full matrices in memory), read in 10 ms
+a list column's 32-bit offsets hold at most 1,947 such cells per batch
+
+## rust-check: the file Python wrote, read from Rust
+
+file keys: ["molsim"]
+  id: Utf8, nullable=true, metadata={}
+  atomic_numbers: List(non-null UInt8, field: 'element'), nullable=false, metadata={"shape": "natoms"}
+  positions: List(non-null FixedSizeList(3 x non-null Float64, field: 'element'), field: 'element'), nullable=false, metadata={"shape": "natoms,3", "unit": "angstrom"}
+  charge: Int32, nullable=false, metadata={"unit": "e"}
+  multiplicity: Int32, nullable=false, metadata={}
+  velocities: List(non-null FixedSizeList(3 x non-null Float64, field: 'element'), field: 'element'), nullable=true, metadata={"shape": "natoms,3", "unit": "(eV / amu) ** 0.5"}
+  masses: List(non-null Float64, field: 'element'), nullable=true, metadata={"shape": "natoms", "unit": "amu"}
+  method: Utf8, nullable=true, metadata={}
+  basis: Utf8, nullable=true, metadata={}
+  program: Utf8, nullable=true, metadata={}
+  energy: Float64, nullable=true, metadata={"unit": "eV"}
+  forces: List(non-null FixedSizeList(3 x non-null Float64, field: 'element'), field: 'element'), nullable=true, metadata={"shape": "natoms,3", "unit": "eV / angstrom"}
+  dipole: FixedSizeList(3 x non-null Float64, field: 'element'), nullable=true, metadata={"shape": "3", "unit": "e * angstrom"}
+  hessian: List(non-null Float64, field: 'element'), nullable=true, metadata={"shape": "3*natoms,3*natoms", "unit": "eV / angstrom ** 2"}
+  mulliken_charges: List(non-null Float64, field: 'element'), nullable=true, metadata={"shape": "natoms", "unit": "e"}
+  lowdin_charges: List(non-null Float64, field: 'element'), nullable=true, metadata={"shape": "natoms", "unit": "e"}
+  nbo_charges: List(non-null Float64, field: 'element'), nullable=true, metadata={"shape": "natoms", "unit": "e"}
+  mulliken_spins: List(non-null Float64, field: 'element'), nullable=true, metadata={"shape": "natoms"}
+  s_squared: Float64, nullable=true, metadata={}
+molecule 0 has 7 atoms; its first is at [-0.838759, -1.468092, 0.84799]; the batch's positions are one slice of 36333 numbers
+hessian: 400 of 400 rows are null
+rows read: 400
+wrote from_rust.parquet
+
+## The file rust-check wrote, read from Python
+
+created by: parquet-rs version 60.2.0
+  atomic_numbers: list<element: uint8 not null>, nullable=False, metadata=None
+  positions: list<element: fixed_size_list<element: double not null>[3] not null>, nullable=False, metadata={b'unit': b'angstrom'}
+  charge: int32, nullable=False, metadata={b'unit': b'e'}
+  multiplicity: int32, nullable=False, metadata=None
+  energy: double, nullable=True, metadata={b'unit': b'eV'}
+  forces: list<element: fixed_size_list<element: double not null>[3] not null>, nullable=True, metadata={b'unit': b'eV / angstrom'}
+positions: [[[0.0, 0.0, 0.1173], [0.0, 0.7572, -0.4692], [0.0, -0.7572, -0.4692]], [[0.0, 0.0, 0.0], [0.0, 0.0, 0.74]]]
+energy: [-2079.1, None] | forces: [None, None]
+encodings: {'atomic_numbers.list.element': 'PLAIN+RLE', 'positions.list.element.list.element': 'RLE+BYTE_STREAM_SPLIT', 'charge': 'PLAIN', 'multiplicity': 'PLAIN', 'energy': 'RLE+BYTE_STREAM_SPLIT', 'forces.list.element.list.element': 'RLE+BYTE_STREAM_SPLIT'}
+polars: {'atomic_numbers': 'List(UInt8)', 'positions': 'List(Array(Float64, shape=(3,)))', 'charge': 'Int32', 'multiplicity': 'Int32', 'energy': 'Float64', 'forces': 'List(Array(Float64, shape=(3,)))'}
+duckdb: file keys ['ARROW:schema', 'molsim']
