@@ -7,10 +7,11 @@ Parquet layout on real data, and wrote a proposal.
 
 ## Status
 
-A proposal, written on 2026-12-05. **`AtomState` is built**, in Rust with a
-Python wrapper, as `orbitall.molsim.AtomState`; see
-[`orbitall/README.md`](../../orbitall/README.md). The codec and the schemas
-aren't built yet.
+A proposal, written on 2026-12-05, and now built: `AtomState` in Rust with a
+Python wrapper, and the codec and the three schemas in Python. How to use
+them is in [`orbitall/README.md`](../../orbitall/README.md). The built code
+differs from this page in small ways; where they disagree, the code and that
+README are right.
 
 The code in this folder only measures the candidate layout:
 `measure_parquet.py` and `rust-check/`. Their output is in
@@ -701,9 +702,10 @@ In order, each usable on its own:
    tests in both languages. Done on 2026-12-05.
 1. **Its codec, in Python:** turning states into Arrow columns and back,
    under any prefix, with tests that the columns are the documented ones.
+   Done on 2026-12-05.
 1. **The three schemas, in Python**: the column table defined once, the
    schemas built from it and from the codec's state columns, and reading and
-   writing files with pyarrow.
+   writing files with pyarrow. Done on 2026-12-05.
 1. **`Properties` in Rust, and perhaps a Rust codec**, when
    Rust code first needs them, such as Delphi's.
 

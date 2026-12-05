@@ -22,6 +22,7 @@ dependencies:
   - basis_set_exchange  # for delphi/scripts/make_basis.py
   - ase  # for delphi/scripts/make_molecules.py: the G2 geometries
   - pint  # units and conversion factors, everywhere
+  - pyarrow  # orbitall.molsim's codec and schemas: Parquet files
   - pyyaml  # research/reorgo-01: reads the reaction files
   - jsonschema  # research/reorgo-01: checks the reaction files
   - rust>=1.100  # needed for cargo package cooldowns
