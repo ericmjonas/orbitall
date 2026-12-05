@@ -54,17 +54,22 @@ output is in [`measurements.txt`](measurements.txt).
 
 The [full proposal](#the-proposal) is below, after what we learned.
 
-## Open decisions
+## Decisions
 
-None of these is settled. Each has a recommendation.
+Decided on 2026-12-05:
+
+- **Velocities are in Å/fs.** They aren't in ASE's own unit, √(eV/amu), so
+  two things need a factor, from pint: handing velocities to ASE (1 Å/fs is
+  10.18 of ASE's units), and kinetic energy (1 amu·Å²/fs² is 103.64 eV).
+- **No periodic systems.** There is no `cell` or `pbc`.
+- **The Hessian is stored as its upper triangle.**
+
+Still open, each with a recommendation:
 
 | Decision | Recommended | The alternative |
 |---|---|---|
 | Names | Keep `molsim` as the name of the schema and the module, and `AtomState`. | Any others. Nothing depends on them yet. |
-| Unit of velocity | ASE's own: √(eV/amu), which is Å per ASE time unit. One unit is 0.0982 Å/fs. Then nothing in an `AtomState` needs a conversion factor to become an ASE `Atoms`, and kinetic energy is ½mv² in eV as it stands. | Å/fs, which people read more easily. Every use with ASE, and every integrator, then needs a factor. |
-| Periodic cells | Leave `cell` and `pbc` out, since this is for molecules. Keep the two names free, so adding them later breaks nothing. | Add them now, always empty, as OMol25 does. |
 | Which properties are in version 1 | The [table below](#the-columns): what OMol25, ORCA and Delphi already give us, plus the Hessian, multipoles and polarizability. | Start with only energy and forces, and add the rest as each is needed. |
-| The Hessian | Store the full 3N × 3N matrix. It is simple, and Hessians are rare. | Store the upper triangle, which is half the size ([measured](#hessians-fit)), but every reader must unpack it. |
 | Delphi | Leave `delphi::Molecule` as it is for now. Give it a conversion from `AtomState` once the type exists. | Replace it now. That touches every Delphi test for no new ability. |
 
 ## What we studied
@@ -305,7 +310,7 @@ proposal.
 pub struct AtomState {
     atomicnos: Vec<u8>,
     positions: Vec<[f64; 3]>,           // Å
-    velocities: Option<Vec<[f64; 3]>>,  // √(eV/amu)
+    velocities: Option<Vec<[f64; 3]>>,  // Å/fs
     masses: Option<Vec<f64>>,           // atomic mass units
     charge: i32,                        // the total charge, in e
     multiplicity: u32,                  // 2S + 1
@@ -441,7 +446,7 @@ about.
 | `positions` | N × 3 | Å | Required. |
 | `charge` | int32 | e | Required. The total charge. |
 | `multiplicity` | int32 | | Required. 2S + 1: 1 for a singlet, 2 for a doublet. |
-| `velocities` | N × 3 | √(eV/amu) | |
+| `velocities` | N × 3 | Å/fs | |
 | `masses` | N | amu | Null means nobody chose them. |
 | `meta` | text (JSON) | | One JSON object for the row. No required keys. |
 
@@ -456,7 +461,7 @@ about.
 
 | Column | Shape | Unit | Meaning |
 |---|---|---|---|
-| `hessian` | 3N × 3N | eV/Å² | Second derivatives of `energy` in Cartesian coordinates, in the order x, y, z of atom 1, then atom 2. Not mass-weighted. |
+| `hessian` | 3N(3N + 1)/2 | eV/Å² | The upper triangle of the matrix of second derivatives of `energy` in Cartesian coordinates. Not mass-weighted. Coordinates are in the order x, y, z of atom 1, then atom 2. Entries are row by row: (1,1), (1,2), … (1,3N), (2,2), (2,3), … (3N,3N). |
 | `dipole` | 3 | e·Å | Of nuclei and electrons, about the origin of `positions`. |
 | `quadrupole` | 3 × 3 | e·Å² | The sum of charge × r × r about the same origin. Not traceless. |
 | `polarizability` | 3 × 3 | e²·Å²/eV | Static. |
@@ -501,14 +506,14 @@ that happening again.
   fixed-size list, so the 3 is kept in the Arrow schema that pyarrow and
   arrow-rs store in the file. polars restores it. DuckDB doesn't, and sees a
   list of lists, which it can still index. A flat list is no smaller.
-- **Square matrices that grow with N are a flat `list<float64>`**, row by
-  row. Fixed small ones are a `fixed_size_list`: 3 for the dipole, 9 for the
+- **The Hessian is a flat `list<float64>`** holding its upper triangle. Fixed
+  small arrays are a `fixed_size_list`: 3 for the dipole, 9 for the
   quadrupole.
 - **Our reader accepts what other writers make of these**: plain lists of
   lists from DuckDB, and `large_list` from polars. It checks lengths itself.
 - **Floats: no dictionary, byte-stream-split, zstd.** Text: dictionary, zstd.
 - **Row groups are sized in bytes**, about 100 MB, not in rows. A row with a
-  Hessian can be 9 MB.
+  350-atom Hessian is 4.4 MB.
 - **One entry in the file's metadata, `molsim`**, holds JSON with the schema's
   name and version: `{"schema": "molsim.singlepoint", "version": "1.0.0"}`. From Rust it must be set in the writer's own
   key-value metadata too, or only Arrow readers see it
@@ -556,7 +561,7 @@ Each lives at the edge and is the only place that knows the other format.
 
 | To and from | Notes |
 |---|---|
-| ASE `Atoms` | No conversion factors at all, if velocities are in ASE's unit. Charge and multiplicity go to `info["charge"]` and `info["spin"]`, as fairchem expects. Momenta are masses × velocities. |
+| ASE `Atoms` | Velocities are converted from Å/fs to ASE's unit with pint's value; nothing else needs a factor. Charge and multiplicity go to `info["charge"]` and `info["spin"]`, as fairchem expects. Momenta are masses × velocities. |
 | QCSchema `Molecule` and `AtomicResult` | Å to bohr, forces to gradients, eV to Hartree, with pint's values. QCSchema results name properties by method, so the converter needs the method. |
 | OMol25 | `spin` becomes `multiplicity`. `homo_energy` and `homo_lumo_gap` become the four HOMO and LUMO columns. `nl_energy` becomes `vv10_energy`. Energies and forces are converted again, as `UNITS.md` describes. The derived keys are dropped. |
 | XYZ | The caller gives charge and multiplicity, as with Delphi today. |
@@ -575,7 +580,7 @@ Each lives at the edge and is the only place that knows the other format.
 - **Trajectories.** A trajectory is rows in order. It needs columns for the
   run, the step and the time, which can be added later without breaking
   anything.
-- **Periodic cells and stress.**
+- **Periodic cells and stress.** We aren't concerned with periodic systems.
 - **Molecular graphs**: bonds, SMILES. `reorgo` will need these, but a graph
   isn't a state.
 

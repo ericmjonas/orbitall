@@ -28,6 +28,7 @@ Not all existing code does this yet. Delphi's Rust code, for one, has its own
 
 Molecules and their properties are stored in the units ASE uses: Ångström for
 lengths, eV for energies, and what follows from them, such as eV/Å for forces.
+Velocities are the exception: they are in Å/fs, not ASE's own velocity unit.
 The values of those units come from pint, not from ASE; see below.
 
 Delphi computes in atomic units (bohr and Hartree), as quantum chemistry
