@@ -1,0 +1,12 @@
+# A scratch program for this experiment, not part of the orbitall package.
+# It checks that arrow-rs reads a Parquet file pyarrow wrote, with its types and
+# metadata, and writes one that pyarrow reads the same way. See ../README.md.
+[package]
+name = "rust-check"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+arrow = { version = "60.2.0", default-features = false }
+parquet = { version = "60.2.0", default-features = false, features = ["arrow", "zstd"] }

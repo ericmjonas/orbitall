@@ -1,14 +1,45 @@
+from collections.abc import Sequence
 from os import PathLike
 from pathlib import Path
 from typing import Any
 
 import numpy as np
-from numpy.typing import NDArray
+from numpy.typing import ArrayLike, NDArray
 
 def hello(name: str) -> str: ...
 def sum_squares(values: NDArray[np.float64]) -> float: ...
 def scale_inplace(values: NDArray[np.float64], factor: float) -> None: ...
 def arange_squares(n: int) -> NDArray[np.float64]: ...
+
+# Molsim. Use this through `orbitall.molsim`, which documents it.
+
+class AtomState:
+    def __init__(
+        self,
+        atomicnos: Sequence[int] | NDArray[np.integer],
+        positions: ArrayLike,
+        *,
+        charge: int,
+        multiplicity: int,
+        velocities: ArrayLike | None = None,
+        masses: ArrayLike | None = None,
+    ) -> None: ...
+    @property
+    def atomicnos(self) -> NDArray[np.uint8]: ...
+    @property
+    def positions(self) -> NDArray[np.float64]: ...
+    @property
+    def velocities(self) -> NDArray[np.float64] | None: ...
+    @property
+    def masses(self) -> NDArray[np.float64] | None: ...
+    @property
+    def charge(self) -> int: ...
+    @property
+    def multiplicity(self) -> int: ...
+    @property
+    def n_atoms(self) -> int: ...
+    @property
+    def n_electrons(self) -> int: ...
 
 # Delphi. Use these through `orbitall.delphi`, which documents them.
 

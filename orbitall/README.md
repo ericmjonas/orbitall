@@ -4,9 +4,10 @@ The `orbitall` package: Rust and Python code, built with maturin and PyO3.
 
 - `src/`: Rust code. `kernels.rs` is plain Rust; `bindings.rs` makes it available
   to Python. `src/delphi/` is [Delphi](#delphi), and `src/bin/delphi.rs` is its
-  program.
+  program. `src/molsim/` is [molsim](#molsim).
 - `pysrc/orbitall/`: Python code, including [tools for asking ChatGPT and
   Gemini questions](#ask-chatgpt-and-gemini)
+- `docs/`: longer guides ([index](docs/README.md))
 - `tests/py/` and `tests/rust/`: tests
 
 ## Build and test
@@ -29,6 +30,69 @@ cargo test --locked         # Rust tests; these don't need Python
 Always run Cargo and maturin from `orbitall/`, so they use the 14-day cooldown in
 `.cargo/config.toml`. List each new Rust test file in `Cargo.toml` under its own
 `[[test]]` section.
+
+## Units
+
+Whenever code needs a unit or a conversion factor, it gets it from
+`orbitall.units`, which holds the project's one
+[pint](https://pint.readthedocs.io) unit registry:
+
+```python
+from orbitall import units
+
+(1.5 * units.hartree).to(units.eV).magnitude
+units.HARTREE_IN_EV  # a plain number, worked out by pint
+```
+
+Don't type physical constants or conversion factors into code, and don't make
+a registry of your own. The units the project uses are named in
+`pysrc/orbitall/units.py`; to use another, add it there. `import orbitall`
+doesn't load `orbitall.units`, so code that needs no units doesn't import
+pint. Not all existing code does this yet; new code must.
+[`UNITS.md`](../UNITS.md) has the rules, which units we store, and how pint's
+values differ from ASE's.
+
+## Molsim
+
+`orbitall.molsim` has our own type for a molecule, `AtomState`, and stores it,
+and results computed for it, in Parquet files. The guide, with every column's
+name, unit and meaning, is [`docs/molsim.md`](docs/molsim.md).
+
+```python
+import numpy as np
+import pyarrow.parquet as pq
+from orbitall import molsim
+from orbitall.molsim import codec, schema
+
+water = molsim.AtomState(
+    atomicnos=[8, 1, 1],
+    positions=[[0.0, 0.0, 0.12], [0.0, 0.76, -0.47], [0.0, -0.76, -0.47]],
+    charge=0,
+    multiplicity=1,
+)
+# Example numbers, not results.
+table = codec.table(
+    schema.singlepoint,
+    {**codec.to_arrow([water]), "energy": [-2079.1], "forces": codec.vectors([np.zeros((3, 3))])},
+)
+codec.write_parquet(table, "water.parquet")
+codec.from_arrow(pq.read_table("water.parquet"))  # [AtomState(3 atoms, ...)]
+```
+
+- **`AtomState`** is Rust code, in `src/molsim/`, with a Python wrapper. It
+  holds atomic numbers, positions, optional velocities and masses, the total
+  charge and the multiplicity, and checks itself when made.
+- **`schema.py`** is three plain pyarrow schemas: `state`, `singlepoint` and
+  `properties`. Each includes the one before it. Every column is defined
+  there, once. After changing one, change its row in `docs/molsim.md` too.
+- **`codec.py`** turns `AtomState`s into Arrow columns and back, under a
+  prefix, and writes Parquet files.
+- **`molsim.to_parquet(df, schema, location)`** writes a pandas DataFrame as
+  one of the schemas.
+- **The schemas and codec need pyarrow.** Importing `orbitall.molsim` for
+  `AtomState` alone doesn't load it.
+
+Delphi still has its own `Molecule`.
 
 ## Delphi
 

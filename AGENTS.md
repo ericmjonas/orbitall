@@ -14,6 +14,20 @@ Python and `cargo fmt` for Rust. A pre-commit hook checks this. If it's not on
 (`git config core.hooksPath` should print `.githooks`), run `fab hooks_install`.
 Don't skip it with `--no-verify` unless the user says to.
 
+# Units
+
+Get units and conversion factors from `orbitall.units`, which holds the
+project's one pint unit registry. Don't type physical constants or conversion
+factors into code, and don't take them from `ase.units`: ASE's values differ
+from pint's. Not all existing code does this yet; new code must. Read
+`UNITS.md` before writing code that converts units.
+
+# Molsim columns
+
+When you add, remove or change a column in
+`orbitall/pysrc/orbitall/molsim/schema.py`, update its row in the column tables
+of `orbitall/docs/molsim.md` in the same change. Nothing checks this for you.
+
 # Portability
 
 We develop on macOS and will also run a lot of this on Linux, so everything must

@@ -42,6 +42,10 @@ mod native {
         set_stderr, solve_roothaan, start_capture, yaml_paths,
     };
 
+    // Molsim. The `orbitall.molsim` package gives this its public name.
+    #[pymodule_export]
+    use crate::molsim::python::PyAtomState;
+
     #[pymodule_init]
     fn init(module: &Bound<'_, PyModule>) -> PyResult<()> {
         let _ = module;

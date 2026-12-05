@@ -1,3 +1,6 @@
+import subprocess
+import sys
+
 import numpy as np
 import pytest
 
@@ -99,9 +102,7 @@ def test_scale_inplace_rejects_misaligned_array():
     assert values.tolist() == [1.0, 2.0, 3.0]
 
 
-@pytest.mark.parametrize(
-    ("n", "expected"), [(0, []), (4, [0.0, 1.0, 4.0, 9.0])]
-)
+@pytest.mark.parametrize(("n", "expected"), [(0, []), (4, [0.0, 1.0, 4.0, 9.0])])
 def test_arange_squares(n, expected):
     result = orbitall.arange_squares(n)
     assert result.dtype == np.float64
@@ -114,3 +115,53 @@ def test_arange_squares_uses_rust_memory():
     assert not result.flags.owndata
     assert result.base is not None
     assert result.flags.writeable
+
+
+def test_units_have_codata_2022_values():
+    from orbitall import units
+
+    # CODATA 2022. ASE's default, CODATA 2014, gives 27.211386024...; see UNITS.md.
+    assert pytest.approx(27.211386245981, rel=1e-12) == units.HARTREE_IN_EV
+    assert pytest.approx(0.529177210544, rel=1e-11) == units.BOHR_IN_ANGSTROM
+
+
+def test_units_are_pints_and_the_numbers_come_from_them():
+    import pint
+    from orbitall import units
+
+    assert isinstance(units.eV, pint.Unit)
+    assert (1.0 * units.hartree).to(units.eV).magnitude == units.HARTREE_IN_EV
+    assert (1.0 * units.bohr).to(units.angstrom).magnitude == units.BOHR_IN_ANGSTROM
+    assert units.Quantity(1.0, "hartree").to("eV").magnitude == units.HARTREE_IN_EV
+    # Per mole is already divided out, so these convert straight to eV.
+    assert (
+        pytest.approx(units.HARTREE_IN_EV, rel=1e-9)
+        == 627.5094740631 * units.KCAL_PER_MOL_IN_EV
+    )
+    assert (
+        pytest.approx(4.184, rel=1e-12)
+        == units.KCAL_PER_MOL_IN_EV / units.KJ_PER_MOL_IN_EV
+    )
+    assert (1.0 * units.e * units.angstrom).to(units.debye).magnitude == pytest.approx(
+        1 / units.DEBYE_IN_E_ANGSTROM
+    )
+    # (1/2) m v^2 for 1 amu at 1 A/fs.
+    kinetic = 0.5 * (1.0 * units.amu) * (1.0 * units.angstrom / units.fs) ** 2
+    assert kinetic.to(units.eV).magnitude == pytest.approx(
+        0.5 * units.AMU_ANGSTROM2_PER_FS2_IN_EV
+    )
+
+
+def test_a_unit_that_is_not_listed_is_an_error():
+    from orbitall import units
+
+    with pytest.raises(AttributeError):
+        getattr(units, "furlong")
+
+
+def test_importing_orbitall_does_not_import_pint():
+    code = "import sys, orbitall, orbitall.delphi; print('pint' in sys.modules)"
+    result = subprocess.run(
+        [sys.executable, "-c", code], capture_output=True, text=True, check=True
+    )
+    assert result.stdout.strip() == "False"

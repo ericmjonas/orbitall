@@ -1,0 +1,7 @@
+# 14-day package cooldown; see ../../../SECURITY.md. The copy in orbitall/ only
+# applies there, so this crate needs its own.
+[registry]
+global-min-publish-age = "14 days"
+
+[resolver]
+incompatible-publish-age = "deny"
