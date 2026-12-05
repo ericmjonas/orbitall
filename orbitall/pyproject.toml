@@ -7,7 +7,7 @@ name = "orbitall"
 description = "Rust/Python code for OrbitAll, a collection of computational chemistry projects"
 requires-python = ">=3.14"
 dynamic = ["version"]  # from Cargo.toml
-dependencies = ["numpy>=2", "structlog"]  # structlog: orbitall.delphi's logging
+dependencies = ["numpy>=2", "pint", "structlog"]  # pint: orbitall.units; structlog: orbitall.delphi's logging
 classifiers = ["Private :: Do Not Upload"]
 
 [project.scripts]

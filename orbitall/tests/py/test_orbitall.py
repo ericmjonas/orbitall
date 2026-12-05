@@ -1,3 +1,6 @@
+import subprocess
+import sys
+
 import numpy as np
 import pytest
 
@@ -99,9 +102,7 @@ def test_scale_inplace_rejects_misaligned_array():
     assert values.tolist() == [1.0, 2.0, 3.0]
 
 
-@pytest.mark.parametrize(
-    ("n", "expected"), [(0, []), (4, [0.0, 1.0, 4.0, 9.0])]
-)
+@pytest.mark.parametrize(("n", "expected"), [(0, []), (4, [0.0, 1.0, 4.0, 9.0])])
 def test_arange_squares(n, expected):
     result = orbitall.arange_squares(n)
     assert result.dtype == np.float64
@@ -114,3 +115,29 @@ def test_arange_squares_uses_rust_memory():
     assert not result.flags.owndata
     assert result.base is not None
     assert result.flags.writeable
+
+
+def test_units_have_codata_2022_values():
+    from orbitall import units
+
+    hartree = units.Quantity(1.0, "hartree").to("eV").magnitude
+    # CODATA 2022. ASE's default, CODATA 2014, gives 27.211386024...; see UNITS.md.
+    assert hartree == pytest.approx(27.211386245981, rel=1e-12)
+
+
+def test_units_gives_pint_units_by_name():
+    from orbitall import units
+
+    assert (1.0 * units.bohr).to(units.angstrom).magnitude == pytest.approx(
+        0.529177210544, rel=1e-11
+    )
+    with pytest.raises(AttributeError, match="no unit called 'not_a_unit'"):
+        units.not_a_unit
+
+
+def test_importing_orbitall_does_not_import_pint():
+    code = "import sys, orbitall, orbitall.delphi; print('pint' in sys.modules)"
+    result = subprocess.run(
+        [sys.executable, "-c", code], capture_output=True, text=True, check=True
+    )
+    assert result.stdout.strip() == "False"

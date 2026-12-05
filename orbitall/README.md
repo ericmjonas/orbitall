@@ -30,6 +30,24 @@ Always run Cargo and maturin from `orbitall/`, so they use the 14-day cooldown i
 `.cargo/config.toml`. List each new Rust test file in `Cargo.toml` under its own
 `[[test]]` section.
 
+## Units
+
+Whenever code needs a unit or a conversion factor, it gets it from
+`orbitall.units`, which holds the project's one
+[pint](https://pint.readthedocs.io) unit registry:
+
+```python
+from orbitall import units
+
+units.Quantity(1.0, "hartree").to("eV").magnitude
+```
+
+Don't type physical constants or conversion factors into code, and don't make
+a registry of your own. `import orbitall` doesn't load `orbitall.units`, so
+code that needs no units doesn't import pint. Not all existing code does this yet; new code must.
+[`UNITS.md`](../UNITS.md) has the rules, which units we store, and how pint's
+values differ from ASE's.
+
 ## Delphi
 
 `orbitall.delphi` is our own electronic structure program. So far it does

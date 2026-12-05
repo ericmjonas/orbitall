@@ -9,7 +9,8 @@ A place to try out various computational chemistry projects.
 - `docs/`: final output documentation ([details](docs/README.md))
 - `log/`: the project's central log, a Quarto website ([details](log/README.md))
 
-Set up [package cooldowns](SECURITY.md) before installing anything.
+Set up [package cooldowns](SECURITY.md) before installing anything. Units and
+conversion factors come from one place; see [UNITS.md](UNITS.md).
 
 ## Project names
 
