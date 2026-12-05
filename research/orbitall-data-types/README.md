@@ -7,9 +7,14 @@ Parquet layout on real data, and wrote a proposal.
 
 ## Status
 
-A proposal, written on 2026-12-05. Nothing is built yet. The only code here
-measures the candidate layout: `measure_parquet.py` and `rust-check/`. Their
-output is in [`measurements.txt`](measurements.txt).
+A proposal, written on 2026-12-05. **`AtomState` is built**, in Rust with a
+Python wrapper, as `orbitall.molsim.AtomState`; see
+[`orbitall/README.md`](../../orbitall/README.md). The codec and the schemas
+aren't built yet.
+
+The code in this folder only measures the candidate layout:
+`measure_parquet.py` and `rust-check/`. Their output is in
+[`measurements.txt`](measurements.txt).
 
 ## The proposal in short
 
@@ -64,13 +69,9 @@ Decided on 2026-12-05:
 - **No periodic systems.** There is no `cell` or `pbc`.
 - **The Hessian is stored as its upper triangle.**
 
-Still open, each with a recommendation:
-
-| Decision | Recommended | The alternative |
-|---|---|---|
-| Names | Keep `molsim` as the name of the schema and the module, and `AtomState`. | Any others. Nothing depends on them yet. |
-| Which properties are in version 1 | The [table below](#the-columns): what OMol25, ORCA and Delphi already give us, plus the Hessian, multipoles and polarizability. | Start with only energy and forces, and add the rest as each is needed. |
-| Delphi | Leave `delphi::Molecule` as it is for now. Give it a conversion from `AtomState` once the type exists. | Replace it now. That touches every Delphi test for no new ability. |
+- **Version 1 has the full table of properties** [below](#the-columns).
+- **Delphi keeps its own `Molecule`.**
+- **The names stay:** `molsim`, and `AtomState`.
 
 ## What we studied
 
@@ -435,8 +436,7 @@ optimization = {
 ### The columns
 
 Flat, top-level columns with plain names. `N` is the number of atoms. All
-floats are float64. A first draft: the property rows are the ones to argue
-about.
+floats are float64. This is the table for version 1.
 
 **`molsim.state`**
 
@@ -698,7 +698,7 @@ Random symmetric matrices, not chemistry, for molecules of 3 to 350 atoms.
 In order, each usable on its own:
 
 1. **`AtomState`.** The Rust type, its checks and the Python wrapper, with
-   tests in both languages.
+   tests in both languages. Done on 2026-12-05.
 1. **Its codec, in Python:** turning states into Arrow columns and back,
    under any prefix, with tests that the columns are the documented ones.
 1. **The three schemas, in Python**: the column table defined once, the

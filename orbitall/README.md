@@ -4,7 +4,7 @@ The `orbitall` package: Rust and Python code, built with maturin and PyO3.
 
 - `src/`: Rust code. `kernels.rs` is plain Rust; `bindings.rs` makes it available
   to Python. `src/delphi/` is [Delphi](#delphi), and `src/bin/delphi.rs` is its
-  program.
+  program. `src/molsim/` is [molsim](#molsim).
 - `pysrc/orbitall/`: Python code, including [tools for asking ChatGPT and
   Gemini questions](#ask-chatgpt-and-gemini)
 - `tests/py/` and `tests/rust/`: tests
@@ -47,6 +47,40 @@ a registry of your own. `import orbitall` doesn't load `orbitall.units`, so
 code that needs no units doesn't import pint. Not all existing code does this yet; new code must.
 [`UNITS.md`](../UNITS.md) has the rules, which units we store, and how pint's
 values differ from ASE's.
+
+## Molsim
+
+`orbitall.molsim` holds our own types for molecules. So far there is one,
+`AtomState`: a molecule's atoms, where they are and how they move, with its
+total charge and multiplicity. It is enough to start a calculation on, or to
+continue a molecular dynamics run from.
+
+```python
+from orbitall import molsim
+
+water = molsim.AtomState(
+    atomicnos=[8, 1, 1],
+    positions=[[0.0, 0.0, 0.12], [0.0, 0.76, -0.47], [0.0, -0.76, -0.47]],
+    charge=0,
+    multiplicity=1,
+)
+water.positions  # a NumPy array of shape (3, 3), in Ångström
+```
+
+- **Units:** positions in Ångström, velocities in Å/fs, masses in atomic mass
+  units. See [`UNITS.md`](../UNITS.md).
+- **`charge` and `multiplicity` must be given.** Multiplicity is 2S + 1, and a
+  state refuses one its electrons can't have.
+- **`velocities` and `masses` are optional.** No masses means nobody chose
+  them, not standard atomic weights.
+- **From Python a state can't be changed**, and its arrays come back as new
+  NumPy arrays. From Rust, `set_positions`, `set_velocities` and `set_masses`
+  change one, with the same checks.
+
+The type is Rust code, in `src/molsim/atom_state.rs`. It can't be saved to a
+file yet. The plan for that, and the reasons for the design, are in
+[`research/orbitall-data-types`](../research/orbitall-data-types/README.md).
+Delphi still has its own `Molecule`.
 
 ## Delphi
 

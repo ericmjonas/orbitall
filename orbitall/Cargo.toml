@@ -52,3 +52,7 @@ path = "tests/rust/kernels.rs"
 [[test]]
 name = "delphi"
 path = "tests/rust/delphi.rs"
+
+[[test]]
+name = "molsim"
+path = "tests/rust/molsim.rs"
