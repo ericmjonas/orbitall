@@ -48,6 +48,12 @@ projects.
   organic chemistry syllabus, and one file for each of the 149 reactions it
   teaches, compiled into pages by week, by area and by mechanism step. None of
   the reaction files is checked against a textbook yet.
+- [nnp-fails-01](research/nnp-fails-01/README.md): where neural network
+  potentials fail. Three AI agents (ChatGPT, Gemini and Claude) each
+  brainstormed the ways a potential could fail, searched the literature for
+  each, and wrote a report. We looked up every paper they listed: 525 sources,
+  506 of them confirmed with a DOI, and 504 with an abstract. Nobody has read
+  the papers yet, and no claim is checked against them.
 
 ## Delphi
 

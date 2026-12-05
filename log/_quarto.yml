@@ -17,6 +17,9 @@ project:
     - research/delphi-03/README.md
     - research/reorgo-01/
     - research/reorgo-01/README.md
+    - research/nnp-fails-01/
+    - research/nnp-fails-01/README.md
+    - research/nnp-fails-01/reference/README.md
     - delphi/
     - delphi/README.md
     - reorgo/
@@ -43,6 +46,8 @@ website:
             text: delphi-03
           - href: research/reorgo-01/README.md
             text: reorgo-01
+          - href: research/nnp-fails-01/README.md
+            text: nnp-fails-01
       - href: delphi/README.md
         text: Delphi
       - href: reorgo/README.md
