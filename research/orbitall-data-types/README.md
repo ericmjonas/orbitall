@@ -21,9 +21,9 @@ output is in [`measurements.txt`](measurements.txt).
    Results aren't a Rust type yet (decided on 2026-12-05). They are columns
    in the file, which Python reads and writes with pyarrow. A row on disk is a
    state, a `meta` column of JSON, and optionally results.
-2. **Explicit schemas, each built from the one before.** `molsim.output` is
-   the columns of `molsim.input` plus energy and forces, and
-   `molsim.output.rich` is those plus every other property. The columns are
+2. **Explicit schemas, each built from the one before.** `molsim.singlepoint` is
+   the columns of `molsim.state` plus energy and forces, and
+   `molsim.properties` is those plus every other property. The columns are
    flat. An all-null column costs about 160 bytes per row group, whatever the
    number of rows ([measured](#an-unused-column-is-nearly-free)), so the rich
    schema can list every property and leave most empty.
@@ -361,19 +361,24 @@ Decided on 2026-12-05: schemas are explicit and named, and each includes the
 one before it, as a Python dict would with `**`:
 
 ```python
-input = {**atom_state(), "meta": ...}
-output = {**input, "energy": ..., "forces": ...}
-output_rich = {**output, **more_properties()}
+state = {**atom_state(), "meta": ...}
+singlepoint = {**state, "energy": ..., "forces": ...}
+properties = {**singlepoint, **more_properties()}
 ```
+
+They were `molsim.input`, `molsim.output` and `molsim.output.rich`. The new
+names say what a row holds, not how a file is used. In Python they are
+`orbitall.molsim.schema.state`, `orbitall.molsim.schema.singlepoint` and
+`orbitall.molsim.schema.properties`.
 
 | Schema | Columns |
 |---|---|
-| `molsim.input` | the columns of one `AtomState`, and `meta` |
-| `molsim.output` | those of `molsim.input`, `energy` and `forces` |
-| `molsim.output.rich` | those of `molsim.output`, and every other property column, each optional |
+| `molsim.state` | the columns of one `AtomState`, and `meta` |
+| `molsim.singlepoint` | those of `molsim.state`, `energy` and `forces` |
+| `molsim.properties` | those of `molsim.singlepoint`, and every other property column, each optional |
 
 - **Nesting means including, not Parquet structs.** The columns stay flat and
-  top-level, so a `molsim.output` file read as `molsim.input` just uses fewer
+  top-level, so a `molsim.singlepoint` file read as `molsim.state` just uses fewer
   columns.
 - **A file names its schema** in its metadata, and has exactly that schema's
   columns. Unused optional columns are still written, as nulls, since they
@@ -382,7 +387,7 @@ output_rich = {**output, **more_properties()}
 - **A result row repeats the state it was computed for.** A file of results
   stands alone, and nothing has to be joined back to its inputs.
 - **Every schema has `meta`,** because every schema includes
-  `molsim.input`. It is one JSON object per row, as text, and can be null.
+  `molsim.state`. It is one JSON object per row, as text, and can be null.
   The schema gives it no required keys. It is where a row's name, its source,
   and the program, method and basis of a calculation go. An earlier draft had
   columns for those; they were removed on 2026-12-05.
@@ -428,7 +433,7 @@ Flat, top-level columns with plain names. `N` is the number of atoms. All
 floats are float64. A first draft: the property rows are the ones to argue
 about.
 
-**`molsim.input`**
+**`molsim.state`**
 
 | Column | Shape | Unit | Meaning |
 |---|---|---|---|
@@ -440,14 +445,14 @@ about.
 | `masses` | N | amu | Null means nobody chose them. |
 | `meta` | text (JSON) | | One JSON object for the row. No required keys. |
 
-**`molsim.output` adds**
+**`molsim.singlepoint` adds**
 
 | Column | Shape | Unit | Meaning |
 |---|---|---|---|
 | `energy` | 1 | eV | The total energy as the method defines it, with the nuclear repulsion and any dispersion term. Nothing subtracted. |
 | `forces` | N × 3 | eV/Å | Minus the gradient of `energy`. |
 
-**`molsim.output.rich` adds**
+**`molsim.properties` adds**
 
 | Column | Shape | Unit | Meaning |
 |---|---|---|---|
@@ -505,7 +510,7 @@ that happening again.
 - **Row groups are sized in bytes**, about 100 MB, not in rows. A row with a
   Hessian can be 9 MB.
 - **One entry in the file's metadata, `molsim`**, holds JSON with the schema's
-  name and version: `{"schema": "molsim.output", "version": "1.0.0"}`. From Rust it must be set in the writer's own
+  name and version: `{"schema": "molsim.singlepoint", "version": "1.0.0"}`. From Rust it must be set in the writer's own
   key-value metadata too, or only Arrow readers see it
   ([measured](#rust-and-python-agree-on-the-files)).
 - **Units and shapes are also written on each column**, as Arrow field
