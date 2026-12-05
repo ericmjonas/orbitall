@@ -1,0 +1,47 @@
+{{CONTEXT}}
+
+This is step 2 of 3: search. In step 1 you brainstormed the areas where NNPs might fail. Your whole brainstorm is at the end of this message, for reference. This step covers only one of its areas:
+
+Area {{NUMBER}} of {{TOTAL}}: {{NAME}}
+
+Search the web and the scientific literature thoroughly, and find the papers that report, measure or analyse failures of NNPs in this area. Search many times with different phrasings. Look at journal articles, arXiv and ChemRxiv preprints, conference papers (NeurIPS, ICML, ICLR and their workshops), benchmark papers, and the limitations sections of the papers that introduce models and datasets. Careful technical blog posts and benchmark reports from groups who run these models count too, if they report specific tests; mark them as blogs. Follow the citations of the key papers to find more. Prefer papers whose claims you could read in the abstract over ones you only remember.
+
+For each paper give:
+
+- Its full title, its authors (the first three, then "et al."), the year, and the journal, conference or preprint server.
+- Its DOI if it has one, its arXiv or ChemRxiv ID if it has one, and a URL.
+- What it claims: the specific failure, in one to three sentences, with the key numbers if the abstract gives them. Quote the abstract's key sentence if you can.
+- What was tested: which models, which systems, and against which reference data.
+- How it relates to us: the phase (gas, liquid or solid), and whether it is about organic, drug-like or biomolecular systems.
+- Whether the paper also proposes a fix, and what the fix is.
+- How sure you are of the citation: "checked" if you saw the paper's own page during this search, "from memory" if you did not.
+
+Rules:
+
+- Do not invent papers, authors, DOIs or numbers. If you are unsure whether a paper exists, or unsure of a detail, say so or leave it out. A missing DOI is fine; a wrong one is not.
+- Give counter-evidence too. If good papers show that a suspected failure is not a problem, or has been fixed, list them and say so.
+- If you find failure modes in this area that your brainstorm does not mention, add them.
+- If you find little or nothing for a failure mode, say that plainly. That is a useful result.
+- Do not fetch or reproduce full papers. Titles, abstracts and landing pages are enough.
+- Stay within this area. The other areas of the brainstorm are searched separately.
+
+Format: Markdown, with ## headings and no title. Start with a short paragraph on what you searched for and how well the literature covers this area. Then group the papers by failure mode. Then give a short section, "Not found", for the failure modes with no papers. End your answer with one fenced json code block that holds a list with one object per paper, with these keys:
+
+- "title"
+- "authors": a list of names
+- "year"
+- "venue"
+- "doi"
+- "arxiv": the arXiv ID, without a version
+- "url"
+- "kind": "journal", "conference", "preprint", "blog" or "other"
+- "failure_modes": a list of short phrases
+- "claim": one sentence
+- "evidence": "failure", "counter-evidence" or "mixed"
+- "citation_checked": true or false
+
+Use null for anything you don't know.
+
+--- YOUR BRAINSTORM FROM STEP 1 ---
+
+{{BRAINSTORM}}

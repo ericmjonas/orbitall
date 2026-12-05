@@ -1,0 +1,22 @@
+# Corrections to single papers, by hand. build_references.py reads this file.
+# The keys are explained in README.md, under "Correct a paper".
+
+- title: "The seventh blind test of crystal structure prediction: structure ranking methods"
+  doi: 10.1107/s2052520624008679
+  note: >-
+    The agent gave no DOI and a university news page as the link. We found the
+    DOI with a Crossref title search.
+
+# Four papers that the agents cited in two versions, which made two entries.
+- title: "Wiggle150: Benchmarking Density Functionals and Neural Network Potentials on Highly Strained Conformers"
+  doi: 10.1021/acs.jctc.5c00015
+  note: One agent cited the ChemRxiv preprint (10.26434/chemrxiv-2025-4mbsk). We use the journal version.
+- title: "OpenMM 8: Molecular Dynamics Simulation with Machine Learning Potentials"
+  doi: 10.1021/acs.jpcb.3c06662
+  note: One agent cited only the arXiv preprint. We use the journal version.
+- title: "AIMNet2-NSE: A Transferable Reactive Neural Network Potential for Open-Shell Chemistry"
+  doi: 10.1002/anie.202516763
+  note: One agent cited the German edition (10.1002/ange.202516763). We use the international edition.
+- title: "A Foundation Model for Accurate Atomistic Simulations in Drug Design"
+  doi: 10.26434/chemrxiv-2025-f1hgn
+  note: One agent cited version 4 of this preprint by its own DOI (10.26434/chemrxiv-2025-f1hgn-v4). We use the DOI for all versions.
