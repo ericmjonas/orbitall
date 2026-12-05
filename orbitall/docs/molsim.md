@@ -150,11 +150,41 @@ table = codec.table(
 codec.write_parquet(table, "results.parquet")
 ```
 
-- **A column is a plain sequence with one value per row**, or an Arrow array.
-- **For N × 3 columns, use `codec.vectors`**, which takes one (N, 3) NumPy
-  array per row. `codec.lists` does the same for one-dimensional arrays.
+- **A column is a sequence with one value per row**, or an Arrow array, such
+  as a column of a table you read from a file.
+- **In a list column, each value is a NumPy array or a list**: an (N, 3)
+  array for `forces`. `codec.vectors`, as above, makes such a column
+  directly.
 - **Use `codec.write_parquet`, not pyarrow's own writer.** pyarrow's defaults
   make float columns larger than the raw numbers.
+
+### Write a DataFrame
+
+`molsim.to_parquet` does both steps for a pandas DataFrame whose columns are
+named as the schema's are:
+
+```python
+import pandas as pd
+
+df = pd.DataFrame(
+    {
+        "atomicnos": [water.atomicnos, hydrogen.atomicnos],
+        "positions": [water.positions, hydrogen.positions],   # (N, 3) arrays
+        "charge": [0, 0],
+        "multiplicity": [1, 1],
+        "energy": [-2079.1, -31.7],
+        "forces": [forces_water, forces_hydrogen],
+    }
+)
+molsim.to_parquet(df, schema.singlepoint, "results.parquet")
+molsim.to_parquet(df, schema.singlepoint, "results.parquet", compression="snappy")
+```
+
+- **Columns of the schema that the DataFrame lacks are written as nulls.**
+- **Columns of the DataFrame that the schema lacks are left out**, without a
+  warning. Check the spelling of a column that comes out empty.
+- **A missing cell is None or NaN.**
+- **`compression`** is zstd unless you name another.
 
 ### Read
 
@@ -289,18 +319,18 @@ import pyarrow as pa
 optimization = pa.schema(
     [
         *schema.state_fields("initial_"),
-        *schema.state_fields("final_"),
-        pa.field("meta", pa.string()),
+        *schema.state_fields("final_", optional=True),   # some rows have none
         pa.field("final_energy", pa.float64(), metadata={"unit": "eV"}),
     ]
 )
 
-table = pa.table(
+table = codec.table(
+    optimization,
     {
         **codec.to_arrow(initials, prefix="initial_"),
         **codec.to_arrow(finals, prefix="final_"),   # None where there is none
         "final_energy": energies,
-    }
+    },
 )
 codec.write_parquet(table, "optimizations.parquet")
 
@@ -312,8 +342,8 @@ finals = codec.from_arrow(back, prefix="final_")     # None where there is none
 - **Give the whole prefix, ending in an underscore.** Don't use a dot: Parquet
   and DuckDB read a dot as a path into a nested column.
 - **A row with no such state has nulls in all its columns**, and reads back as
-  None. To allow that in a schema of your own, make the state's fields
-  nullable; `state_fields` makes the first four required.
+  None. To allow that, ask for `state_fields(prefix, optional=True)`.
+  Otherwise the state's first four fields are required.
 - **`meta` belongs to the row**, so it has no prefix.
 
 ## Files

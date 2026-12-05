@@ -42,20 +42,24 @@ EV = {"unit": "eV"}
 CHARGE = {"unit": "e"}
 
 
-def state_fields(prefix=""):
+def state_fields(prefix="", optional=False):
     """The fields of one `AtomState`, with names that start with `prefix`.
 
-    Use a prefix such as "final_" to hold several states in one row.
+    Use a prefix such as "final_" to hold several states in one row. If
+    `optional`, a row may have no such state, and all the fields can be null.
     """
     return [
-        pa.field(prefix + "atomicnos", UINT8_LIST, nullable=False),
+        pa.field(prefix + "atomicnos", UINT8_LIST, nullable=optional),
         pa.field(
-            prefix + "positions", VECTORS_COORDS_3D, nullable=False, metadata=ANGSTROM
+            prefix + "positions",
+            VECTORS_COORDS_3D,
+            nullable=optional,
+            metadata=ANGSTROM,
         ),
         # The total charge.
-        pa.field(prefix + "charge", pa.int32(), nullable=False, metadata=CHARGE),
+        pa.field(prefix + "charge", pa.int32(), nullable=optional, metadata=CHARGE),
         # 2S + 1: 1 for a singlet, 2 for a doublet.
-        pa.field(prefix + "multiplicity", pa.int32(), nullable=False),
+        pa.field(prefix + "multiplicity", pa.int32(), nullable=optional),
         pa.field(
             prefix + "velocities", VECTORS_COORDS_3D, metadata={"unit": "angstrom / fs"}
         ),

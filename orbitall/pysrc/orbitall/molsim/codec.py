@@ -24,8 +24,12 @@ from orbitall.native import AtomState
 def lists(parts, kind=schema.F64_LIST):
     """An Arrow list column from one NumPy array per row, or None for a null row.
 
-    For `schema.VECTORS_COORDS_3D`, each array has shape (n, 3).
+    For `schema.VECTORS_COORDS_3D`, each array has shape (n, 3). A NaN in
+    place of an array, as pandas uses for a missing value, is a null row too.
     """
+    parts = [
+        None if part is None or isinstance(part, float) else part for part in parts
+    ]
     lengths = [0 if part is None else len(part) for part in parts]
     offsets = np.concatenate([[0], np.cumsum(lengths)]).astype(np.int32)
     present = [np.asarray(part) for part in parts if part is not None]
@@ -55,6 +59,7 @@ def to_arrow(states, prefix=""):
 
     Each name starts with `prefix`. A row whose state is None gets nulls.
     """
+    states = list(states)
 
     def get(name):
         return [None if state is None else getattr(state, name) for state in states]
@@ -119,16 +124,41 @@ def from_arrow(table, prefix=""):
     ]
 
 
-def table(arrow_schema, columns):
-    """A table of one of our schemas, from a dict of columns.
+def column(values, kind):
+    """One Arrow column of a given type, from a value per row.
 
-    Each column is an Arrow array, or a plain sequence with one value per row
-    for pyarrow to convert. Columns the dict lacks are filled with nulls.
+    `values` is an Arrow array (as read from a file), or a sequence such as a
+    list or a pandas column. For list columns, each value is a NumPy array or
+    a list.
     """
-    count = len(next(iter(columns.values())))
+    if isinstance(values, (pa.Array, pa.ChunkedArray)):
+        return values.cast(kind)
+    if pa.types.is_list(kind):
+        return lists(values, kind)
+    if pa.types.is_fixed_size_list(kind):
+        # A dipole or a 3 x 3 matrix: flatten each row's array.
+        rows = [
+            None
+            if value is None or isinstance(value, float)
+            else np.ravel(value).tolist()
+            for value in values
+        ]
+        return pa.array(rows, type=kind)
+    return pa.array(values, type=kind, from_pandas=True)
+
+
+def table(arrow_schema, columns):
+    """A table of one of our schemas, from columns by name.
+
+    `columns` is a dict, or a pandas DataFrame. See `column` for what each
+    one can be. Columns the schema has and `columns` lacks are filled with
+    nulls.
+    """
+    names = [name for name in arrow_schema.names if name in columns]
+    count = len(columns[names[0]])
     arrays = [
-        pa.array(columns[field.name], type=field.type)
-        if field.name in columns
+        column(columns[field.name], field.type)
+        if field.name in names
         else pa.nulls(count, field.type)
         for field in arrow_schema
     ]
@@ -142,11 +172,12 @@ def float_leaves(kind, path):
     return [path] if pa.types.is_floating(kind) else []
 
 
-def write_parquet(a_table, path):
+def write_parquet(a_table, path, compression="zstd"):
     """Write a table to a Parquet file, with settings that suit our data.
 
     pyarrow's defaults make float columns larger than the raw numbers. This
-    uses zstd, byte-stream-split for floats, and dictionaries only for text.
+    uses byte-stream-split for floats, dictionaries only for text, and zstd
+    unless you name another compression, such as "snappy" or "none".
     """
     text = [field.name for field in a_table.schema if pa.types.is_string(field.type)]
     floats = [
@@ -159,7 +190,7 @@ def write_parquet(a_table, path):
     pq.write_table(
         a_table,
         path,
-        compression="zstd",
+        compression=compression,
         use_dictionary=text,
         use_byte_stream_split=floats,
         row_group_size=max(1, 100 * 1024 * 1024 // row_bytes),

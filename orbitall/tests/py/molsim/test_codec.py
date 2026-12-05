@@ -3,9 +3,11 @@
 import json
 
 import numpy as np
+import pandas as pd
 import pyarrow as pa
 import pyarrow.parquet as pq
 import pytest
+from orbitall import molsim
 from orbitall.molsim import codec, schema
 
 
@@ -110,3 +112,92 @@ def test_files_are_written_with_our_settings(tmp_path, water, hydrogen):
     assert "RLE_DICTIONARY" not in positions.encodings
     assert "BYTE_STREAM_SPLIT" in found["energy"].encodings
     assert "RLE_DICTIONARY" in found["meta"].encodings
+
+
+def test_states_can_come_from_a_generator(water, hydrogen):
+    arrays = codec.to_arrow(state for state in [water, hydrogen])
+    assert {len(array) for array in arrays.values()} == {2}
+
+
+def test_table_takes_columns_read_from_a_file(tmp_path, water, hydrogen):
+    """Read a file of states, add results, and write a single-point table."""
+    path = tmp_path / "states.parquet"
+    codec.write_parquet(
+        codec.table(schema.state, codec.to_arrow([water, hydrogen])), path
+    )
+    states = pq.read_table(path)
+    table = codec.table(
+        schema.singlepoint,
+        {
+            **{name: states[name] for name in states.column_names},
+            "energy": [-2079.1, -31.7],
+            "forces": [np.zeros((3, 3)), np.zeros((2, 3))],
+        },
+    )
+    assert table.schema.equals(schema.singlepoint, check_metadata=True)
+    assert codec.from_arrow(table) == [water, hydrogen]
+
+
+def test_a_schema_of_your_own_can_have_an_optional_state(tmp_path, water, hydrogen):
+    optimization = pa.schema(
+        [
+            *schema.state_fields("initial_"),
+            *schema.state_fields("final_", optional=True),
+            pa.field("final_energy", pa.float64(), metadata={"unit": "eV"}),
+        ]
+    )
+    table = codec.table(
+        optimization,
+        {
+            **codec.to_arrow([water, hydrogen], prefix="initial_"),
+            **codec.to_arrow([water, None], prefix="final_"),
+            "final_energy": [-2079.1, None],
+        },
+    )
+    path = tmp_path / "optimizations.parquet"
+    codec.write_parquet(table, path)
+    back = pq.read_table(path)
+    assert back.schema.equals(optimization, check_metadata=True)
+    assert codec.from_arrow(back, prefix="initial_") == [water, hydrogen]
+    assert codec.from_arrow(back, prefix="final_") == [water, None]
+
+
+def frame(water, hydrogen):
+    """A DataFrame of results for two molecules. The numbers are made up."""
+    return pd.DataFrame(
+        {
+            "atomicnos": [water.atomicnos, hydrogen.atomicnos],
+            "positions": [water.positions, hydrogen.positions],
+            "charge": [0, 0],
+            "multiplicity": [1, 1],
+            "velocities": [water.velocities, None],
+            "masses": [None, hydrogen.masses],
+            "energy": [-2079.1, -31.7],
+            "forces": [np.full((3, 3), 0.25), np.zeros((2, 3))],
+            "dipole": [np.array([0.0, 0.0, 0.4]), None],
+            "n_scf_steps": [12, np.nan],
+            "not_in_the_schema": ["a", "b"],
+        }
+    )
+
+
+def test_a_dataframe_is_written_as_a_schema(tmp_path, water, hydrogen):
+    path = tmp_path / "results.parquet"
+    molsim.to_parquet(frame(water, hydrogen), schema.properties, path)
+    table = pq.read_table(path)
+    assert table.schema.equals(schema.properties, check_metadata=True)
+    assert codec.from_arrow(table) == [water, hydrogen]
+    assert table["forces"].to_pylist()[0] == [[0.25] * 3] * 3
+    assert table["dipole"].to_pylist() == [[0.0, 0.0, 0.4], None]
+    # pandas writes a missing whole number as NaN; it is stored as null.
+    assert table["n_scf_steps"].to_pylist() == [12, None]
+    assert table["hessian"].null_count == 2
+
+
+def test_a_dataframe_can_be_written_with_another_compression(tmp_path, water, hydrogen):
+    path = tmp_path / "results.parquet"
+    molsim.to_parquet(
+        frame(water, hydrogen), schema.singlepoint, path, compression="snappy"
+    )
+    assert pq.read_table(path).schema.equals(schema.singlepoint, check_metadata=True)
+    assert pq.ParquetFile(path).metadata.row_group(0).column(0).compression == "SNAPPY"

@@ -87,6 +87,8 @@ codec.from_arrow(pq.read_table("water.parquet"))  # [AtomState(3 atoms, ...)]
   there, once. After changing one, change its row in `docs/molsim.md` too.
 - **`codec.py`** turns `AtomState`s into Arrow columns and back, under a
   prefix, and writes Parquet files.
+- **`molsim.to_parquet(df, schema, location)`** writes a pandas DataFrame as
+  one of the schemas.
 - **The schemas and codec need pyarrow.** Importing `orbitall.molsim` for
   `AtomState` alone doesn't load it.
 
