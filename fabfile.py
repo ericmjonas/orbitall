@@ -521,9 +521,14 @@ def credentials_script(only=None):
             copies[target] = path
             value = str(target)
         else:
-            value = path.read_text(encoding="utf-8").strip()
             # The file can hold just the key, or a shell line that sets it, such
-            # as `export NAME="key"`: then use the key from it.
+            # as `export NAME="key"`: then use the key from it. Blank lines and
+            # lines starting with # are skipped.
+            text = path.read_text(encoding="utf-8").splitlines()
+            kept = [
+                s.strip() for s in text if s.strip() and not s.lstrip().startswith("#")
+            ]
+            value = "\n".join(kept)
             line = SHELL_ASSIGNMENT.fullmatch(value)
             if line:
                 value = line["value"]
