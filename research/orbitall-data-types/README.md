@@ -13,14 +13,16 @@ output is in [`measurements.txt`](measurements.txt).
 
 ## The proposal in short
 
-1. **Three small types, native in Rust and wrapped in Python.**
-   - `AtomState`: the atoms, where they are and how they move, with the total
-     charge and multiplicity. It is enough to start a calculation or continue a
-     molecular dynamics run.
-   - `Calculation`: how a result was computed: program, method, basis.
-   - `Properties`: what was computed. Every field is optional.
+1. **One type in Rust to start with: `AtomState`**, wrapped in Python. It
+   holds the atoms, where they are and how they move, with the total charge
+   and multiplicity. It is enough to start a calculation or continue a
+   molecular dynamics run.
 
-   A `Record` is one of each, with an id. It is one row on disk.
+   Two more are designed here but not built in Rust yet (decided on
+   2026-12-05): `Calculation`, how a result was computed, and `Properties`,
+   what was computed. For now they exist only as columns in the file, which
+   Python reads and writes with pyarrow. A row on disk is a state, and
+   optionally a calculation and its properties.
 2. **One Parquet table, not three.** An all-null column costs about 160 bytes
    per row group, whatever the number of rows
    ([measured](#an-unused-column-is-nearly-free)). So `molsim.input`,
@@ -55,7 +57,7 @@ None of these is settled. Each has a recommendation.
 
 | Decision | Recommended | The alternative |
 |---|---|---|
-| Names | Keep `molsim` as the name of the schema and the module, and `AtomState`. Add `Calculation`, `Properties` and `Record`. | Any others. Nothing depends on them yet. |
+| Names | Keep `molsim` as the name of the schema and the module, and `AtomState`. | Any others. Nothing depends on them yet. |
 | Unit of velocity | ASE's own: √(eV/amu), which is Å per ASE time unit. One unit is 0.0982 Å/fs. Then nothing in an `AtomState` needs a conversion factor to become an ASE `Atoms`, and kinetic energy is ½mv² in eV as it stands. | Å/fs, which people read more easily. Every use with ASE, and every integrator, then needs a factor. |
 | Periodic cells | Leave `cell` and `pbc` out, since this is for molecules. Keep the two names free, so adding them later breaks nothing. | Add them now, always empty, as OMol25 does. |
 | Which properties are in version 1 | The [table below](#the-columns): what OMol25, ORCA and Delphi already give us, plus the Hessian, multipoles and polarizability. | Start with only energy and forces, and add the rest as each is needed. |
@@ -321,9 +323,22 @@ pub struct AtomState {
 - **It leaves out** ghost atoms, fragments, isotope labels, bonds and periodic
   cells. Each can be added later as an optional column.
 
-`Calculation` is a few strings: `program`, `program_version`, `method`,
-`basis`, the program's own `keywords` as JSON text, and whether it was
-`unrestricted`.
+**The rest isn't built in Rust yet.** The Rust codec reads and writes the
+state columns and leaves the others alone. Results are added and read in
+Python, as columns, with pyarrow. This costs two things:
+
+- **pyarrow is needed at run time** by any Python code that writes or reads
+  properties, not only by the tests.
+- **Nothing in Rust can produce a result row.** When Delphi or a Rust
+  dynamics code needs to write its own results, that is the time to build the
+  two types below.
+
+The column table still has to be defined once. Until `Properties` exists in
+Rust, it lives in Python, next to the code that adds the columns.
+
+When they are built, `Calculation` is a few strings: `program`,
+`program_version`, `method`, `basis`, the program's own `keywords` as JSON
+text, and whether it was `unrestricted`.
 
 `Properties` is a struct of optional fields, one per property column in the
 table below. It is a struct and not a map of names to arrays, so that Rust
@@ -637,14 +652,16 @@ In order, each usable on its own:
 1. **`AtomState` and its codec.** The Rust type, its checks, the Python
    wrapper, and reading and writing the state columns. Tests in both
    languages, and tests that pyarrow sees the documented schema.
-2. **`Calculation`, `Properties` and `Record`**, with profiles, and the column
-   table defined once.
+2. **The property and calculation columns, in Python**: the column table
+   defined once, adding columns to a file of states with pyarrow, and
+   profiles.
 3. **The ASE and XYZ converters.**
 4. **The OMol25 importer**, tested on the 400 rows we have.
-5. **Delphi**: write its results as records.
+5. **`Calculation` and `Properties` in Rust**, when Rust code first needs to
+   write results, such as Delphi's.
 
-Steps 1 and 2 need `arrow` and `parquet` in `orbitall/Cargo.toml`, and pyarrow
-in `environment.yml` for the tests.
+Step 1 needs `arrow` and `parquet` in `orbitall/Cargo.toml`. pyarrow goes in
+`environment.yml`: for the tests in step 1, and at run time from step 2.
 
 ## Rerun the measurements
 
