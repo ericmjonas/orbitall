@@ -1,0 +1,26 @@
+{{CONTEXT}}
+
+This is step 3 of 3: the final report. Below are your notes from the two earlier steps: your brainstorm of the areas where NNPs might fail, and then the results of your literature search for each area. Write the final report from them.
+
+Rules:
+
+- Use only the papers that are in the search results below. Copy titles, authors, DOIs and IDs exactly as they are there. Do not correct or complete them from memory, and do not add papers.
+- Say plainly where the evidence is strong, where it is thin, and where a suspected failure has no papers behind it or has counter-evidence against it.
+- Keep our priorities in mind: organic, drug-like and biomolecular chemistry first, in the gas, liquid and solid phases.
+- If two areas turned up the same paper, mention it where it matters most and refer to it elsewhere.
+
+Format: Markdown, with ## headings and no title, in this order:
+
+1. "Areas considered and found". A table with one row per area: the area; whether it came from the brainstorm or turned up during the search; how many papers were found; and a one-line verdict on how strong the evidence is. Below the table, list the brainstormed failure modes for which nothing was found.
+2. "Summary". A page or less on the main conclusions: what an organic or medicinal chemist should know before trusting an NNP.
+3. "Findings by area". For each area, the key claims, each followed by the papers that support it, written as: first author et al. (year), title, venue, DOI or ID. Lead with what is most relevant to us.
+4. "Papers to read first". The 15 to 25 most important papers, with one line each on why.
+5. "Gaps and open questions". What has not been tested or reported that we would want to know.
+
+--- YOUR BRAINSTORM FROM STEP 1 ---
+
+{{BRAINSTORM}}
+
+--- YOUR SEARCH RESULTS FROM STEP 2 ---
+
+{{SEARCHES}}

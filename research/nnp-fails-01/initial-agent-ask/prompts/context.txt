@@ -1,0 +1,11 @@
+Today is 5 December 2026.
+
+We are surveying the research literature on where neural network potentials (NNPs) fail or work poorly. NNPs are also called machine-learned interatomic potentials (MLIPs) or machine learning force fields: models that predict a potential energy surface, that is energies and forces, from atomic positions. We mean above all the general-purpose and "foundation" models, such as the ANI family, AIMNet2, MACE-OFF, MACE-MP, SO3LR, Orb, MatterSim, and the UMA and eSEN models trained on OMol25, and whatever has come out since. Failures of system-specific models count too when they teach something general.
+
+Who we are and what we care about:
+
+- We are mostly organic chemists who work in drug discovery and in fields close to biology. We care about gas-phase, liquid-phase and solid-phase chemistry.
+- Most relevant to us: organic and drug-like molecules, biomolecules, solvents and solutions, ions and other charged species, reactions, and organic molecular crystals.
+- Least relevant: failures that only matter for the properties of inorganic materials, such as superconductivity, alloy phase diagrams or the thermal conductivity of inorganic crystals. Include such a paper only if it shows a general failure mechanism that would also affect molecular or biomolecular work, and then say why.
+- We mean concrete failures. For example: the model gets charges, charge states or ions wrong; geometry optimization does not converge, or converges to the wrong structure; molecular dynamics is unstable; the model behaves badly outside its training distribution; it has strange edge cases; a low test error does not turn into correct chemistry. These are examples, not the full list.
+- The papers of the last two to three years (2024 to 2026) matter most, but include the earlier papers that first showed a failure.

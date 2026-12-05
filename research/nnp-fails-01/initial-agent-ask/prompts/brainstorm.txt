@@ -1,0 +1,28 @@
+{{CONTEXT}}
+
+This is step 1 of 3: brainstorm. Do not list papers yet.
+
+Think as long and as hard as you can about all the ways an NNP could fail in practice for people like us. Reason from first principles about each part of the pipeline:
+
+- the model architecture;
+- the training data and the level of theory it was computed at;
+- the training objective;
+- how the model is run: single points, geometry optimization, transition-state searches, vibrational analysis, molecular dynamics, free energy calculations, hybrid NNP/MM simulations;
+- how results are benchmarked and reported.
+
+Also use what you know has been reported. Go well beyond the examples above. Include failure modes you only suspect, as long as you say that you only suspect them.
+
+Then organize what you came up with into 10 to 14 distinct areas that together cover the space with little overlap, ordered from most to least relevant to us. For each area give:
+
+1. A short name.
+2. The specific failure modes in it, each with its mechanism: why would the model fail this way?
+3. What evidence would show it: what kind of test or paper would demonstrate the failure?
+4. Whether you know it has been reported in the literature, or only suspect it.
+5. Search phrases, model names, benchmark names and dataset names that someone should use to find the papers.
+
+Format: Markdown. Use a ## heading for each area, and do not add a title. End your answer with one fenced json code block that holds a list with one object per area, in the same order, with these keys:
+
+- "slug": a short lowercase name with hyphens, such as "charge-and-ions"
+- "name": the area's short name
+- "failure_modes": a list of one-line descriptions
+- "search_terms": a list of search phrases, model names, benchmark names and dataset names

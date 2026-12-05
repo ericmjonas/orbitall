@@ -1,0 +1,66 @@
+# Our tags for the areas where neural network potentials fail, and which of each
+# agent's own areas falls under which tag. Each agent chose its own areas, so
+# they don't line up exactly: a tag here is the nearest fit, not a judgement on
+# each paper. build_references.py reads this file.
+
+tags:
+  charge-spin: Charge, protonation, spin and ions
+  long-range: Long-range interactions and locality
+  noncovalent: Non-covalent interactions and binding energies
+  conformers: Conformers, torsions and strain
+  reactions: Reactions, barriers and transition states
+  liquids: Liquids, solutions and solvation
+  biomolecules: Biomolecules, NNP/MM and free energies
+  crystals: Organic molecular crystals and polymorphs
+  optimization-hessians: Geometry optimization, Hessians and vibrations
+  md-stability: MD stability, conservation, symmetry and numerics
+  ood: Out-of-distribution chemistry, size transfer and uncertainty
+  reference-data: Reference data and level of theory
+  training-objective: Loss functions and energy offsets
+  benchmarks: Benchmarks, metrics and failure detection
+
+gpt-6.2-astra:
+  charge-and-states: [charge-spin]
+  # This agent put range and non-covalent forces in one area.
+  noncovalent-forces-and-range: [noncovalent, long-range]
+  conformers-and-strain: [conformers]
+  reactivity-and-barriers: [reactions]
+  chemical-space-and-size: [ood]
+  liquids-and-free-energies: [liquids]
+  biomolecular-embedding: [biomolecules]
+  molecular-crystals: [crystals]
+  optimization-and-curvature: [optimization-hessians]
+  dynamics-and-numerics: [md-stability]
+  reference-and-labels: [reference-data]
+  losses-and-energy-offsets: [training-objective]
+  benchmarks-and-failure-detection: [benchmarks]
+
+gemini-4-carbon:
+  charge-ions-and-tautomers: [charge-spin]
+  conformers-torsions-and-geometries: [conformers]
+  long-range-electrostatics-and-dispersion: [long-range]
+  hybrid-nnp-mm-and-free-energies: [biomolecules]
+  solvents-and-condensed-liquids: [liquids]
+  reactions-and-transition-states: [reactions]
+  md-stability-and-unintended-reactivity: [md-stability]
+  conservation-symmetry-and-smoothness: [md-stability]
+  hessians-vibrations-and-entropy: [optimization-hessians]
+  organic-crystals-and-polymorphs: [crystals]
+  inherited-qm-and-dataset-pathologies: [reference-data]
+  ood-medchem-and-forgetting: [ood]
+  benchmarking-illusions-and-leakage: [benchmarks]
+
+claude-fable-5-2:
+  charge-protonation-spin: [charge-spin]
+  conformers-torsions-strain: [conformers]
+  noncovalent-interactions: [noncovalent]
+  liquids-and-solvation: [liquids]
+  biomolecules-nnp-mm-free-energies: [biomolecules]
+  long-range-and-locality: [long-range]
+  reactions-and-transition-states: [reactions]
+  molecular-crystals: [crystals]
+  optimization-and-vibrations: [optimization-hessians]
+  md-stability-and-physical-consistency: [md-stability]
+  out-of-distribution-and-uncertainty: [ood]
+  reference-data-and-level-of-theory: [reference-data]
+  benchmarks-and-reporting: [benchmarks]
