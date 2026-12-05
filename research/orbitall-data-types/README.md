@@ -48,8 +48,9 @@ output is in [`measurements.txt`](measurements.txt).
    lose up to 9 meV on the OMol25 total energies we have. pyarrow's default
    settings make float columns 25% *larger* than the raw numbers
    ([measured](#floats-barely-compress)).
-8. **The Rust code reads and writes the files.** Other Parquet readers can
-   read them too, without our code: we checked pyarrow, polars and DuckDB
+8. **The codec is Python code, written with pyarrow.** Rust has the type and
+   no file code. Other readers can use the files without our code: we checked
+   polars, DuckDB and Rust's arrow-rs
    ([measured](#rust-and-python-agree-on-the-files)).
 
 The [full proposal](#the-proposal) is below, after what we learned.
@@ -326,18 +327,13 @@ pub struct AtomState {
 - **It leaves out** ghost atoms, fragments, isotope labels, bonds and periodic
   cells. Each can be added later as an optional column.
 
-**The rest isn't built in Rust yet.** The Rust codec reads and writes the
-state columns and leaves the others alone. Results are added and read in
-Python, as columns, with pyarrow. This costs two things:
+**The rest isn't built in Rust yet.** Results are plain columns, added and
+read in Python with pyarrow, next to the state columns the codec makes. When
+Delphi or a Rust dynamics code needs to hand back results as a type, that is
+the time to build the two types below.
 
-- **pyarrow is needed at run time** by any Python code that writes or reads
-  properties, not only by the tests.
-- **Nothing in Rust can produce a result row.** When Delphi or a Rust
-  dynamics code needs to write its own results, that is the time to build the
-  two types below.
-
-The column table still has to be defined once. Until `Properties` exists in
-Rust, it lives in Python, next to the code that adds the columns.
+The column table still has to be defined once. It lives in Python, with the
+codec.
 
 When they are built, `Calculation` is a few strings: `program`,
 `program_version`, `method`, `basis`, the program's own `keywords` as JSON
@@ -417,8 +413,9 @@ optimization = {
   underscore, not a dot: Parquet and DuckDB read a dot as a path into a
   nested column.
 - **The codec turns states into Arrow columns, not into files.** One call
-  gives the columns for one prefix. Whoever builds the row puts several sets
-  side by side, adds other columns, and writes the file.
+  gives the columns for one prefix. The schema code puts several sets side by
+  side, adds the other columns, and writes the file. It is all Python, so
+  nothing has to cross to Rust.
 - **A whole state can be optional**, such as the final state of an
   optimization that failed. Then all its columns are null in that row
   together. The codec is told whether a prefix is required or optional, and
@@ -536,23 +533,27 @@ refuses a file whose first number is higher than it knows.
 
 ### Rust and Python
 
-- **Crates:** `arrow` and `parquet` 60.2.0. They are 14 days old today, so the
-  cooldown allows them, and they resolve next to the package's pyo3 0.30.1,
-  numpy 0.30.0 and ndarray 0.17.2. They add about 100 crates and 25 seconds
-  to a clean build on this machine.
-- **Arrow columns cross between Rust and Python**, because the codec makes
-  columns and Python assembles the rows. Use `pyo3-arrow` 0.21.0 for that. It
-  resolves with our pyo3; we haven't built with it. Don't use arrow's own
-  bridge: `arrow-pyarrow` 60 needs pyo3 0.29 and won't resolve with ours.
-- **Using an `AtomState` alone needs no Arrow library in Python.** Building
-  and writing rows needs pyarrow.
-- **For a whole dataset in Python, use pyarrow directly.** All the positions
-  in a file come out as one NumPy array without a copy
-  ([measured](#what-each-reader-sees)). A columnar type of our own can wait
-  until something needs it.
-- **arrow-rs's defaults are wrong for us**: no compression, dictionary on,
-  and row groups of a million rows with no limit in bytes. The codec sets all
-  three.
+Decided on 2026-12-05: **the codec is Python code.** The Rust part is the
+`AtomState` type alone.
+
+- **Rust:** the type, its checks, and whatever computes with it. It needs no
+  new crates: no `arrow`, no `parquet`, and no bridge between them and Python.
+- **Python:** the wrapped type, and the codec, written with pyarrow. The codec
+  gets a state's arrays as NumPy arrays and builds the Arrow columns from
+  them. Reading goes the other way.
+- **pyarrow is needed at run time** by anything that reads or writes files.
+  Using an `AtomState` alone doesn't need it.
+- **Rust code can't read or write these files by itself.** A Rust program
+  with no Python, such as the `delphi` binary, would need a Rust codec. We
+  checked that one is possible
+  ([measured](#rust-and-python-agree-on-the-files)): `arrow` and `parquet`
+  60.2.0 resolve next to the package's pyo3 0.30.1, and read and write the
+  same files. arrow-rs's defaults would need changing: it writes without
+  compression, with dictionaries, in row groups of a million rows.
+- **For a whole dataset, use pyarrow directly.** All the positions in a file
+  come out as one NumPy array without a copy
+  ([measured](#what-each-reader-sees)). Making one `AtomState` per row is for
+  when you want the objects.
 
 ### Converters
 
@@ -656,7 +657,8 @@ entry in the file's metadata.
 
 ### Rust and Python agree on the files
 
-`rust-check` is a scratch program, not the codec.
+`rust-check` is a scratch program. It shows a Rust codec is possible; we
+aren't building one now.
 
 - **Rust read the file pyarrow wrote** with the same types, the same
   nullability, the units on every column and the `molsim` entry. All the
@@ -691,21 +693,20 @@ Random symmetric matrices, not chemistry, for molecules of 3 to 350 atoms.
 
 In order, each usable on its own:
 
-1. **`AtomState` and its codec.** The Rust type, its checks, the Python
-   wrapper, and turning states into Arrow columns and back, under any prefix.
-   Tests in both languages, and tests that pyarrow sees the documented
-   columns.
-2. **The three schemas, in Python**: the column table defined once, the
+1. **`AtomState`.** The Rust type, its checks and the Python wrapper, with
+   tests in both languages.
+1. **Its codec, in Python:** turning states into Arrow columns and back,
+   under any prefix, with tests that the columns are the documented ones.
+1. **The three schemas, in Python**: the column table defined once, the
    schemas built from it and from the codec's state columns, and reading and
    writing files with pyarrow.
-3. **The ASE and XYZ converters.**
-4. **The OMol25 importer**, tested on the 400 rows we have.
-5. **`Calculation` and `Properties` in Rust**, when Rust code first needs to
-   write results, such as Delphi's.
+1. **The ASE and XYZ converters.**
+1. **The OMol25 importer**, tested on the 400 rows we have.
+1. **`Calculation` and `Properties` in Rust, and perhaps a Rust codec**, when
+   Rust code first needs them, such as Delphi's.
 
-Step 1 needs `arrow`, `parquet` and `pyo3-arrow` in `orbitall/Cargo.toml`.
-pyarrow goes in `environment.yml`: for the tests in step 1, and at run time
-from step 2.
+None of this needs a new crate. pyarrow goes in `environment.yml` and the
+package's Python dependencies, from the codec's step on.
 
 ## Rerun the measurements
 
