@@ -1,6 +1,7 @@
 """The three schemas: what they hold, what they refuse, and their files."""
 
 import json
+from pathlib import Path
 
 import numpy as np
 import pyarrow as pa
@@ -319,3 +320,12 @@ def test_a_schema_of_your_own_holds_several_states(
 def test_a_column_cannot_appear_twice():
     with pytest.raises(ValueError, match=r"columns appear twice: \['meta'\]"):
         schema.Schema("example.twice", [*columns.STATE, columns.META, columns.META])
+
+
+def test_the_documented_column_tables_are_current():
+    """Run `python -m orbitall.molsim.columns docs/molsim.md` to update them."""
+    document = Path(__file__).parents[3] / "docs" / "molsim.md"
+    text = document.read_text(encoding="utf-8")
+    assert columns.update_document(text) == text
+    for column in schema.properties.columns:
+        assert f"| `{column.name}` |" in text

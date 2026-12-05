@@ -7,6 +7,7 @@ The `orbitall` package: Rust and Python code, built with maturin and PyO3.
   program. `src/molsim/` is [molsim](#molsim).
 - `pysrc/orbitall/`: Python code, including [tools for asking ChatGPT and
   Gemini questions](#ask-chatgpt-and-gemini)
+- `docs/`: longer guides ([index](docs/README.md))
 - `tests/py/` and `tests/rust/`: tests
 
 ## Build and test
@@ -50,17 +51,14 @@ values differ from ASE's.
 
 ## Molsim
 
-`orbitall.molsim` holds our own type for a molecule, `AtomState`, and stores
-it and results computed for it in Parquet files.
-
-### AtomState
-
-A molecule's atoms, where they are and how they move, with its total charge
-and multiplicity. It is enough to start a calculation on, or to continue a
-molecular dynamics run from.
+`orbitall.molsim` has our own type for a molecule, `AtomState`, and stores it,
+and results computed for it, in Parquet files. The guide, with every column's
+name, unit and meaning, is [`docs/molsim.md`](docs/molsim.md).
 
 ```python
+import numpy as np
 from orbitall import molsim
+from orbitall.molsim import schema
 
 water = molsim.AtomState(
     atomicnos=[8, 1, 1],
@@ -68,92 +66,22 @@ water = molsim.AtomState(
     charge=0,
     multiplicity=1,
 )
-water.positions  # a NumPy array of shape (3, 3), in Ångström
+# Example numbers, not results.
+schema.singlepoint.write("water.parquet", [water], energy=[-2079.1], forces=[np.zeros((3, 3))])
+table = schema.singlepoint.read("water.parquet")  # a checked pyarrow Table
 ```
 
-- **Units:** positions in Ångström, velocities in Å/fs, masses in atomic mass
-  units. See [`UNITS.md`](../UNITS.md).
-- **`charge` and `multiplicity` must be given.** Multiplicity is 2S + 1, and a
-  state refuses one its electrons can't have.
-- **`velocities` and `masses` are optional.** No masses means nobody chose
-  them, not standard atomic weights.
-- **From Python a state can't be changed**, and its arrays come back as new
-  NumPy arrays. From Rust, `set_positions`, `set_velocities` and `set_masses`
-  change one, with the same checks.
+- **`AtomState`** is Rust code, in `src/molsim/`, with a Python wrapper. It
+  holds atomic numbers, positions, optional velocities and masses, the total
+  charge and the multiplicity, and checks itself when made.
+- **The schemas** are `schema.state`, `schema.singlepoint` and
+  `schema.properties`. Each includes the one before it.
+- **The codec and schemas are Python code** and need pyarrow. Importing
+  `orbitall.molsim` for `AtomState` alone doesn't load it.
+- **Every column is defined once**, in `pysrc/orbitall/molsim/columns.py`.
+  After changing one, run `python -m orbitall.molsim.columns docs/molsim.md`.
 
-The type is Rust code, in `src/molsim/atom_state.rs`. Delphi still has its own
-`Molecule`.
-
-### Files
-
-There are three schemas, and each includes the one before it:
-
-| Schema | Columns |
-|---|---|
-| `schema.state` | one `AtomState` (`atomicnos`, `positions`, `charge`, `multiplicity`, `velocities`, `masses`) and `meta` |
-| `schema.singlepoint` | those, and `energy` and `forces` |
-| `schema.properties` | those, and every other property, each optional |
-
-```python
-from orbitall.molsim import schema
-
-schema.singlepoint.write(
-    "results.parquet",
-    states,                                  # a list of AtomState
-    meta=[{"name": "water"}, None],          # one dict per row, or None
-    energy=[-2079.1, -31.7],                 # eV; example numbers
-    forces=[forces_water, forces_hydrogen],  # (atoms, 3) arrays, in eV/Å
-)
-table = schema.singlepoint.read("results.parquet")  # a checked pyarrow Table
-states = schema.singlepoint.states(table)
-table["energy"].to_numpy()
-```
-
-- **A column's name fixes its meaning, unit, shape and sign.** They are all
-  defined once, in `pysrc/orbitall/molsim/columns.py`. Units are in
-  [`UNITS.md`](../UNITS.md).
-- **`meta` is one JSON object per row**, for a row's name, where it came from,
-  and the program and method that computed it.
-- **Missing means null**, never NaN. A table with a NaN is refused.
-- **A file names its schema** in its metadata. A `singlepoint` file can be
-  read as `state`.
-- **The Hessian is stored as its upper triangle.** Use `schema.pack_hessian`
-  and `schema.unpack_hessian`.
-- **polars and DuckDB read the files too.** If one of them rewrites a file, it
-  loses the entry that names the schema: read it with pyarrow and pass the
-  table to `schema.singlepoint.validate`.
-
-The codec, `orbitall.molsim.codec`, turns `AtomState`s into Arrow columns
-under a prefix, so one row can hold several states. Make a schema of your own
-for that:
-
-```python
-import pyarrow as pa
-from orbitall.molsim import codec, columns, schema
-
-optimization = schema.Schema(
-    "example.optimization",
-    [
-        *columns.state("initial_"),
-        *columns.state("final_", optional=True),
-        columns.META,
-        columns.column("energy", prefix="final_"),
-    ],
-)
-table = pa.table(
-    {
-        **codec.to_arrow(initials, prefix="initial_"),
-        **codec.to_arrow(finals, prefix="final_"),  # None where it failed
-        "final_energy": pa.array(energies),
-    }
-)
-optimization.write("optimizations.parquet", table)
-```
-
-The codec and schemas are Python code and need pyarrow. Importing
-`orbitall.molsim` for `AtomState` alone doesn't load it. Rust code can't read
-or write these files. The reasons for the design are in
-[`research/orbitall-data-types`](../research/orbitall-data-types/README.md).
+Delphi still has its own `Molecule`.
 
 ## Delphi
 
