@@ -8,6 +8,9 @@ read. See `UNITS.md` at the root of the repo.
 `state()` gives the columns of one `AtomState`, under a prefix. `SINGLEPOINT`
 and `MORE_PROPERTIES` are the result columns. `orbitall.molsim.schema` builds
 the schemas from these.
+
+The tables in `docs/molsim.md` list these columns by hand. When you add,
+remove or change a column here, change its row there too.
 """
 
 from dataclasses import dataclass, replace
@@ -255,65 +258,3 @@ def column(name, prefix="", required=False):
     if name not in BY_NAME:
         raise KeyError(f"molsim has no column called {name!r}")
     return BY_NAME[name].with_prefix(prefix, required=required)
-
-
-def describe_kind(kind):
-    """A column's type in a few words, for the documentation."""
-    while pa.types.is_list(kind) or pa.types.is_fixed_size_list(kind):
-        kind = kind.value_type
-    return {"string": "text", "double": "float64"}.get(str(kind), str(kind))
-
-
-def markdown_table(column_list):
-    """A Markdown table of some columns, for `docs/molsim.md`."""
-    lines = [
-        "| Column | Type | Shape | Unit | Required | Meaning |",
-        "|---|---|---|---|---|---|",
-    ]
-    for item in column_list:
-        shape = item.shape or ("any" if pa.types.is_list(item.kind) else "1")
-        cells = [
-            f"`{item.name}`",
-            describe_kind(item.kind),
-            shape.replace(",", " × "),
-            f"`{item.unit}`" if item.unit else "",
-            "yes" if item.required else "",
-            item.doc.replace("|", "\\|"),
-        ]
-        lines.append("| " + " | ".join(cells) + " |")
-    return "\n".join(lines)
-
-
-# The tables in docs/molsim.md, by the name in their marker comment.
-DOCUMENTED = {
-    "state": [*STATE, META],
-    "singlepoint": SINGLEPOINT,
-    "properties": MORE_PROPERTIES,
-}
-
-
-def update_document(text):
-    """A document's text with each marked table replaced by the current one.
-
-    A table sits between `<!-- columns: NAME -->` and `<!-- end columns -->`.
-    """
-    for name, column_list in DOCUMENTED.items():
-        start = f"<!-- columns: {name} -->"
-        end = "<!-- end columns -->"
-        before, found, rest = text.partition(start)
-        if not found:
-            raise ValueError(f"the document has no {start} marker")
-        after = rest.partition(end)[2]
-        text = f"{before}{start}\n{markdown_table(column_list)}\n{end}{after}"
-    return text
-
-
-if __name__ == "__main__":
-    import sys
-    from pathlib import Path
-
-    for name in sys.argv[1:]:
-        path = Path(name)
-        path.write_text(
-            update_document(path.read_text(encoding="utf-8")), encoding="utf-8"
-        )

@@ -187,20 +187,15 @@ matrix = schema.unpack_hessian(table["hessian"][0].values.to_numpy())
 
 ## The columns
 
-These tables are written from `pysrc/orbitall/molsim/columns.py`, where every
-column is defined once. After changing a column there, run this from
-`orbitall/`, and a test fails until you do:
-
-```sh
-python -m orbitall.molsim.columns docs/molsim.md
-```
+Every column is defined once, in `pysrc/orbitall/molsim/columns.py`. These
+tables list them by hand: when you change a column there, change its row here
+too.
 
 In "Shape", `natoms` is the number of atoms in the row's state, `hessian` is
 described [above](#the-hessian), and `orbitals` is any length.
 
 ### `molsim.state`
 
-<!-- columns: state -->
 | Column | Type | Shape | Unit | Required | Meaning |
 |---|---|---|---|---|---|
 | `atomicnos` | uint8 | natoms |  | yes | Atomic numbers. |
@@ -210,20 +205,16 @@ described [above](#the-hessian), and `orbitals` is any length.
 | `velocities` | float64 | natoms × 3 | `angstrom / fs` |  | Velocities. |
 | `masses` | float64 | natoms | `amu` |  | Masses. Null means nobody chose them, not standard atomic weights. |
 | `meta` | text | 1 |  |  | One JSON object for the row: its name, where it came from, the program and method that computed it. No required keys. |
-<!-- end columns -->
 
 ### `molsim.singlepoint` adds
 
-<!-- columns: singlepoint -->
 | Column | Type | Shape | Unit | Required | Meaning |
 |---|---|---|---|---|---|
 | `energy` | float64 | 1 | `eV` | yes | The total energy as the method defines it, with the nuclear repulsion and any dispersion term. Nothing subtracted. |
 | `forces` | float64 | natoms × 3 | `eV / angstrom` | yes | Minus the gradient of `energy`. |
-<!-- end columns -->
 
 ### `molsim.properties` adds
 
-<!-- columns: properties -->
 | Column | Type | Shape | Unit | Required | Meaning |
 |---|---|---|---|---|---|
 | `hessian` | float64 | hessian | `eV / angstrom ** 2` |  | The upper triangle of the second derivatives of `energy` in Cartesian coordinates, row by row. Not mass-weighted. Coordinates are x, y, z of atom 1, then atom 2. |
@@ -259,7 +250,6 @@ described [above](#the-hessian), and `orbitals` is any length.
 | `n_ecp_electrons` | int32 | 1 |  |  | Electrons replaced by effective core potentials. |
 | `integrated_electrons` | float64 | 1 |  |  | The density summed over the integration grid. How far it is from the true count shows how good the grid is. |
 | `warnings` | text | any |  |  | The program's warnings. |
-<!-- end columns -->
 
 ### Adding a column
 

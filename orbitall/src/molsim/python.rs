@@ -6,6 +6,7 @@ use ndarray::Array2;
 use numpy::{AllowTypeChange, IntoPyArray, PyArray1, PyArray2, PyArrayLike1, PyArrayLike2};
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
+use pyo3::types::{PyDict, PyTuple};
 
 use super::atom_state::{AtomState, Error};
 
@@ -137,6 +138,24 @@ impl PyAtomState {
     #[getter]
     fn n_electrons(&self) -> usize {
         self.inner.n_electrons()
+    }
+
+    /// The arguments that make this state again, so that it can be pickled,
+    /// copied and sent to other processes.
+    fn __getnewargs_ex__<'py>(
+        &self,
+        py: Python<'py>,
+    ) -> PyResult<(Bound<'py, PyTuple>, Bound<'py, PyDict>)> {
+        let arguments = PyTuple::new(
+            py,
+            [self.atomicnos(py).into_any(), self.positions(py).into_any()],
+        )?;
+        let named = PyDict::new(py);
+        named.set_item("charge", self.inner.charge())?;
+        named.set_item("multiplicity", self.inner.multiplicity())?;
+        named.set_item("velocities", self.velocities(py))?;
+        named.set_item("masses", self.masses(py))?;
+        Ok((arguments, named))
     }
 
     fn __repr__(&self) -> String {

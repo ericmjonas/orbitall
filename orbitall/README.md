@@ -79,7 +79,7 @@ table = schema.singlepoint.read("water.parquet")  # a checked pyarrow Table
 - **The codec and schemas are Python code** and need pyarrow. Importing
   `orbitall.molsim` for `AtomState` alone doesn't load it.
 - **Every column is defined once**, in `pysrc/orbitall/molsim/columns.py`.
-  After changing one, run `python -m orbitall.molsim.columns docs/molsim.md`.
+  After changing one, change its row in the tables of `docs/molsim.md` too.
 
 Delphi still has its own `Molecule`.
 

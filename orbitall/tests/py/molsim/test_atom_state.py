@@ -1,5 +1,8 @@
 """AtomState from Python: making one, its arrays, and what it refuses."""
 
+import copy
+import pickle
+
 import numpy as np
 import pytest
 from orbitall import molsim
@@ -127,3 +130,24 @@ def test_repr_says_what_the_state_holds():
     assert (
         repr(state) == "AtomState(3 atoms, charge=0, multiplicity=1, with velocities)"
     )
+
+
+def test_states_can_be_pickled_and_copied():
+    plain = water()
+    full = water(
+        velocities=np.arange(9.0).reshape(3, 3) / 100, masses=[15.999, 1.008, 2.014]
+    )
+    for state in (plain, full):
+        assert pickle.loads(pickle.dumps(state)) == state
+        assert copy.deepcopy(state) == state
+        assert copy.copy(state) == state
+    assert pickle.loads(pickle.dumps(plain)).velocities is None
+
+
+def test_states_can_be_sent_to_another_process():
+    from concurrent.futures import ProcessPoolExecutor
+
+    state = water(masses=[15.999, 1.008, 2.014])
+    with ProcessPoolExecutor(max_workers=1) as pool:
+        # copy.copy, because the worker can import it; it can't import this file.
+        assert pool.submit(copy.copy, state).result() == state
