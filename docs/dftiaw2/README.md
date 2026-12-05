@@ -24,7 +24,16 @@ make help               # list every target
 
 Install a full TeX distribution, such as TeX Live (Linux or macOS) or MacTeX.
 `environment.yml` doesn't install one. This project was tested with TeX Live
-2022. Check that the tools are available:
+2025. On Ubuntu, these packages are enough:
+
+```sh
+sudo apt-get install latexmk biber poppler-utils texlive-latex-recommended \
+  texlive-latex-extra texlive-fonts-recommended texlive-fonts-extra \
+  texlive-science texlive-bibtex-extra texlive-pictures texlive-publishers \
+  texlive-plain-generic
+```
+
+Check that the tools are available:
 
 ```sh
 latexmk --version
@@ -100,15 +109,15 @@ with the converter.
 | Title style | The chapter's title |
 | Heading 1–4 | Numbered sections. Don't type section numbers: an outline number such as `2.1` or `3.` at the start of a heading is dropped. |
 | A short line that is all bold | A heading, one level below the last one |
-| `[FIXME what is missing]`, `[TODO ...]` | The whole bracket in bold red |
-| `FIXME: what is missing.`, `TODO(eric): ...` | Red to the end of the sentence |
-| `FIXME`, `TODO`, `XXX`, `TBD`, `???` alone | That word in red |
+| `[FIXME what is missing]`, `[TODO ...]` | The whole bracket in orange, and a line in the list of corrections at the front |
+| `FIXME: what is missing.`, `TODO(eric): ...` | The same, to the end of the sentence |
+| `FIXME`, `TODO`, `XXX`, `TBD`, `???` alone | The same, for that word |
 | Yellow highlight | Stays highlighted |
 | Colored text, such as red | Nothing: it's a note to ourselves, kept in the doc and left out of the PDF. Black and gray text and links are not notes. |
 | `[footnote: text]`, `(footnote: text)` or Insert → Footnote | A footnote |
-| A one-cell table | A callout box |
-| ...starting `NOTE: ` or another label in capitals | A labelled callout; red for `WARNING`, `CAUTION` and `RISK` |
-| A paragraph starting `quote:`, ending `-- Name` | A pull quote and its source |
+| A one-cell table | A callout box, with red rules on its sides |
+| ...starting `NOTE: ` or another label in capitals | A callout that starts with that label in bold |
+| A paragraph starting `quote:`, ending `-- Name` | A small italic quotation at the right, with its source under a rule |
 | An indented paragraph | A block quote |
 | A table | A table; its first row is the header |
 | An image, then a line `Figure: caption` | A numbered, captioned figure. The colon is needed. |
@@ -129,7 +138,7 @@ Not carried over: Docs comments, colored text (see above), unaccepted
 suggestions, equations made with Insert → Equation (type maths as text
 instead) and merged table cells. `make sync` prints every FIXME it found, and
 warns about maths that won't compile and characters the fonts lack. Both are
-shown in red in the PDF.
+shown in color in the PDF.
 
 ## Build
 
@@ -197,13 +206,17 @@ References within the chapter should always work.
 
 - `Makefile`: `make sync`, and the builds
 - `local.mk`: this machine's doc link and key for `make sync`. Not in Git.
-- `main.tex`: the book's author and date, and what goes around the chapters
+- `main.tex`: the book's subtitle, author and date, and what goes around the
+  chapters
 - `gdoc-book.tex`: the book's title and its chapters in order, written by
   `make sync`
 - `chapters/`: one file per chapter, written by `make sync`
 - `chapter.tex`: the wrapper that builds one chapter by itself
 - `projectstyle.sty`: fonts, colors, headings, callouts, quotes, appendices and
   reference style. Change the look here, not in `main.tex` or the chapters.
+- `style-sample.tex`: a few pages of filler that show every element of the
+  style. After changing the style, build it with `latexmk style-sample.tex`
+  and look at `build/style-sample.pdf`.
 - `references.bib`: references
 - `figures/`: images. Create this folder when you need it.
 - `figures/src/`: the matplotlib scripts that make the figures
@@ -215,25 +228,28 @@ both, change `@default_files` in `.latexmkrc`.
 
 ## Write
 
-The title comes from the doc. Set the author and date at the top of `main.tex`.
-`\subtitle` is optional. The style adds these commands:
+The look is that of the first DFT in a Weekend: the `scrreprt` class with
+`classicthesis` and `arsclassica`. The title comes from the doc. Set the
+subtitle, author and date at the top of `main.tex`; `\maketitle` sets them on a
+title page, and `\listoffixmes` after it lists everything still to fix. The
+style adds these commands:
 
 | Command | Result |
 |---|---|
-| `\fixme{...}` | bold red text, for things still to fix |
-| `\begin{callout}{NOTE} ... \end{callout}` | a note box; it's red for `WARNING`, `CAUTION` and `RISK` |
-| `\begin{pullquote} ... \end{pullquote}` | an indented quotation |
-| `\quotesource{...}` | the quotation's source; put it at the end of a `pullquote` |
+| `\fxnote{...}`, `\fxwarning{...}`, `\fxerror{...}` | a note in the text, as "FiXme: ...", in green, orange or red, and a line in the list of corrections |
+| `\fxnote*{note}{text}` | the same, and it marks the text it is about |
+| `\fixme{...}` | an orange note without "FiXme:" in front; the converter writes it |
+| `\epigraph{text}{source}` | a small italic quotation at the top right of a chapter, with its source in small capitals under a rule |
+| `\begin{pullquote} ... \quotesource{...} \end{pullquote}` | the same, written as an environment; the source is optional |
+| `\begin{question}[Title] ... \end{question}` | a box with red rules on its sides, for questions to the reader or to ourselves; the title is optional |
+| `\begin{callout}{NOTE} ... \end{callout}` | the same box, starting with the label in bold; the label may be empty |
+| `\begin{inlinecode}[Title] ... \end{inlinecode}` | the same box in blue, for code |
 | `\startappendices` | starts the appendices; each `\chapter` after it is one appendix |
 
 Use `\label` and `\cref` for cross-references (`\Cref` at the start of a
 sentence). For appendices, use `\label[appendix]{app:<name>}` instead of `ch:<name>`.
 
-Before sharing a document, check for remaining `\fixme` text:
-
-```sh
-grep -n 'fixme{' *.tex chapters/*.tex
-```
+Before sharing a document, check that its list of corrections is empty.
 
 ### References
 
@@ -258,7 +274,7 @@ Python.
 - Load real data from a file or calculate it in the script. Never make up data.
   Label example or simulated data clearly. Set a seed for anything random.
 - Label axes and include units. Give each plot one y-axis, not two.
-- Set the figure to its printed size (text is 6.5 inches wide) so its text stays
+- Set the figure to its printed size (text is 6 inches wide) so its text stays
   readable. Put the title in the LaTeX caption.
 - Don't rely on color alone to tell data apart. Label lines directly or vary
   their markers.

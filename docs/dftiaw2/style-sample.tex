@@ -1,0 +1,109 @@
+% A sample of everything projectstyle.sty sets, to check the look after
+% changing it. It is not part of the book: build it with
+% `latexmk style-sample.tex`. All of its text is filler.
+\documentclass[letterpaper]{scrreprt}
+
+\usepackage{projectstyle}
+\addbibresource{references.bib}
+
+\title{Style Sample}
+\subtitle{Every element of the book's style\\ on a few pages of filler text}
+\author{Example Author}
+\date{\today}
+
+\begin{document}
+\maketitle
+\listoffixmes
+
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\chapter{A sample chapter}
+\label{ch:sample}
+
+\epigraph{An epigraph sits at the top right of a chapter,\\ only as wide as
+its longest line.}{Its source, in small capitals}
+
+This is filler text to show the body type. A chapter opens with a large grey
+number, a rule and its title in spaced small capitals. Text can be
+\textit{italic}, \textbf{bold} or \texttt{monospace}, and can hold maths such
+as $E_0 = \braket{\psi | \H | \psi}$ and chemistry such as \ce{H2O}. It can
+refer to \cref{sec:sample-notes} and carry a footnote.\footnote{This is a
+footnote.}
+
+\section{Notes to ourselves}
+\label{sec:sample-notes}
+
+There are four levels of note, and each is added to the list of corrections
+at the front. \fxnote{A note, for something small.} \fxwarning{A warning, for
+something that must be written.} \fxerror{An error, for something wrong.}
+A note can also mark \fxnote*{is this the right term?}{the text it is about}.
+
+The Google Doc converter writes \verb|\fixme| around text that already says
+what it is: \fixme{[FIXME explain the variational theorem]}, or
+\fixme{TODO: add the figure.}
+
+\begin{question}
+\textbf{Author questions} This box is the \texttt{question} environment. It
+holds questions for the reader or for ourselves:
+\begin{itemize}
+  \item Is this derivation needed here, or can it move to an appendix?
+  \item Would explicit code make this clearer?
+\end{itemize}
+\end{question}
+
+\begin{question}[A question with a title]
+The same box takes an optional title.
+\end{question}
+
+\begin{callout}{NOTE}
+This is the \texttt{callout} environment, which the converter writes for a
+one-cell table in the doc. Its label is run into the text.
+\end{callout}
+
+\begin{callout}{}
+A callout without a label.
+\end{callout}
+
+\begin{inlinecode}[The blue box, for code]
+\begin{lstlisting}
+def compute_P(C, N):
+    """The density matrix of an N-electron system."""
+    return 2 * C[:, : N // 2] @ C[:, : N // 2].T
+\end{lstlisting}
+\end{inlinecode}
+
+\subsection{A subsection}
+
+A quotation in the middle of a chapter is set the same way as an epigraph:
+
+\begin{pullquote}
+Science is knowledge which we understand so well that we can teach it to a
+computer.
+\quotesource{Donald Knuth, Computer Programming as an Art, 1974}
+\end{pullquote}
+
+The text carries on after it. A displayed equation is numbered:
+\begin{equation}
+  \H \ket{\Psi} = E \ket{\Psi}
+\end{equation}
+
+\begin{table}[htbp]
+  \centering
+  \begin{tabular}{lrr}
+    \toprule
+    Item & First & Second \\
+    \midrule
+    Example row & 1 & 2 \\
+    Another example row & 3 & 4 \\
+    \bottomrule
+  \end{tabular}
+  \caption{A table of made-up numbers, to show the caption style.}
+\end{table}
+
+\section{A section with a \fixme{FIXME} in its heading}
+
+The note in this heading is listed once, and is only colored in the table of
+contents and the running header.
+
+\end{document}

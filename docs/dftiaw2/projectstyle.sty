@@ -1,32 +1,54 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{projectstyle}[2026/12/01 Editorial look: serif text, sans headings]
+\ProvidesPackage{projectstyle}[2026/12/02 The look of the first DFT in a Weekend: classicthesis with arsclassica]
 
-% --- Fonts ---------------------------------------------------------------
+% Use this with the scrreprt class. The look is classicthesis with the
+% arsclassica variant: Palatino text, Iwona headings in spaced small capitals,
+% a large grey chapter number, and a running header.
+
+% --- Base look -----------------------------------------------------------
 \RequirePackage[T1]{fontenc}
-\RequirePackage[utf8]{inputenc}
-\RequirePackage{amsmath}   % before the math fonts
-\RequirePackage{libertinus}
-\RequirePackage{libertinust1math}
-\RequirePackage[varqu,scaled=0.92]{zi4}
-\RequirePackage[tracking=smallcaps]{microtype}
+\RequirePackage{amsmath}
+\RequirePackage{amssymb}
+\PassOptionsToPackage{dvipsnames}{xcolor}
+\RequirePackage[pdfspacing]{classicthesis}
+\RequirePackage{arsclassica}
 \RequirePackage{mathtools}
 \RequirePackage{bm}
-\linespread{1.06}
+\RequirePackage{xspace}
 
 % --- Page ----------------------------------------------------------------
-\RequirePackage[letterpaper,textwidth=6.5in,top=1in,bottom=1.1in,
-                headheight=14pt,headsep=0.4in]{geometry}
+% Set after classicthesis, to replace its narrower text block.
+\RequirePackage[letterpaper,vmargin=1in,hmargin=1.25in]{geometry}
 
 % --- Colors --------------------------------------------------------------
-\RequirePackage{xcolor}
-\definecolor{ink}{HTML}{1F2328}
 \definecolor{accent}{HTML}{0F5C6E}
 \definecolor{muted}{HTML}{6E7781}
 \definecolor{fixme}{HTML}{C62828}
-\color{ink}
 
-% \fixme{...}: something still to fix, in bold red.
-\DeclareRobustCommand{\fixme}[1]{\textcolor{fixme}{\bfseries #1}}
+% --- Things still to fix (the fixme package) -----------------------------
+% \fxnote{...} (green), \fxwarning{...} (orange), \fxerror{...} (red) and
+% \fxfatal{...} set a note in the text, as "FiXme: ...", and add it to
+% \listoffixmes. \fxnote*{note}{the text it is about} marks text as well.
+\RequirePackage{fixme}
+\fxsetup{theme=color, status=draft, inline=true, nomargin}
+\definecolor{fxtarget}{rgb}{0.8000,0.0000,0.0000}
+\newif\iffixme@prefix \fixme@prefixtrue
+\renewcommand*\FXLayoutInline[3]{%
+  \@fxdocolon{#3}{\@fxuseface{inline}%
+  { \textcolor{fx#1}{\@fxuseface{inline}\ignorespaces
+    \iffixme@prefix #3\@fxcolon\fi #2}}}}
+% \fixme{...}: the same as \fxwarning, without "FiXme:" in front. The Google
+% Doc converter writes it around text that says FIXME or TODO itself.
+\newcommand{\fixme@note}[1]{{\fixme@prefixfalse\fxwarning{#1}}}
+\newcommand{\fixme@plain}[1]{\textcolor{fxwarning}{#1}}
+\DeclareRobustCommand{\fixme}{\fixme@note}
+% In the table of contents, running headers and captions a \fixme is only
+% colored, so that it is listed once, where it is in the text.
+\newcommand{\fixmeplainmode}{\let\fixme@note\fixme@plain}
+\RequirePackage{etoolbox}
+\pretocmd{\@outputpage}{\fixmeplainmode}{}{}
+\pretocmd{\tableofcontents}{\begingroup\fixmeplainmode}{}{}
+\apptocmd{\tableofcontents}{\endgroup}{}{}
 
 % --- For chapters converted from the Google Doc (orbitall.tools.gdoctex) --
 % \marked{...} keeps a highlight carried over from the doc.
@@ -44,86 +66,83 @@
 \providecommand{\lt}{<}
 \providecommand{\gt}{>}
 
-% --- Title block ---------------------------------------------------------
-\let\@subtitle\@empty
-\newcommand{\subtitle}[1]{\gdef\@subtitle{#1}}
-\renewcommand{\maketitle}{%
-  \thispagestyle{plain}%
-  \begingroup
-    \raggedright
-    {\sffamily\bfseries\fontsize{28}{32}\selectfont\@title\par}%
-    \ifx\@subtitle\@empty\else
-      \vspace{0.5em}%
-      {\sffamily\Large\color{muted}\@subtitle\par}%
-    \fi
-    \vspace{1.1em}%
-    {\color{accent}\rule{3.5em}{2.5pt}\par}%
-    \vspace{0.9em}%
-    {\sffamily\small\color{muted}%
-      \ifx\@author\@empty\else\@author\quad\textperiodcentered\quad\fi
-      \@date\par}%
-  \endgroup
-  \vspace{2.5em}%
-}
+% --- Title page, headings, running header --------------------------------
+% These are classicthesis's. \maketitle sets a title page from \title,
+% \subtitle, \author and \date.
 
-% --- Headings ------------------------------------------------------------
-\RequirePackage{titlesec}
-\titleformat{\chapter}[display]
-  {\sffamily\bfseries\fontsize{24}{28}\selectfont}
-  {\normalsize\color{accent}\chaptertitlename\ \thechapter}{0.25em}{}
-\titlespacing*{\chapter}{0pt}{0pt}{1.6em}
-\assignpagestyle{\chapter}{fancy}  % keep the page number on a chapter's first page
-\titleformat{\section}
-  {\sffamily\bfseries\Large}{\color{accent}\thesection}{0.7em}{}
-\titleformat{\subsection}
-  {\sffamily\bfseries\large}{\color{accent}\thesubsection}{0.7em}{}
-\titleformat{\subsubsection}
-  {\sffamily\bfseries\normalsize}{\color{accent}\thesubsubsection}{0.7em}{}
-\titlespacing*{\section}{0pt}{2.4em plus 0.4em minus 0.2em}{0.8em}
-\titlespacing*{\subsection}{0pt}{1.6em plus 0.3em minus 0.1em}{0.5em}
+% An unnumbered chapter, such as the preface, also gets a running header.
+\NewCommandCopy{\projectstyle@chapter}{\chapter}
+\RenewDocumentCommand{\chapter}{s o m}{%
+  \IfBooleanTF{#1}%
+    {\projectstyle@chapter*{#3}%
+     \markboth{\spacedlowsmallcaps{#3}}{\spacedlowsmallcaps{#3}}}%
+    {\IfNoValueTF{#2}{\projectstyle@chapter{#3}}{\projectstyle@chapter[#2]{#3}}}}
 
 % \startappendices: each chapter after this is an appendix, headed "Appendix A".
 \newcommand{\startappendices}{\appendix}
 
-% --- Running header ------------------------------------------------------
-% The title page has no header. Nothing is printed in the footer.
-\RequirePackage{fancyhdr}
-\pagestyle{fancy}
-\fancyhf{}
-\renewcommand{\headrulewidth}{0pt}
-\fancyhead[L]{\sffamily\footnotesize\color{muted}\textsc{\MakeLowercase{\@title}}}
-\fancyhead[R]{\sffamily\footnotesize\color{muted}\thepage}
-\fancypagestyle{plain}{\fancyhf{}}
-
 % --- Callouts and quotes -------------------------------------------------
-% \begin{callout}{LABEL}: a note or warning. The label may be empty. The bar
-% is in the accent color, or red for WARNING, CAUTION and RISK.
-\RequirePackage[most]{tcolorbox}
-\newtcolorbox{callout@box}[1]{enhanced,breakable,frame hidden,boxrule=0pt,arc=0pt,
-  borderline west={2.5pt}{0pt}{calloutcolor},colback=calloutcolor!6,
-  left=11pt,right=10pt,top=7pt,bottom=7pt,before skip=1em,after skip=1em,
-  parbox=false,before upper={#1}}
+% A box with heavy red rules on its sides. \begin{question}[Title] is for
+% questions to the reader or to ourselves. \begin{callout}{LABEL} is the same
+% box with a bold label run into its text; the label may be empty.
+% \begin{inlinecode}[Title] is the blue one, for code.
+\RequirePackage[many]{tcolorbox}
+\tcbset{sidebox/.style={breakable,colback=white,colbacktitle=white,
+  coltitle=black,fonttitle=\bfseries,bottomrule=0.1pt,toprule=0.1pt,
+  leftrule=#1,rightrule=#1,titlerule=0pt,arc=0pt,outer arc=0pt,parbox=false,
+  before skip=1em,after skip=1em}}
+\newtcolorbox{question}[1][]{sidebox=3pt,colframe=red,title={#1}}
+\newtcolorbox{inlinecode}[1][]{sidebox=2pt,colframe=blue,title={#1}}
+\newtcolorbox{callout@box}[1]{sidebox=3pt,colframe=red,before upper={#1}}
 \newenvironment{callout}[1]{%
-  \colorlet{calloutcolor}{accent}%
-  \@ifundefined{callout@color@#1}{}{\colorlet{calloutcolor}{\@nameuse{callout@color@#1}}}%
   \begin{callout@box}{\if\relax\detokenize{#1}\relax\else
-    {\noindent\sffamily\bfseries\small\color{calloutcolor}#1\enspace}\fi}%
+    {\noindent\bfseries #1\enspace}\fi}%
 }{\end{callout@box}}
-\@namedef{callout@color@WARNING}{fixme}
-\@namedef{callout@color@CAUTION}{fixme}
-\@namedef{callout@color@RISK}{fixme}
 
-% pullquote: an indented italic quotation with a large, pale opening mark.
-% End it with \quotesource{...} to show its source, right-aligned.
-\newtcolorbox{pullquote}{enhanced,breakable,frame hidden,boxrule=0pt,arc=0pt,
-  colback=white,opacityback=0,left=2.6em,right=2.6em,top=1pt,bottom=1pt,
-  before skip=0.9em,after skip=0.9em,parbox=false,
-  fontupper=\itshape\color{black!82},
-  overlay unbroken and first={\node[anchor=north east,inner sep=0pt,
-    text=accent!40,font=\fontsize{40}{40}\selectfont\upshape]
-    at ([xshift=2.3em,yshift=4pt]frame.north west) {\textquotedblleft};}}
-\newcommand{\quotesource}[1]{\par\smallskip{\raggedleft\normalfont\sffamily\small
-  \color{black!60}\textemdash\,#1\par}}
+% pullquote: a small italic quotation set flush right, as wide as its text and
+% at most 0.6 of the line. End it with \quotesource{...} to put its source in
+% small capitals under a rule. \epigraph{text}{source} is the same in one
+% command, for the top of a chapter.
+\RequirePackage{varwidth}
+\newlength{\pullquotewidth}
+\setlength{\pullquotewidth}{0.6\textwidth}
+\newsavebox{\pullquote@text}
+\newsavebox{\pullquote@source}
+\newlength{\pullquote@width}
+\newenvironment{pullquote}{%
+  \par\vspace{1.5\baselineskip}\small
+  \global\let\pullquote@by\@empty
+  \begin{lrbox}{\pullquote@text}\begin{varwidth}{\pullquotewidth}%
+  \raggedleft\itshape\ignorespaces
+}{%
+  \par\end{varwidth}\end{lrbox}%
+  \ifx\pullquote@by\@empty
+    \noindent\hfill\usebox{\pullquote@text}\par
+  \else
+    \sbox{\pullquote@source}{\begin{varwidth}{\pullquotewidth}%
+      \raggedleft\scshape\pullquote@by\end{varwidth}}%
+    \setlength{\pullquote@width}{\wd\pullquote@text}%
+    \ifdim\wd\pullquote@source>\pullquote@width
+      \setlength{\pullquote@width}{\wd\pullquote@source}\fi
+    \noindent\hfill\vbox{%
+      \hbox to \pullquote@width{\hfil\usebox{\pullquote@text}}%
+      \vskip 1.75ex \hrule height 0.4pt \vskip 0.75ex
+      \hbox to \pullquote@width{\hfil\usebox{\pullquote@source}}}\par
+  \fi
+  \vspace{1.5\baselineskip}}
+\newcommand{\quotesource}[1]{\unskip\gdef\pullquote@by{#1}\ignorespaces}
+\newcommand{\epigraph}[2]{\begin{pullquote}#1\quotesource{#2}\end{pullquote}}
+
+% --- Code ----------------------------------------------------------------
+\RequirePackage{listings}
+\lstset{language=Python,basicstyle=\ttfamily,keywordstyle=\bfseries,
+  commentstyle=\ttfamily\itshape\color{gray},stringstyle=\ttfamily,
+  showstringspaces=false,breaklines=true}
+
+% --- Maths ---------------------------------------------------------------
+\renewcommand{\H}{\hat{H}}  % the Hamiltonian; replaces the text accent \H
+\DeclareMathOperator{\Tr}{Tr}
+\newcommand{\Lagr}{\mathcal{L}}
 
 % --- Figures, tables, lists ----------------------------------------------
 \RequirePackage{graphicx}
@@ -145,11 +164,9 @@
 \RequirePackage{array}
 \RequirePackage{longtable}
 \RequirePackage{enumitem}
-\RequirePackage[font={small,sf},labelfont={bf,color=accent},labelsep=quad,
-                skip=0.9em]{caption}
 \RequirePackage{subcaption}
-\setlist{itemsep=0.2em,topsep=0.5em}
-\setlist[itemize,1]{label={\color{accent}\textbullet}}
+\DeclareCaptionFont{fixmeplain}{\fixmeplainmode}
+\captionsetup{font+=fixmeplain}
 
 % --- Bibliography --------------------------------------------------------
 % Numbered citations in the order they're cited, and a compact list.
@@ -163,8 +180,9 @@
 \AtEveryBibitem{\clearname{editor}\clearlist{publisher}\clearlist{location}%
   \clearfield{eventtitle}\clearfield{venue}\clearfield{series}\clearfield{month}}
 
-% --- Links (load hyperref, then cleveref, last) --------------------------
-\RequirePackage[colorlinks,allcolors=accent]{hyperref}
+% --- Links (classicthesis loads hyperref; cleveref goes last) ------------
+\hypersetup{colorlinks,linkcolor={red!50!black},citecolor={blue!50!black},
+  urlcolor={blue!80!black}}
 \RequirePackage[capitalize,noabbrev]{cleveref}
 \AtBeginDocument{\hypersetup{pdftitle={\@title},pdfauthor={\@author}}}
 % Keep heading markup out of PDF bookmarks.

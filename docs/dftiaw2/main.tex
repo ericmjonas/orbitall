@@ -1,4 +1,4 @@
-\documentclass[11pt]{report}
+\documentclass[letterpaper]{scrreprt}
 
 \usepackage{projectstyle}
 \addbibresource{references.bib}
@@ -6,13 +6,16 @@
 % The title and the chapters come from the Google Doc: `make sync` writes
 % gdoc-book.tex and chapters/*.tex (see README.md).
 \input{gdoc-book}
-\author{Author Name}
+\subtitle{Ab Initio Computational Chemistry\\ for the Impatient Computer Scientist}
+\author{Eric Jonas}
 \date{\today}
 
 \begin{document}
 
 \maketitle
+\listoffixmes
 
+\setcounter{tocdepth}{1}
 \tableofcontents
 
 % One file per chapter. To build just one, see README.md.

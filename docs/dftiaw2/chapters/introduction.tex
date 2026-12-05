@@ -2,38 +2,111 @@
 \chapter{Introduction}
 \label{ch:introduction}
 
+\begin{pullquote}
+There are more things in heaven and earth, Horatio, than are dreamt of in our philosophy.
+\quotesource{Hamlet, I.5}
+\end{pullquote}
+
+This is our introduction to the \textit{problem statement} in electronic structure theory, which underlies most of modern computational chemistry. What is the exact problem we’re trying to solve? What is its API: Its inputs, its outputs, its guarantees? The goal of this material is to take a MIT sophomore who has taken 18.06, 8.01/8.02, and maybe 6.003 and teach them the basics here.
+
+The goal of this book is to get the same answers as professional DFT software, for at least a few systems.
+
+\fixme{[FIXME Say something about how we will choose approximations that yield abstractions]}
+
+\begin{callout}{AUTHOR QUESTIONS}
+This is an in-progress document, and feedback from readers like you is crucial to its success. Please tell me about errors, about notation that isn't perfectly consistent, and about any place where explicit code would make things clearer.
+\end{callout}
+
 \section{Electrons, Nuclei, Atoms, Molecules}
 \label{sec:introduction-electrons-nuclei-atoms-molecules}
 
-What we remember from chemistry
+The world is made up of atoms, and those atoms consist of electrons and nuclei: these facts are taught to every school child. When atoms get close they frequently form bonds, where it is better (“lower energy”) for them to be a certain distance apart. This tendency for atoms to want to be a roughly-fixed distance from each other, according to (superficially) trivial rules, gives rise to modern chemistry.
 
-The problem is the electrons man
+We will discuss how to formalize this, but for the time being you can think of a collection of atoms as each having a location \(p=(x, y, z)\), and the \textit{energy} of the system as being a function of those positions,
+
+\[ E = E(p_1, p_2, \cdots, p_n) \]
+
+This defines the potential energy surface (PES) of the system, and we frequently draw plots like this
+
+[show distance between two hydrogens]
+
+The shape of this surface explains almost all of chemistry, which means that almost all of chemistry must be captured in that function \(E({p_i})\) up there. And the topology of that PES is what lets us go from the continus world of classical physics to the discrete world of quantum mechanics. Indeed, that’s the secret to all of this: the combinatorial, graph structure of molecules arises from the underlying quantum mechanics giving rise to local energy minima on that surface.
 
 \section{Basic Quantum}
 \label{sec:introduction-basic-quantum}
 
+But of course, this is a quantum mechanical system, so we have to teach you \textit{some} quantum mechanics. No, don’t worry, I promise this will be easy.
+
+There are two postulates of quantum mechanics we need for this
+
+\begin{enumerate}
+  \item \textbf{The wavefunction}: the state of the system is represented by the wave function \(\ket{\psi}\). It is an annoyingly complex object because it is a \textit{function} of variables, Yes, the state of the system is a function.
+  \item \textbf{A measurement in quantum mechanics is called an observable, and it’s a specific mathematical function. }
+\end{enumerate}
+
 Well really it’s the wavefunction
 
-Shut up and calculate
+David Merman said of the Copenhagen interpretation of quantum mechanics:
+
+If I were forced to sum up in one sentence what the Copenhagen interpretation says to me, it would be 'Shut up and calculate!'
+
+In a sense we adopt that philosophy as much as we can here. At the atomic scale we have a model of a system and we need to solve that system numerically computationally, and it will give predictions, and we’ll use those predictions.
+
+A particular observable we care about is the total energy in the system, called the Hamiltonian, \(\hat{H}\).
+
+Ye,s this means it could theoretically bea  distribution over energies. We’re often interested in the ground state.
+
+The hamitonian for a given system depends on the terms that contribute to its energy.
+
+And we’ll have to find some way to parameterize the wavefunction, because “any square integrable function” isn’t really workable.
+
+Ugh ok there’s one more trick, and it's a massive one: the wavefunction for electrons must be antisymmetric. God this sucks I know, we’ll explain more later.
 
 \section{The Electronic Schrodinger Equation}
 \label{sec:introduction-the-electronic-schrodinger-equation}
 
+Let us think a little about what contributes to the energy of a molecular system. What do we know? Well we know that molecules are made up of atoms, and those atoms have electrons (negative charges) and nuclei (positive charges). We rarely worry about the individual rpotons and neutrons inside a nucleus, instead treating it like a point particle \fixme{[fixme when does this break down]}. So we have positively and negatively charged particles moving around. Freshman physics would say we need to worry about the kinetic energy of each particle and the potential energy of each particle. The kinetic energy is just the normal kinetic energy, and in the system we’ve outlined all the potential energy comes from the electrostatic interaction between the charges. I told you this was AP physics level stuff!
+
+So we want the
+
+In classical (non-relativistic) quantum mechanics, the hamiltonian for a molecular system consists of the pieces y
+
 The hamiltonian has five parts: the electron-electron part, the electron-nuclear part, the nuclear-part, the stand-alone electron part, and the stand-alone nuclear part?
 
-We crucially make the Born-Oppenheimer approximation
+We can write as \fixme{[fixme]}
 
-Ok what is the wave function
+Look, I know it’s scary, but that’s just an artifact of our notation.
+
+We crucially make the Born-Oppenheimer approximation: we assume the nuclei are like a “your mother” joke, so large that they don’t move much compared to the movement of the electrons. This is not to say the nuclei don’t move, they do! But the electrons weigh 1/2000th or less the mass of the nucleus, and thus are wheezing around like flies on a horse’s head.
 
 \section{Variational solution}
 \label{sec:introduction-variational-solution}
+
+We are often interested in the ground state of the system, so we can use the variational theorem to express this as an optimization problem
+
+That’s fine, but we still haven’t done any attempt to parameterize \(\ket{\psi}\)
 
 \section{What do these numbers mean}
 \label{sec:introduction-what-do-these-numbers-mean}
 
 Dynamic range, floating point, yolo math
 
+Look man I wrote a Phd on using low-bit-precision log-space arithmetic to accelerate sampling problems in machine learning. David Attenborough would describe me as float64’s natural enemy on the savannah. But we can’t deny that this formulation of the problem necessitates extreme precision.
+
 \section{Slater determinants}
 \label{sec:introduction-slater-determinants}
 
-This is an anstaz: a guess of a functional form. THIS IS NOT THE WAVEFUNCTION.
+There was a time when trying to get students to understand what it meant to optimize a function was a pedagogical lift, but in these AI days it’s all anyone thinks about! We hae to start with a \textit{parameterized model} of the function,
+
+Mathematicans call this an ansatz, but we frequently call it a “model”.\footnote{In fact good friends have done pioneering work using neural networks as ansatz for quantum chemistry.}
+
+A frequent thing we do in many-body applied mathematics is assume our many-body functional form is made up of a bunch of simpler one-body terms.
+
+Unfortunately there is one more massive body buried : because electrons are \textit{fermions}, the wave function describing them must be antisymmetric. That means that if you swap the position of any two wave functions, the sign of the wave function must flip. \newline{}
+
+This is the first part of where this shit gets hard.
+
+Do the slater determinants cause afbau ?
+
+\section{Where does Afbau come in ?}
+\label{sec:introduction-where-does-afbau-come-in}
