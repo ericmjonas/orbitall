@@ -23,12 +23,15 @@ output is in [`measurements.txt`](measurements.txt).
    what was computed. For now they exist only as columns in the file, which
    Python reads and writes with pyarrow. A row on disk is a state, and
    optionally a calculation and its properties.
-2. **One Parquet table, not three.** An all-null column costs about 160 bytes
-   per row group, whatever the number of rows
-   ([measured](#an-unused-column-is-nearly-free)). So `molsim.input`,
-   `molsim.output` and `molsim.output.rich` don't need to be separate schemas.
-   They become *profiles* of one schema: the same columns, with a rule for
-   which must be filled in.
+2. **Explicit schemas, each built from the one before.** `molsim.output` is
+   the columns of `molsim.input` plus energy and forces, and
+   `molsim.output.rich` is those plus every other property. The columns are
+   flat. An all-null column costs about 160 bytes per row group, whatever the
+   number of rows ([measured](#an-unused-column-is-nearly-free)), so the rich
+   schema can list every property and leave most empty.
+
+   The codec takes a prefix, so one row can hold several states, such as
+   `initial_positions` and `final_positions`.
 3. **A column's name fixes its meaning, unit, shape and sign.** `forces` is
    always minus the gradient, in eV/Å, one row of three numbers per atom. A
    file can't choose its own units, so a reader never has to look them up.
@@ -355,34 +358,73 @@ from orbitall import molsim
 
 state = molsim.AtomState(atomic_numbers=[8, 1, 1], positions=xyz, charge=0, multiplicity=1)
 state.positions                                   # NumPy array, shape (3, 3), in Å
-molsim.write("water.parquet", [molsim.Record(state=state)])
-records = molsim.read("results.parquet", require="output")
-records[0].properties.forces                      # shape (3, 3), in eV/Å
+
+columns = molsim.to_arrow([state, other])         # the six state columns, as Arrow
+columns = molsim.to_arrow(finals, prefix="final_")
+states = molsim.from_arrow(table)                 # a list of AtomState
+finals = molsim.from_arrow(table, prefix="final_", optional=True)
 ```
 
-### One table, with profiles
+The function names are placeholders.
 
-Every file has the same schema. A **profile** names the columns that must be
-filled in, in every row:
+### Explicit schemas, each built from the one before
 
-| Profile | Must be filled in | It was |
-|---|---|---|
-| `input` | `atomic_numbers`, `positions`, `charge`, `multiplicity` | `molsim.input` |
-| `output` | those, and `program`, `method`, `energy`, `forces` | `molsim.output` |
+Decided on 2026-12-05: schemas are explicit and named, and each includes the
+one before it, as a Python dict would with `**`:
 
-There is no `rich` profile. `molsim.output.rich` was everything else, and here
-that is just more columns filled in. Code that needs a Hessian asks for it by
-name: `require=["hessian"]`.
+```python
+input = {**atom_state()}
+output = {**input, **calculation(), "energy": ..., "forces": ...}
+output_rich = {**output, **more_properties()}
+```
 
+| Schema | Columns |
+|---|---|
+| `molsim.input` | `id`, and the columns of one `AtomState` |
+| `molsim.output` | those of `molsim.input`, the calculation columns, `energy` and `forces` |
+| `molsim.output.rich` | those of `molsim.output`, and every other property column, each optional |
+
+- **Nesting means including, not Parquet structs.** The columns stay flat and
+  top-level, so a `molsim.output` file read as `molsim.input` just uses fewer
+  columns.
+- **A file names its schema** in its metadata, and has exactly that schema's
+  columns. Unused optional columns are still written, as nulls, since they
+  cost almost nothing ([measured](#an-unused-column-is-nearly-free)). A
+  reader can then check a file by comparing schemas, not by inspecting data.
 - **A result row repeats the state it was computed for.** A file of results
-  stands alone, and nothing has to be joined back to its inputs. The state is
-  small next to the results: positions are as large as forces.
-- **Checking a profile needs only the file's footer.** Parquet records how
-  many nulls each column has in each row group. We read the counts for our
-  test file that way: 23 for `nbo_charges`, 0 for `forces`.
+  stands alone, and nothing has to be joined back to its inputs.
 - **A structure computed with two methods is two rows** with the same `id`.
   That keeps the list of columns fixed, where putting the method in the
   column's name would not.
+
+### Prefixes: several states in one row
+
+The codec takes a prefix, and reads or writes the columns of an `AtomState`
+under it. With the prefix `initial_`, the columns are
+`initial_atomic_numbers`, `initial_positions`, and so on. The default prefix
+is empty. A row can then hold several states:
+
+```python
+optimization = {
+    **atom_state("initial_"),
+    **atom_state("final_"),
+    **calculation(),
+    "final_energy": ...,
+}
+```
+
+- **The caller gives the whole prefix**, with its own separator. Use an
+  underscore, not a dot: Parquet and DuckDB read a dot as a path into a
+  nested column.
+- **The codec turns states into Arrow columns, not into files.** One call
+  gives the columns for one prefix. Whoever builds the row puts several sets
+  side by side, adds other columns, and writes the file.
+- **A whole state can be optional**, such as the final state of an
+  optimization that failed. Then all its columns are null in that row
+  together. The codec is told whether a prefix is required or optional, and
+  refuses a row where only some of a state's columns are null.
+- **Property columns can take a prefix the same way**: `final_energy`,
+  `final_forces`.
 
 ### The columns
 
@@ -475,8 +517,8 @@ that happening again.
 - **Floats: no dictionary, byte-stream-split, zstd.** Text: dictionary, zstd.
 - **Row groups are sized in bytes**, about 100 MB, not in rows. A row with a
   Hessian can be 9 MB.
-- **One entry in the file's metadata, `molsim`**, holds JSON with the version:
-  `{"version": "1.0.0"}`. From Rust it must be set in the writer's own
+- **One entry in the file's metadata, `molsim`**, holds JSON with the schema's
+  name and version: `{"schema": "molsim.output", "version": "1.0.0"}`. From Rust it must be set in the writer's own
   key-value metadata too, or only Arrow readers see it
   ([measured](#rust-and-python-agree-on-the-files)).
 - **Units and shapes are also written on each column**, as Arrow field
@@ -498,12 +540,12 @@ refuses a file whose first number is higher than it knows.
   cooldown allows them, and they resolve next to the package's pyo3 0.30.1,
   numpy 0.30.0 and ndarray 0.17.2. They add about 100 crates and 25 seconds
   to a clean build on this machine.
-- **Don't use arrow's own Python bridge.** `arrow-pyarrow` 60 needs pyo3 0.29
-  and won't resolve with ours. `pyo3-arrow` 0.21.0 does resolve. Version 1
-  needs neither, because Python gets our own wrapped types, not Arrow arrays.
-- **Python needs no Arrow library to use the types.** pyarrow becomes a test
-  dependency: the tests write a file from Rust and check that pyarrow sees
-  exactly the documented schema, and the reverse.
+- **Arrow columns cross between Rust and Python**, because the codec makes
+  columns and Python assembles the rows. Use `pyo3-arrow` 0.21.0 for that. It
+  resolves with our pyo3; we haven't built with it. Don't use arrow's own
+  bridge: `arrow-pyarrow` 60 needs pyo3 0.29 and won't resolve with ours.
+- **Using an `AtomState` alone needs no Arrow library in Python.** Building
+  and writing rows needs pyarrow.
 - **For a whole dataset in Python, use pyarrow directly.** All the positions
   in a file come out as one NumPy array without a copy
   ([measured](#what-each-reader-sees)). A columnar type of our own can wait
@@ -650,18 +692,20 @@ Random symmetric matrices, not chemistry, for molecules of 3 to 350 atoms.
 In order, each usable on its own:
 
 1. **`AtomState` and its codec.** The Rust type, its checks, the Python
-   wrapper, and reading and writing the state columns. Tests in both
-   languages, and tests that pyarrow sees the documented schema.
-2. **The property and calculation columns, in Python**: the column table
-   defined once, adding columns to a file of states with pyarrow, and
-   profiles.
+   wrapper, and turning states into Arrow columns and back, under any prefix.
+   Tests in both languages, and tests that pyarrow sees the documented
+   columns.
+2. **The three schemas, in Python**: the column table defined once, the
+   schemas built from it and from the codec's state columns, and reading and
+   writing files with pyarrow.
 3. **The ASE and XYZ converters.**
 4. **The OMol25 importer**, tested on the 400 rows we have.
 5. **`Calculation` and `Properties` in Rust**, when Rust code first needs to
    write results, such as Delphi's.
 
-Step 1 needs `arrow` and `parquet` in `orbitall/Cargo.toml`. pyarrow goes in
-`environment.yml`: for the tests in step 1, and at run time from step 2.
+Step 1 needs `arrow`, `parquet` and `pyo3-arrow` in `orbitall/Cargo.toml`.
+pyarrow goes in `environment.yml`: for the tests in step 1, and at run time
+from step 2.
 
 ## Rerun the measurements
 
