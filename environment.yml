@@ -29,6 +29,7 @@ dependencies:
   - pytest-xdist
   - ruff  # formats Python code
   - quarto  # builds the project log in log/
+  - gh  # GitHub's CLI, for pull requests
   - pip>=26.1  # needed for rolling cooldowns (uploaded-prior-to = P14D)
   - pip:
       - fab-classic
