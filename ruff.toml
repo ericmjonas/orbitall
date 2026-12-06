@@ -1,0 +1,6 @@
+# Ruff's settings for the whole repo. `fab format_code` and the pre-commit hook
+# both obey this file.
+
+# Leave Markdown alone. Ruff would otherwise reformat the Python code blocks in
+# it, and our docs lay some of those out by hand.
+extend-exclude = ["*.md"]
