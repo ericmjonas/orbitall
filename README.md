@@ -4,6 +4,8 @@ A place to try out various computational chemistry projects.
 
 - `orbitall/`: the `orbitall` Rust/Python package
   ([details](orbitall/README.md))
+- `abinitest/`: where we evaluate methods against benchmarks
+  ([details](abinitest/README.md))
 - `research/`: experiments, and how to find and read papers
   ([details](research/README.md))
 - `docs/`: final output documentation ([details](docs/README.md))

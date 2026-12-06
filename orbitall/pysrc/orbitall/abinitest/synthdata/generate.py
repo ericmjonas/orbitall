@@ -1,7 +1,4 @@
-"""Fill the data folder with simulated examples of every kind of file.
-
-    python create-synth-data.py             # writes under data/
-    python create-synth-data.py --root /some/folder --seed 1
+"""Simulated examples of every kind of abinitest file.
 
 **Everything this writes is simulated.** Nothing is a real calculation. Every
 name starts with `synth`, and every row's `meta` says `"simulated": true`.
@@ -13,7 +10,7 @@ theory" and "method" is that model with its own parameters, and methods also
 get random noise. So the files disagree with each other the way real ones
 would, and forces are exactly minus the gradient of the energy before noise.
 
-It writes two datasets:
+`write_all` writes two datasets:
 
 - `synth_distorted`: molecules, and copies of them with the atoms moved.
   Reactions: each moved copy against the original.
@@ -21,19 +18,20 @@ It writes two datasets:
   dimer against its two molecules.
 
 The original molecules are in both datasets, so they share `structure_id`s.
+
+`METHODS` are the methods it writes predictions for. Their kinds are listed in
+`abinitest/methods.yaml` at the root of the repo.
 """
 
-import argparse
 import json
 from dataclasses import asdict, dataclass
-from pathlib import Path
 
-import datamodel
-import kinds
 import numpy as np
 import pyarrow as pa
 from ase.build import molecule
 from ase.data import covalent_radii
+
+from orbitall.abinitest import datamodel, kinds, store
 from orbitall.molsim import AtomState, codec
 
 DISTORTED = "synth_distorted"
@@ -199,7 +197,7 @@ def build(rng):
 
 
 def meta(**extra):
-    return json.dumps({"simulated": True, "generator": Path(__file__).name, **extra})
+    return json.dumps({"simulated": True, "generator": __name__, **extra})
 
 
 def write_dataset(structures, dataset, root):
@@ -214,7 +212,7 @@ def write_dataset(structures, dataset, root):
             "meta": [meta()] * len(rows),
         },
     )
-    return datamodel.write(table, datamodel.dataset_path(dataset, root))
+    return store.write(table, datamodel.dataset_path(root, dataset))
 
 
 def write_relative_energy(reactions, dataset, level, root):
@@ -240,8 +238,8 @@ def write_relative_energy(reactions, dataset, level, root):
             "meta": [meta(model=asdict(level))] * len(rows),
         },
     )
-    path = datamodel.benchmark_path("relative_energy", dataset, level.name, root=root)
-    return datamodel.write(table, path)
+    path = datamodel.benchmark_path(root, "relative_energy", dataset, level.name)
+    return store.write(table, path)
 
 
 def write_absolute_energy(structures, dataset, level, root):
@@ -256,8 +254,8 @@ def write_absolute_energy(structures, dataset, level, root):
             "meta": [meta(model=asdict(level))] * len(rows),
         },
     )
-    path = datamodel.benchmark_path("absolute_energy", dataset, level.name, root=root)
-    return datamodel.write(table, path)
+    path = datamodel.benchmark_path(root, "absolute_energy", dataset, level.name)
+    return store.write(table, path)
 
 
 def write_forces(structures, dataset, level, root):
@@ -272,8 +270,8 @@ def write_forces(structures, dataset, level, root):
             "meta": [meta(model=asdict(level))] * len(rows),
         },
     )
-    path = datamodel.benchmark_path("forces", dataset, level.name, root=root)
-    return datamodel.write(table, path)
+    path = datamodel.benchmark_path(root, "forces", dataset, level.name)
+    return store.write(table, path)
 
 
 def write_prediction(structures, dataset, method, rng, root):
@@ -303,37 +301,23 @@ def write_prediction(structures, dataset, method, rng, root):
             "forces": codec.vectors(forces),
         },
     )
-    return datamodel.write(
-        table, datamodel.prediction_path(method.name, dataset, root=root)
-    )
+    return store.write(table, datamodel.prediction_path(root, method.name, dataset))
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--root", type=Path, default=datamodel.DATA_ROOT)
-    parser.add_argument("--seed", type=int, default=0)
-    args = parser.parse_args()
-
-    structures, reactions = build(np.random.default_rng(args.seed))
+def write_all(root, seed=0):
+    """Write every simulated file under a root, which is a folder or a URL such
+    as s3://bucket/prefix. It gives the paths it wrote."""
+    structures, reactions = build(np.random.default_rng(seed))
     written = []
     for dataset in (DISTORTED, DIMERS):
-        written.append(write_dataset(structures, dataset, args.root))
+        written.append(write_dataset(structures, dataset, root))
         for level in LEVELS:
-            written.append(write_relative_energy(reactions, dataset, level, args.root))
-        written.append(write_absolute_energy(structures, dataset, REFERENCE, args.root))
-    written.append(write_forces(structures, DISTORTED, REFERENCE, args.root))
+            written.append(write_relative_energy(reactions, dataset, level, root))
+        written.append(write_absolute_energy(structures, dataset, REFERENCE, root))
+    written.append(write_forces(structures, DISTORTED, REFERENCE, root))
     for number, method in enumerate(METHODS, start=1):
         # Each method has its own stream of noise, whatever the others do.
-        rng = np.random.default_rng([args.seed, number])
+        rng = np.random.default_rng([seed, number])
         for dataset in (DISTORTED, DIMERS):
-            written.append(
-                write_prediction(structures, dataset, method, rng, args.root)
-            )
-
-    print(f"Wrote {len(written)} simulated files under {args.root}:")
-    for path in written:
-        print(f"  {path.relative_to(args.root)}")
-
-
-if __name__ == "__main__":
-    main()
+            written.append(write_prediction(structures, dataset, method, rng, root))
+    return written

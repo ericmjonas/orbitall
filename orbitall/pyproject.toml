@@ -11,13 +11,15 @@ dependencies = ["numpy>=2", "pint", "structlog"]  # pint: orbitall.units; struct
 classifiers = ["Private :: Do Not Upload"]
 
 [project.scripts]
+abinitest = "orbitall.abinitest.cli:main"  # needs the abinitest extra
 ask = "orbitall.tools.agents.cli:main"  # needs the agents extra
 
 [project.optional-dependencies]
+abinitest = ["ase", "click", "fsspec", "pyarrow", "pyyaml"]  # for orbitall.abinitest; ase: only its simulated data; add s3fs for S3
 agents = ["click", "google-genai>=3", "openai>=3"]  # for orbitall.tools.agents
 gdoctex = ["click", "google-auth", "pillow", "requests"]  # for orbitall.tools.gdoctex
 molsim = ["pyarrow"]  # for orbitall.molsim.schema and orbitall.molsim.codec
-test = ["pytest", "pytest-xdist", "pyarrow", "pyscf", "qcelemental", "textual"]  # pyarrow: molsim's tests; the last three: Delphi's
+test = ["pytest", "pytest-xdist", "pyarrow", "pyscf", "qcelemental", "textual", "ase", "click", "fsspec", "pyyaml"]  # pyarrow: molsim's tests; the next three: Delphi's; the rest: abinitest's
 tui = ["textual"]  # for orbitall.delphi.log.reports.tui, the terminal app
 
 [tool.maturin]

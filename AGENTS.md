@@ -108,6 +108,10 @@ If the `WORKCONTAINER` environment variable is set, you're inside one:
 
 - `orbitall/`: the main place for this project's code. It holds the `orbitall`
   Rust/Python package. To build and test it, see `orbitall/README.md`.
+- `abinitest/`: where we run abinitest, which evaluates methods against
+  benchmarks: its methods file and local data. The code is `orbitall.abinitest`
+  and the data model is in `orbitall/docs/ABINITEST.md`. When you change a
+  column, a path or a kind, update that page in the same change.
 - `reorgo/`: organic chemistry. It holds the reaction files (`data/`), the
   scripts that check them and compile them into `docs/`, and the
   pip-installable `reorgo` Python package, with tests in `tests/`. See

@@ -3,22 +3,23 @@
 A kind says what a benchmark file holds, what it needs of a prediction, how
 to set a prediction against it, and what the evaluation it gives holds. To
 add a kind, add one block below and list it in `KINDS`. Nothing else in
-`datamodel.py` or `evaluate.py` knows about any one kind.
+abinitest knows about any one kind.
 
-Which methods are evaluated as which kinds is in `methods.yaml`.
+Which methods are evaluated as which kinds is in a methods file, which
+`load_methods` reads. Ours is `abinitest/methods.yaml` at the root of the repo.
 """
 
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
-import datamodel
 import numpy as np
 import pyarrow as pa
 import pyarrow.compute as pc
-import pyarrow.parquet as pq
 import yaml
-from datamodel import EVALUATION_KEYS, FORCE, META, named, text
+
+from orbitall.abinitest import datamodel
+from orbitall.abinitest.datamodel import EVALUATION_KEYS, FORCE, META, named, text
 from orbitall.molsim import codec, schema
 
 
@@ -85,7 +86,7 @@ relative_energy_benchmark = pa.schema(
         pa.field("reference_energy", pa.float64(), nullable=False, metadata=schema.EV),
         META,
     ],
-    metadata=named("evals.benchmark.relative_energy"),
+    metadata=named("abinitest.benchmark.relative_energy"),
 )
 
 relative_energy_evaluation = pa.schema(
@@ -100,7 +101,7 @@ relative_energy_evaluation = pa.schema(
         pa.field("n_structures", pa.int32(), nullable=False),
         pa.field("n_atoms", pa.int32()),
     ],
-    metadata=named("evals.evaluation.relative_energy"),
+    metadata=named("abinitest.evaluation.relative_energy"),
 )
 
 
@@ -166,7 +167,7 @@ absolute_energy_benchmark = pa.schema(
         pa.field("energy", pa.float64(), nullable=False, metadata=schema.EV),
         META,
     ],
-    metadata=named("evals.benchmark.absolute_energy"),
+    metadata=named("abinitest.benchmark.absolute_energy"),
 )
 
 absolute_energy_evaluation = pa.schema(
@@ -180,7 +181,7 @@ absolute_energy_evaluation = pa.schema(
         pa.field("energy_error", pa.float64(), metadata=schema.EV),
         pa.field("energy_error_per_atom", pa.float64(), metadata=schema.EV),
     ],
-    metadata=named("evals.evaluation.absolute_energy"),
+    metadata=named("abinitest.evaluation.absolute_energy"),
 )
 
 
@@ -241,7 +242,7 @@ forces_benchmark = pa.schema(
         pa.field("forces", schema.VECTORS_COORDS_3D, nullable=False, metadata=FORCE),
         META,
     ],
-    metadata=named("evals.benchmark.forces"),
+    metadata=named("abinitest.benchmark.forces"),
 )
 
 forces_evaluation = pa.schema(
@@ -260,7 +261,7 @@ forces_evaluation = pa.schema(
         # The largest error on one atom: the length of its difference vector.
         pa.field("forces_max_error", pa.float64(), metadata=FORCE),
     ],
-    metadata=named("evals.evaluation.forces"),
+    metadata=named("abinitest.evaluation.forces"),
 )
 
 
@@ -337,17 +338,6 @@ def get(name):
     return KINDS[name]
 
 
-def load_evaluations(name, root=datamodel.DATA_ROOT):
-    """Every evaluation of one kind, as one table: all methods, datasets and
-    tags, each named in its rows."""
-    kind = get(name)
-    top = datamodel.evaluation_path(name, "x", "x", "x", root=root).parents[4]
-    files = sorted(top.rglob("*.pq"))
-    if not files:
-        return kind.evaluation.empty_table()
-    return pa.concat_tables(pq.read_table(file) for file in files)
-
-
 # --- which methods are evaluated as which kinds ------------------------
 
 
@@ -359,14 +349,15 @@ def check_kinds(kinds, where):
     return frozenset(kinds)
 
 
-def load_methods(path=datamodel.METHODS_FILE):
-    """Which kinds of benchmark each method is evaluated as, from the YAML file.
+def load_methods(path):
+    """Which kinds of benchmark each method is evaluated as, from a YAML file.
 
     It gives {method: (kinds, {(dataset, tag): kinds})}: what the method can
     always be evaluated as, and the predictions that differ.
     """
+    content = Path(path).read_text(encoding="utf-8")
     methods = {}
-    for method, entry in (yaml.safe_load(Path(path).read_text()) or {}).items():
+    for method, entry in (yaml.safe_load(content) or {}).items():
         datamodel.check_name(method)
         unknown = set(entry) - {"kinds", "predictions"}
         if unknown:
@@ -392,8 +383,8 @@ def kinds_of(methods, method, dataset, tag):
     """The kinds of benchmark one prediction is evaluated as."""
     if method not in methods:
         raise ValueError(
-            f"{method} isn't in {datamodel.METHODS_FILE.name}, so nothing says "
-            "which kinds of benchmark it can be evaluated as; add it there"
+            f"{method} isn't in the methods file, so nothing says which kinds "
+            "of benchmark it can be evaluated as; add it there"
         )
     always, differing = methods[method]
     return differing.get((dataset, tag), always)

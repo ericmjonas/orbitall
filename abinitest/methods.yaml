@@ -9,8 +9,8 @@
 # List kinds, not columns. A method can give an energy that is right in
 # relative energies and meaningless as an absolute energy.
 #
-# The kinds are described in kinds.py. A method that isn't here can't
-# be evaluated at all.
+# The kinds are described in orbitall/docs/ABINITEST.md. A method that isn't
+# here can't be evaluated at all.
 #
 #   <method>:
 #     kinds: [<kind>, ...]            # what it can always be evaluated as
@@ -18,7 +18,7 @@
 #       <dataset>/<tag>:
 #         kinds: [<kind>, ...]
 
-# The two simulated methods that create-synth-data.py writes.
+# The two simulated methods that `abinitest synthdata` writes.
 # synth-method-a has the same zero of energy as the synth-exact level.
 synth-method-a:
   kinds: [relative_energy, absolute_energy, forces]
