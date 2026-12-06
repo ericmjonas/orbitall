@@ -35,6 +35,7 @@ from ase.data import covalent_radii
 from orbitall.molsim import AtomState, codec
 
 import datamodel
+import kinds
 
 DISTORTED = "synth_distorted"
 DIMERS = "synth_dimers"
@@ -106,7 +107,9 @@ METHODS = [
         "synth-method-a",
         depth=4.1,
         stiffness=1.9,
-        atom_energy=-10.2,
+        # The same zero of energy as synth-exact, as if it were fitted to it,
+        # so its absolute energies can be set against that level's.
+        atom_energy=-10.0,
         energy_noise=0.002,
         forces_noise=0.01,
     ),
@@ -226,13 +229,13 @@ def write_relative_energy(reactions, dataset, level, root):
     ]
     references = [sum(c * level.compute(s.state)[0] for s, c in r.terms) for r in rows]
     table = codec.table(
-        datamodel.relative_energy,
+        kinds.relative_energy.benchmark,
         {
             "name": [r.name for r in rows],
             "dataset": [dataset] * len(rows),
             "tag": [level.name] * len(rows),
             "terms": pa.array(
-                terms, type=datamodel.relative_energy.field("terms").type
+                terms, type=kinds.relative_energy.benchmark.field("terms").type
             ),
             "reference_energy": references,
             "meta": [meta(model=asdict(level))] * len(rows),
@@ -242,10 +245,26 @@ def write_relative_energy(reactions, dataset, level, root):
     return datamodel.write(table, path)
 
 
+def write_absolute_energy(structures, dataset, level, root):
+    rows = [s for s in structures if s.dataset == dataset]
+    table = codec.table(
+        kinds.absolute_energy.benchmark,
+        {
+            "structure_id": [datamodel.structure_id(s.state) for s in rows],
+            "dataset": [dataset] * len(rows),
+            "tag": [level.name] * len(rows),
+            "energy": [level.compute(s.state)[0] for s in rows],
+            "meta": [meta(model=asdict(level))] * len(rows),
+        },
+    )
+    path = datamodel.benchmark_path("absolute_energy", dataset, level.name, root=root)
+    return datamodel.write(table, path)
+
+
 def write_forces(structures, dataset, level, root):
     rows = [s for s in structures if s.dataset == dataset]
     table = codec.table(
-        datamodel.forces,
+        kinds.forces.benchmark,
         {
             "structure_id": [datamodel.structure_id(s.state) for s in rows],
             "dataset": [dataset] * len(rows),
@@ -302,6 +321,7 @@ def main():
         written.append(write_dataset(structures, dataset, args.root))
         for level in LEVELS:
             written.append(write_relative_energy(reactions, dataset, level, args.root))
+        written.append(write_absolute_energy(structures, dataset, REFERENCE, args.root))
     written.append(write_forces(structures, DISTORTED, REFERENCE, args.root))
     for number, method in enumerate(METHODS, start=1):
         # Each method has its own stream of noise, whatever the others do.

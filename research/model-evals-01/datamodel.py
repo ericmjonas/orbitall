@@ -1,19 +1,21 @@
 """The data model for model evaluations: what the files are and where they go.
 
-A first sketch, kept as one file in this folder until it settles. There are
-four things on disk, all Parquet:
+A first sketch, kept as a few files in this folder until it settles. There
+are four things on disk, all Parquet:
 
 - A **dataset** file holds structures: one `AtomState` per row. There is one
   file per dataset, named for it, such as `gscdb137_aconf`. Nothing groups
   datasets yet.
 - A **benchmark** file holds reference data of one kind, for one dataset, at
-  one level of theory (or other tag). The kind fixes the file's schema:
-  `relative_energy` has one row per reaction, `forces` one row per structure.
+  one level of theory (or other tag). The kind fixes the file's schema.
 - A **prediction** file holds what one method computed for one dataset: the
   `molsim.properties` columns, any of which can be null.
 - An **evaluation** file is one prediction set against one benchmark, row by
   row: the reference, what the method predicted, and how they differ. It is
   made from the other files, and can be deleted and made again.
+
+This file has the paths, and what is the same for every kind of benchmark.
+The kinds themselves are in `kinds.py`, each in one place.
 
 Rows in different files are matched by `structure_id`, a hash of the
 structure, never by row position.
@@ -25,12 +27,13 @@ forces in eV/Å. Missing means null, never NaN.
 import hashlib
 import json
 import re
+from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
 import pyarrow as pa
-import yaml
+import pyarrow.parquet as pq
 from orbitall.molsim import codec, schema
 
 VERSION = "0.1.0"
@@ -77,10 +80,8 @@ def dataset_path(dataset, root=DATA_ROOT):
 
 
 def benchmark_path(kind, dataset, tag, filename=DEFAULT_FILENAME, root=DATA_ROOT):
-    if kind not in KINDS:
-        raise ValueError(f"no benchmark kind {kind!r}; there are {sorted(KINDS)}")
     return Path(root) / BENCHMARK_PATH.format(
-        kind=kind,
+        kind=check_name(kind),
         dataset=check_name(dataset),
         tag=check_name(tag),
         filename=check_name(filename),
@@ -107,10 +108,8 @@ def evaluation_path(
     filename=DEFAULT_FILENAME,
     root=DATA_ROOT,
 ):
-    if kind not in KINDS:
-        raise ValueError(f"no benchmark kind {kind!r}; there are {sorted(KINDS)}")
     return Path(root) / EVALUATION_PATH.format(
-        kind=kind,
+        kind=check_name(kind),
         dataset=check_name(dataset),
         benchmark_tag=check_name(benchmark_tag),
         method=check_name(method),
@@ -145,6 +144,8 @@ def text(name, required=True):
 # One JSON object per row, as text, as in molsim. Simulated data says so here.
 META = text("meta", required=False)
 
+FORCE = {"unit": "eV / angstrom"}
+
 # A dataset file: one structure per row.
 dataset = pa.schema(
     [
@@ -157,11 +158,11 @@ dataset = pa.schema(
     metadata=named("evals.dataset"),
 )
 
-# A prediction file: one structure per row, as one method computed it. The state
-# is repeated, so the file stands alone. Every property is optional: molsim
-# requires `energy` and `forces`, but a method may give only one of them, and a
-# calculation that failed gives neither. (To do: make them optional in
-# `molsim.properties` itself.)
+# A prediction file: one structure per row, as one method computed it. The
+# state is repeated, so the file stands alone. Every property is optional:
+# molsim requires `energy` and `forces`, but a method may give only one of
+# them, and a calculation that failed gives neither. (To do: make them optional
+# in `molsim.properties` itself.)
 prediction = pa.schema(
     [
         text("structure_id"),
@@ -176,52 +177,6 @@ prediction = pa.schema(
     metadata=named("evals.prediction"),
 )
 
-# One structure in a reaction, and how many times it counts: 1 for a product,
-# -1 for a reactant.
-TERM = pa.struct(
-    [
-        pa.field("structure_id", pa.string(), nullable=False),
-        pa.field("coefficient", pa.float64(), nullable=False),
-    ]
-)
-
-# A relative-energy benchmark file: one reaction per row. Each file repeats
-# its reactions, so files at two levels of theory for one dataset stand alone.
-relative_energy = pa.schema(
-    [
-        # The reaction's name within its dataset.
-        text("name"),
-        text("dataset"),
-        # The level of theory, or other tag, of the reference values.
-        text("tag"),
-        pa.field("terms", pa.list_(schema.element(TERM)), nullable=False),
-        # The sum of coefficient x energy over the terms.
-        pa.field("reference_energy", pa.float64(), nullable=False, metadata=schema.EV),
-        META,
-    ],
-    metadata=named("evals.benchmark.relative_energy"),
-)
-
-# A forces benchmark file: one structure per row.
-forces = pa.schema(
-    [
-        text("structure_id"),
-        text("dataset"),
-        text("tag"),
-        pa.field(
-            "forces",
-            schema.VECTORS_COORDS_3D,
-            nullable=False,
-            metadata={"unit": "eV / angstrom"},
-        ),
-        META,
-    ],
-    metadata=named("evals.benchmark.forces"),
-)
-
-
-FORCE = {"unit": "eV / angstrom"}
-
 # The columns every evaluation file starts with, whatever its kind.
 EVALUATION_KEYS = [
     # The reaction's or structure's name within its dataset.
@@ -235,78 +190,6 @@ EVALUATION_KEYS = [
     text("status"),
 ]
 
-# A relative-energy evaluation file: one reaction per row.
-relative_energy_evaluation = pa.schema(
-    [
-        *EVALUATION_KEYS,
-        pa.field("reference_energy", pa.float64(), nullable=False, metadata=schema.EV),
-        # The sum of coefficient x predicted energy over the reaction's terms.
-        pa.field("predicted_energy", pa.float64(), metadata=schema.EV),
-        # Predicted minus reference.
-        pa.field("energy_error", pa.float64(), metadata=schema.EV),
-        # How many structures the reaction has, and their atoms in all.
-        pa.field("n_structures", pa.int32(), nullable=False),
-        pa.field("n_atoms", pa.int32()),
-    ],
-    metadata=named("evals.evaluation.relative_energy"),
-)
-
-# A forces evaluation file: one structure per row.
-forces_evaluation = pa.schema(
-    [
-        *EVALUATION_KEYS,
-        text("structure_id"),
-        pa.field("n_atoms", pa.int32(), nullable=False),
-        pa.field(
-            "reference_forces", schema.VECTORS_COORDS_3D, nullable=False, metadata=FORCE
-        ),
-        pa.field("predicted_forces", schema.VECTORS_COORDS_3D, metadata=FORCE),
-        # Over the 3 x n_atoms components of predicted minus reference: the
-        # root of the mean square, and the mean size.
-        pa.field("forces_rmse", pa.float64(), metadata=FORCE),
-        pa.field("forces_mae", pa.float64(), metadata=FORCE),
-        # The largest error on one atom: the length of its difference vector.
-        pa.field("forces_max_error", pa.float64(), metadata=FORCE),
-    ],
-    metadata=named("evals.evaluation.forces"),
-)
-
-
-@dataclass(frozen=True)
-class BenchmarkKind:
-    """One kind of benchmark: its file's schema, what it needs of a prediction,
-    and the schema of the evaluation it gives."""
-
-    name: str
-    schema: pa.Schema
-    evaluation: pa.Schema
-    # The columns of a prediction that it reads.
-    requires: frozenset
-    # What one row of its file is.
-    row: str
-
-
-KINDS = {
-    kind.name: kind
-    for kind in (
-        BenchmarkKind(
-            "relative_energy",
-            relative_energy,
-            relative_energy_evaluation,
-            frozenset({"energy"}),
-            "reaction",
-        ),
-        BenchmarkKind(
-            "forces", forces, forces_evaluation, frozenset({"forces"}), "structure"
-        ),
-    )
-}
-
-for kind in KINDS.values():
-    unknown = kind.requires - set(prediction.names)
-    if unknown:
-        raise ValueError(f"{kind.name} requires columns no prediction has: {unknown}")
-
 
 def write(table, path):
     """Write a table to a file, making its folders."""
@@ -314,6 +197,23 @@ def write(table, path):
     path.parent.mkdir(parents=True, exist_ok=True)
     codec.write_parquet(table, path)
     return path
+
+
+def read_folder(folder, key):
+    """Every file in a folder, as one table.
+
+    `key` is the column that names a row, such as `structure_id`. Two rows
+    with the same key are an error, since nothing says which one is right.
+    """
+    table = pq.read_table(folder)
+    counts = Counter(table[key].to_pylist())
+    repeated = sorted(value for value, count in counts.items() if count > 1)
+    if repeated:
+        raise ValueError(
+            f"{folder} has {len(repeated)} value(s) of {key} more than once, such "
+            f"as {repeated[0]}; remove the rows or files that repeat them"
+        )
+    return table
 
 
 @dataclass(frozen=True)
@@ -344,9 +244,7 @@ def folders(template, root):
     """
     keys = [part.strip("{}") for part in Path(template).parent.parts[1:]]
     top = Path(root) / Path(template).parts[0]
-    found = set()
-    for path in top.glob("/".join(["*"] * len(keys)) + "/*.pq"):
-        found.add(path.parent)
+    found = {path.parent for path in top.glob("/".join(["*"] * len(keys)) + "/*.pq")}
     return [
         (dict(zip(keys, folder.relative_to(top).parts)), folder)
         for folder in sorted(found)
@@ -365,52 +263,3 @@ def list_predictions(root=DATA_ROOT):
         PredictionFiles(folder=folder, **names)
         for names, folder in folders(PREDICTION_PATH, root)
     ]
-
-
-def check_kinds(kinds, where):
-    if not isinstance(kinds, list) or set(kinds) - set(KINDS):
-        raise ValueError(
-            f"{where}: kinds must be a list of {sorted(KINDS)}, not {kinds!r}"
-        )
-    return frozenset(kinds)
-
-
-def load_methods(path=METHODS_FILE):
-    """Which kinds of benchmark each method is evaluated as, from the YAML file.
-
-    It gives {method: (kinds, {(dataset, tag): kinds})}: what the method can
-    always be evaluated as, and the predictions that differ.
-    """
-    methods = {}
-    for method, entry in (yaml.safe_load(Path(path).read_text()) or {}).items():
-        check_name(method)
-        unknown = set(entry) - {"kinds", "predictions"}
-        if unknown:
-            raise ValueError(f"{path}: {method}: unknown keys {sorted(unknown)}")
-        differing = {}
-        for key, other in (entry.get("predictions") or {}).items():
-            dataset, slash, tag = key.partition("/")
-            if not slash or set(other) != {"kinds"}:
-                raise ValueError(
-                    f"{path}: {method}: predictions are '<dataset>/<tag>: "
-                    f"{{kinds: [...]}}', not {key!r}: {other!r}"
-                )
-            differing[check_name(dataset), check_name(tag)] = check_kinds(
-                other["kinds"], f"{path}: {method}: {key}"
-            )
-        methods[method] = (
-            check_kinds(entry.get("kinds"), f"{path}: {method}"),
-            differing,
-        )
-    return methods
-
-
-def kinds_of(methods, method, dataset, tag):
-    """The kinds of benchmark one prediction is evaluated as."""
-    if method not in methods:
-        raise ValueError(
-            f"{method} isn't in {METHODS_FILE.name}, so nothing says which kinds "
-            "of benchmark it can be evaluated as; add it there"
-        )
-    kinds, differing = methods[method]
-    return differing.get((dataset, tag), kinds)
