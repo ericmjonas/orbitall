@@ -28,14 +28,13 @@ import json
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
+import datamodel
+import kinds
 import numpy as np
 import pyarrow as pa
 from ase.build import molecule
 from ase.data import covalent_radii
 from orbitall.molsim import AtomState, codec
-
-import datamodel
-import kinds
 
 DISTORTED = "synth_distorted"
 DIMERS = "synth_dimers"

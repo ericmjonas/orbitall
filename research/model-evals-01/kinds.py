@@ -12,37 +12,34 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
+import datamodel
 import numpy as np
 import pyarrow as pa
 import pyarrow.compute as pc
 import pyarrow.parquet as pq
 import yaml
-from orbitall.molsim import codec, schema
-
-import datamodel
 from datamodel import EVALUATION_KEYS, FORCE, META, named, text
+from orbitall.molsim import codec, schema
 
 
 @dataclass(frozen=True)
 class Kind:
+    """One kind of benchmark.
+
+    `evaluate(reference, predicted, structures)` takes the three tables and
+    gives the evaluation's columns as a dict: `name`, `status` and the kind's
+    own columns. The caller adds the rest of the keys.
+    """
+
     name: str
     description: str
-    # What one row of its benchmark file, and of its evaluation, is.
-    row: str
-    # The column that names a row of its benchmark file.
-    key: str
-    # The columns of a prediction that it reads.
-    requires: frozenset
-    # The schema of its benchmark file.
-    benchmark: pa.Schema
-    # The schema of the evaluation it gives.
-    evaluation: pa.Schema
-    # The evaluation's main number, for one-line summaries.
-    headline: str
-    # evaluate(reference, predicted, structures): the three tables in, and
-    # the evaluation's columns out, as a dict. It gives `name`, `status` and
-    # the kind's own columns; the caller adds the rest of the keys.
-    evaluate: Callable
+    row: str  # what one row is: "reaction" or "structure"
+    key: str  # the column that names a row of the benchmark file
+    requires: frozenset  # the prediction columns it reads
+    benchmark: pa.Schema  # the schema of its benchmark file
+    evaluation: pa.Schema  # the schema of the evaluation it gives
+    headline: str  # the evaluation's main number, for summaries
+    evaluate: Callable  # see above
 
 
 def by_structure(table, column):

@@ -21,12 +21,11 @@ reads files and subtracts.
 import argparse
 from pathlib import Path
 
+import datamodel
+import kinds
 import pyarrow.compute as pc
 import pyarrow.parquet as pq
 from orbitall.molsim import codec
-
-import datamodel
-import kinds
 
 
 def evaluate(benchmark, prediction, root):
