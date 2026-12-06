@@ -1,0 +1,27 @@
+# Which kinds of benchmark each method's predictions are evaluated as.
+#
+# A method is evaluated against a benchmark only if the benchmark's kind is
+# listed here. A kind that isn't listed is not applicable to the method. A
+# kind that is listed is always evaluated: where the prediction file has
+# nothing, the evaluation says "missing". So a method that gives no forces and
+# one whose force calculations all failed don't look the same.
+#
+# List kinds, not columns. A method can give an energy that is right in
+# relative energies and meaningless as an absolute energy.
+#
+# The kinds are described in orbitall/docs/ABINITEST.md. A method that isn't
+# here can't be evaluated at all.
+#
+#   <method>:
+#     kinds: [<kind>, ...]            # what it can always be evaluated as
+#     predictions:                    # optional: one prediction that differs
+#       <dataset>/<tag>:
+#         kinds: [<kind>, ...]
+
+# The two simulated methods that `abinitest synthdata` writes.
+# synth-method-a has the same zero of energy as the synth-exact level.
+synth-method-a:
+  kinds: [relative_energy, absolute_energy, forces]
+
+synth-method-b:
+  kinds: [relative_energy]

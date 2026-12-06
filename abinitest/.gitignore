@@ -1,0 +1,2 @@
+# Where local data goes. `abinitest synthdata` writes simulated data here.
+data/

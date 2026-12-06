@@ -7,6 +7,8 @@ The `orbitall` package: Rust and Python code, built with maturin and PyO3.
   program. `src/molsim/` is [molsim](#molsim).
 - `pysrc/orbitall/`: Python code, including [tools for asking ChatGPT and
   Gemini questions](#ask-chatgpt-and-gemini)
+  and [abinitest](docs/ABINITEST.md), which evaluates methods against
+  benchmarks
 - `docs/`: longer guides ([index](docs/README.md))
 - `tests/py/` and `tests/rust/`: tests
 

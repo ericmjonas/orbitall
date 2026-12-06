@@ -20,10 +20,12 @@ dependencies:
   - pyscf  # Delphi's reference program, for tests and delphi/scripts
   - qcelemental  # the format of Delphi's molecule and result files
   - basis_set_exchange  # for delphi/scripts/make_basis.py
-  - ase  # for delphi/scripts/make_molecules.py: the G2 geometries
+  - ase  # the G2 geometries: delphi/scripts/make_molecules.py, orbitall.abinitest.synthdata
   - pint  # units and conversion factors, everywhere
   - pyarrow  # orbitall.molsim's codec and schemas: Parquet files
-  - pyyaml  # research/reorgo-01: reads the reaction files
+  - pyyaml  # research/reorgo-01: the reaction files; orbitall.abinitest: the methods file
+  - fsspec  # orbitall.abinitest: reads and writes local folders and S3 alike
+  - s3fs  # orbitall.abinitest: S3, through fsspec
   - jsonschema  # research/reorgo-01: checks the reaction files
   - rust>=1.100  # needed for cargo package cooldowns
   - maturin>=1.16,<2

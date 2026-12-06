@@ -16,7 +16,18 @@ def git(*args):
 def formatter(name, edition):
     """Return the command that checks a file's contents from stdin, if any."""
     if name.endswith((".py", ".pyi", ".ipynb")):
-        return ["ruff", "format", "--check", "--quiet", "--stdin-filename", name, "-"]
+        # Ruff ignores ruff.toml's excludes for a file it is given directly,
+        # unless told to apply them.
+        return [
+            "ruff",
+            "format",
+            "--check",
+            "--quiet",
+            "--force-exclude",
+            "--stdin-filename",
+            name,
+            "-",
+        ]
     if name.endswith(".rs"):
         return ["rustfmt", "--check", "--edition", edition]
     return None
