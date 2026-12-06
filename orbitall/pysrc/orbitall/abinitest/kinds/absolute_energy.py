@@ -3,14 +3,18 @@
 Its columns are described in `orbitall/docs/ABINITEST.md`.
 """
 
+from dataclasses import dataclass
+from typing import ClassVar
+
 import pyarrow as pa
 
-from orbitall.abinitest.datamodel import EVALUATION_KEYS, META, named, text
-from orbitall.abinitest.kinds.base import Kind, atom_counts, by_structure, names_of
+from orbitall.abinitest import datamodel
+from orbitall.abinitest.datamodel import EVALUATION_KEYS, META, MISSING, OK, named, text
+from orbitall.abinitest.kinds.base import Kind, n_atoms, name_of, predicted
 from orbitall.molsim import schema
 
 # fmt: off
-benchmark = pa.schema(
+benchmark_schema = pa.schema(
     [
         # structure_id: the structure
         text("structure_id"),
@@ -31,8 +35,23 @@ benchmark = pa.schema(
 )
 # fmt: on
 
+
+@dataclass(frozen=True, kw_only=True)
+class Benchmark(datamodel.Row):
+    """One row of an absolute_energy benchmark file: a structure's reference
+    total energy."""
+
+    schema: ClassVar[pa.Schema] = benchmark_schema
+
+    structure_id: str
+    dataset: str
+    tag: str
+    energy: float  # eV
+    meta: dict | None = None
+
+
 # fmt: off
-evaluation = pa.schema(
+evaluation_schema = pa.schema(
     [
         # name, dataset, method, benchmark_tag, prediction_tag, status
         *EVALUATION_KEYS,
@@ -60,32 +79,47 @@ evaluation = pa.schema(
 # fmt: on
 
 
-def evaluate(reference, predicted, structures):
-    energies = by_structure(predicted, "energy")
-    atoms = atom_counts(predicted, structures)
-    ids = reference["structure_id"].to_pylist()
-    status, values, errors, per_atom = [], [], [], []
-    for one, true in zip(ids, reference["energy"].to_pylist()):
-        value = energies.get(one)
-        values.append(value)
-        if value is None:
-            status.append("missing")
-            errors.append(None)
-            per_atom.append(None)
-            continue
-        status.append("ok")
-        errors.append(value - true)
-        per_atom.append((value - true) / atoms[one])
-    return {
-        "name": names_of(ids, structures),
-        "status": status,
-        "structure_id": ids,
-        "n_atoms": [atoms[one] for one in ids],
-        "reference_energy": reference["energy"],
-        "predicted_energy": values,
-        "energy_error": errors,
-        "energy_error_per_atom": per_atom,
-    }
+@dataclass(frozen=True, kw_only=True)
+class Evaluation(datamodel.Evaluation):
+    """One row of an absolute_energy evaluation: one structure, as one method
+    predicted it."""
+
+    schema: ClassVar[pa.Schema] = evaluation_schema
+
+    structure_id: str
+    n_atoms: int
+    reference_energy: float  # eV
+    predicted_energy: float | None = None  # eV
+    energy_error: float | None = None  # eV
+    energy_error_per_atom: float | None = None  # eV
+
+
+def evaluate(reference, predictions, structures, labels):
+    one = reference.structure_id
+    size = n_atoms(one, structures, predictions)
+    if size is None:
+        raise ValueError(
+            f"structure {one} is in the {reference.dataset} benchmark and in "
+            "neither its dataset nor the prediction"
+        )
+    common = dict(
+        **labels,
+        name=name_of(one, structures),
+        structure_id=one,
+        n_atoms=size,
+        reference_energy=reference.energy,
+    )
+    energy = predicted(predictions, one, "energy")
+    if energy is None:
+        return Evaluation(**common, status=MISSING)
+    error = energy - reference.energy
+    return Evaluation(
+        **common,
+        status=OK,
+        predicted_energy=energy,
+        energy_error=error,
+        energy_error_per_atom=error / size,
+    )
 
 
 kind = Kind(
@@ -100,8 +134,8 @@ kind = Kind(
     row="structure",
     key="structure_id",
     requires=frozenset({"energy"}),
-    benchmark=benchmark,
-    evaluation=evaluation,
+    benchmark=Benchmark,
+    evaluation=Evaluation,
     headline="energy_error",
     evaluate=evaluate,
 )

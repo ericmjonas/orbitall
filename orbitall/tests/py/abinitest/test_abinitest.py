@@ -1,8 +1,10 @@
 """Abinitest, end to end, on simulated data: local folders and fsspec's
 in-memory filesystem. Nothing here tests S3."""
 
+import dataclasses
 import json
 import uuid
+from typing import ClassVar
 
 import pytest
 
@@ -10,10 +12,12 @@ pytest.importorskip("pyarrow")
 pytest.importorskip("fsspec")
 pytest.importorskip("ase")
 
+import numpy as np
 import pyarrow.compute as pc
 from click.testing import CliRunner
 from orbitall.abinitest import cli, datamodel, evaluate, kinds, store
 from orbitall.abinitest.synthdata import generate
+from orbitall.molsim import AtomState
 
 METHODS = """
 synth-method-a:
@@ -59,7 +63,7 @@ def check_whole_run(root, methods):
         "forces": 40,
     }
     for name, table in rows.items():
-        assert table.schema.equals(kinds.get(name).evaluation)
+        assert table.schema.equals(kinds.get(name).evaluation.schema)
     return rows
 
 
@@ -178,3 +182,218 @@ def test_command_line(root, methods):
     result = runner.invoke(cli.main, ["evaluate", "--root", root, "--methods", methods])
     assert result.exit_code == 0, result.output
     assert result.output.count(" ok") == 11
+
+
+# --- the classes, and their rows -------------------------------------------
+
+WATER = AtomState(
+    [8, 1, 1],
+    [[0.0, 0.0, 0.1173], [0.0, 0.7572, -0.4692], [0.0, -0.7572, -0.4692]],
+    charge=0,
+    multiplicity=1,
+)
+# Made-up numbers, to check that rows come back as they went in.
+FORCES = np.arange(9.0).reshape(3, 3) / 10
+LABELS = {
+    "name": "water",
+    "dataset": "some_set",
+    "method": "some-method",
+    "benchmark_tag": "some-level",
+    "prediction_tag": "default",
+}
+
+EXAMPLES = [
+    datamodel.Structure(
+        structure_id="abc", name="water", dataset="some_set", state=WATER
+    ),
+    datamodel.Structure(
+        structure_id="abc",
+        name="water",
+        dataset="some_set",
+        state=WATER,
+        meta={"simulated": True},
+    ),
+    datamodel.Prediction(
+        structure_id="abc", dataset="some_set", method="m", tag="default", state=WATER
+    ),
+    datamodel.Prediction(
+        structure_id="abc",
+        dataset="some_set",
+        method="m",
+        tag="default",
+        state=WATER,
+        meta={"simulated": True},
+        energy=-1.5,
+        forces=FORCES,
+        properties={"dipole": [0.0, 0.0, 0.4], "mulliken_charges": [-0.6, 0.3, 0.3]},
+    ),
+    kinds.relative_energy.Benchmark(
+        name="a_vs_b",
+        dataset="some_set",
+        tag="some-level",
+        terms=(
+            kinds.relative_energy.Term("abc", 1.0),
+            kinds.relative_energy.Term("def", -1.0),
+        ),
+        reference_energy=0.25,
+        meta={"simulated": True},
+    ),
+    kinds.relative_energy.Evaluation(
+        **LABELS, status="missing", reference_energy=0.25, n_structures=2
+    ),
+    kinds.relative_energy.Evaluation(
+        **LABELS,
+        status="ok",
+        reference_energy=0.25,
+        predicted_energy=0.5,
+        energy_error=0.25,
+        n_structures=2,
+        n_atoms=6,
+    ),
+    kinds.absolute_energy.Benchmark(
+        structure_id="abc", dataset="some_set", tag="some-level", energy=-1.0
+    ),
+    kinds.absolute_energy.Evaluation(
+        **LABELS,
+        status="ok",
+        structure_id="abc",
+        n_atoms=3,
+        reference_energy=-1.0,
+        predicted_energy=-1.5,
+        energy_error=-0.5,
+        energy_error_per_atom=-0.5 / 3,
+    ),
+    kinds.forces.Benchmark(
+        structure_id="abc", dataset="some_set", tag="some-level", forces=FORCES
+    ),
+    kinds.forces.Evaluation(
+        **LABELS,
+        status="missing",
+        structure_id="abc",
+        n_atoms=3,
+        reference_forces=FORCES,
+    ),
+    kinds.forces.Evaluation(
+        **LABELS,
+        status="ok",
+        structure_id="abc",
+        n_atoms=3,
+        reference_forces=FORCES,
+        predicted_forces=FORCES + 0.1,
+        forces_rmse=0.1,
+        forces_mae=0.1,
+        forces_max_error=0.1 * 3**0.5,
+    ),
+]
+
+
+def same(one, two):
+    """Whether two values are the same, where they may hold arrays or states."""
+    if isinstance(one, AtomState):
+        return same(datamodel.state_row(one), datamodel.state_row(two))
+    if isinstance(one, dict):
+        return one.keys() == two.keys() and all(same(one[k], two[k]) for k in one)
+    if isinstance(one, (np.ndarray, list)) or isinstance(two, (np.ndarray, list)):
+        return np.array_equal(np.asarray(one), np.asarray(two))
+    return one == two
+
+
+def same_rows(one, two):
+    assert type(one) is type(two)
+    return all(
+        same(getattr(one, field.name), getattr(two, field.name))
+        for field in dataclasses.fields(one)
+    )
+
+
+@pytest.mark.parametrize("example", EXAMPLES, ids=lambda e: type(e).__module__)
+def test_rows_come_back_as_they_went_in(example, tmp_path):
+    kind = type(example)
+    row = example.to_pa_row()
+    assert list(row) == kind.schema.names
+    assert same_rows(kind.from_pa_row(row), example)
+
+    # And through a table, and through a file.
+    table = kind.to_table([example, example])
+    assert table.schema.equals(kind.schema, check_metadata=True)
+    assert all(same_rows(back, example) for back in kind.from_table(table))
+    path = store.write(table, str(tmp_path / "rows.pq"))
+    assert all(same_rows(back, example) for back in kind.from_table(store.read(path)))
+
+
+def test_every_class_matches_its_schema():
+    classes = [datamodel.Structure, datamodel.Prediction]
+    for kind in kinds.KINDS.values():
+        classes += [kind.benchmark, kind.evaluation]
+    assert len(classes) == 8
+    for one in classes:
+        one.check()
+
+
+def test_a_class_that_does_not_match_its_schema():
+    schema = kinds.absolute_energy.benchmark_schema
+
+    @dataclasses.dataclass(frozen=True, kw_only=True)
+    class Renamed(datamodel.Row):
+        schema: ClassVar = kinds.absolute_energy.benchmark_schema
+        structure_id: str
+        dataset: str
+        tag: str
+        total_energy: float
+        meta: dict | None = None
+
+    with pytest.raises(TypeError, match="doesn't match its schema"):
+        Renamed.check()
+
+    @dataclasses.dataclass(frozen=True, kw_only=True)
+    class Optional(datamodel.Row):
+        schema: ClassVar = kinds.absolute_energy.benchmark_schema
+        structure_id: str
+        dataset: str
+        tag: str
+        energy: float | None = None
+        meta: dict | None = None
+
+    with pytest.raises(TypeError, match="energy: the field can be None"):
+        Optional.check()
+    assert schema.names == [field.name for field in dataclasses.fields(Optional)]
+
+
+def test_a_required_column_cannot_be_empty():
+    row = kinds.absolute_energy.Benchmark(
+        structure_id="abc", dataset="some_set", tag="some-level", energy=None
+    )
+    with pytest.raises(ValueError, match="energy is required"):
+        kinds.absolute_energy.Benchmark.to_table([row])
+
+
+def test_properties_takes_only_molsim_columns():
+    row = datamodel.Prediction(
+        structure_id="abc",
+        dataset="some_set",
+        method="m",
+        tag="default",
+        state=WATER,
+        properties={"energy": 1.0},
+    )
+    with pytest.raises(ValueError, match="can't go in `properties`"):
+        row.to_pa_row()
+
+
+def test_no_rows():
+    for kind in kinds.KINDS.values():
+        table = kind.evaluation.to_table([])
+        assert table.num_rows == 0 and table.schema.equals(kind.evaluation.schema)
+        assert kind.evaluation.from_table(table) == []
+
+
+def test_evaluations_read_back_as_objects(root, methods):
+    generate.write_all(root)
+    evaluate.run(root, methods, say=quiet)
+    table = store.load_evaluations(root, "forces")
+    rows = kinds.forces.Evaluation.from_table(table)
+    assert len(rows) == 40
+    for row in rows:
+        assert row.status == "ok" and row.predicted_forces.shape == (row.n_atoms, 3)
+        difference = row.predicted_forces - row.reference_forces
+        assert row.forces_mae == pytest.approx(np.abs(difference).mean())

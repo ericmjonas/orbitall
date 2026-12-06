@@ -23,16 +23,16 @@ The original molecules are in both datasets, so they share `structure_id`s.
 `abinitest/methods.yaml` at the root of the repo.
 """
 
-import json
 from dataclasses import asdict, dataclass
 
 import numpy as np
-import pyarrow as pa
 from ase.build import molecule
 from ase.data import covalent_radii
 
-from orbitall.abinitest import datamodel, kinds, store
-from orbitall.molsim import AtomState, codec
+from orbitall.abinitest import datamodel, store
+from orbitall.abinitest.datamodel import Prediction, Structure
+from orbitall.abinitest.kinds import absolute_energy, forces, relative_energy
+from orbitall.molsim import AtomState
 
 DISTORTED = "synth_distorted"
 DIMERS = "synth_dimers"
@@ -124,13 +124,6 @@ METHODS = [
 
 
 @dataclass(frozen=True)
-class Structure:
-    name: str
-    dataset: str
-    state: AtomState
-
-
-@dataclass(frozen=True)
 class Reaction:
     name: str
     dataset: str
@@ -138,8 +131,23 @@ class Reaction:
     terms: tuple
 
 
+def meta(**extra):
+    """The `meta` of a row. It says the row is simulated."""
+    return {"simulated": True, "generator": __name__, **extra}
+
+
 def state_of(numbers, positions):
     return AtomState(atomicnos=numbers, positions=positions, charge=0, multiplicity=1)
+
+
+def structure(name, dataset, state):
+    return Structure(
+        structure_id=datamodel.structure_id(state),
+        name=name,
+        dataset=dataset,
+        state=state,
+        meta=meta(),
+    )
 
 
 def build(rng):
@@ -152,13 +160,13 @@ def build(rng):
     structures, reactions = [], []
 
     for name, original in originals.items():
-        first = Structure(name, DISTORTED, original)
+        first = structure(name, DISTORTED, original)
         structures.append(first)
         for copy in range(1, COPIES + 1):
             moved = original.positions + rng.normal(
                 0.0, DISPLACEMENT, original.positions.shape
             )
-            other = Structure(
+            other = structure(
                 f"{name}_moved{copy}", DISTORTED, state_of(original.atomicnos, moved)
             )
             structures.append(other)
@@ -172,12 +180,12 @@ def build(rng):
     for left, right in PAIRS:
         for name in (left, right):
             if name not in alone:
-                alone[name] = Structure(name, DIMERS, originals[name])
+                alone[name] = structure(name, DIMERS, originals[name])
                 structures.append(alone[name])
         a, b = originals[left], originals[right]
         # Put the second molecule beside the first, along x.
         shift = a.positions[:, 0].max() - b.positions[:, 0].min() + GAP
-        together = Structure(
+        together = structure(
             f"{left}_{right}",
             DIMERS,
             state_of(
@@ -196,112 +204,87 @@ def build(rng):
     return structures, reactions
 
 
-def meta(**extra):
-    return json.dumps({"simulated": True, "generator": __name__, **extra})
-
-
 def write_dataset(structures, dataset, root):
     rows = [s for s in structures if s.dataset == dataset]
-    table = codec.table(
-        datamodel.dataset,
-        {
-            "structure_id": [datamodel.structure_id(s.state) for s in rows],
-            "name": [s.name for s in rows],
-            "dataset": [dataset] * len(rows),
-            **codec.to_arrow(s.state for s in rows),
-            "meta": [meta()] * len(rows),
-        },
-    )
-    return store.write(table, datamodel.dataset_path(root, dataset))
+    return store.write(Structure.to_table(rows), datamodel.dataset_path(root, dataset))
 
 
 def write_relative_energy(reactions, dataset, level, root):
-    rows = [r for r in reactions if r.dataset == dataset]
-    terms = [
-        [
-            {"structure_id": datamodel.structure_id(s.state), "coefficient": c}
-            for s, c in r.terms
-        ]
-        for r in rows
+    rows = [
+        relative_energy.Benchmark(
+            name=r.name,
+            dataset=dataset,
+            tag=level.name,
+            terms=tuple(relative_energy.Term(s.structure_id, c) for s, c in r.terms),
+            reference_energy=sum(c * level.compute(s.state)[0] for s, c in r.terms),
+            meta=meta(model=asdict(level)),
+        )
+        for r in reactions
+        if r.dataset == dataset
     ]
-    references = [sum(c * level.compute(s.state)[0] for s, c in r.terms) for r in rows]
-    table = codec.table(
-        kinds.relative_energy.benchmark,
-        {
-            "name": [r.name for r in rows],
-            "dataset": [dataset] * len(rows),
-            "tag": [level.name] * len(rows),
-            "terms": pa.array(
-                terms, type=kinds.relative_energy.benchmark.field("terms").type
-            ),
-            "reference_energy": references,
-            "meta": [meta(model=asdict(level))] * len(rows),
-        },
-    )
     path = datamodel.benchmark_path(root, "relative_energy", dataset, level.name)
-    return store.write(table, path)
+    return store.write(relative_energy.Benchmark.to_table(rows), path)
 
 
 def write_absolute_energy(structures, dataset, level, root):
-    rows = [s for s in structures if s.dataset == dataset]
-    table = codec.table(
-        kinds.absolute_energy.benchmark,
-        {
-            "structure_id": [datamodel.structure_id(s.state) for s in rows],
-            "dataset": [dataset] * len(rows),
-            "tag": [level.name] * len(rows),
-            "energy": [level.compute(s.state)[0] for s in rows],
-            "meta": [meta(model=asdict(level))] * len(rows),
-        },
-    )
+    rows = [
+        absolute_energy.Benchmark(
+            structure_id=s.structure_id,
+            dataset=dataset,
+            tag=level.name,
+            energy=level.compute(s.state)[0],
+            meta=meta(model=asdict(level)),
+        )
+        for s in structures
+        if s.dataset == dataset
+    ]
     path = datamodel.benchmark_path(root, "absolute_energy", dataset, level.name)
-    return store.write(table, path)
+    return store.write(absolute_energy.Benchmark.to_table(rows), path)
 
 
 def write_forces(structures, dataset, level, root):
-    rows = [s for s in structures if s.dataset == dataset]
-    table = codec.table(
-        kinds.forces.benchmark,
-        {
-            "structure_id": [datamodel.structure_id(s.state) for s in rows],
-            "dataset": [dataset] * len(rows),
-            "tag": [level.name] * len(rows),
-            "forces": codec.vectors(level.compute(s.state)[1] for s in rows),
-            "meta": [meta(model=asdict(level))] * len(rows),
-        },
-    )
+    rows = [
+        forces.Benchmark(
+            structure_id=s.structure_id,
+            dataset=dataset,
+            tag=level.name,
+            forces=level.compute(s.state)[1],
+            meta=meta(model=asdict(level)),
+        )
+        for s in structures
+        if s.dataset == dataset
+    ]
     path = datamodel.benchmark_path(root, "forces", dataset, level.name)
-    return store.write(table, path)
+    return store.write(forces.Benchmark.to_table(rows), path)
 
 
 def write_prediction(structures, dataset, method, rng, root):
-    rows = [s for s in structures if s.dataset == dataset]
-    energies, forces = [], []
-    for s in rows:
+    rows = []
+    for s in structures:
+        if s.dataset != dataset:
+            continue
         energy, force = method.compute(s.state)
         failed = rng.random() < method.failures
-        energies.append(
-            None if failed else energy + rng.normal(0.0, method.energy_noise)
+        rows.append(
+            Prediction(
+                structure_id=s.structure_id,
+                dataset=dataset,
+                method=method.name,
+                tag=datamodel.DEFAULT_TAG,
+                state=s.state,
+                meta=meta(model=asdict(method)),
+                # A failed calculation gives nothing. The noise is drawn in
+                # this order: the energy's, then the forces'.
+                energy=None
+                if failed
+                else energy + rng.normal(0.0, method.energy_noise),
+                forces=None
+                if failed or not method.gives_forces
+                else force + rng.normal(0.0, method.forces_noise, force.shape),
+            )
         )
-        forces.append(
-            None
-            if failed or not method.gives_forces
-            else force + rng.normal(0.0, method.forces_noise, force.shape)
-        )
-    table = codec.table(
-        datamodel.prediction,
-        {
-            "structure_id": [datamodel.structure_id(s.state) for s in rows],
-            "dataset": [dataset] * len(rows),
-            "method": [method.name] * len(rows),
-            "tag": [datamodel.DEFAULT_TAG] * len(rows),
-            **codec.to_arrow(s.state for s in rows),
-            "meta": [meta(model=asdict(method))] * len(rows),
-            "energy": energies,
-            "forces": codec.vectors(forces),
-        },
-    )
-    return store.write(table, datamodel.prediction_path(root, method.name, dataset))
+    path = datamodel.prediction_path(root, method.name, dataset)
+    return store.write(Prediction.to_table(rows), path)
 
 
 def write_all(root, seed=0):

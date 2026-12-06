@@ -2,11 +2,13 @@
 
 A kind says what a benchmark file holds, what it needs of a prediction, how
 to set a prediction against it, and what the evaluation it gives holds. Each
-kind is one module here, with the same four names:
+kind is one module here, with the same six names:
 
-- `benchmark`: the schema of its benchmark file
-- `evaluation`: the schema of the evaluation it gives
-- `evaluate`: the function that sets a prediction against a benchmark
+- `benchmark_schema` and `Benchmark`: the schema of its benchmark file, and
+  the class of one row of it
+- `evaluation_schema` and `Evaluation`: the same for the evaluation it gives
+- `evaluate`: the function that sets a prediction against one row of the
+  benchmark, and gives one row of the evaluation
 - `kind`: the `Kind` that names them and describes it
 
 To add a kind, add a module and list it in `KINDS` below. Nothing else in
@@ -41,10 +43,12 @@ KINDS = {
 }
 
 for kind in KINDS.values():
-    unknown = kind.requires - set(datamodel.prediction.names)
+    kind.benchmark.check()
+    kind.evaluation.check()
+    unknown = kind.requires - set(datamodel.prediction_schema.names)
     if unknown:
         raise ValueError(f"{kind.name} requires columns no prediction has: {unknown}")
-    if kind.headline not in kind.evaluation.names:
+    if kind.headline not in kind.evaluation.schema.names:
         raise ValueError(f"{kind.name}'s evaluation has no column {kind.headline}")
 
 

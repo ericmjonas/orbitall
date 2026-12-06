@@ -3,10 +3,14 @@
 Its columns are described in `orbitall/docs/ABINITEST.md`.
 """
 
+from dataclasses import dataclass
+from typing import ClassVar
+
 import pyarrow as pa
 
-from orbitall.abinitest.datamodel import EVALUATION_KEYS, META, named, text
-from orbitall.abinitest.kinds.base import Kind, atom_counts, by_structure
+from orbitall.abinitest import datamodel
+from orbitall.abinitest.datamodel import EVALUATION_KEYS, META, MISSING, OK, named, text
+from orbitall.abinitest.kinds.base import Kind, n_atoms, predicted
 from orbitall.molsim import schema
 
 # One structure in a reaction, and how many times it counts: 1 for a product,
@@ -23,8 +27,17 @@ TERM = pa.struct(
 )
 # fmt: on
 
+
+@dataclass(frozen=True)
+class Term:
+    """One structure in a reaction, and how many times it counts."""
+
+    structure_id: str
+    coefficient: float
+
+
 # fmt: off
-benchmark = pa.schema(
+benchmark_schema = pa.schema(
     [
         # name: the reaction's name within its dataset
         text("name"),
@@ -48,8 +61,37 @@ benchmark = pa.schema(
 )
 # fmt: on
 
+
+@dataclass(frozen=True, kw_only=True)
+class Benchmark(datamodel.Row):
+    """One row of a relative_energy benchmark file: a reaction and its
+    reference energy."""
+
+    schema: ClassVar[pa.Schema] = benchmark_schema
+
+    name: str
+    dataset: str
+    tag: str
+    terms: tuple[Term, ...]
+    reference_energy: float  # eV
+    meta: dict | None = None
+
+    def to_pa_row(self):
+        row = super().to_pa_row()
+        row["terms"] = [
+            {"structure_id": term.structure_id, "coefficient": term.coefficient}
+            for term in self.terms
+        ]
+        return row
+
+    @classmethod
+    def from_pa_row(cls, row):
+        terms = tuple(Term(**term) for term in row["terms"])
+        return super().from_pa_row({**row, "terms": terms})
+
+
 # fmt: off
-evaluation = pa.schema(
+evaluation_schema = pa.schema(
     [
         # name, dataset, method, benchmark_tag, prediction_tag, status
         *EVALUATION_KEYS,
@@ -75,36 +117,43 @@ evaluation = pa.schema(
 # fmt: on
 
 
-def evaluate(reference, predicted, structures):
-    energies = by_structure(predicted, "energy")
-    atoms = atom_counts(predicted, structures)
-    status, values, errors, n_structures, n_atoms = [], [], [], [], []
-    rows = zip(
-        reference["terms"].to_pylist(), reference["reference_energy"].to_pylist()
+@dataclass(frozen=True, kw_only=True)
+class Evaluation(datamodel.Evaluation):
+    """One row of a relative_energy evaluation: one reaction, as one method
+    predicted it."""
+
+    schema: ClassVar[pa.Schema] = evaluation_schema
+
+    reference_energy: float  # eV
+    predicted_energy: float | None = None  # eV
+    energy_error: float | None = None  # eV
+    n_structures: int
+    n_atoms: int | None = None
+
+
+def evaluate(reference, predictions, structures, labels):
+    ids = [term.structure_id for term in reference.terms]
+    energies = [predicted(predictions, one, "energy") for one in ids]
+    sizes = [n_atoms(one, structures, predictions) for one in ids]
+    common = dict(
+        **labels,
+        name=reference.name,
+        reference_energy=reference.reference_energy,
+        n_structures=len(reference.terms),
+        n_atoms=None if None in sizes else sum(sizes),
     )
-    for terms, reference_energy in rows:
-        parts = [energies.get(term["structure_id"]) for term in terms]
-        sizes = [atoms.get(term["structure_id"]) for term in terms]
-        n_structures.append(len(terms))
-        n_atoms.append(None if None in sizes else sum(sizes))
-        if None in parts:
-            status.append("missing")
-            values.append(None)
-            errors.append(None)
-            continue
-        value = sum(term["coefficient"] * part for term, part in zip(terms, parts))
-        status.append("ok")
-        values.append(value)
-        errors.append(value - reference_energy)
-    return {
-        "name": reference["name"],
-        "status": status,
-        "reference_energy": reference["reference_energy"],
-        "predicted_energy": values,
-        "energy_error": errors,
-        "n_structures": n_structures,
-        "n_atoms": n_atoms,
-    }
+    # A reaction is missing if any of its structures is.
+    if None in energies:
+        return Evaluation(**common, status=MISSING)
+    energy = sum(
+        term.coefficient * part for term, part in zip(reference.terms, energies)
+    )
+    return Evaluation(
+        **common,
+        status=OK,
+        predicted_energy=energy,
+        energy_error=energy - reference.reference_energy,
+    )
 
 
 kind = Kind(
@@ -119,8 +168,8 @@ kind = Kind(
     row="reaction",
     key="name",
     requires=frozenset({"energy"}),
-    benchmark=benchmark,
-    evaluation=evaluation,
+    benchmark=Benchmark,
+    evaluation=Evaluation,
     headline="energy_error",
     evaluate=evaluate,
 )

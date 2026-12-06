@@ -128,5 +128,5 @@ def load_evaluations(root, name):
     top = f"evaluations/{name}"
     paths = find(root, top)
     if not paths:
-        return kind.evaluation.empty_table()
+        return kind.evaluation.schema.empty_table()
     return pa.concat_tables(read(datamodel.join(root, top, path)) for path in paths)

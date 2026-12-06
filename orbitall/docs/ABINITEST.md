@@ -130,6 +130,71 @@ Every evaluation starts with these columns, whatever its kind:
 
 A missing row keeps its reference values and has nulls for the rest.
 
+## Classes
+
+Each kind of file has a schema and a class. The schema, a pyarrow schema, says
+what the file's columns are. The class is one row of the file as a Python
+object.
+
+| File | Class | Schema |
+|---|---|---|
+| Dataset | `datamodel.Structure` | `datamodel.dataset_schema` |
+| Prediction | `datamodel.Prediction` | `datamodel.prediction_schema` |
+| Benchmark | each kind's `Benchmark`, such as `kinds.forces.Benchmark` | the kind's `benchmark_schema` |
+| Evaluation | each kind's `Evaluation` | the kind's `evaluation_schema` |
+
+Each class is a frozen dataclass, made with keywords:
+
+```python
+from orbitall.abinitest.kinds import relative_energy
+
+row = relative_energy.Benchmark(
+    name="water_dimer_binding",
+    dataset="some_dataset",
+    tag="some-level",
+    terms=(
+        relative_energy.Term(dimer_id, 1),
+        relative_energy.Term(water_id, -2),
+    ),
+    reference_energy=-0.21,  # eV. A made-up number.
+)
+```
+
+Every class has these four methods:
+
+| Method | What it does |
+|---|---|
+| `row.to_pa_row()` | Gives the row as a dict by column name |
+| `Class.from_pa_row(row)` | Makes the object from such a dict |
+| `Class.to_table(rows)` | Makes a pyarrow table of the class's schema from objects |
+| `Class.from_table(table)` | Gives the objects in a table, one per row |
+
+Writing a file is `store.write(Class.to_table(rows), path)`, and reading one is
+`Class.from_table(store.read(path))`.
+
+A few fields aren't the same as their column:
+
+- **`state`** is an `AtomState`. In the file it is molsim's state columns.
+- **`meta`** is a dict. In the file it is JSON text.
+- **Forces** are an N × 3 NumPy array.
+- **`terms`** is a tuple of `Term`s.
+- **`Prediction.properties`** is a dict that holds every molsim property other
+  than `energy` and `forces`, by column name. Those two have fields of their
+  own because kinds read them. When a kind comes to read another property,
+  give it a field.
+
+**The class and the schema must match.** They are written side by side, by
+hand. Each class's `check` method checks that the fields and columns have the
+same names in the same order, and that a field can be None exactly when its
+column can be null. It runs when the package is imported, so a mismatch stops
+everything at once. It doesn't check types: a field annotated `float` against
+an integer column would pass.
+
+`to_table` also refuses a row with nothing in a required column.
+
+Classes that hold arrays or an `AtomState` are never equal with `==`. That is
+`Structure`, `Prediction`, and the forces classes.
+
 ## Kinds
 
 Each kind is one module in `kinds/`, such as `kinds/forces.py`. Its benchmark
@@ -207,10 +272,19 @@ It reads the prediction's `forces`.
 
 ### Add a kind
 
-Add a module to `kinds/` with the same four names as the others: `benchmark`
-and `evaluation`, the two schemas; `evaluate`, the function that compares a
-prediction with the benchmark; and `kind`, the `Kind` that names them. Then
-list it in `KINDS` in `kinds/__init__.py`, and describe it here. Nothing else in abinitest knows about any one
+Add a module to `kinds/` with the same six names as the others:
+
+- `benchmark_schema` and `Benchmark`: the benchmark file's schema, and the
+  class of one row of it
+- `evaluation_schema` and `Evaluation`: the same for the evaluation.
+  `Evaluation` inherits `datamodel.Evaluation`, which has the fields every
+  evaluation starts with.
+- `evaluate(reference, predictions, structures, labels)`: sets what the method
+  predicted against one `Benchmark` row, and gives one `Evaluation` row.
+  `predictions` and `structures` are dicts by `structure_id`.
+- `kind`: the `Kind` that names them
+
+Then list it in `KINDS` in `kinds/__init__.py`, and describe it here. Nothing else in abinitest knows about any one
 kind.
 
 ## Which methods are evaluated as which kinds
@@ -268,7 +342,8 @@ table = store.load_evaluations("data", "relative_energy")
 ```
 
 That gives every evaluation of one kind as one pyarrow table, with the dataset,
-method and both tags as columns.
+method and both tags as columns. For objects, pass it to the kind's class:
+`kinds.relative_energy.Evaluation.from_table(table)`.
 
 ## The code
 
@@ -276,8 +351,8 @@ All in `orbitall/pysrc/orbitall/abinitest/`:
 
 | File | What it holds |
 |---|---|
-| `datamodel.py` | The paths, `structure_id`, and the schemas that are the same for every kind. It reads and writes nothing. |
-| `kinds/` | One module for each kind (`relative_energy.py`, `absolute_energy.py`, `forces.py`); `base.py`, what a kind is; and in `__init__.py`, the list of kinds and the methods file's reader |
+| `datamodel.py` | The paths, `structure_id`, and the schemas and classes that are the same for every kind: `Row`, `Structure`, `Prediction`. It reads and writes nothing. |
+| `kinds/` | One module for each kind (`relative_energy.py`, `absolute_energy.py`, `forces.py`), with its schemas, classes and `evaluate`; `base.py`, what a kind is; and in `__init__.py`, the list of kinds and the methods file's reader |
 | `store.py` | Reading, writing and finding the files. The only part that touches them. It uses fsspec, so a root can be local or on S3. |
 | `evaluate.py` | The run |
 | `cli.py` | The `abinitest` command |

@@ -8,7 +8,9 @@ the evaluation's rows say "missing".
 
 Each such pair gives one evaluation file, with one row per reaction or per
 structure: the reference, what the method predicted, and how they differ.
-What each kind of benchmark does is in `kinds/`, one module each.
+What each kind of benchmark does is in `kinds/`, one module each. Each kind's
+`evaluate` works on one row at a time, as objects of the classes in
+`datamodel.py` and `kinds/`.
 
 It makes every evaluation again each time, and removes evaluation files that
 no longer have a benchmark and a prediction behind them. It is cheap: it reads
@@ -18,9 +20,12 @@ files and subtracts.
 import pyarrow.compute as pc
 
 from orbitall.abinitest import datamodel, kinds, store
-from orbitall.molsim import codec
 
 EVALUATIONS = datamodel.EVALUATION_PATH.split("/")[0]
+
+
+def by_structure(rows):
+    return {row.structure_id: row for row in rows}
 
 
 def evaluate(root, benchmark, prediction):
@@ -30,26 +35,34 @@ def evaluate(root, benchmark, prediction):
     lacking = kind.requires - set(predicted.column_names)
     if lacking:
         raise ValueError(f"{prediction.folder} has no column {sorted(lacking)}")
-    reference = store.read_folder(benchmark.folder, kind.key)
-    structures = store.read(datamodel.dataset_path(root, benchmark.dataset))
-    columns = kind.evaluate(reference, predicted, structures)
-    count = len(columns["name"])
-    columns.update(
-        dataset=[benchmark.dataset] * count,
-        method=[prediction.method] * count,
-        benchmark_tag=[benchmark.tag] * count,
-        prediction_tag=[prediction.tag] * count,
+    predictions = by_structure(datamodel.Prediction.from_table(predicted))
+    references = kind.benchmark.from_table(
+        store.read_folder(benchmark.folder, kind.key)
     )
-    return codec.table(kind.evaluation, columns)
+    structures = by_structure(
+        datamodel.Structure.from_table(
+            store.read(datamodel.dataset_path(root, benchmark.dataset))
+        )
+    )
+    labels = {
+        "dataset": benchmark.dataset,
+        "method": prediction.method,
+        "benchmark_tag": benchmark.tag,
+        "prediction_tag": prediction.tag,
+    }
+    return kind.evaluation.to_table(
+        kind.evaluate(reference, predictions, structures, labels)
+        for reference in references
+    )
 
 
 def summary(table, kind):
     """One line on an evaluation: how much was answered, and the mean size of
     the kind's main number."""
-    done = pc.sum(pc.equal(table["status"], "ok")).as_py()
+    done = pc.sum(pc.equal(table["status"], datamodel.OK)).as_py()
     line = f"{done}/{table.num_rows} ok"
     if done:
-        unit = kind.evaluation.field(kind.headline).metadata[b"unit"].decode()
+        unit = kind.evaluation.schema.field(kind.headline).metadata[b"unit"].decode()
         size = pc.mean(pc.abs(table[kind.headline])).as_py()
         line += f", mean |{kind.headline}| {size:.4f} {unit}"
     return line

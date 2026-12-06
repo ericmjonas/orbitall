@@ -3,15 +3,27 @@
 Its columns are described in `orbitall/docs/ABINITEST.md`.
 """
 
+from dataclasses import dataclass
+from typing import ClassVar
+
 import numpy as np
 import pyarrow as pa
 
-from orbitall.abinitest.datamodel import EVALUATION_KEYS, META, named, text
-from orbitall.abinitest.kinds.base import Kind, names_of
-from orbitall.molsim import codec, schema
+from orbitall.abinitest import datamodel
+from orbitall.abinitest.datamodel import (
+    EVALUATION_KEYS,
+    META,
+    MISSING,
+    OK,
+    named,
+    text,
+    vectors_of,
+)
+from orbitall.abinitest.kinds.base import Kind, name_of, predicted
+from orbitall.molsim import schema
 
 # fmt: off
-benchmark = pa.schema(
+benchmark_schema = pa.schema(
     [
         # structure_id: the structure
         text("structure_id"),
@@ -32,8 +44,29 @@ benchmark = pa.schema(
 )
 # fmt: on
 
+
+@dataclass(frozen=True, kw_only=True, eq=False)
+class Benchmark(datamodel.Row):
+    """One row of a forces benchmark file: a structure's reference forces.
+
+    Two of these are never equal with ==, since they hold arrays.
+    """
+
+    schema: ClassVar[pa.Schema] = benchmark_schema
+
+    structure_id: str
+    dataset: str
+    tag: str
+    forces: np.ndarray  # eV/Å, N x 3
+    meta: dict | None = None
+
+    @classmethod
+    def from_pa_row(cls, row):
+        return super().from_pa_row({**row, "forces": vectors_of(row["forces"])})
+
+
 # fmt: off
-evaluation = pa.schema(
+evaluation_schema = pa.schema(
     [
         # name, dataset, method, benchmark_tag, prediction_tag, status
         *EVALUATION_KEYS,
@@ -66,41 +99,56 @@ evaluation = pa.schema(
 # fmt: on
 
 
-def evaluate(reference, predicted, structures):
-    forces = dict(
-        zip(
-            predicted["structure_id"].to_pylist(),
-            codec.split(predicted, "forces", schema.VECTORS_COORDS_3D),
+@dataclass(frozen=True, kw_only=True, eq=False)
+class Evaluation(datamodel.Evaluation):
+    """One row of a forces evaluation: one structure, as one method predicted
+    it.
+
+    Two of these are never equal with ==, since they hold arrays.
+    """
+
+    schema: ClassVar[pa.Schema] = evaluation_schema
+
+    structure_id: str
+    n_atoms: int
+    reference_forces: np.ndarray  # eV/Å, N x 3
+    predicted_forces: np.ndarray | None = None  # eV/Å, N x 3
+    forces_rmse: float | None = None  # eV/Å
+    forces_mae: float | None = None  # eV/Å
+    forces_max_error: float | None = None  # eV/Å
+
+    @classmethod
+    def from_pa_row(cls, row):
+        return super().from_pa_row(
+            {
+                **row,
+                "reference_forces": vectors_of(row["reference_forces"]),
+                "predicted_forces": vectors_of(row.get("predicted_forces")),
+            }
         )
+
+
+def evaluate(reference, predictions, structures, labels):
+    one = reference.structure_id
+    common = dict(
+        **labels,
+        name=name_of(one, structures),
+        structure_id=one,
+        n_atoms=len(reference.forces),
+        reference_forces=reference.forces,
     )
-    ids = reference["structure_id"].to_pylist()
-    wanted = codec.split(reference, "forces", schema.VECTORS_COORDS_3D)
-    status, given, rmse, mae, worst = [], [], [], [], []
-    for one, true in zip(ids, wanted):
-        guess = forces.get(one)
-        given.append(guess)
-        if guess is None:
-            status.append("missing")
-            rmse.append(None)
-            mae.append(None)
-            worst.append(None)
-            continue
-        difference = guess - true
-        status.append("ok")
-        rmse.append(float(np.sqrt(np.mean(difference**2))))
-        mae.append(float(np.mean(np.abs(difference))))
-        worst.append(float(np.linalg.norm(difference, axis=1).max()))
-    return {
-        "name": names_of(ids, structures),
-        "status": status,
-        "structure_id": ids,
-        "n_atoms": [len(true) for true in wanted],
-        "reference_forces": reference["forces"],
-        "predicted_forces": codec.vectors(given),
-        "forces_rmse": rmse,
-        "forces_mae": mae,
-        "forces_max_error": worst,
-    }
+    forces = predicted(predictions, one, "forces")
+    if forces is None:
+        return Evaluation(**common, status=MISSING)
+    difference = forces - reference.forces
+    return Evaluation(
+        **common,
+        status=OK,
+        predicted_forces=forces,
+        forces_rmse=float(np.sqrt(np.mean(difference**2))),
+        forces_mae=float(np.mean(np.abs(difference))),
+        forces_max_error=float(np.linalg.norm(difference, axis=1).max()),
+    )
 
 
 kind = Kind(
@@ -114,8 +162,8 @@ kind = Kind(
     row="structure",
     key="structure_id",
     requires=frozenset({"forces"}),
-    benchmark=benchmark,
-    evaluation=evaluation,
+    benchmark=Benchmark,
+    evaluation=Evaluation,
     headline="forces_mae",
     evaluate=evaluate,
 )
