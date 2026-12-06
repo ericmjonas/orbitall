@@ -8,7 +8,7 @@ the evaluation's rows say "missing".
 
 Each such pair gives one evaluation file, with one row per reaction or per
 structure: the reference, what the method predicted, and how they differ.
-What each kind of benchmark does is in `kinds.py`.
+What each kind of benchmark does is in `kinds/`, one module each.
 
 It makes every evaluation again each time, and removes evaluation files that
 no longer have a benchmark and a prediction behind them. It is cheap: it reads

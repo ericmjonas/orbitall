@@ -3,7 +3,7 @@
 There are four things on disk, all Parquet: datasets, benchmarks, predictions
 and evaluations. `orbitall/docs/ABINITEST.md` describes them. This file has
 their paths, and the schemas that are the same for every kind of benchmark.
-The kinds themselves are in `kinds.py`, each in one place. Nothing here reads
+The kinds themselves are in `kinds/`, one module each. Nothing here reads
 or writes a file: that is `store.py`.
 
 A `root` is a folder or a URL, such as `data`, `/some/folder` or
@@ -136,30 +136,47 @@ def text(name, required=True):
 # One JSON object per row, as text, as in molsim. Simulated data says so here.
 META = text("meta", required=False)
 
-FORCE = {"unit": "eV / angstrom"}
-
 # A dataset file: one structure per row.
+# fmt: off
 dataset = pa.schema(
     [
+        # structure_id: the structure's hash; see `structure_id` above
         text("structure_id"),
-        text("name"),  # the structure's name within its dataset
+
+        # name: the structure's name within its dataset
+        text("name"),
+
+        # dataset: the dataset's name
         text("dataset"),
-        *schema.state,  # the AtomState's columns, and meta
+
+        # molsim's state columns: the AtomState, and meta
+        *schema.state,
     ],
     metadata=named("abinitest.dataset"),
 )
+# fmt: on
 
 # A prediction file: one structure per row, as one method computed it. The
 # state is repeated, so the file stands alone. Every property is optional:
 # molsim requires `energy` and `forces`, but a method may give only one of
 # them, and a calculation that failed gives neither. (To do: make them optional
 # in `molsim.properties` itself.)
+# fmt: off
 prediction = pa.schema(
     [
+        # structure_id: the structure's hash
         text("structure_id"),
+
+        # dataset: the dataset's name
         text("dataset"),
+
+        # method: the method's name
         text("method"),
+
+        # tag: the prediction's tag, "default" if it was given none
         text("tag"),
+
+        # molsim's property columns: the state, energy, forces and the rest
         *(
             field.with_nullable(True) if field.name in ("energy", "forces") else field
             for field in schema.properties
@@ -167,15 +184,28 @@ prediction = pa.schema(
     ],
     metadata=named("abinitest.prediction"),
 )
+# fmt: on
 
 # The columns every evaluation file starts with, whatever its kind.
+# fmt: off
 EVALUATION_KEYS = [
-    text("name"),  # the reaction's or structure's name within its dataset
+    # name: the reaction's or structure's name within its dataset
+    text("name"),
+
+    # dataset: the dataset's name
     text("dataset"),
+
+    # method: the method's name
     text("method"),
+
+    # benchmark_tag: the benchmark's tag, such as its level of theory
     text("benchmark_tag"),
+
+    # prediction_tag: the prediction's tag
     text("prediction_tag"),
-    # "ok", or "missing" if the prediction lacks something the row needs.
-    # A missing row keeps its reference and has nulls for the rest.
+
+    # status: "ok", or "missing" if the prediction lacks something the row
+    # needs. A missing row keeps its reference and has nulls for the rest.
     text("status"),
 ]
+# fmt: on

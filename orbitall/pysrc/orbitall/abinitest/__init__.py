@@ -6,7 +6,8 @@ method predicts against reference data, row by row, and keeps the result as
 Parquet files built on molsim's schemas.
 
 - `datamodel`: the files, their paths and their schemas
-- `kinds`: the kinds of benchmark, such as relative energies and forces
+- `kinds`: the kinds of benchmark, such as relative energies and forces, one
+  module each
 - `store`: reads, writes and finds the files, locally or on S3
 - `evaluate`: sets every prediction against every benchmark it can answer
 - `synthdata`: simulated examples of every file

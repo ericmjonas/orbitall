@@ -37,9 +37,10 @@ MATRIX_3X3_F64 = pa.list_(element(pa.float64()), 9)
 F64_LIST = pa.list_(element(pa.float64()))
 UINT8_LIST = pa.list_(element(pa.uint8()))
 
-ANGSTROM = {"unit": "angstrom"}
-EV = {"unit": "eV"}
-CHARGE = {"unit": "e"}
+META_UNIT_ANGSTROM = {"unit": "angstrom"}
+META_UNIT_EV = {"unit": "eV"}
+META_UNIT_CHARGE = {"unit": "e"}
+META_UNIT_FORCES = {"unit": "eV / angstrom"}
 
 
 def state_fields(prefix="", optional=False):
@@ -54,10 +55,12 @@ def state_fields(prefix="", optional=False):
             prefix + "positions",
             VECTORS_COORDS_3D,
             nullable=optional,
-            metadata=ANGSTROM,
+            metadata=META_UNIT_ANGSTROM,
         ),
         # The total charge.
-        pa.field(prefix + "charge", pa.int32(), nullable=optional, metadata=CHARGE),
+        pa.field(
+            prefix + "charge", pa.int32(), nullable=optional, metadata=META_UNIT_CHARGE
+        ),
         # 2S + 1: 1 for a singlet, 2 for a doublet.
         pa.field(prefix + "multiplicity", pa.int32(), nullable=optional),
         pa.field(
@@ -88,13 +91,13 @@ singlepoint = pa.schema(
         *state,
         # The total energy as the method defines it, with the nuclear
         # repulsion and any dispersion term. Nothing subtracted.
-        pa.field("energy", pa.float64(), nullable=False, metadata=EV),
+        pa.field("energy", pa.float64(), nullable=False, metadata=META_UNIT_EV),
         # Minus the gradient of `energy`.
         pa.field(
             "forces",
             VECTORS_COORDS_3D,
             nullable=False,
-            metadata={"unit": "eV / angstrom"},
+            metadata=META_UNIT_FORCES,
         ),
     ],
     metadata=named("molsim.singlepoint"),
@@ -120,11 +123,11 @@ properties = pa.schema(
         ),
         # Partial charges, one per atom, by scheme. There is no bare
         # `charges`: it would be one letter from `charge`, the total.
-        pa.field("mulliken_charges", F64_LIST, metadata=CHARGE),
-        pa.field("lowdin_charges", F64_LIST, metadata=CHARGE),
-        pa.field("nbo_charges", F64_LIST, metadata=CHARGE),
-        pa.field("hirshfeld_charges", F64_LIST, metadata=CHARGE),
-        pa.field("mbis_charges", F64_LIST, metadata=CHARGE),
+        pa.field("mulliken_charges", F64_LIST, metadata=META_UNIT_CHARGE),
+        pa.field("lowdin_charges", F64_LIST, metadata=META_UNIT_CHARGE),
+        pa.field("nbo_charges", F64_LIST, metadata=META_UNIT_CHARGE),
+        pa.field("hirshfeld_charges", F64_LIST, metadata=META_UNIT_CHARGE),
+        pa.field("mbis_charges", F64_LIST, metadata=META_UNIT_CHARGE),
         # Unpaired electrons on each atom, by scheme.
         pa.field("mulliken_spins", F64_LIST),
         pa.field("lowdin_spins", F64_LIST),
@@ -133,22 +136,22 @@ properties = pa.schema(
         pa.field("s_squared", pa.float64()),
         # One per orbital, lowest first. The beta ones are null for a
         # restricted calculation.
-        pa.field("orbital_energies_alpha", F64_LIST, metadata=EV),
-        pa.field("orbital_energies_beta", F64_LIST, metadata=EV),
+        pa.field("orbital_energies_alpha", F64_LIST, metadata=META_UNIT_EV),
+        pa.field("orbital_energies_beta", F64_LIST, metadata=META_UNIT_EV),
         pa.field("orbital_occupations_alpha", F64_LIST),
         pa.field("orbital_occupations_beta", F64_LIST),
         # For data that has these but not every orbital energy.
-        pa.field("homo_energy_alpha", pa.float64(), metadata=EV),
-        pa.field("homo_energy_beta", pa.float64(), metadata=EV),
-        pa.field("lumo_energy_alpha", pa.float64(), metadata=EV),
-        pa.field("lumo_energy_beta", pa.float64(), metadata=EV),
+        pa.field("homo_energy_alpha", pa.float64(), metadata=META_UNIT_EV),
+        pa.field("homo_energy_beta", pa.float64(), metadata=META_UNIT_EV),
+        pa.field("lumo_energy_alpha", pa.float64(), metadata=META_UNIT_EV),
+        pa.field("lumo_energy_beta", pa.float64(), metadata=META_UNIT_EV),
         # Parts of `energy`.
-        pa.field("nuclear_repulsion_energy", pa.float64(), metadata=EV),
-        pa.field("one_electron_energy", pa.float64(), metadata=EV),
-        pa.field("two_electron_energy", pa.float64(), metadata=EV),
-        pa.field("xc_energy", pa.float64(), metadata=EV),
-        pa.field("vv10_energy", pa.float64(), metadata=EV),
-        pa.field("dispersion_energy", pa.float64(), metadata=EV),
+        pa.field("nuclear_repulsion_energy", pa.float64(), metadata=META_UNIT_EV),
+        pa.field("one_electron_energy", pa.float64(), metadata=META_UNIT_EV),
+        pa.field("two_electron_energy", pa.float64(), metadata=META_UNIT_EV),
+        pa.field("xc_energy", pa.float64(), metadata=META_UNIT_EV),
+        pa.field("vv10_energy", pa.float64(), metadata=META_UNIT_EV),
+        pa.field("dispersion_energy", pa.float64(), metadata=META_UNIT_EV),
         # Diagnostics.
         pa.field("scf_converged", pa.bool_()),
         pa.field("n_scf_steps", pa.int32()),

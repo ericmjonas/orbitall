@@ -132,8 +132,8 @@ A missing row keeps its reference values and has nulls for the rest.
 
 ## Kinds
 
-Each kind is one block in `kinds.py`. Its benchmark files also have `dataset`,
-`tag` and `meta` columns.
+Each kind is one module in `kinds/`, such as `kinds/forces.py`. Its benchmark
+files also have `dataset`, `tag` and `meta` columns.
 
 ### `relative_energy`
 
@@ -207,9 +207,10 @@ It reads the prediction's `forces`.
 
 ### Add a kind
 
-Add one block to `kinds.py`: the two schemas, the function that compares a
-prediction with the benchmark, and a `Kind` that names them. Then list it in
-`KINDS`, and describe it here. Nothing else in abinitest knows about any one
+Add a module to `kinds/` with the same four names as the others: `benchmark`
+and `evaluation`, the two schemas; `evaluate`, the function that compares a
+prediction with the benchmark; and `kind`, the `Kind` that names them. Then
+list it in `KINDS` in `kinds/__init__.py`, and describe it here. Nothing else in abinitest knows about any one
 kind.
 
 ## Which methods are evaluated as which kinds
@@ -276,7 +277,7 @@ All in `orbitall/pysrc/orbitall/abinitest/`:
 | File | What it holds |
 |---|---|
 | `datamodel.py` | The paths, `structure_id`, and the schemas that are the same for every kind. It reads and writes nothing. |
-| `kinds.py` | Each kind, in one block, and the methods file's reader |
+| `kinds/` | One module for each kind (`relative_energy.py`, `absolute_energy.py`, `forces.py`); `base.py`, what a kind is; and in `__init__.py`, the list of kinds and the methods file's reader |
 | `store.py` | Reading, writing and finding the files. The only part that touches them. It uses fsspec, so a root can be local or on S3. |
 | `evaluate.py` | The run |
 | `cli.py` | The `abinitest` command |
